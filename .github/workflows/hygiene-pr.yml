@@ -1,0 +1,17 @@
+name: Docs Pull Request Hygiene & DCO Gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run Hygiene & DCO Gate
+        run: python3 scripts/check_hygiene.py
