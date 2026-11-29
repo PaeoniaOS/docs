@@ -18,10 +18,13 @@ hero:
     - theme: alt
       text: "核心架构白皮书"
       link: /zh/architecture/overview
+    - theme: alt
+      text: "English"
+      link: /
 
 features:
   - title: "双组织清晰分工"
-    details: "UniOHOS 主组织聚焦 6 个跨芯片核心仓库，UniOHOS-Devices 分组织物理隔离各芯片族硬件适配与 GPL 内核团队，跨仓 0 重复代码。"
+    details: "UniOHOS 主组织聚焦 7 个跨芯片核心与插件仓库，UniOHOS-Devices 分组织物理隔离各芯片族硬件适配与 GPL 内核团队，跨仓 0 重复代码。"
   - title: "方式 A 与方式 B 两种构建方向"
     details: "方式 A 目前初步本质上就是开源 OpenHarmony，可作为开发基座或纯开源实现（支持独立开发开源固件/驱动）；方式 B 在本地合规复用设备自带闭源固件合成完整系统，社区 0 字节闭源托管。"
   - title: "双引擎图形桥接与隔离 Sidecar"

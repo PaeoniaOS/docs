@@ -21,7 +21,7 @@ hero:
 
 features:
   - title: "Dual-Org Modular Structure"
-    details: "UniOHOS hosts 6 cross-platform core repositories while UniOHOS-Devices isolates per-silicon BSP & GPL kernel teams with zero code duplication."
+    details: "UniOHOS hosts 7 cross-platform core and plugin repositories while UniOHOS-Devices isolates per-silicon BSP & GPL kernel teams with zero code duplication."
   - title: "Two System Build Directions"
     details: "Approach A uses upstream OpenHarmony directly as a pure Apache-2.0 development base or open-source implementation; Approach B synthesizes locally on the user's computer using device firmware without hosting blobs."
   - title: "Dual-Engine Graphics & Isolated Sidecar"

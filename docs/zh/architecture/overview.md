@@ -12,7 +12,7 @@
 +-----------------------------------------------------------------------+
 |  UniOHOS/core（跨芯片通用核心运行态 — Apache-2.0）                     |
 |  [early-bringup] [sidecar-runtime] [hybris-bridge] [anco-engine]      |
-|  [device-parts: 控制中心 / 触屏 Recovery / 实时着色器开机动画]          |
+|  [device-parts]  +  UniOHOS/plugin（可选多协议独立插件集合）          |
 +-----------------------------------+-----------------------------------+
 |  UniOHOS-Devices/<厂商>-<芯片>-bsp（特定芯片硬件适配层 — Apache-2.0）  |
 |  [display-vdi] [vpu/npu/camera/ril/audio/peripherals/power/security]  |
@@ -24,7 +24,7 @@
 +-----------------------------------------------------------------------+
 ```
 
-- **许可证与职责物理分离**：用户态运行环境与硬件适配层（`Apache-2.0` / `MIT`）仅通过标准系统调用、`ioctl`、DRM/KMS、`DMA-BUF` 与 sysfs/procfs 与 Linux 内核（`GPL-2.0-only`）交互。
+- **许可证与职责物理分离**：用户态运行环境与硬件适配层（`Apache-2.0` / `MIT`）仅通过标准系统调用、`ioctl`、DRM/KMS、`DMA-BUF` 与 sysfs/procfs 与 Linux 内核（`GPL-2.0-only`）交互；带著佐权或混合协议的可选插件（如 `GPL-2.0-or-later` 的 `cb1-hdr`）归口在 `UniOHOS/plugin` 按独立动态库单纯聚合。
 - **同芯片多机型零分支复用**：同一芯片族共享 `common/` 下的硬件适配代码，不同设备的板级差异（屏幕几何、扬声器通道、有无基带、传感器配置）收敛在轻量 `profiles/<厂商>/<代号>/` 与独立设备树目标中，彻底避免多机型分支分叉。
 
 ---

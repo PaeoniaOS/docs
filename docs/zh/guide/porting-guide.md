@@ -55,7 +55,7 @@
 | `userdata`（`/data`） | **按需备份与初始化** | 保持原生 **F2FS**。首次切换至 OpenHarmony 用户态前务必先完整备份个人数据，按需初始化，或在保留既有数据时做好目录隔离与 SELinux 扩展属性修复。 |
 | `misc` | **仅低风险保留偏移复用** | 保留标准 BCB 启动控制块区域不动；Stage 0 排障期可选将极早期日志写入保留偏移（如 `misc+0x1000`），实现无串口取证。 |
 | `persist`、`modem_*`、`nvram`、`nvdata`、`nvcfg`、`protect1`、`protect2` | **严禁改写（保持原样）** | 关键基带、EFS 与硬件校准分区，严禁刷写或格式化；在 `fstab` 与 Sidecar 中均须严格设为 `ro,norecovery` 只读挂载。 |
-| `xloader_*`、`bl2_*`、`uefi_*`、`tee_*`、GPT 分区表 | **严禁触碰（保持原样）** | 设备底层引导链与分区表。移植 OpenHarmony 无需也不应改动这些分区，以保留 `fastboot` 救砖与回退入口。 |
+| `xloader_*`、`bl2_*`、`uefi_*`、`tee_*`、GPT 分区表 | **无需修改（建议保持原厂）** | 设备底层引导链与分区表。OpenHarmony 移植无需改动这些分区，建议保持原样以保留 `fastboot` 回退与救砖通道。 |
 
 ---
 

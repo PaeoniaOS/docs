@@ -12,7 +12,7 @@ UniOHOS provides a modular, cross-platform system architecture that enables Open
 +-----------------------------------------------------------------------+
 |  UniOHOS/core (Cross-Platform Core Runtime — Apache-2.0)              |
 |  [early-bringup] [sidecar-runtime] [hybris-bridge] [anco-engine]      |
-|  [device-parts: control-center / recovery-updater / bootanimation]    |
+|  [device-parts]  +  UniOHOS/plugin (Optional Isolated Plugins)        |
 +-----------------------------------+-----------------------------------+
 |  UniOHOS-Devices/<vendor>-<soc>-bsp (SoC Hardware Adapters — Apache)  |
 |  [display-vdi] [vpu/npu/camera/ril/audio/peripherals/power/security]  |
@@ -24,7 +24,7 @@ UniOHOS provides a modular, cross-platform system architecture that enables Open
 +-----------------------------------------------------------------------+
 ```
 
-- **Strict License & Ownership Isolation**: Userland runtime and hardware adapters (`Apache-2.0` / `MIT`) interact with the Linux kernel (`GPL-2.0-only`) strictly across standard kernel UAPI system calls, `ioctl`s, DRM/KMS, `DMA-BUF`, and sysfs/procfs interfaces.
+- **Strict License & Ownership Isolation**: Userland runtime and hardware adapters (`Apache-2.0` / `MIT`) interact with the Linux kernel (`GPL-2.0-only`) strictly across standard kernel UAPI system calls, `ioctl`s, DRM/KMS, `DMA-BUF`, and sysfs/procfs interfaces. Optional copyleft or mixed-license plugins (such as `cb1-hdr` under `GPL-2.0-or-later`) live in `UniOHOS/plugin` and compile as standalone shared libraries under mere aggregation.
 - **One SoC, Multiple Devices**: Shared silicon adaptation lives once under `common/`, while board-level deltas (panel geometry, speaker count, modem presence, sensor lists) live in lightweight `profiles/<vendor>/<codename>/` overlays and per-device DeviceTree targets — eliminating cross-device branch divergence.
 
 ---

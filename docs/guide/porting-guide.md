@@ -55,7 +55,7 @@ Whether you are deploying an **Approach A** pure open-source `OpenHarmony` rootf
 | `userdata` (`/data`) | **Backup & initialize as needed** | Keep native **F2FS**. Back up personal data before first boot into OpenHarmony; initialize `/data` if needed, or ensure clean directory separation and SELinux xattr labeling on existing data. |
 | `misc` | **Optional offset use only** | Preserve the standard BCB region; during Stage 0 debugging, early bring-up tooling can optionally write persistent kmsg checkpoints to a reserved offset (such as `misc+0x1000`). |
 | `persist`, `modem_*`, `nvram`, `nvdata`, `nvcfg`, `protect1`, `protect2` | **Never modify** | Critical modem, EFS, and hardware calibration partitions. Keep completely untouched and mount strictly `ro,norecovery` in both `fstab` and Sidecar. |
-| `xloader_*`, `bl2_*`, `uefi_*`, `tee_*`, GPT table | **Never touch** | Low-level bootloader chain and partition table. OpenHarmony porting never requires modifying these partitions; leaving them untouched preserves fastboot recovery. |
+| `xloader_*`, `bl2_*`, `uefi_*`, `tee_*`, GPT table | **No changes needed (keep stock recommended)** | Low-level bootloader chain and partition table. OpenHarmony porting does not require modifying these partitions; keeping them stock preserves fastboot recovery. |
 
 ---
 

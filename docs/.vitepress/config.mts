@@ -1,13 +1,15 @@
 import { defineConfig } from 'vitepress'
 
+const siteBase = process.env.VITEPRESS_BASE || '/docs/'
+
 export default defineConfig({
-  base: process.env.VITEPRESS_BASE || '/docs/',
+  base: siteBase,
   title: 'UniOHOS',
   description: 'OpenHarmony Ecosystem Porting & Multi-Platform Adaptation Community',
   cleanUrls: true,
   lastUpdated: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/docs/logo.svg' }]
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${siteBase}logo.svg` }]
   ],
 
   locales: {
@@ -36,7 +38,7 @@ export default defineConfig({
             text: 'Core Engineering',
             items: [
               { text: 'Architecture Whitepaper', link: '/architecture/overview' },
-              { text: 'Legal Firewalls & BYOF', link: '/legal/compliance' }
+              { text: 'Compliance & BYOF', link: '/legal/compliance' }
             ]
           }
         ],
