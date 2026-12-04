@@ -1,0 +1,504 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useData, withBase } from 'vitepress'
+import StageBadge from './StageBadge.vue'
+import RepoGrid from './RepoGrid.vue'
+
+const { lang } = useData()
+const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
+const prefix = computed(() => (isZh.value ? '/zh' : ''))
+
+function docUrl(path: string): string {
+  return withBase(`${prefix.value}${path}`)
+}
+</script>
+
+<template>
+  <div class="home-showcase">
+    <!-- Section 1: Two System Build Directions -->
+    <section class="uniohos-section">
+      <div class="uniohos-section-head">
+        <div>
+          <h2 class="uniohos-section-title">
+            {{ isZh ? '两种系统构建方向' : 'Two System Build Directions' }}
+          </h2>
+          <p class="uniohos-section-sub">
+            {{
+              isZh
+                ? '社区公开仓库严格零闭源固件托管，同时支持纯开源 OpenHarmony 基座与本地自有固件（BYOF）合成。'
+                : 'Zero proprietary binaries hosted remotely. Choose either a pure open-source OpenHarmony base or local BYOF synthesis.'
+            }}
+          </p>
+        </div>
+        <a :href="docUrl('/guide/byof-workflow')" class="showcase-more-link">
+          {{ isZh ? '查看工作流对比' : 'Compare Workflows' }} &rarr;
+        </a>
+      </div>
+
+      <div class="uniohos-grid-2">
+        <div class="uniohos-card track-card">
+          <div class="track-header">
+            <span class="track-kicker">{{ isZh ? '方式 A' : 'Approach A' }}</span>
+            <StageBadge type="apache" text="100% Apache-2.0" />
+          </div>
+          <h3 class="track-title">
+            {{ isZh ? '纯开源 OpenHarmony 基座' : 'Pure Open-Source OpenHarmony Base' }}
+          </h3>
+          <p class="track-desc">
+            {{
+              isZh
+                ? '直接基于上游开源 OpenHarmony 构建，不含任何商业闭源二进制。适合新设备早期启动验证、内核 ABI 检查、DRM/KMS 送显、开源 Mesa（PanVK / Turnip）渲染与纯开源驱动研发。'
+                : 'Built directly on upstream OpenHarmony with zero proprietary binaries. Ideal for early bring-up, GKI kernel verification, DRM/KMS display bring-up, open-source Mesa (PanVK / Turnip) rendering, and open driver development.'
+            }}
+          </p>
+          <div class="track-cmd"><code>uniohos-builder open-base-info --arch arm64</code></div>
+        </div>
+
+        <div class="uniohos-card track-card">
+          <div class="track-header">
+            <span class="track-kicker">{{ isZh ? '方式 B' : 'Approach B' }}</span>
+            <StageBadge type="working" :text="isZh ? '本地零托管合成' : 'Zero Remote Blobs'" />
+          </div>
+          <h3 class="track-title">
+            {{ isZh ? '本地自有固件合成（BYOF）' : 'Local BYOF Firmware Synthesis' }}
+          </h3>
+          <p class="track-desc">
+            {{
+              isZh
+                ? '设备持有人在本人电脑上只读复用自有已解锁设备的厂商分区（vendor / odm / vendor_boot / dtbo），结合 UniOHOS 开源适配层完成 OpenHarmony / HarmonyOS 硬件全能力启用。'
+                : 'Device owners combine read-only firmware partitions from their own unlocked device locally with UniOHOS open-source adaptation layers to enable full OpenHarmony / HarmonyOS hardware capabilities.'
+            }}
+          </p>
+          <div class="track-cmd"><code>uniohos-builder byof-plan --device device.yaml --dry-run</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Active Devices Snapshot -->
+    <section class="uniohos-section">
+      <div class="uniohos-section-head">
+        <div>
+          <h2 class="uniohos-section-title">
+            {{ isZh ? '活跃适配设备进展' : 'Active Porting Targets' }}
+          </h2>
+          <p class="uniohos-section-sub">
+            {{
+              isZh
+                ? '依据客观工程阶段（Stage 0 至 Stage 4）如实披露硬件子系统状态与已知边界。'
+                : 'Objective engineering maturity from Stage 0 (Early Bring-up) to Stage 4 (Daily-Driver Ready).'
+            }}
+          </p>
+        </div>
+        <a :href="docUrl('/devices/')" class="showcase-more-link">
+          {{ isZh ? '完整设备矩阵' : 'Full Device Matrix' }} &rarr;
+        </a>
+      </div>
+
+      <div class="uniohos-grid-2">
+        <a :href="docUrl('/devices/xiaomi-dijun')" class="uniohos-card uniohos-card-link device-snap-card">
+          <div class="device-snap-top">
+            <div>
+              <div class="device-snap-name">{{ isZh ? '小米 15S Pro' : 'Xiaomi 15S Pro' }}</div>
+              <div class="device-snap-meta">
+                <code>dijun</code>
+                <span>Xiaomi XRING O1 (phone / arm64)</span>
+              </div>
+            </div>
+            <StageBadge type="stage-3" />
+          </div>
+          <div class="device-snap-tags">
+            <span class="spec-chip">Linux 6.18.32</span>
+            <span class="spec-chip">1440x3200 LTPO 1-120Hz</span>
+            <span class="spec-chip">G925 + PanVK</span>
+            <span class="spec-chip">VC9000D/E</span>
+            <span class="spec-chip">USB 3.2 Gen 2 (10Gbps)</span>
+            <span class="spec-chip">{{ isZh ? 'SELinux AVC 采集中' : 'SELinux Permissive AVC' }}</span>
+          </div>
+          <p class="device-snap-note">
+            {{
+              isZh
+                ? '玄戒 O1 参考适配机型：显示、GPU 双引擎、硬编解码、5G 基带、多摄 ISP、Wi-Fi 6GHz 与 90W 快充已验证，阶段三持续收敛 SELinux 与传感器尾项。'
+                : 'Reference XRING O1 target: display, dual-engine GPU, VC9000D/E video, 5G RIL, multi-camera ISP, Wi-Fi 6GHz, and 90W charging verified; Stage 3 SELinux AVC collection active ahead of Phase 2 Day-0 Enforcing.'
+            }}
+          </p>
+        </a>
+
+        <a :href="docUrl('/devices/huawei-qingyun-l420x')" class="uniohos-card uniohos-card-link device-snap-card">
+          <div class="device-snap-top">
+            <div>
+              <div class="device-snap-name">{{ isZh ? '华为擎云 L420x' : 'Huawei Qingyun L420x' }}</div>
+              <div class="device-snap-meta">
+                <code>qingyun-l420x</code>
+                <span>HiSilicon Kirin 9000C (laptop / arm64)</span>
+              </div>
+            </div>
+            <StageBadge type="stage-1" />
+          </div>
+          <div class="device-snap-tags">
+            <span class="spec-chip">{{ isZh ? 'PC 笔记本形态' : 'Laptop / PC' }}</span>
+            <span class="spec-chip">{{ isZh ? '以太网串口 + HDC' : 'Ethernet Serial + HDC' }}</span>
+            <span class="spec-chip">{{ isZh ? 'DRM/KMS 适配中' : 'DRM/KMS In Progress' }}</span>
+            <span class="spec-chip">{{ isZh ? '初始建仓阶段' : 'Initial Bootstrap' }}</span>
+          </div>
+          <p class="device-snap-note">
+            {{
+              isZh
+                ? 'PC 形态首批移植目标：内核早期用户态、以太网串口调试与 HDC 通道已打通，芯片仓库骨架已上线，Stage 1 源码正在整理归档。'
+                : 'First laptop/PC bring-up target: kernel early userspace, Ethernet serial debug, and HDC shell verified. Initial Kirin 9000C repository layout is online while Stage 1 sources are being organized.'
+            }}
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 3: Dual-Org Ecosystem Map -->
+    <section class="uniohos-section">
+      <div class="uniohos-section-head">
+        <div>
+          <h2 class="uniohos-section-title">
+            {{ isZh ? '双组织 13 仓库生态版图' : 'Dual-Org Repository Topology' }}
+          </h2>
+          <p class="uniohos-section-sub">
+            {{
+              isZh
+                ? '跨芯片核心平台与芯片移植分组织物理分离，Apache-2.0 / MIT 用户态与 GPL-2.0-only 内核态严格分仓。'
+                : 'Physical separation between cross-silicon core platform repositories and per-silicon BSP/kernel teams.'
+            }}
+          </p>
+        </div>
+        <a :href="docUrl('/guide/getting-started')" class="showcase-more-link">
+          {{ isZh ? '快速上手与环境准备' : 'Quickstart & Setup' }} &rarr;
+        </a>
+      </div>
+
+      <RepoGrid scope="all" />
+    </section>
+
+    <!-- Section 4: Role-Based Reading Paths -->
+    <section class="uniohos-section">
+      <div class="uniohos-section-head">
+        <div>
+          <h2 class="uniohos-section-title">
+            {{ isZh ? '按角色进入文档' : 'Choose Your Entry Point' }}
+          </h2>
+        </div>
+      </div>
+
+      <div class="uniohos-grid-3">
+        <a :href="docUrl('/guide/porting-guide')" class="uniohos-card uniohos-card-link entry-card">
+          <div class="entry-kicker">01</div>
+          <h3 class="entry-title">{{ isZh ? '我要移植一台新设备' : 'Porting a New Device' }}</h3>
+          <p class="entry-desc">
+            {{
+              isZh
+                ? '从 super 动态分区编排、无串口 Stage 0 取证、GKI 6.x 内核对齐到图形 VDI 与 Sidecar 逐关推进。'
+                : 'Follow the Stage 0 to Stage 4 engineering playbook covering super partitioning, solderless logging, GKI ABI gates, VDI, and Sidecar.'
+            }}
+          </p>
+        </a>
+
+        <a :href="docUrl('/tools/core')" class="uniohos-card uniohos-card-link entry-card">
+          <div class="entry-kicker">02</div>
+          <h3 class="entry-title">{{ isZh ? '核心运行态与工具链' : 'Core, Builder, GKI SDK & Recovery' }}</h3>
+          <p class="entry-desc">
+            {{
+              isZh
+                ? '查阅 UniOHOS/core 模块结构、uniohos-builder 校验命令、9 个纯 Python GKI 工具与跨芯片图形恢复构建方法。'
+                : 'Inspect UniOHOS/core runtime modules, uniohos-builder CLI flags, all 9 pure-Python GKI gates, and UniOHOS Recovery.'
+            }}
+          </p>
+        </a>
+
+        <a :href="docUrl('/legal/compliance')" class="uniohos-card uniohos-card-link entry-card">
+          <div class="entry-kicker">03</div>
+          <h3 class="entry-title">{{ isZh ? '审查合规与参与贡献' : 'Compliance & Contributing' }}</h3>
+          <p class="entry-desc">
+            {{
+              isZh
+                ? '核对零闭源托管边界、Apache-2.0 / GPL-2.0 / 多协议插件隔离规则、DCO 1.1 签名与芯片团队入驻流程。'
+                : 'Review zero-blob boundaries, Apache-2.0 / GPL-2.0 / multi-license plugin rules, DCO 1.1 sign-off, and silicon team onboarding.'
+            }}
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 5: Cohesive Community & Open-Source Status Band -->
+    <section class="uniohos-section">
+      <div class="uniohos-grid-2">
+        <div class="uniohos-card status-band-card">
+          <div class="status-kicker">{{ isZh ? '开放状态与零闭源边界' : 'Development Status & Zero-Blob Policy' }}</div>
+          <p class="status-text">
+            {{
+              isZh
+                ? 'UniOHOS 处于早期积极迭代阶段，接口与目录结构仍可能调整。所有公开 Git 仓库仅存放纯 UTF-8 源码、声明式配方、矢量资源与文档（零闭源固件与零商业二进制）。欢迎通过 GitHub Issues、Discussions 与附带 DCO 1.1 签名的 PR 参与共建。'
+                : 'UniOHOS is under active early development and interfaces may evolve. All public Git repositories hold UTF-8 source code, declarative recipes, vector assets, and documentation only (zero proprietary firmware or commercial binaries). Issues, Discussions, and DCO-signed PRs are welcome.'
+            }}
+          </p>
+          <div class="status-links">
+            <a :href="docUrl('/legal/compliance')" class="status-pill-link">
+              {{ isZh ? '开源合规与 BYOF 政策' : 'Compliance & BYOF Policy' }}
+            </a>
+            <a :href="docUrl('/community/acknowledgements')" class="status-pill-link">
+              {{ isZh ? '开源致谢清单' : 'Acknowledgements' }}
+            </a>
+          </div>
+        </div>
+
+        <div class="uniohos-card status-band-card">
+          <div class="status-kicker">{{ isZh ? '社区交流渠道与非官方声明' : 'Community Channels & Non-Affiliation' }}</div>
+          <div class="channel-grid">
+            <a href="https://github.com/UniOHOS" target="_blank" rel="noopener noreferrer" class="channel-chip">
+              <span>GitHub</span><code>UniOHOS</code>
+            </a>
+            <a href="https://github.com/UniOHOS-Devices" target="_blank" rel="noopener noreferrer" class="channel-chip">
+              <span>GitHub</span><code>UniOHOS-Devices</code>
+            </a>
+            <a href="https://github.com/UniOHOS/.github/discussions" target="_blank" rel="noopener noreferrer" class="channel-chip">
+              <span>Discussions</span><code>.github</code>
+            </a>
+            <a href="https://t.me/UniOHOS" target="_blank" rel="noopener noreferrer" class="channel-chip">
+              <span>Telegram</span><code>t.me/UniOHOS</code>
+            </a>
+            <div class="channel-chip channel-static">
+              <span>{{ isZh ? 'QQ 交流群' : 'QQ Group' }}</span><code>913205784</code>
+            </div>
+          </div>
+          <p class="non-affil-note">
+            {{
+              isZh
+                ? 'UniOHOS 为独立非营利开源技术社区，与华为、海思、开放原子开源基金会、小米、高通、联发科、Arm 及任何终端厂商均无隶属、合作或官方背书关系。'
+                : 'UniOHOS is an independent, non-profit open-source community with no affiliation with or endorsement from Huawei, HiSilicon, the OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, Arm, or any OEM.'
+            }}
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.home-showcase {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 4px 20px;
+}
+
+.showcase-more-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.showcase-more-link:hover {
+  text-decoration: underline !important;
+}
+
+.track-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.track-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.track-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+}
+
+.track-title {
+  margin: 0 0 8px !important;
+  font-size: 1.12rem !important;
+  font-weight: 700 !important;
+}
+
+.track-desc {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--vp-c-text-2);
+}
+
+.track-cmd {
+  margin-top: auto;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--uniohos-surface-soft);
+  border: 1px solid var(--uniohos-border);
+  overflow-x: auto;
+}
+
+.track-cmd code {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 0.82rem !important;
+  color: var(--vp-c-text-1);
+  white-space: nowrap;
+}
+
+.device-snap-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.device-snap-name {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.device-snap-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--vp-c-text-2);
+}
+
+.device-snap-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.spec-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--uniohos-surface-soft);
+  border: 1px solid var(--uniohos-border);
+  color: var(--vp-c-text-2);
+}
+
+.device-snap-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.entry-kicker {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  margin-bottom: 6px;
+}
+
+.entry-title {
+  margin: 0 0 8px !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+}
+
+.entry-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.status-band-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--uniohos-surface-soft);
+}
+
+.status-kicker {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.status-text {
+  font-size: 0.87rem;
+  line-height: 1.64;
+  color: var(--vp-c-text-2);
+}
+
+.status-links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.status-pill-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  color: var(--vp-c-brand-1) !important;
+  background: var(--vp-c-brand-soft);
+  border: 1px solid rgba(10, 89, 247, 0.22);
+}
+
+.status-pill-link:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.channel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.channel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  background: var(--uniohos-surface);
+  border: 1px solid var(--uniohos-border);
+  color: var(--vp-c-text-2) !important;
+  text-decoration: none !important;
+  transition: border-color 0.16s ease;
+}
+
+.channel-chip:not(.channel-static):hover {
+  border-color: var(--uniohos-border-hover);
+}
+
+.channel-chip code {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 0.8rem !important;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+.non-affil-note {
+  margin-top: auto !important;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
+</style>

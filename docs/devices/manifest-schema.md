@@ -1,0 +1,188 @@
+# Device Manifest Schema (`device.yaml`)
+
+Every device officially registered in [`UniOHOS/devices`](https://github.com/UniOHOS/devices) lives under `devices/<vendor>/<codename>/` and is validated mechanically against the published JSON Schema:
+
+- **Published Schema URL**: [`/schemas/device.schema.json`](/schemas/device.schema.json) (byte-for-byte identical to [`UniOHOS/builder/schemas/device.schema.json`](https://github.com/UniOHOS/builder/blob/main/schemas/device.schema.json))
+- **Schema Draft**: JSON Schema Draft 2020-12 (`schema_version: "1.0"`)
+
+## 1. Required Directory Layout
+
+```text
+devices/<vendor>/<codename>/
+├── device.yaml          # Declarative device manifest validated against device.schema.json
+├── capabilities.json    # Feature flags consumed by UniOHOS/core/device-parts/control-center
+├── tier0-preload.txt    # Hot shared libraries eligible for 64KB PTE_CONT EROFS alignment
+├── README.md            # English device summary & validation commands
+└── README.zh-CN.md      # Simplified Chinese companion summary
+```
+
+## 2. Top-Level Fields in `device.yaml`
+
+All 14 top-level keys below are **required** by `device.schema.json`:
+
+| Key | Required Sub-Fields | Constraints & Meaning |
+| :--- | :--- | :--- |
+| `schema_version` | string | Constant `"1.0"`. |
+| `device` | `vendor`, `model`, `codename`, `form_factor`, `arch` | `codename` matches `^[a-z0-9_-]+$`; `form_factor` in `phone`, `tablet`, `sbc`, `laptop`; `arch` in `arm64`, `x86_64`. Optional `model_number`. |
+| `soc` | `family`, `bsp_repo`, `kernel_repo` | Points to `UniOHOS-Devices/<vendor>-<soc>-{bsp,kernel}`. Optional `cpu_clusters`, `bsp_profile` (e.g., `xiaomi/dijun`), and `device_overlay_repo` for sibling devices. |
+| `compatibility` | `core_min_version`, `builder_min_version` | Minimum compatible versions of `UniOHOS/core` and `UniOHOS/builder`. |
+| `engineering_stage` | string | One of `stage-0`, `stage-1`, `stage-2`, `stage-3`, `stage-4`. |
+| `bootloader` | `ab_slots` | Boolean `ab_slots`; optional `target_slot` (`"a"` or `"b"`) and `official_unlock_required`. |
+| `kernel` | `version`, `branch`, `tag`, `custom_kmods` | Kernel version string, branch/tag in `kernel_repo`, list of open-source out-of-tree modules; optional `dtbo_target` and `lz4p_ultra`. |
+| `display` | `driver`, `resolution`, `max_refresh_hz`, `dpi` | `max_refresh_hz >= 30`, `dpi >= 72`; optional `ltpo` boolean and `dp_alt_mode` string. |
+| `gpu` | `hardware`, `primary_engine`, `fallback_mesa_driver` | `fallback_mesa_driver` enum: `panvk`, `panfrost`, `turnip`, `freedreno`, `radv`, `anv`, `iris`, `llvmpipe`, `zink`. Optional `tpidr_el0_trampoline`. |
+| `sidecar` | `enabled`, `services` | Boolean toggle, array of Sidecar service identifiers, optional `bionic_api_level`. |
+| `selinux` | `target_mode`, `zero_neverallow` | `target_mode` (`enforcing`/`permissive`), **`zero_neverallow` MUST be `true`**; optional `enforcement_model` (`day-0`/`two-stage`/`permissive`) and `two_stage_boot_done`. |
+| `power` | `standby_cpu_budget_pct` | Max `5.0` percent; optional `charge_bypass_percent` (`50` to `100`). |
+| `safety` | *(object)* | Optional `oled_bri_zero_guard`, `untouched_bootchain_partitions`, and `ufs_readonly_partitions`. |
+| `byof_inputs` | `zero_remote_blobs`, `local_partitions` | **`zero_remote_blobs` MUST be `true`**; `local_partitions` lists user-owned read-only partitions required locally (may be empty `[]` for pure Approach A). |
+
+## 3. Reference Manifest Examples (`Xiaomi 15S Pro / dijun`)
+
+::: code-group
+
+```yaml [device.yaml (complete valid manifest)]
+schema_version: "1.0"
+
+device:
+  vendor: "Xiaomi"
+  model: "Xiaomi 15S Pro"
+  codename: "dijun"
+  model_number: "25042PN24C"
+  form_factor: "phone"
+  arch: "arm64"
+
+soc:
+  family: "xiaomi-xring-o1"
+  cpu_clusters: "2x Cortex-X925 + 4x Cortex-A725 + 2x Cortex-A725 + 2x Cortex-A520"
+  bsp_repo: "UniOHOS-Devices/xiaomi-xring-o1-bsp"
+  bsp_profile: "xiaomi/dijun"
+  kernel_repo: "UniOHOS-Devices/xiaomi-xring-o1-kernel"
+
+compatibility:
+  core_min_version: "0.1.0"
+  builder_min_version: "0.1.0"
+
+engineering_stage: "stage-3"
+
+bootloader:
+  ab_slots: true
+  target_slot: "b"
+
+kernel:
+  version: "6.18.32"
+  branch: "main"
+  tag: "v0.1.0"
+  dtbo_target: "6.18.21-os4.0.5.0/dtbo/entry05_id090f0000_rev0.dts"
+  lz4p_ultra: true
+  custom_kmods:
+    - "dijun_hmos_vip_bridge"
+    - "dijun_rekernel_hmos"
+    - "dijun_pps_smartfv_unlock"
+
+display:
+  driver: "xring-drm-dpu-vdi-d1p"
+  resolution: "1440x3200"
+  max_refresh_hz: 120
+  ltpo: true
+  dpi: 640
+  dp_alt_mode: "4K60"
+
+gpu:
+  hardware: "Arm Immortalis-G925 MC16"
+  primary_engine: "mali-hybris-g925"
+  tpidr_el0_trampoline: true
+  fallback_mesa_driver: "panvk"
+
+sidecar:
+  enabled: true
+  bionic_api_level: 35
+  services:
+    - "vpu_vc9000_8k_omx"
+    - "npu_xring_6core_rpc"
+    - "camera_isp_hald8_color_lut"
+    - "ril_mtk_t800_5g_dualsim"
+
+selinux:
+  target_mode: "enforcing"
+  enforcement_model: "day-0"
+  two_stage_boot_done: false
+  zero_neverallow: true
+
+power:
+  charge_bypass_percent: 80
+  standby_cpu_budget_pct: 1.0
+
+safety:
+  oled_bri_zero_guard: true
+  untouched_bootchain_partitions:
+    - "xloader_a"
+    - "xloader_b"
+    - "bl2_a"
+    - "bl2_b"
+    - "uefi_a"
+    - "uefi_b"
+    - "tee_a"
+    - "tee_b"
+    - "gpt"
+  ufs_readonly_partitions:
+    - "persist"
+    - "modem_a"
+    - "modem_b"
+    - "nvram"
+    - "nvdata"
+    - "nvcfg"
+    - "protect1"
+    - "protect2"
+
+byof_inputs:
+  zero_remote_blobs: true
+  local_partitions:
+    - "vendor_a"
+    - "odm_a"
+    - "vendor_boot_a"
+    - "dtbo_a"
+```
+
+```json [capabilities.json]
+{
+  "schema_version": "1.0",
+  "codename": "dijun",
+  "model": "Xiaomi 15S Pro",
+  "soc": "xiaomi-xring-o1",
+  "engineering_stage": "stage-3",
+  "controls": {
+    "charge_bypass_80pct": true,
+    "ltpo_adaptive_refresh": [1, 10, 24, 30, 60, 90, 120],
+    "smart_aod_1hz_pixel_shift": true,
+    "dp_alt_mode_4k60": true,
+    "hald8_color_classic_film_lut": {
+      "supported": true,
+      "styles": ["natural", "vivid", "mono_natural", "mono_high_contrast", "identity_bypass"]
+    },
+    "anco_container": true
+  }
+}
+```
+
+```text [tier0-preload.txt]
+/system/lib64/librender_service_base.z.so
+/system/lib64/librender_service.z.so
+/system/lib64/platformsdk/libace_compatible.z.so
+/system/lib64/chipset-pub-sdk/libipc_single.z.so
+/vendor/lib64/libdisplay_composer_vdi_impl.z.so
+/vendor/lib64/libdisplay_buffer_vdi_impl.z.so
+```
+
+:::
+
+## 4. Validating Locally
+
+```bash
+# Validate a single device manifest
+uniohos-builder validate-device devices/<vendor>/<codename>/device.yaml --json
+
+# Validate the entire UniOHOS/devices registry
+python3 scripts/validate_registry.py
+python3 scripts/check_hygiene.py
+```

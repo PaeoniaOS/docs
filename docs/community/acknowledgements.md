@@ -1,0 +1,30 @@
+# Community & Acknowledgements
+
+## 1. Community Channels
+
+Connect with maintainers, share bring-up logs, or propose a new device port:
+
+| Channel | Link / ID | Best Used For |
+| :--- | :--- | :--- |
+| **GitHub Discussions** | [`UniOHOS/.github/discussions`](https://github.com/UniOHOS/.github/discussions) | Architecture design proposals, Q&A, and cross-silicon coordination |
+| **New Device / Silicon Intake** | [`UniOHOS/.github/issues`](https://github.com/UniOHOS/.github/issues) | Proposing a new device manifest or requesting `UniOHOS-Devices` repositories |
+| **Telegram** | [`t.me/UniOHOS`](https://t.me/UniOHOS) | Real-time community chat and announcements |
+| **QQ Group** | `913205784` | Chinese-speaking developer exchange and hardware bring-up troubleshooting |
+| **Security & IP Notices** | [`UniOHOS/.github/security/advisories/new`](https://github.com/UniOHOS/.github/security/advisories/new) | Private vulnerability reports and rightsholder inquiries |
+
+## 2. Open-Source Acknowledgements
+
+UniOHOS builds upon and gratefully acknowledges the following open-source projects and community efforts:
+
+- **OpenHarmony Project** (`Apache-2.0`) — core OS architecture, HDF/HDI/VDI specifications, Musl userland, and system service contracts.
+- **Linux Kernel & Android Open Source Project (AOSP)** (`GPL-2.0-only` / `Apache-2.0`) — kernel subsystems, DRM/KMS, `DMA-BUF`, ConfigFS, `liblp`, and `Linux-syscall-note` UAPI contracts.
+- **Mesa 3D (`PanVK` / `Panfrost` / `Turnip` / `Zink` / `RADV` / `ANV`)** (`MIT`) — open-source Vulkan and OpenGL graphics drivers enabling pure open-source Approach A graphical bring-up and fallback.
+- **`libhybris`** (`Apache-2.0`) — foundational design inspiration for bridging Bionic libraries across C runtimes.
+- **LVGL (`v9.2.2`)** (`MIT`) — embedded graphics library powering the cross-silicon UI inside `UniOHOS/recovery`.
+- **`CroqueMr/libreelec-CB1`** (`GPL-2.0-or-later`) — upstream dynamic HDR FEL reconstruction and RPU reference powering the optional `cb1-hdr` plugin in `UniOHOS/plugin`.
+- **Noto Sans (`SIL OFL 1.1`)** — open-source typeface used to reproducibly generate the precomputed Euclidean SDF wordmark data in `UniOHOS/recovery`.
+- **`AnyHarmonyOS` & `AnyHarmonyOSNext`** — early community porting explorations in non-invasive multi-stage boot and compatibility layers.
+
+::: info Non-Affiliation Reminder
+**UniOHOS** is an independent, non-profit open-source community and is not affiliated with, endorsed by, or sponsored by Huawei, HiSilicon, the OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, Arm, or any device manufacturer.
+:::

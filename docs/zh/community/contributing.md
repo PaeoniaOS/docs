@@ -1,0 +1,51 @@
+# 参与贡献、DCO 签名与团队治理
+
+向 [`UniOHOS`](https://github.com/UniOHOS) 或 [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) 提交代码、设备档案或文档时，请遵循以下清晰、轻量的工程协作流程。
+
+## 1. Developer Certificate of Origin（DCO 1.1）签名
+
+每次提交均须附带 [DCO 1.1](https://developercertificate.org/) 的 `Signed-off-by:` 尾部声明（使用 `git commit -s` 自动附加）。如不希望在公开 Git 历史中暴露个人邮箱，可配置 GitHub no-reply 邮箱（CI 同样接受常规个人或工作邮箱）：
+
+```bash
+git config user.name "YourGitHubHandle"
+git config user.email "<ID>+YourGitHubHandle@users.noreply.github.com"
+git commit -s -m "feat(vdi): add panel mode timing parser"
+```
+
+## 2. 仓库路由表（零重复分工）
+
+| 贡献内容类型 | 目标仓库 | 许可证 |
+| :--- | :--- | :--- |
+| 跨芯片核心运行态（`early-bringup`、`sidecar-runtime`、`hybris-bridge`、`anco-engine`、`device-parts`） | [`UniOHOS/core`](https://github.com/UniOHOS/core) | `Apache-2.0` |
+| 跨芯片图形恢复核心（`LVGL`、`Fastbootd`、`HDC Sideload`、`liblp`） | [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) | `Apache-2.0` |
+| 设备 Schema、`uniohos-builder` CLI、通用 `fs-tools` 与 `hotbind` 工装 | [`UniOHOS/builder`](https://github.com/UniOHOS/builder) | `Apache-2.0` |
+| 纯 Python GKI ABI/KMI/KCFI/BTF/FDT 离线验证脚本 | [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) | `MIT` |
+| 设备注册档案（`devices/<厂商>/<代号>/device.yaml`、`capabilities.json`） | [`UniOHOS/devices`](https://github.com/UniOHOS/devices) | `Apache-2.0` |
+| 可选独立多协议扩展插件（`plugins/<id>/`） | [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | 按插件独立 |
+| 双语 VitePress 文档站与系统架构文档 | [`UniOHOS/docs`](https://github.com/UniOHOS/docs) | `CC-BY-4.0` |
+| 芯片用户态硬件适配（`common/`）与板级配置（`profiles/<厂商>/<代号>/`） | `UniOHOS-Devices/<厂商>-<芯片>-bsp` | `Apache-2.0` |
+| 纯文本 `.dts`/`.dtsi`/`.asl` 叠加层、内核补丁栈与开源树外 `.ko` 源码 | `UniOHOS-Devices/<厂商>-<芯片>-kernel` | `GPL-2.0-only` |
+
+## 3. 提交 PR 前本地检查清单
+
+1. **运行仓库卫生门禁**：
+   ```bash
+   python3 scripts/check_hygiene.py
+   ```
+   自动检查零禁止二进制后缀、零 NUL 字节、零私钥、零个人开发机路径（`/home/<用户>/`）以及合法的 DCO 1.1 `Signed-off-by:` 签名。
+2. **补充匹配的 SPDX 许可头**：新增源码文件顶部须标注与目标仓库一致的 `SPDX-License-Identifier:`。
+3. **对齐 Ubuntu 24.04 编译强化选项**：GitHub Actions `ubuntu-latest`（Ubuntu 24.04）默认开启 `-D_FORTIFY_SOURCE=3`，C/C++ 变更建议本地先以 `-O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3` 与 ASan/UBSan/TSan 跑通主机单测（`make CC=clang verify`、`make test-sanitizers`）。
+4. **保持中英文档分离与零死链**：公开仓库主文档为纯英文，中文内容放在独立的 `.zh-CN.md`（文档站放在 `docs/zh/`）中。
+
+## 4. 新芯片团队入驻流程（`UniOHOS-Devices`）
+
+依据 [`TEAM-GOVERNANCE.zh-CN.md`](https://github.com/UniOHOS-Devices/.github/blob/main/TEAM-GOVERNANCE.zh-CN.md)：
+
+1. 携带 Stage 0 或 Stage 1 实证日志，在 [`UniOHOS/.github/issues`](https://github.com/UniOHOS/.github/issues) 提交 **New Device / Silicon Intake** Issue。
+2. 核心维护者在 `UniOHOS-Devices` 创建 `<厂商>-<芯片>-bsp`（`Apache-2.0`）与 `<厂商>-<芯片>-kernel`（`GPL-2.0-only`），并将 `Maintain` 权限授予 `@UniOHOS-Devices/team-<厂商>-<芯片>`。
+3. 启用 `UniOHOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` 与 `main` 分支保护。
+4. 在 [`UniOHOS/devices`](https://github.com/UniOHOS/devices) 注册每款支持机型的声明式清单。
+
+## 5. 品牌视觉与标志使用提示
+
+官方标志（[`brand/BRAND.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/brand/BRAND.zh-CN.md)）由纯数学矢量构成（`1024x1024` viewBox，零位图）：深曜石黑圆角矩形 `#090D16`、纯白上环 `#FFFFFF` 与钴蓝下承托弧 `#0A59F7`。使用时请保留不少于图标宽度 15% 的留白，且不得暗示与任何硬件厂商存在官方背书关系。

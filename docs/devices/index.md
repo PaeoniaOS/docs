@@ -1,17 +1,34 @@
 # Device Support Matrix
 
-Devices indexed in [`UniOHOS/devices`](https://github.com/UniOHOS/devices) report objective engineering status per [`DEVICE-GUIDELINES.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md) (`Stage 0 Early Bring-up` -> `Stage 4 Daily-Driver Ready`). Per-device hardware & driver tables live under [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) (`profiles/<vendor>/<codename>/`).
+Devices indexed in [`UniOHOS/devices`](https://github.com/UniOHOS/devices) and [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) report objective engineering maturity per [`DEVICE-GUIDELINES.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md), from `Stage 0` (Early Bring-up) through `Stage 4` (Daily-Driver Ready).
 
-## Active Devices
+## 1. Active Devices
 
-| Vendor | Codename | Model | Form Factor | SoC | Stage | Hardware & Driver Status | Repositories |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Xiaomi** | `dijun` | **Xiaomi 15S Pro** | `phone` | Xiaomi `XRING O1` | **Stage 3 (Hardware Adaptation)** | [Hardware & Driver Matrix](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md) | [`devices/xiaomi/dijun`](https://github.com/UniOHOS/devices/tree/main/devices/xiaomi/dijun)<br>[`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) |
-| **Huawei** | `qingyun-l420x` | **Qingyun L420x** | `laptop` | HiSilicon `Kirin 9000C` | **Stage 1 (Minimal Boot — Initial Bootstrap)** | [Hardware & Subsystem Status](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md) | [`hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp)<br>[`hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) |
+| Device | Platform & Form | Stage | Detail Page | Upstream Repositories |
+| :--- | :--- | :--- | :--- | :--- |
+| **Xiaomi 15S Pro**<br>`dijun` | Xiaomi `XRING O1`<br>`phone` / `arm64` | <StageBadge type="stage-3" /> | [Device Profile](/devices/xiaomi-dijun) | [`devices/xiaomi/dijun`](https://github.com/UniOHOS/devices/tree/main/devices/xiaomi/dijun)<br>[`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) |
+| **Huawei Qingyun L420x**<br>`qingyun-l420x` | HiSilicon `Kirin 9000C`<br>`laptop` / `arm64` | <StageBadge type="stage-1" text="Stage 1: Bootstrap" /> | [Device Profile](/devices/huawei-qingyun-l420x) | [`hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp)<br>[`hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) |
 
----
+## 2. Engineering Stage Scale
 
-## Submitting More Devices
+| Stage | Milestone | Typical Verification Criteria | Primary Community Tooling |
+| :--- | :--- | :--- | :--- |
+| <StageBadge type="stage-0" /> | First kernel + early PID1 log captured; reliable rollback verified. | Persistent `misc` ring buffer, UART/Ethernet console, or early ConfigFS `USB ACM` log plus verified rollback. | `UniOHOS/core` (`early-bringup`) |
+| <StageBadge type="stage-1" /> | Kernel boots OpenHarmony IPC, mounts rootfs (`switch_root`), and exposes stable shell / `hdc`. | GKI kernel/module ABI check passes (where applicable) and critical calibration partitions remain `ro,norecovery`. | `UniOHOS/gki-sdk` + Approach A base |
+| <StageBadge type="stage-2" /> | Native display output, responsive input (touch or keyboard/touchpad), networking, and open-source Mesa / CPU rendering. | DRM/KMS atomic commit works with open-source Mesa (`PanVK`/`Turnip`/`RADV`/`ANV`) or software fallback. | Generic DRM/KMS VDI + Mesa |
+| <StageBadge type="stage-3" /> | Hardware GPU (`Hybris` or open-source driver), video codec, audio, connectivity, and peripherals operational; declarative `device.yaml` validated. | `uniohos-builder validate-device` passes and Git history stays free of proprietary binaries. | `UniOHOS/core` + `UniOHOS/builder` + `UniOHOS-Devices/*` |
+| <StageBadge type="stage-4" /> | `SELinux Enforcing=1` (Day-0 or staged transition) with `neverallow == 0`, low-power deep sleep (`mem` or `s2idle`) `< 1% CPU` daemon idle, and repeated cold boots green. | `getenforce == Enforcing`, `neverallow == 0`, verified deep sleep and multi-subsystem stability regression. | `enforcing-boot-guard` + `perf_daemon` + `bench-suite` |
 
-1. **Same SoC, New Device**: Add a board profile under `UniOHOS-Devices/<vendor>-<soc>-bsp/profiles/<vendor>/<codename>/` (including `board.conf` and `HARDWARE.md`), add the DeviceTree/ACPI target in `<vendor>-<soc>-kernel`, and open a PR to register `devices/<vendor>/<codename>/` in [`UniOHOS/devices`](https://github.com/UniOHOS/devices).
-2. **Brand-New SoC Family**: Review the [Device Porting Guide](/guide/porting-guide) and [`DEVICE-GUIDELINES.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md), then submit a **New Device Intake** issue in [`UniOHOS/.github`](https://github.com/UniOHOS/.github/issues).
+## 3. Submitting a New Device or Silicon Family
+
+1. **Same SoC, Sibling Device**:
+   - Add a board profile under `UniOHOS-Devices/<vendor>-<soc>-bsp/profiles/<vendor>/<codename>/` (including `board.conf` and bilingual `HARDWARE.md` / `HARDWARE.zh-CN.md`).
+   - Add the DeviceTree or ACPI target in `UniOHOS-Devices/<vendor>-<soc>-kernel`.
+   - Open a PR to [`UniOHOS/devices`](https://github.com/UniOHOS/devices) registering `devices/<vendor>/<codename>/` per the [Device Manifest Schema](/devices/manifest-schema).
+2. **Brand-New Silicon Family**:
+   - Read the [Device Porting Guide](/guide/porting-guide) and [`DEVICE-GUIDELINES.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md).
+   - Open a **New Device / Silicon Intake** issue in [`UniOHOS/.github/issues`](https://github.com/UniOHOS/.github/issues) with Stage 0 or Stage 1 evidence so core maintainers can provision `<vendor>-<soc>-bsp` and `<vendor>-<soc>-kernel` under `UniOHOS-Devices`.
+
+## 4. Unmaintained Port Archival Policy
+
+To keep this matrix honest and accurate, any device port with **no maintainer updates for 6 consecutive months** while carrying unresolved boot, SELinux, or stability regressions is marked `Archived / Seeking Maintainer`. Any contributor with target hardware may revive an archived port via a verified regression PR.

@@ -1,54 +1,125 @@
 import { defineConfig } from 'vitepress'
+import { tokenizeBilingual } from './searchTokenizer'
 
 const siteBase = process.env.VITEPRESS_BASE || '/docs/'
 
 export default defineConfig({
   base: siteBase,
   title: 'UniOHOS',
-  description: 'OpenHarmony Ecosystem Porting & Multi-Platform Adaptation Community',
+  description: 'OpenHarmony Ecosystem Porting & Multi-Platform Hardware Adaptation Community',
   cleanUrls: true,
   lastUpdated: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${siteBase}logo.svg` }]
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${siteBase}logo.svg` }],
+    ['meta', { name: 'theme-color', content: '#0A59F7' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'UniOHOS Documentation' }]
   ],
+
+  markdown: {
+    config(md) {
+      const origTableOpen =
+        md.renderer.rules.table_open ||
+        ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options))
+      const origTableClose =
+        md.renderer.rules.table_close ||
+        ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options))
+      md.renderer.rules.table_open = (tokens, idx, options, env, self) =>
+        `<div class="uniohos-table-wrap">${origTableOpen(tokens, idx, options, env, self)}`
+      md.renderer.rules.table_close = (tokens, idx, options, env, self) =>
+        `${origTableClose(tokens, idx, options, env, self)}</div>`
+    }
+  },
 
   locales: {
     root: {
       label: 'English',
       lang: 'en-US',
       title: 'UniOHOS',
-      description: 'OpenHarmony Ecosystem Porting & Multi-Platform Adaptation Community',
+      description: 'OpenHarmony Ecosystem Porting & Multi-Platform Hardware Adaptation Community',
       themeConfig: {
         nav: [
-          { text: 'Home', link: '/' },
-          { text: 'Device Matrix', link: '/devices/' },
-          { text: 'Porting Guide', link: '/guide/porting-guide' },
-          { text: 'Architecture', link: '/architecture/overview' },
-          { text: 'Compliance & BYOF', link: '/legal/compliance' },
-          { text: 'Devices Org', link: 'https://github.com/UniOHOS-Devices' }
+          { text: 'Guide', link: '/guide/getting-started', activeMatch: '^/guide/' },
+          { text: 'Architecture', link: '/architecture/overview', activeMatch: '^/architecture/' },
+          { text: 'Devices', link: '/devices/', activeMatch: '^/devices/' },
+          { text: 'Tools', link: '/tools/core', activeMatch: '^/tools/' },
+          {
+            text: 'Community',
+            activeMatch: '^/(legal|community)/',
+            items: [
+              { text: 'Compliance & BYOF Policy', link: '/legal/compliance' },
+              { text: 'Contributing & DCO', link: '/community/contributing' },
+              { text: 'Troubleshooting & FAQ', link: '/community/faq' },
+              { text: 'Community & Acknowledgements', link: '/community/acknowledgements' },
+              { text: 'UniOHOS-Devices Org', link: 'https://github.com/UniOHOS-Devices' }
+            ]
+          }
         ],
+        outline: {
+          level: [2, 3],
+          label: 'On this page'
+        },
         editLink: {
           pattern: 'https://github.com/UniOHOS/docs/edit/main/docs/:path',
           text: 'Edit this page on GitHub'
         },
         sidebar: [
           {
-            text: 'Overview & Devices',
+            text: 'Getting Started & Porting',
+            collapsed: false,
             items: [
-              { text: 'Device Support Matrix', link: '/devices/' },
-              { text: 'Device Porting Guide', link: '/guide/porting-guide' }
+              { text: 'Quickstart & Repo Map', link: '/guide/getting-started' },
+              { text: 'Storage & super Partitions', link: '/guide/storage-and-partitions' },
+              { text: 'Device Porting Guide (Stage 0-4)', link: '/guide/porting-guide' },
+              { text: 'Approach A vs Approach B (BYOF)', link: '/guide/byof-workflow' },
+              { text: 'Inner-Loop Hotbind Testing', link: '/guide/hotbind-iteration' }
             ]
           },
           {
-            text: 'Core Engineering',
+            text: 'Architecture Deep Dive',
+            collapsed: false,
             items: [
               { text: 'Architecture Overview', link: '/architecture/overview' },
-              { text: 'Compliance & BYOF', link: '/legal/compliance' }
+              { text: 'Boot Chain & Storage', link: '/architecture/boot-and-storage' },
+              { text: 'Graphics Bridge & Sidecar', link: '/architecture/graphics-and-sidecar' },
+              { text: 'Security, SELinux & Standby', link: '/architecture/security-and-power' },
+              { text: 'Recovery & Plugin Isolation', link: '/architecture/recovery-and-plugins' }
+            ]
+          },
+          {
+            text: 'Supported Devices',
+            collapsed: false,
+            items: [
+              { text: 'Device Support Matrix', link: '/devices/' },
+              { text: 'Xiaomi 15S Pro (dijun)', link: '/devices/xiaomi-dijun' },
+              { text: 'Huawei Qingyun L420x', link: '/devices/huawei-qingyun-l420x' },
+              { text: 'Device Manifest Schema', link: '/devices/manifest-schema' }
+            ]
+          },
+          {
+            text: 'Tools, SDK & Recovery',
+            collapsed: false,
+            items: [
+              { text: 'Core Runtime (UniOHOS/core)', link: '/tools/core' },
+              { text: 'UniOHOS Builder CLI & fs-tools', link: '/tools/builder' },
+              { text: 'GKI 6.x Verification SDK', link: '/tools/gki-sdk' },
+              { text: 'UniOHOS Graphical Recovery', link: '/tools/recovery' },
+              { text: 'Optional Plugins (UniOHOS/plugin)', link: '/tools/plugins' }
+            ]
+          },
+          {
+            text: 'Compliance & Community',
+            collapsed: false,
+            items: [
+              { text: 'Compliance & BYOF Policy', link: '/legal/compliance' },
+              { text: 'Contributing, DCO & Governance', link: '/community/contributing' },
+              { text: 'Troubleshooting & FAQ', link: '/community/faq' },
+              { text: 'Community & Acknowledgements', link: '/community/acknowledgements' }
             ]
           }
         ],
         footer: {
-          message: 'Independent Open-Source Community (CC-BY-4.0). Not affiliated with Huawei, HiSilicon, OpenAtom, Xiaomi, Qualcomm, MediaTek, or Arm.',
+          message: 'Independent Open-Source Community (CC-BY-4.0). Not affiliated with Huawei, HiSilicon, OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, or Arm.',
           copyright: 'Copyright (c) 2026 UniOHOS Contributors'
         }
       }
@@ -61,14 +132,24 @@ export default defineConfig({
       description: '面向开源鸿蒙生态的跨平台移植与多硬件适配社区',
       themeConfig: {
         nav: [
-          { text: '首页', link: '/zh/' },
-          { text: '设备支持矩阵', link: '/zh/devices/' },
-          { text: '设备移植指南', link: '/zh/guide/porting-guide' },
-          { text: '架构说明', link: '/zh/architecture/overview' },
-          { text: '合规与构建指南', link: '/zh/legal/compliance' },
-          { text: '设备移植组织', link: 'https://github.com/UniOHOS-Devices' }
+          { text: '入门与移植', link: '/zh/guide/getting-started', activeMatch: '^/zh/guide/' },
+          { text: '系统架构', link: '/zh/architecture/overview', activeMatch: '^/zh/architecture/' },
+          { text: '设备矩阵', link: '/zh/devices/', activeMatch: '^/zh/devices/' },
+          { text: '工具与恢复', link: '/zh/tools/core', activeMatch: '^/zh/tools/' },
+          {
+            text: '社区与合规',
+            activeMatch: '^/zh/(legal|community)/',
+            items: [
+              { text: '开源合规与 BYOF 政策', link: '/zh/legal/compliance' },
+              { text: '参与贡献与 DCO 治理', link: '/zh/community/contributing' },
+              { text: '常见问题与排障参考', link: '/zh/community/faq' },
+              { text: '社区渠道与开源致谢', link: '/zh/community/acknowledgements' },
+              { text: '设备移植组织', link: 'https://github.com/UniOHOS-Devices' }
+            ]
+          }
         ],
         outline: {
+          level: [2, 3],
           label: '本页目录'
         },
         lastUpdated: {
@@ -79,8 +160,10 @@ export default defineConfig({
           next: '下一页'
         },
         returnToTopLabel: '回到顶部',
-        sidebarMenuLabel: '目录',
-        darkModeSwitchLabel: '外观',
+        sidebarMenuLabel: '文档导航',
+        darkModeSwitchLabel: '外观主题',
+        lightModeSwitchTitle: '切换至浅色模式',
+        darkModeSwitchTitle: '切换至深色模式',
         langMenuLabel: '切换语言',
         editLink: {
           pattern: 'https://github.com/UniOHOS/docs/edit/main/docs/:path',
@@ -88,22 +171,61 @@ export default defineConfig({
         },
         sidebar: [
           {
-            text: '设备矩阵与移植指南',
+            text: '入门与移植指南',
+            collapsed: false,
             items: [
-              { text: '设备支持矩阵', link: '/zh/devices/' },
-              { text: '新设备移植指南', link: '/zh/guide/porting-guide' }
+              { text: '快速开始与仓库总览', link: '/zh/guide/getting-started' },
+              { text: '存储布局与 super 分区编排', link: '/zh/guide/storage-and-partitions' },
+              { text: '设备移植指南（Stage 0-4）', link: '/zh/guide/porting-guide' },
+              { text: '方式 A 与方式 B（BYOF）工作流', link: '/zh/guide/byof-workflow' },
+              { text: '单文件热挂载高效调试', link: '/zh/guide/hotbind-iteration' }
             ]
           },
           {
-            text: '核心架构与合规说明',
+            text: '系统架构详解',
+            collapsed: false,
             items: [
-              { text: '系统架构说明', link: '/zh/architecture/overview' },
-              { text: '开源合规与 BYOF 构建指南', link: '/zh/legal/compliance' }
+              { text: '系统架构总览', link: '/zh/architecture/overview' },
+              { text: '启动链、动态分区与存储', link: '/zh/architecture/boot-and-storage' },
+              { text: '双引擎图形桥接与 Sidecar', link: '/zh/architecture/graphics-and-sidecar' },
+              { text: '安全模型、SELinux 与低功耗', link: '/zh/architecture/security-and-power' },
+              { text: '跨芯片恢复与插件隔离', link: '/zh/architecture/recovery-and-plugins' }
+            ]
+          },
+          {
+            text: '设备支持矩阵',
+            collapsed: false,
+            items: [
+              { text: '活跃设备支持矩阵', link: '/zh/devices/' },
+              { text: '小米 15S Pro（dijun）', link: '/zh/devices/xiaomi-dijun' },
+              { text: '华为擎云 L420x（PC）', link: '/zh/devices/huawei-qingyun-l420x' },
+              { text: '设备清单规范（device.yaml）', link: '/zh/devices/manifest-schema' }
+            ]
+          },
+          {
+            text: '工具链、SDK 与恢复环境',
+            collapsed: false,
+            items: [
+              { text: '核心运行态（UniOHOS/core）', link: '/zh/tools/core' },
+              { text: 'UniOHOS Builder 与 fs-tools', link: '/zh/tools/builder' },
+              { text: 'GKI 6.x 内核验证工具包', link: '/zh/tools/gki-sdk' },
+              { text: 'UniOHOS 跨芯片图形恢复', link: '/zh/tools/recovery' },
+              { text: '可选扩展插件（UniOHOS/plugin）', link: '/zh/tools/plugins' }
+            ]
+          },
+          {
+            text: '开源合规与社区治理',
+            collapsed: false,
+            items: [
+              { text: '开源合规与 BYOF 政策', link: '/zh/legal/compliance' },
+              { text: '参与贡献、DCO 与治理', link: '/zh/community/contributing' },
+              { text: '常见问题与排障参考', link: '/zh/community/faq' },
+              { text: '社区渠道与开源致谢', link: '/zh/community/acknowledgements' }
             ]
           }
         ],
         footer: {
-          message: '独立开源技术社区（CC-BY-4.0），与华为、海思、开放原子基金会、小米、高通、联发科及 Arm 无隶属或背书关系。',
+          message: '独立非营利开源技术社区（CC-BY-4.0），与华为、海思、开放原子开源基金会、小米、高通、联发科及 Arm 无隶属或背书关系。',
           copyright: 'Copyright (c) 2026 UniOHOS Contributors'
         }
       }
@@ -113,7 +235,40 @@ export default defineConfig({
   themeConfig: {
     logo: '/logo.svg',
     search: {
-      provider: 'local'
+      provider: 'local',
+      options: {
+        miniSearch: {
+          options: {
+            tokenize: tokenizeBilingual
+          },
+          searchOptions: {
+            fuzzy: 0.15,
+            prefix: true,
+            boost: { title: 4, text: 2, titles: 1 }
+          }
+        },
+        locales: {
+          zh: {
+            translations: {
+              button: {
+                buttonText: '搜索文档',
+                buttonAriaLabel: '搜索文档'
+              },
+              modal: {
+                noResultsText: '未找到匹配的文档内容',
+                resetButtonTitle: '清空搜索词',
+                displayDetails: '显示详细列表',
+                backButtonTitle: '关闭搜索',
+                footer: {
+                  selectText: '跳转',
+                  navigateText: '切换',
+                  closeText: '关闭'
+                }
+              }
+            }
+          }
+        }
+      }
     },
     socialLinks: [
       { icon: 'github', link: 'https://github.com/UniOHOS' },
