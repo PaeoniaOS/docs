@@ -49,7 +49,7 @@
 | `boot_{a,b}` | **需要调整（目标槽位替换）** | 刷入对齐原机 GKI ABI 的定制 Linux 内核 `Image`（包含所需 EROFS 压缩算法、`HMFS ioctl` 兼容层、SELinux 与设备补丁）；刷机前须先用 `UniOHOS/gki-sdk`（`gki-abi-gate`、`gki-btf-diff`）离线过门禁。 |
 | `init_boot_{a,b}` | **必须调整（目标槽位替换）** | 将原厂 Android 第一阶段 `ramdisk` 替换为 OpenHarmony / `UniOHOS/core/early-bringup` 第一阶段 PID1：接入 `misc` 早期日志与 ConfigFS `USB ACM`、解析 `super` LP 元数据挂载 `dm-linear` 块设备、加载早期 `.ko` 驱动闭包、修正 `/dev` 权限（`0755`）、挂载 `/usr` 跳板并执行 `switch_root /usr /bin/init --second-stage`。 |
 | `vendor_boot_{a,b}` | **需要调整（基于原厂底包解包重打）** | 以**目标设备原厂底包 `vendor_boot`** 为基底：保留原机早期必需 `.ko` 驱动与固件、按需加入自定义树外 `.ko` 内核扩展模块（须经 `gki-kcfi-ko-gate` 校验）、修改第一阶段 `fstab` / `fstab.required` 以匹配新编排的 `super` 逻辑分区（并锁定基带/校准分区为 `ro,norecovery`），按需调整 `bootconfig` / 内核启动命令行。 |
-| `recovery_{a,b}`（可选） | **按需调整** | 独立恢复模式与离线升级分区（部分无独立 `recovery` 分区的机型则集成在 `vendor_boot` 的 recovery ramdisk 中）。可按需部署开源触屏恢复/OTA 环境（如 `UniOHOS/core/device-parts/recovery-updater`，支持 `fastbootd` 与 RSA-4096 验签），并确认不含误清空 `system`/`userdata` 的 OEM 脚本。 |
+| `recovery_{a,b}`（可选） | **按需调整** | 独立恢复模式与离线升级分区（无独立 `recovery` 分区的机型则集成在 `vendor_boot` 内）。可按需部署开源触屏恢复核心 `UniOHOS/recovery`（搭配芯片侧 `recovery-platform/`），支持 `HDC Sideload` 与 `fastbootd`，并确认不含误清空 `system`/`userdata` 的 OEM 脚本。 |
 | `dtbo_{a,b}` | **按需调整** | 当需要修改屏幕时序、外接 DP、触控、电池/快充节点、保留内存或外设配置时，从纯文本 `.dts` 重编板级设备树叠加层；若原厂 `dtbo` 节点已完全满足驱动需要，初期可直接沿用原厂 `dtbo`。 |
 | `vbmeta` / `vbmeta_system` / `vbmeta_vendor` | **需要调整校验标志** | 因目标槽位改动了 `boot` / `init_boot` / `vendor_boot` / `super` 等镜像，在已解锁 Bootloader 下须刷入关闭校验标志（`--disable-verity --disable-verification`）的 `vbmeta`（或使用自签 AVB 密钥重签），否则启动时会被 AVB 拦截。 |
 | `userdata`（`/data`） | **按需备份与初始化** | 保持原生 **F2FS**。首次切换至 OpenHarmony 用户态前务必先完整备份个人数据，按需初始化，或在保留既有数据时做好目录隔离与 SELinux 扩展属性修复。 |
@@ -104,7 +104,7 @@
 3. **接入触控与按键输入（`evdev`）**：
    - 检查 `/dev/input/event*` 节点上报的 `ABS_MT_POSITION_{X,Y}` 坐标范围是否与屏幕物理分辨率匹配，配置正确的 DPI 并对接 `multimodalinput`。
 4. **内环单文件热调效率技巧**：
-   - 调试单个 VDI 库或守护进程时，不要每次改一行代码都重打几十 GB 的 `super` 镜像；可使用 `UniOHOS/builder/harness/hotbind_test_harness.sh` 做单文件 `MS_BIND` 热挂载验证，稳定后再合流打包。
+   - 调试单个 VDI 库或守护进程时，不要每次改一行代码都重打数 GB 的 `super` 镜像；可使用 `UniOHOS/builder/harness/hotbind_test_harness.sh` 做单文件 `MS_BIND` 热挂载验证，稳定后再合流打包。
 
 ---
 
@@ -128,9 +128,9 @@
 
 ## Stage 4：日常可用（`SELinux Enforcing`、低功耗与稳定性收口）
 
-1. **双段式 `SELinux Enforcing=1` 落地流程**：
-   - 在策略补丁（`.cil`）迭代阶段严格保持 `neverallow == 0`；
-   - 早期启动阶段记录并收敛 AVC 拒绝项，通过启动探针就地修复 `/data/app/el1/bundle` 缺失的安全上下文扩展属性（无需格式化 `/data`），在 `BOOT_DONE` 后由 `enforcing-boot-guard` 原子切换至 `Enforcing=1`。
+1. **`SELinux Enforcing=1` 落地流程（Day-0 直接强控或双段式切换）**：
+   - 在策略补丁（`.cil`）迭代阶段保持 `neverallow == 0`；
+   - 在前期适配阶段采集并收敛 AVC 拒绝项、核验 `/data` 目录安全上下文，随后切入 Day-0 `Enforcing=1` 或在 `BOOT_DONE` 经 `enforcing-boot-guard` 原子切换至 `Enforcing=1`。
 2. **低功耗休眠与性能调优**：
-   - 消除所有自定义守护进程中的定时轮询，统一改为 `epoll` / `netlink` / `uevent` 事件驱动，熄屏态对后台容器执行 `cgroup.freeze`，压低 `s2idle` 唤醒开销；
-   - 结合 `UniOHOS/builder/fs-tools` 对高频系统库做 `64KB` 对齐（激活 ARM64 `PTE_CONT` TLB 合并），最后完成连续冷启与全子系统回归验证。
+   - 将自定义守护进程中的轮询改为 `epoll` / `netlink` / `uevent` 事件驱动，熄屏态对后台容器执行 `cgroup.freeze`，压低深睡（`mem` 或 `s2idle`）唤醒开销；
+   - 结合 `UniOHOS/builder/fs-tools` 对高频系统库做 `64KB` 对齐（激活 ARM64 `PTE_CONT` TLB 合并），最后完成连续冷启与多子系统回归验证。

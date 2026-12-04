@@ -1,19 +1,24 @@
-name: Docs Pull Request Hygiene & DCO Gate
+name: Docs Pull Request Hygiene & Build Gate
 
 on:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   hygiene:
+    uses: UniOHOS/.github/.github/workflows/reusable-hygiene-gate.yml@main
+
+  build:
+    name: Build VitePress Site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Run Hygiene & DCO Gate
+      - name: Run Local Hygiene Check
         run: python3 scripts/check_hygiene.py
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
