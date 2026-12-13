@@ -67,9 +67,9 @@ Run each repository inside its own subshell `(cd ...)` from a common parent dire
 ### 5.1 Host Quick Verification (Zero External OHOS SDK)
 
 ```bash
-# K-Track: symlinks, hygiene, DCO, and L1-L3 offline gates
+# K-Track: symlinks, hygiene, DCO, and CI offline mode (--l1-only: L1 host safety/unit tests + L2 static assertions + L3 offline golden replay; no kernel tree required)
 git clone https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules.git
-(cd xiaomi-xring-o1-kernel-modules && python3 -B scripts/run_l1_l2_l3_gates.py --only l1 --out-dir .build_tmp/gate-out)
+(cd xiaomi-xring-o1-kernel-modules && python3 -B scripts/run_l1_l2_l3_gates.py --l1-only --out-dir .build_tmp/gate-out)
 
 # U-Track: hygiene gate + host quick tests (zero external OHOS SDK required)
 git clone https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers.git
