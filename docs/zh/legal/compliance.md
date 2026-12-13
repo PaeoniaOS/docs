@@ -37,7 +37,7 @@
 - **合法解锁与 `Fail-Closed` 保障**：仅面向用户合法持有并自行解锁的设备；禁止绕过云端激活锁、伪造商业认证或提取 DRM 私钥；生物识别与硬件密钥库严格执行 `Fail-Closed`。
 - **零 Root 与零隐藏反检测补丁**：官方分支不包含内核 Root 框架或挂载隐藏补丁。
 - **第三方商标中性化**：源码、脚本、文件名与公开文档不混入未经授权的第三方商业商标，统一使用中性技术表述。
-- **全仓强制 DCO 1.1 与自动化门禁**：双组织所有非合并提交必须通过 `git commit -s` 附带 `Signed-off-by: Name <email>` 签名并通过自动化卫生与 DCO 1.1 校验——双组织 14 座公开仓中 13 座调用共享 `reusable-hygiene-gate.yml`，[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) 经正式登记采用等效的仓内独立卫生与 DCO 1.1 工作流（`.github/workflows/ci.yml`）；两套门禁均按「PR `base..head` / `push` 有效 `before..HEAD`（无有效基准或手动 `workflow_dispatch` 时回落为 `HEAD`）」范围，对全部非合并提交校验 `Signed-off-by: Name <email>` 正则格式。
+- **全仓强制 DCO 1.1 与自动化门禁**：双组织所有非合并提交必须通过 `git commit -s` 附带 `Signed-off-by: Name <user@domain.tld>` 签名并通过自动化卫生与 DCO 1.1 校验——双组织 14 座公开仓中 13 座调用共享 `reusable-hygiene-gate.yml`，[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) 经正式登记采用等效的仓内独立卫生与 DCO 1.1 工作流（`.github/workflows/ci.yml`）；两套门禁执行完全一致的提交范围与正则校验规则：PR 检查 `base..head`（回落 `origin/<base>..HEAD`）内全部非合并提交，`push` 检查有效 `before..HEAD` 内全部非合并提交，无有效 `push` 基准或手动触发（`workflow_dispatch`）时统一回落检查最近一条非合并提交（`git rev-list --no-merges -n 1 HEAD`，自动跳过合并提交），且均严格要求邮箱域名含点号的 `Signed-off-by: Name <user@domain.tld>` 格式。
 
 ## 5. 知识产权反馈与停更机型归档
 
