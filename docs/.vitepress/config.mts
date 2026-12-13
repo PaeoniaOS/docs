@@ -9,11 +9,24 @@ export default defineConfig({
   description: 'OpenHarmony Ecosystem Porting & Multi-Platform Hardware Adaptation Community',
   cleanUrls: true,
   lastUpdated: true,
+  sitemap: {
+    hostname: 'https://uniohos.github.io/docs/'
+  },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${siteBase}logo.svg` }],
     ['meta', { name: 'theme-color', content: '#0A59F7' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: 'UniOHOS Documentation' }]
+    ['meta', { property: 'og:site_name', content: 'UniOHOS Documentation' }],
+    ['meta', { property: 'og:title', content: 'UniOHOS Documentation Portal' }],
+    ['meta', { property: 'og:description', content: 'OpenHarmony Ecosystem Porting & Multi-Platform Hardware Adaptation Community (28 Bilingual Topics, Dual-Org 20-Repo Ecosystem, Zero Proprietary Binaries)' }],
+    ['meta', { property: 'og:url', content: 'https://uniohos.github.io/docs/' }],
+    ['meta', { property: 'og:image', content: 'https://uniohos.github.io/docs/og-card.png' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:title', content: 'UniOHOS Documentation Portal' }],
+    ['meta', { name: 'twitter:description', content: 'OpenHarmony Porting, GKI 6.x Verification, Graphical Recovery, UnioDeck & Open Silicon K/U/F Tracks' }],
+    ['meta', { name: 'twitter:image', content: 'https://uniohos.github.io/docs/og-card.png' }]
   ],
 
   markdown: {
@@ -48,10 +61,20 @@ export default defineConfig({
             activeMatch: '^/(legal|community)/',
             items: [
               { text: 'Compliance & BYOF Policy', link: '/legal/compliance' },
+              { text: 'Changelog (v0.1.0 -> v0.2.0)', link: '/community/changelog' },
+              { text: 'Engineering Roadmap', link: '/community/roadmap' },
               { text: 'Contributing & DCO', link: '/community/contributing' },
               { text: 'Troubleshooting & FAQ', link: '/community/faq' },
               { text: 'Community & Acknowledgements', link: '/community/acknowledgements' },
               { text: 'UniOHOS-Devices Org', link: 'https://github.com/UniOHOS-Devices' }
+            ]
+          },
+          {
+            text: 'v0.2.0',
+            items: [
+              { text: 'Changelog (v0.1.0 -> v0.2.0)', link: '/community/changelog' },
+              { text: 'Engineering Roadmap', link: '/community/roadmap' },
+              { text: 'GitHub Releases', link: 'https://github.com/UniOHOS/core/releases' }
             ]
           }
         ],
@@ -83,7 +106,8 @@ export default defineConfig({
               { text: 'Boot Chain & Storage', link: '/architecture/boot-and-storage' },
               { text: 'Graphics Bridge & Sidecar', link: '/architecture/graphics-and-sidecar' },
               { text: 'Security, SELinux & Standby', link: '/architecture/security-and-power' },
-              { text: 'Recovery & Plugin Isolation', link: '/architecture/recovery-and-plugins' }
+              { text: 'Recovery & Plugin Isolation', link: '/architecture/recovery-and-plugins' },
+              { text: 'Open-Silicon K/U/F Tracks', link: '/architecture/open-silicon-tracks' }
             ]
           },
           {
@@ -113,6 +137,8 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: 'Compliance & BYOF Policy', link: '/legal/compliance' },
+              { text: 'Changelog (v0.1.0 -> v0.2.0)', link: '/community/changelog' },
+              { text: 'Engineering Roadmap', link: '/community/roadmap' },
               { text: 'Contributing, DCO & Governance', link: '/community/contributing' },
               { text: 'Troubleshooting & FAQ', link: '/community/faq' },
               { text: 'Community & Acknowledgements', link: '/community/acknowledgements' }
@@ -142,10 +168,20 @@ export default defineConfig({
             activeMatch: '^/zh/(legal|community)/',
             items: [
               { text: '开源合规与 BYOF 政策', link: '/zh/legal/compliance' },
+              { text: '版本演进与更新日志', link: '/zh/community/changelog' },
+              { text: '公开工程路线图', link: '/zh/community/roadmap' },
               { text: '参与贡献与 DCO 治理', link: '/zh/community/contributing' },
               { text: '常见问题与排障参考', link: '/zh/community/faq' },
               { text: '社区渠道与开源致谢', link: '/zh/community/acknowledgements' },
               { text: '设备移植组织', link: 'https://github.com/UniOHOS-Devices' }
+            ]
+          },
+          {
+            text: 'v0.2.0',
+            items: [
+              { text: '版本演进 (v0.1.0 -> v0.2.0)', link: '/zh/community/changelog' },
+              { text: '公开工程路线图', link: '/zh/community/roadmap' },
+              { text: 'GitHub Releases 发布页', link: 'https://github.com/UniOHOS/core/releases' }
             ]
           }
         ],
@@ -190,7 +226,8 @@ export default defineConfig({
               { text: '启动链、动态分区与存储', link: '/zh/architecture/boot-and-storage' },
               { text: '双引擎图形桥接与 Sidecar', link: '/zh/architecture/graphics-and-sidecar' },
               { text: '安全模型、SELinux 与低功耗', link: '/zh/architecture/security-and-power' },
-              { text: '跨芯片恢复与插件隔离', link: '/zh/architecture/recovery-and-plugins' }
+              { text: '跨芯片恢复与插件隔离', link: '/zh/architecture/recovery-and-plugins' },
+              { text: '芯片级纯开源 K/U/F 替代轨', link: '/zh/architecture/open-silicon-tracks' }
             ]
           },
           {
@@ -220,6 +257,8 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: '开源合规与 BYOF 政策', link: '/zh/legal/compliance' },
+              { text: '版本演进与更新日志', link: '/zh/community/changelog' },
+              { text: '公开工程路线图', link: '/zh/community/roadmap' },
               { text: '参与贡献、DCO 与治理', link: '/zh/community/contributing' },
               { text: '常见问题与排障参考', link: '/zh/community/faq' },
               { text: '社区渠道与开源致谢', link: '/zh/community/acknowledgements' }

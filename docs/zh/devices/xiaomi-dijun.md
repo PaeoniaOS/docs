@@ -78,7 +78,7 @@ UniOHOS 当前 **Stage 3（硬件适配与 Day-0 `Enforcing=1` 已验证）** �
 
 ## 3. 玄戒 `XRING O1` 开源配套 `K/U/F` 伴生轨
 
-与 [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) 双组织仓库并行，维护者 `@Hi-Jiajun` 发布了零厂商闭源二进制、跨操作系统中立的 `v0.1.0` 独立开源内核、用户态驱动、固件工具及设备树伴生仓库：
+与 [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) 双组织仓库并行，维护者 `@Hi-Jiajun` 发布了零厂商闭源二进制、跨操作系统中立的 `v0.1.0` 独立开源内核、用户态驱动、固件工具及设备树伴生仓库（详细分层与安全校验体系见 [芯片级纯开源 K/U/F 替代轨](/zh/architecture/open-silicon-tracks)）：
 
 | 分支轨道 | 公开仓库 | 许可证 | 覆盖范围与客观边界 |
 | :--- | :--- | :--- | :--- |

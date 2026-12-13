@@ -4,6 +4,8 @@
 
 ## 1. Six-Layer Unidirectional Architecture
 
+![UnioDeck Six-Layer Unidirectional Architecture and Dual-Mode Control Plane](/diagrams/uniodeck-workbench.svg)
+
 UnioDeck enforces strict unidirectional dependencies governed by a single local control-plane daemon (`uniodeckd` bound strictly to `127.0.0.1` with a 256-bit random auth token):
 
 1. **`protocol/`**: Fixed 16-byte stream-multiplexing header, Protobuf (`nanopb` / `prost`) control channel (`Ch0`), zero-copy binary media/input/log channels (`Ch1..Ch6`), and cross-language golden test vectors.

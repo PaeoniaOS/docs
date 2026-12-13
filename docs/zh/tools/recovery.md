@@ -2,6 +2,8 @@
 
 [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery)（`Apache-2.0` 核心 + 原样 `MIT` LVGL v9.2.2 子集）是面向 OpenHarmony / HarmonyOS 移植打造的跨芯片图形恢复引擎。
 
+![UniOHOS 跨芯片图形恢复 19 模块与动态 A/B 槽位状态机](/diagrams/recovery-architecture.svg)
+
 ## 1. 核心特性
 
 - **高刷触控图形界面**：无边框 LVGL v9.2 界面（参考布局针对 `1440x3200@120fps` 调优，可按不同显示后端自适应），默认 OLED 纯黑主题与柔和浅色主题、中英文实时切换、16 套解析式 SDF 图标、全屏边缘返回手势、空闲息屏与滑动解锁。
@@ -12,7 +14,7 @@
 
 ## 2. 主机端三模式编译与验证
 
-`core/` 下的纯 C11 核心模块（已发布 `17` 项 `v0.1.0` 模块，正扩展至含 `rec_charger` 与 `rec_log_export` 在内的 `19` 项核心模块）均可直接在 Linux x86_64 主机编译并跑通 **Normal**、**ASan+UBSan+LSan** 与 **TSan** 三模式测试（同步启用 Ubuntu 24.04 默认 `-D_FORTIFY_SOURCE=3` 强化）：
+`core/` 下的全部 **19** 项纯 C11 核心模块（`v0.2.0` 已完整拆出独立关机充电状态机 `rec_charger`、动态 A/B 控制 `rec_boot_ctrl` 与脱敏日志包导出 `rec_log_export`）均可直接在 Linux x86_64 主机编译并跑通三套独立测试套件（`test_recovery_core.c`、`test_rec_log_export.c` 与 `test_charger_mode.c`），完整覆盖 **Normal**、**ASan+UBSan+LSan** 与 **TSan**（同步启用 Ubuntu 24.04 默认 `-D_FORTIFY_SOURCE=3` 强化）：
 
 ```bash
 git clone https://github.com/UniOHOS/recovery.git

@@ -176,6 +176,11 @@ byof_inputs:
 
 :::
 
+::: info General Porting Stage Rule vs `dijun` Example Values
+- **General Stage Rule**: New device ports in `Stage 0` through `Stage 3` may set `selinux.target_mode: "permissive"` (`enforcement_model: "two-stage"` or `"permissive"`) while gathering full AVC logs without `dontaudit` blind spots; `Stage 4` requires `target_mode: "enforcing"` (`zero_neverallow: true` applies to every stage).
+- **`dijun` Reference Case**: Even though `Xiaomi 15S Pro (dijun)` stays conservatively listed at `engineering_stage: "stage-3"` pending minor non-security peripheral closures, its SELinux policy already passed `Enforcing=1` verification from `t=0.0s` on real hardware (`target_mode: "enforcing"`, `enforcement_model: "day-0"`, `zero_neverallow: true`).
+:::
+
 ## 4. Validating Locally
 
 ```bash

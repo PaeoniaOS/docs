@@ -27,6 +27,8 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 | 芯片用户态硬件适配（`common/`）与板级配置（`profiles/<厂商>/<代号>/`） | `UniOHOS-Devices/<厂商>-<芯片>-bsp` | `Apache-2.0` |
 | 纯文本 `.dts`/`.dtsi`/`.asl` 叠加层、内核补丁栈与开源树外 `.ko` 源码 | `UniOHOS-Devices/<厂商>-<芯片>-kernel` | `GPL-2.0-only` |
 
+完整全生态 20 仓归仓速查表见 [快速开始与仓库总览](/zh/guide/getting-started)，芯片级纯开源三轨见 [芯片级纯开源 K/U/F 替代轨](/zh/architecture/open-silicon-tracks)，优先级队列见 [公开工程路线图](/zh/community/roadmap)。
+
 ## 3. 提交 PR 前本地检查清单
 
 1. **运行仓库卫生门禁**：

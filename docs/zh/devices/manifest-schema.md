@@ -176,6 +176,11 @@ byof_inputs:
 
 :::
 
+::: info 通用移植阶段规则与 `dijun` 参考示例的对应关系
+- **通用移植阶段规则**：新设备在 `Stage 0` 至 `Stage 3` 适配期内允许设置 `selinux.target_mode: "permissive"`（`enforcement_model: "two-stage"` 或 `"permissive"`）以完整收集 AVC 日志；进入 `Stage 4` 必须启用 `target_mode: "enforcing"`（全阶段均强制 `zero_neverallow: true`）。
+- **`dijun` 参考设备情况**：小米 15S Pro（`dijun`）因少量非安全外设收尾项尚未全部收敛，清单中仍客观标示 `engineering_stage: "stage-3"`，但其 SELinux 策略已提前在实机验证通过冷启 `t=0.0s` 强控（`target_mode: "enforcing"`、`enforcement_model: "day-0"`、`zero_neverallow: true`）。
+:::
+
 ## 4. 本地校验命令
 
 ```bash

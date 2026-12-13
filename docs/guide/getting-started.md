@@ -13,15 +13,42 @@ To stay strictly open-source while supporting real consumer devices, the project
 
 See [Approach A vs Approach B (BYOF)](/guide/byof-workflow) for the detailed comparison.
 
-## 2. Dual-Organization Repository Map
+## 2. Dual-Organization & 20-Repository Ecosystem Map
 
-UniOHOS splits repositories across two GitHub organizations so cross-silicon platform code never gets duplicated inside board ports and `Apache-2.0` userland stays physically separated from `GPL-2.0-only` kernel trees.
+UniOHOS splits repositories across two GitHub organizations so cross-silicon platform code never gets duplicated inside board ports and `Apache-2.0` userland stays physically separated from `GPL-2.0-only` kernel trees. Paired with 6 OS-neutral open-silicon K/U/F and companion repositories under `@Hi-Jiajun`, the public ecosystem spans **20 repositories**:
+
+![UniOHOS 20-Repository Ecosystem Panorama](/diagrams/ecosystem-map.svg)
 
 <RepoGrid scope="all" />
 
 ::: tip One SoC, One Pair of Repositories
 Devices sharing the same silicon family do not fork separate Git branches. They share `UniOHOS-Devices/<vendor>-<soc>-bsp/common/` and isolate board deltas under `profiles/<vendor>/<codename>/`, while each device registers its manifest under `UniOHOS/devices/devices/<vendor>/<codename>/`.
 :::
+
+### What You Want to Do -> Target Repository for PRs
+
+| What You Want to Change | Target Repository | License | Notes & Primary Paths |
+| :--- | :--- | :--- | :--- |
+| **Update org governance, shared CI, or brand assets** | [`UniOHOS/.github`](https://github.com/UniOHOS/.github) | `MIT` | `profile/README.*`, `LEGAL*`, `DEVICE-GUIDELINES*`, `.github/workflows/reusable-*` |
+| **Improve bilingual docs, guides, diagrams, or `llms.txt`** | [`UniOHOS/docs`](https://github.com/UniOHOS/docs) | `CC-BY-4.0` | `docs/` (EN) + `docs/zh/` (ZH) + `docs/public/` |
+| **Modify cross-silicon PID1, Sidecar, GPU bridge, Container, or Bootanim** | [`UniOHOS/core`](https://github.com/UniOHOS/core) | `Apache-2.0` | `early-bringup/`, `sidecar-runtime/`, `hybris-bridge/`, `android-container/`, `device-parts/` |
+| **Update `uniohos-builder` CLI, JSON schema, `fs-tools`, or `hotbind`** | [`UniOHOS/builder`](https://github.com/UniOHOS/builder) | `Apache-2.0` | `uniohos_builder/`, `schemas/device.schema.json`, `fs-tools/`, `harness/` |
+| **Enhance GKI 6.x offline ABI/KMI/KCFI/BTF/DTBO checks** | [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) | `MIT` | `gki_porting_sdk/tools/` (9 CLI tools + `_elfmod.py`) |
+| **Register a new supported device manifest (`device.yaml`)** | [`UniOHOS/devices`](https://github.com/UniOHOS/devices) | `Apache-2.0` | `devices/<vendor>/<codename>/` (`device.yaml`, `capabilities.json`, `tier0-preload.txt`) |
+| **Improve chipset-agnostic graphical recovery (`19` C11 modules)** | [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) | `Apache-2.0` + `MIT` | `core/` (`rec_ui`, `rec_charger`, `rec_boot_ctrl`, `rec_log_export`, `Fastbootd`, `HDC`) |
+| **Contribute to host mirroring, 60s GOP forensics, `LeaseGate`, or MCP** | [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) | `Apache-2.0` | `protocol/`, `device-agent/`, `crates/`, `adapters/`, `integrations/`, `ui-web/`, `desktop-tauri/` |
+| **Add an optional copyleft / mixed-license feature plugin** | [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | Multi-license | `plugins/<plugin-id>/` + `registry/plugins.json` (e.g., `cb1-hdr`) |
+| **Propose silicon org rules or per-SoC team governance** | [`UniOHOS-Devices/.github`](https://github.com/UniOHOS-Devices/.github) | `MIT` | `TEAM-GOVERNANCE*`, silicon team onboarding standards |
+| **Adapt XRING O1 HALs, `recovery-platform`, or `dijun` board profile** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | `common/` (12 HALs + 10 recovery bindings) + `profiles/xiaomi/dijun/` |
+| **Patch XRING O1 Linux 6.18 OpenHarmony kernel, overlays, or `.ko`** | [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | `patches/`, `overlays/`, `kmod/` |
+| **Bring up HiSilicon Kirin 9000C / Qingyun L420x PC userspace BSP** | [`UniOHOS-Devices/hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | `Apache-2.0` | `common/` + `profiles/huawei/qingyun-l420x/` |
+| **Patch Kirin 9000C Linux kernel, DeviceTree/ACPI, or `ION` `.ko`** | [`UniOHOS-Devices/hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | `GPL-2.0-only` | `patches/`, `dts/huawei/qingyun-l420x/`, `modules/` |
+| **Develop OS-neutral XRING O1 K-track kernel modules & KUnit gates** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | `xring-modules/`, `kernel-patches/`, `tests/kunit/`, L1-L3 gates |
+| **Develop OS-neutral XRING O1 U-track userspace drivers (VPU/NPU/Batt/RIL)** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` + `GPL-2.0` IPC | `open-batterysecret/`, `vpu-stateless/`, `npu-nnrt/`, `npu-timvx-aot/`, `camera-cdi/`, `modem-gpl2/` |
+| **Develop zero-blob F-track firmware safety tools (`F-1`/`F-2`/`F-3`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp/`, `vdsp-xrp/`, `isp-overlay/` (0 vendor binaries) |
+| **Edit `dijun` base DeviceTree (`base.dts` + `8` DTBOs) or KMI symvers** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | 5 branches (`main`, `hyperos-2-6.6-oss`, `hyperos-3-6.6`, `hyperos-4-6.18`, `custom-6.18`) |
+| **Work on native kernel policy gate & 4D runtime privilege broker** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | `kmod/` (GPL-2.0-only) separated from `userspace/` / `manager-app/` (Apache-2.0) |
+| **Research MT6639 Wi-Fi 7 / 6GHz EHT / LE Audio on `dijun`/`violin`/`jinghu`** | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `GPL-3.0` | Wireless research modules, patches, and host verification guides |
 
 ## 3. Workstation Prerequisites
 

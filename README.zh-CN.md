@@ -2,24 +2,56 @@
 
 # UniOHOS/docs
 
-**UniOHOS** 中英双语 VitePress 静态文档站源码仓库，线上发布地址：https://uniohos.github.io/docs/ 。文档正文采用 [`CC-BY-4.0`](LICENSE) 许可（`scripts/check_hygiene.py` 与主题辅助脚本采用 `Apache-2.0`）。
+[![CI 状态](https://github.com/UniOHOS/docs/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/UniOHOS/docs/actions/workflows/deploy-pages.yml) [![最新版本](https://img.shields.io/github/v/release/UniOHOS/docs?include_prereleases&label=Release)](https://github.com/UniOHOS/docs/releases) [![开源许可证: CC-BY-4.0](https://img.shields.io/badge/License-CC--BY--4.0-2563eb)](LICENSE) [![官方文档站](https://img.shields.io/badge/Docs-UniOHOS_Portal-0A59F7)](https://uniohos.github.io/docs/zh/)
 
-## 文档站结构
+> **官方文档专题**：[UniOHOS 官方双语文档站（`https://uniohos.github.io/docs/zh/`）](https://uniohos.github.io/docs/zh/)  
+> **开发阶段与合规说明**：UniOHOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md)。
 
-- **入门与移植（`docs/zh/guide/`）**：快速开始与双组织 14 仓总览、`super` 动态分区编排、Stage 0 至 Stage 4 设备移植指南、方式 A 与方式 B（BYOF）工作流以及单文件热挂载调试。
-- **系统架构（`docs/zh/architecture/`）**：双组织分层边界、两级 `switch_root` 与分层 EROFS/F2FS 存储、ARM64 `TPIDR_EL0` GPU 桥接与隔离态 Bionic Sidecar、Day-0 `SELinux Enforcing=1` 与低功耗模型、跨芯片恢复与插件隔离（内置明暗自适应矢量 SVG 架构图）。
-- **设备矩阵（`docs/zh/devices/`）**：客观工程阶段矩阵、机型详细硬件档案（小米 15S Pro `dijun` 与开源配套轨链接、华为擎云 L420x `qingyun-l420x`）以及 `device.yaml` 清单规范（同步发布 `docs/public/schemas/device.schema.json`）。
-- **工具与恢复（`docs/zh/tools/`）**：`UniOHOS/core` 核心运行态、`UniOHOS/builder`、9 个 `UniOHOS/gki-sdk` 离线工具、`UniOHOS/recovery`、`UniOHOS/uniodeck` 与 `UniOHOS/plugin` 实测命令参考。
-- **合规与社区（`docs/zh/legal/`、`docs/zh/community/`）**：开源合规与 BYOF 政策、DCO 1.1 贡献与团队治理、常见问题排障参考以及开源致谢清单。
+**UniOHOS** 中英双语 VitePress 静态文档站源码仓库，包含 **28 组 1:1 对等双语专题页**、4 套钴蓝 / 曜石黑品牌矢量与分享卡片资产（`og-card.png`）、原生 `sitemap.xml`、顶栏 `v0.2.0` 版本切换菜单、AI 索引文件 `docs/public/llms.txt` 与 `docs/public/schemas/device.schema.json`。
 
-## 本地预览与构建
+---
+
+## 1. 仓库结构与文档板块
+
+| 模块 / 目录 | 覆盖规模 | 核心内容摘要 |
+| :--- | :--- | :--- |
+| **入门与移植（`docs/guide/`、`docs/zh/guide/`）** | 5 组双语指南 | 快速开始与全生态 20 仓归仓表（嵌入 `ecosystem-map.svg`）、`super` 动态分区编排、Stage 0-4 指南、方式 A/B BYOF 工作流与热挂载调试。 |
+| **系统架构（`docs/architecture/`、`docs/zh/architecture/`）** | 6 组双语深度解析 | 双组织边界、`switch_root` 与 `64KB PTE_CONT` EROFS、`TPIDR_EL0` GPU 桥接与 Sidecar、SELinux（通用 Stage 3 vs `dijun` Day-0 `Enforcing=1`）、19 模块恢复隔离与 **芯片级开源 K/U/F 三轨体系**。 |
+| **设备支持矩阵（`docs/devices/`、`docs/zh/devices/`）** | 4 组双语参考 | Stage 0-4 客观矩阵、`Xiaomi 15S Pro（dijun）` 与 `华为擎云 L420x` 硬件档案及 `device.yaml` 清单规范。 |
+| **工具与恢复（`docs/tools/`、`docs/zh/tools/`）** | 6 组双语手册 | `core`、`builder`、9 个 `gki-sdk` 工具、19 模块 `recovery`（嵌入 `recovery-architecture.svg`）、6 层 `uniodeck`（嵌入 `uniodeck-workbench.svg`）与 `plugin`。 |
+| **合规与社区（`docs/legal/`、`docs/community/`）** | 5 组专题 + 双语首页 | 开源合规与 BYOF 政策、**`v0.1.0 -> v0.2.0` 更新日志**、**优先级与依赖顺序路线图**、DCO 1.1 贡献流程、FAQ 与致谢清单。 |
+| **公共静态资源（`docs/public/`）** | 视觉与索引资产 | `logo.svg`、`og-card.svg` + `og-card.png`（`1200x630`）、3 套矢量架构图、6 套 SVG 图标、`llms.txt` 与 `schemas/device.schema.json`。 |
+
+---
+
+## 2. 硬性合规边界与链接门禁
+
+- **严格 1:1 中英页面对等**：`docs/` 下全部英文文档与 `docs/zh/` 下中文文档一一对应（`28 == 28`），在 `npm run docs:build` 构建期强校验零死链。
+- **零闭源资产与零日历工期**：仓库仅收录纯 UTF-8 Markdown、Vue/TS 主题、纯 SVG 1.1 矢量与程序渲染的 `docs/public/og-card.png`（`1200x630`）；`roadmap.md` 严格按优先级与依赖顺序队列编排，零日历工期估算。
+
+---
+
+## 3. 快速上手（本地预览与构建）
 
 ```bash
 npm install
-npm run docs:dev     # 启动本地双语预览服务
-npm run docs:build   # 构建静态站点至 docs/.vitepress/dist（同步校验死链与组件）
-python3 scripts/check_hygiene.py
+npm run docs:dev                  # 启动本地双语预览服务
+npm run docs:build                # 全量构建站点、生成 sitemap.xml 并校验零死链
+python3 scripts/check_hygiene.py  # 校验零私钥/隐私、零禁止二进制与 DCO 1.1
 ```
 
+---
+
+## 4. 上下游协同与生态仓库
+
+- **线上文档官网**：[`https://uniohos.github.io/docs/zh/`](https://uniohos.github.io/docs/zh/)（[`llms.txt`](https://uniohos.github.io/docs/llms.txt) | [`sitemap.xml`](https://uniohos.github.io/docs/sitemap.xml)）
+- **双组织宪法与 20 仓全景图**：[`UniOHOS/.github`](https://github.com/UniOHOS/.github) 与 [`UniOHOS-Devices/.github`](https://github.com/UniOHOS-Devices/.github)
+- **核心平台与工具仓库**：[`UniOHOS/core`](https://github.com/UniOHOS/core)、[`UniOHOS/builder`](https://github.com/UniOHOS/builder)、[`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk)、[`UniOHOS/devices`](https://github.com/UniOHOS/devices)、[`UniOHOS/recovery`](https://github.com/UniOHOS/recovery)、[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck)、[`UniOHOS/plugin`](https://github.com/UniOHOS/plugin)
+
+---
+
+## 5. 开源许可证与合规
+
+- 文档正文遵循 [`CC-BY-4.0`](LICENSE) 开源许可；`scripts/check_hygiene.py` 与 VitePress 主题脚本/组件遵循 `Apache-2.0`。
 - **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
 - **非官方声明**：本项目为独立开源社区维护，与各芯片及终端厂商无隶属或背书关系，文中品牌名称仅用于硬件兼容说明。

@@ -161,8 +161,8 @@ function docUrl(path: string): string {
           <p class="uniohos-section-sub">
             {{
               isZh
-                ? '跨芯片核心平台与芯片移植分组织物理分离，Apache-2.0 / MIT 用户态与 GPL-2.0-only 内核态严格分仓。'
-                : 'Physical separation between cross-silicon core platform repositories and per-silicon BSP/kernel teams.'
+                ? '跨芯片核心平台与芯片移植分组织物理分离，并联合 6 座开源 K/U/F 及无线伴生仓构成全生态 20 仓拓扑。'
+                : 'Physical separation between cross-silicon core platform repositories and per-silicon BSP/kernel teams, joined by 6 open-silicon K/U/F companion repos (20 public repos total).'
             }}
           </p>
         </div>

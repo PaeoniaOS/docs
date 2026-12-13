@@ -26,6 +26,10 @@ GKI 6.6 / 6.18 kernels enforce `EXTENDED_MODVERSIONS` symbol CRCs, exact `.gnu.l
 ARM64 Android GPU drivers inline `mrs xN, tpidr_el0` assuming Bionic TCB slot offsets, which are incompatible with Musl libc's TLS layout. Start Stage 2 bring-up on open-source Mesa (`PanVK` / `Turnip`), then enable [`UniOHOS/core/hybris-bridge`](/architecture/graphics-and-sidecar) static `bti c` dual-TLS trampolines in Stage 3.
 :::
 
+::: details Why does Xiaomi 15S Pro (dijun) enforce Day-0 SELinux Enforcing=1 while the general guide allows Permissive during Stage 3?
+Under the general [Device Porting Guide](/guide/porting-guide) and [Security, SELinux & Standby](/architecture/security-and-power) scale, new device ports may run in **`Permissive=0`** throughout Stage 0-3 while harvesting complete AVC traces, and lock **`SELinux Enforcing=1`** at Stage 4. On `dijun`, SELinux Day-0 `Enforcing=1` (`t=0.0s`, `neverallow == 0`, zero actionable runtime AVC) has already been verified on real hardware, while the device's overall maturity stage remains honestly labeled **`Stage 3`** until the remaining non-security peripheral items (such as full SCP sub-sensor recovery) are finished.
+:::
+
 ::: details Why is /dev/kvm unavailable on Xiaomi 15S Pro (dijun)?
 On retail Xiaomi `XRING O1` hardware, the OEM EL2 hypervisor (`xhee`) occupies EL2, so Linux boots at EL1 without KVM access. This is an architectural hardware boundary documented honestly as `Unsupported` in the device matrix.
 :::

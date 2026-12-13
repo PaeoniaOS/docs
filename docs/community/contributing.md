@@ -27,6 +27,8 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 | SoC-specific userland adapters (`common/`) & board profiles (`profiles/<vendor>/<codename>/`) | `UniOHOS-Devices/<vendor>-<soc>-bsp` | `Apache-2.0` |
 | Pure-text `.dts`/`.dtsi`/`.asl` overlays, kernel patch stacks, out-of-tree `.ko` C sources | `UniOHOS-Devices/<vendor>-<soc>-kernel` | `GPL-2.0-only` |
 
+See the complete 20-repository routing table in [Quickstart & Repository Map](/guide/getting-started), OS-neutral silicon tracks in [Open-Silicon K/U/F Replacement Tracks](/architecture/open-silicon-tracks), and the priority work queues in [Engineering Roadmap](/community/roadmap).
+
 ## 3. Pre-PR Local Verification Checklist
 
 Before opening a Pull Request:
