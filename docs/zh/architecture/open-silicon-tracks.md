@@ -12,7 +12,7 @@
 | **U 轨（用户态驱动）** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | 跨 OS 中立用户态驱动与守护进程（`open-batterysecret`、`vpu-stateless`、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi`）及严格仅通过 IPC/Socket 交互的独立进程目录 `modem-gpl2/`（`OpenMIPC`、`OpenThinMD`、`OpenSpeechCCCI`、`xring-wfc-xcap-ctl`）；仓内零原厂 `.so` 且原厂 HMAC/种子密钥为 0 字节。 |
 | **F 轨（开源固件工具）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | 纯源码底层固件安全校验器、线缆格式解析器与协处理器覆盖框架（`F-1` `cirrus-csdsp`、`F-2` `vdsp-xrp`、`F-3` `isp-overlay`）。**绝对零原厂固件二进制**、零 DSP 指令转储，并对 Tier 4-5 带签名/加密固件执行零算力物理隔离。 |
 | **基础设备树（`DT`）** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only`（工具 `MIT`） | 纯文本 Linux 设备树（`base.dts` + 8 份 `dtbo/*.dts`）、`dt-bindings/xring/`、KMI `.symvers` 与 5 条版本分支的唯一归口仓库（K 轨仓库绝不重复拷贝设备树）。 |
-| **UniOHOS 芯片消费端** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) 与 [`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | `Apache-2.0`（`bsp`）/ `GPL-2.0-only`（`kernel`） | 经由 OpenHarmony VDI/HDI 与 Sidecar IPC 契约消费中立的 `K/U/F` 成果（如 `common/npu-bridge/npu-oss-adapter/`、`common/vpu-bridge/`、`common/audio-bt-dac/`、`common/camera-daemon/`），并承担鸿蒙专属内核叠加层与配置。 |
+| **UniOHOS 芯片消费端** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) 与 [`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | `Apache-2.0`（`bsp`）/ `GPL-2.0-only`（`kernel`） | 经由 OpenHarmony VDI/HDI 与 Sidecar IPC 契约消费中立的 `K/U/F` 成果（如 `common/npu-bridge/`、`common/vpu-bridge/`、`common/audio-bt-dac/`、`common/camera-daemon/`，开源 NPU 后端对应 U 轨 [`npu-nnrt/`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers/tree/main/npu-nnrt) 与 [`npu-timvx-aot/`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers/tree/main/npu-timvx-aot)），并承担鸿蒙专属内核叠加层与配置。 |
 
 ::: tip 无线芯片研究伴生仓（`Hi-Jiajun/mt6639-wifi7-dijun`）
 覆盖 `dijun`、`violin` 与 `jinghu` 的 `MT6639` Wi-Fi 7 / 6GHz `320MHz` EHT 热点与 LE Audio 无线研究源码独立归口于 [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun)（`GPL-3.0`），确保 `UniOHOS-Devices/xiaomi-xring-o1-bsp` 与 `core` 保持纯 `Apache-2.0` 协议纯净，仅通过清晰用户态 HAL 边界对接。
@@ -23,7 +23,7 @@
 `Hi-Jiajun/xiaomi-xring-o1-kernel-modules` 将纯源码芯片内核驱动与特定操作系统用户态及设备树清晰拆离：
 
 - **零设备树重复**：设备树统一留在 `Hi-Jiajun/xiaomi-dijun-devicetree`；K 轨专注 `xring-modules/`、`xiaomi-modules/`、`graphics/dpu_hw/`、`platform/O1/`、`xring-uapi/` C 源码驱动与 15 份 SHA-256 核验同源找回模块。
-- **零 KMI 漂移 `6.18.32-4k` 补丁栈**：涵盖 BBML2/BBML3 硅片勘误白名单、`rodata=noalias` 块映射、容器 KABI 兼容栈、`mt6639-r2/` 网络命名空间与卸载补丁，以及 `step-ka2/` 媒体 DVFS 回溯补丁。
+- **零 KMI 漂移 `6.18.32-4k` 补丁栈**：涵盖 BBML2/BBML3 硅片勘误白名单、`rodata=noalias` 块映射、容器 KABI 兼容栈与 `mt6639-r2/` 网络命名空间与卸载补丁。
 - **四层纯离线验证（`L1-L3` + KUnit）**：
   - **L1 宿主机并发与内存安全**：覆盖 Normal、`ASan+UBSan+LSan`、`TSan` 与 `-D_FORTIFY_SOURCE=3`，并附原生 Linux KUnit 测试套件（`tests/kunit/xring_o1_kunit_suite.c`）。
   - **L2 编译期 ABI 断言**：`_Static_assert` 结构体布局检查，搭配 `UniOHOS/gki-sdk`（`gki-abi-gate`、`gki-kcfi-ko-gate`）联合拦截内核接口漂移。
@@ -60,18 +60,34 @@
 4. **Tier 4-5 物理死墙（零投入红线）**：
    - 凡涉及硬件验签或加密的平台固件（`XRING_CONT`、加密 MiTEE `.ta`、生产态 `npu.img`、T800 基带、MT6639 无线、UWB、NFC 与触控固件）永久保持只读与零修改。
 
-## 5. 30 秒宿主机离线验证命令
+## 5. 宿主机离线验证命令
+
+请在同一公共父目录下分别使用独立子 Shell `(cd ...)` 执行各仓命令，避免连续 `cd` 造成仓库嵌套克隆。
+
+### 5.1 宿主机基础快测（零外部 OHOS SDK）
 
 ```bash
-# K 轨：软链接核验、卫生/DCO 门禁与 L1-L3 离线门禁
+# K 轨：软链接核验、卫生/DCO 门禁与 L1 离线门禁
 git clone https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules.git
-cd xiaomi-xring-o1-kernel-modules && python3 -B scripts/run_l1_l2_l3_gates.py --out-dir .build_tmp/gate-out
+(cd xiaomi-xring-o1-kernel-modules && python3 -B scripts/run_l1_l2_l3_gates.py --only l1 --out-dir .build_tmp/gate-out)
 
-# U 轨：仓库卫生检查与 3 模式宿主机 L1-L3 验证
+# U 轨：仓库卫生检查与宿主机基础快测（无需外部 OHOS SDK）
 git clone https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers.git
-cd xiaomi-xring-o1-user-drivers && python3 scripts/check_repo_hygiene.py --root . && make verify
+(cd xiaomi-xring-o1-user-drivers && python3 scripts/check_repo_hygiene.py --root . && make host test-obs test-npu test-timvx-aot)
 
-# F 轨：F-1 + F-2 + F-3 安全校验与确定性 Fuzz 全套门禁
+# F 轨：卫生自测与宿主机基础单元测试（无需外部 OHOS SDK）
 git clone https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware.git
-cd xiaomi-xring-o1-firmware && make hygiene-selftest && make verify
+(cd xiaomi-xring-o1-firmware && make hygiene-selftest && make host test)
+```
+
+### 5.2 完整跨架构 `make verify`（须本地提供 OHOS sysroot 与 LLVM builtins）
+
+完整 `make verify` 流程除宿主机单测外还会交叉构建并审计 `aarch64-linux-ohos` musl PIE 产物，运行前须在本地配置 OpenHarmony sysroot 与 LLVM builtins：
+
+```bash
+# U 轨：open-batterysecret 的 6 模式宿主 L1 验证及 L2/L3 验证
+(cd xiaomi-xring-o1-user-drivers && make verify)
+
+# F 轨：F-1 + F-2 + F-3 完整跨架构 L1-L3 安全校验与确定性 Fuzz 门禁
+(cd xiaomi-xring-o1-firmware && make verify)
 ```

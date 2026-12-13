@@ -78,14 +78,14 @@ Declared in [`devices/xiaomi/dijun/device.yaml`](https://github.com/UniOHOS/devi
 
 ## 3. XRING O1 Open-Source K/U/F Companion Track
 
-In parallel with the [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) repositories, `@Hi-Jiajun` publishes an independent `v0.1.0` open-source silicon stack with zero proprietary OEM binaries and OS-neutral interfaces (see the architectural deep dive in [Open-Silicon K/U/F Replacement Tracks](/architecture/open-silicon-tracks)):
+In parallel with the [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) repositories, `@Hi-Jiajun` publishes an independent open-source silicon stack with zero proprietary OEM binaries and OS-neutral interfaces — the three K/U/F repositories are currently at `v0.1.0`, while the independent DeviceTree repository is currently at `v0.2.0` (see the architectural deep dive in [Open-Silicon K/U/F Replacement Tracks](/architecture/open-silicon-tracks)):
 
 | Track | Repository | License | Scope & Objective Status |
 | :--- | :--- | :--- | :--- |
-| **Kernel (`K`)** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Pure-source Linux 6.18 kernel modules, zero-KMI-drift `6.18.32-4k` patches, sibling recovered modules, and KUnit / L1-L3 verification gates. |
-| **Userspace (`U`)** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` (`modem-gpl2/` isolated `GPL-2.0-only`) | Independent drivers: `open-batterysecret`, `vpu-stateless` (`xring-vpu-vcmd-ctl`), `npu-nnrt`, `npu-timvx-aot`, `camera-cdi` (`libxrisp_cdi` / `xrisp-raw-ctl` independent 14-bit/RAW10 exploration tool without replacing stock camera service), and IPC-isolated `modem-gpl2`. |
-| **Firmware (`F`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | Open-source firmware tooling, safety validators, and coprocessor scripts (`cirrus-csdsp`, `vdsp-xrp`, `isp-overlay`; zero vendor binaries). |
-| **DeviceTree (`DT`)** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` (`MIT` build tools) | Pure-text Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `dt-bindings/xring/`, KMI `.symvers`, and custom kernel stack across HyperOS 2/3/4. |
+| **Kernel (`K`, `v0.1.0`)** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Pure-source Linux 6.18 kernel modules, zero-KMI-drift `6.18.32-4k` patches, sibling recovered modules, and KUnit / L1-L3 verification gates. |
+| **Userspace (`U`, `v0.1.0`)** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT` (`modem-gpl2/` isolated `GPL-2.0-only`) | Independent drivers: `open-batterysecret`, `vpu-stateless` (`xring-vpu-vcmd-ctl`), `npu-nnrt`, `npu-timvx-aot`, `camera-cdi` (`libxrisp_cdi` / `xrisp-raw-ctl` independent 14-bit/RAW10 exploration tool without replacing stock camera service), and IPC-isolated `modem-gpl2`. |
+| **Firmware (`F`, `v0.1.0`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | Open-source firmware tooling, safety validators, and coprocessor scripts (`cirrus-csdsp`, `vdsp-xrp`, `isp-overlay`; zero vendor binaries). |
+| **DeviceTree (`DT`, `v0.2.0`)** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` (`MIT` build tools) | Pure-text Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `dt-bindings/xring/`, KMI `.symvers`, and custom kernel stack across HyperOS 2/3/4. |
 
 ## 4. Local Validation & Kernel Overlay Build
 

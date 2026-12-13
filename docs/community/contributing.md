@@ -33,11 +33,18 @@ See the complete 20-repository routing table in [Quickstart & Repository Map](/g
 
 Before opening a Pull Request:
 
-1. **Run the Repository Hygiene Gate**:
-   ```bash
-   python3 scripts/check_hygiene.py
-   ```
-   Verifies zero forbidden binary extensions, zero NUL bytes, zero private keys, zero personal workstation paths (`/home/<user>/`), and valid DCO 1.1 `Signed-off-by:` trailers.
+1. **Run the Target Repository's Local Verification Entry Point**:
+   Run the check defined by your target repository's README and CI workflow before opening a Pull Request:
+
+   | Repository Group | Repositories | Local Verification Entry Point |
+   | :--- | :--- | :--- |
+   | **Standard `check_hygiene.py` Repositories (`13` repos)** | `UniOHOS/{docs,core,builder,gki-sdk,devices,plugin,recovery}`, `UniOHOS-Devices/xiaomi-xring-o1-bsp`, `Hi-Jiajun/{xiaomi-dijun-devicetree,unisu,xiaomi-xring-o1-kernel-modules,xiaomi-xring-o1-user-drivers,xiaomi-xring-o1-firmware}` | `python3 scripts/check_hygiene.py` (plus `python3 scripts/check_repo_hygiene.py --root . --check-dco` in the 3 `xiaomi-xring-o1-*` chip repos and each repo's `make` / `unittest` suite) |
+   | **Organization Governance Repositories (`2` repos)** | `UniOHOS/.github`, `UniOHOS-Devices/.github` | Validated by `.github/workflows/hygiene-selfcheck.yml` (YAML syntax, `CODEOWNERS`, zero-checkout PR assistant rule) |
+   | **UnioDeck Workbench (`1` repo)** | `UniOHOS/uniodeck` | In-repo hygiene/DCO job in `.github/workflows/ci.yml`, plus `cargo test --workspace`, `make -C device-agent host`, and `pnpm --filter @uniodeck/ui test` |
+   | **XRING O1 Kernel & Kirin Bootstrap (`3` repos)** | `UniOHOS-Devices/xiaomi-xring-o1-kernel`, `UniOHOS-Devices/hisilicon-kirin9000c-{bsp,kernel}` | `make verify` (for `xiaomi-xring-o1-kernel`) and each repository's `.github/workflows/ci.yml` + shared `reusable-hygiene-gate.yml` |
+   | **MT6639 Wireless Research (`1` repo)** | `Hi-Jiajun/mt6639-wifi7-dijun` | `find modules tools tests -type f -name '*.sh' -print0 \| xargs -0 -n 1 sh -n` and `python3 -m unittest discover -s tests -v` |
+
+   These gates verify zero forbidden binary extensions (respecting registered repository allowlists), zero NUL bytes, zero private keys, zero personal workstation paths (`/home/<user>/`), and valid DCO 1.1 `Signed-off-by:` trailers.
 2. **Add Matching SPDX Headers**: Place `SPDX-License-Identifier:` matching the target repository license at the top of new source files.
 3. **Compile & Test C/C++ with Ubuntu 24.04 Hardening**: CI runs on `ubuntu-latest` (Ubuntu 24.04), which defaults to `-D_FORTIFY_SOURCE=3`. Verify host tests locally with `-O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3` plus ASan/UBSan/TSan where provided (`make CC=clang verify`, `make test-sanitizers`).
 4. **Keep Documentation Bilingual & Link-Safe**: Public repositories use pure-English primary Markdown files paired with standalone `.zh-CN.md` (or `docs/zh/` in `UniOHOS/docs`) files.

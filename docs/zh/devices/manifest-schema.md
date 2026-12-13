@@ -184,8 +184,8 @@ byof_inputs:
 ## 4. 本地校验命令
 
 ```bash
-# 校验单个机型清单
-uniohos-builder validate-device devices/<厂商>/<代号>/device.yaml --json
+# 校验单个机型清单（按需替换为自己的 devices/<厂商>/<代号>/device.yaml）
+uniohos-builder validate-device devices/xiaomi/dijun/device.yaml --json
 
 # 校验整个 UniOHOS/devices 注册表与卫生门禁
 python3 scripts/validate_registry.py

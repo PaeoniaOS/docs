@@ -11,7 +11,7 @@ UniOHOS 在所有公开仓库中严格保持零闭源二进制托管，同时为
 | **图形渲染栈** | 开源 Mesa（`PanVK` / `Turnip` / `RADV` / `ANV` / `llvmpipe`） | 双引擎路由：本地存在 GPU 库时走 `hybris-bridge`，否则自动回退开源 Mesa |
 | **非 GPU 硬件子系统** | 纯开源内核驱动与原生 VDI | 隔离态 `Bionic Sidecar` 只读挂载本地 `/vendor`，支持按子系统逐步替换为开源驱动 |
 | **适用阶段与场景** | Stage 0-2 早期启动、内核 ABI 验证、纯开源驱动与固件研发 | Stage 3-4 消费级硬件全能力适配（`OpenHarmony / HarmonyOS`） |
-| **当前 `v0.1.0` 工具链支持** | `uniohos-builder open-base-info`（规格查询 CLI；自动化构建配方与 CI 预览镜像列入后续计划） | `uniohos-builder validate-device` + `byof-plan --dry-run` + `fs-tools`（端到端全自动拼装随社区 PR 持续补齐） |
+| **当前 Builder 支持（Release `v0.2.0` / Python 包 `0.1.0` / Schema `v1.0`）** | `uniohos-builder open-base-info`（规格查询 CLI；自动化构建配方与 CI 预览镜像列入后续计划） | `uniohos-builder validate-device` + `byof-plan --dry-run` + `fs-tools`（端到端全自动拼装随社区 PR 持续补齐） |
 
 ## 2. 方式 A：查看纯开源基座目标规格
 

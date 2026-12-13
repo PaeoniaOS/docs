@@ -95,10 +95,10 @@
    - ARM64 闭源 GPU 驱动大量内联 `mrs xN, tpidr_el0` 按 Bionic 线程控制块（TCB）固定槽位读写 TLS，在 Musl 线程直接调用会立即崩溃。
    - `hybris-bridge` 通过静态生成的 ARM64 `bti c` 跳板（跳转表位于 `.data.rel.ro`，零 `TEXTREL`，兼容 ARMv9 PAC/BTI）原子切换与恢复 `TPIDR_EL0`，实现进程内零拷贝 EGL/GLES/Vulkan 渲染；本机无闭源 GPU 库时自动回退至 Stage 2 开源 Mesa。
 3. **登记机型声明式清单并执行离线校验**：
-   - 在 `UniOHOS/devices` 编写 `devices/<厂商>/<代号>/`（`device.yaml`、`capabilities.json`、`tier0-preload.txt` 与双语 README），对照 [设备清单规范](/zh/devices/manifest-schema) 并执行校验：
+   - 在 `UniOHOS/devices` 编写 `devices/<厂商>/<代号>/`（`device.yaml`、`capabilities.json`、`tier0-preload.txt` 与双语 README），对照 [设备清单规范](/zh/devices/manifest-schema) 并以真实机型清单路径执行校验（例如 `dijun`）：
      ```bash
-     uniohos-builder validate-device devices/<厂商>/<代号>/device.yaml
-     uniohos-builder byof-plan --device devices/<厂商>/<代号>/device.yaml --dry-run
+     uniohos-builder validate-device devices/xiaomi/dijun/device.yaml
+     uniohos-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
      ```
    - 同芯片的新机型直接复用既有 `UniOHOS-Devices/<厂商>-<芯片>-{bsp,kernel}` 仓库，通过 `profiles/<厂商>/<代号>/`（或可选 `device_overlay_repo`）和独立 `dtbo_target` 区分板级差异。
 
@@ -112,7 +112,7 @@
 
 1. **`SELinux Enforcing=1` 落地流程**：
    - 所有增量 `.cil` 策略迭代始终保持 `neverallow == 0`。
-   - 在 Stage 3 阶段以 `Permissive=0` 完整采集并收敛全量 AVC 拒绝项、核验 `/data` 目录安全上下文，随后切入 Day-0 `Enforcing=1`（`t=0.0s` 起即强控；已在小米 15S Pro `dijun` 实机验证冷启运行态可行动 AVC 为 0）。
+   - 在 Stage 3 阶段以 `Permissive（Enforcing=0）` 完整采集并收敛全量 AVC 拒绝项、核验 `/data` 目录安全上下文，随后切入 Day-0 `Enforcing=1`（`t=0.0s` 起即强控；已在小米 15S Pro `dijun` 实机验证冷启运行态可行动 AVC 为 0）。
 2. **低功耗深睡、存储优化与 UnioDeck 自动化回归**：
    - 将自定义守护进程的轮询改为 `epoll` / `netlink` / `uevent` 事件驱动，息屏态对后台容器执行 `cgroup.freeze`，将深睡（`mem` 或 `s2idle`）后台守护 CPU 占比压低至 `< 1%`。
    - 结合 `UniOHOS/builder/fs-tools` 对 `tier0-preload.txt` 中的高频核心库做 `64KB` 对齐（激活 ARM64 `PTE_CONT` TLB 合并），并在 [`UniOHOS/uniodeck`](/zh/tools/uniodeck) 上完成多轮冷启与基线回归验收。

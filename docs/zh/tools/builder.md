@@ -44,7 +44,7 @@ uniohos-builder byof-plan --device examples/dijun-reference.yaml --dry-run --jso
 | 子命令 | 必填参数 | 可选参数 |
 | :--- | :--- | :--- |
 | `validate-device` | `<device_yaml>` | `--schema <路径>`、`--json` |
-| `open-base-info` | *(无)* | `--arch arm64|x86_64`（默认 `arm64`）、`--json` |
+| `open-base-info` | *(无)* | `--arch arm64\|x86_64`（默认 `arm64`）、`--json` |
 | `byof-plan` | `--device <device_yaml>` | `--schema <路径>`、`--dry-run`（默认开启）、`--json` |
 
 ## 3. 存储工具（`fs-tools/`）与热挂载工装（`harness/`）

@@ -18,7 +18,7 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'UniOHOS Documentation' }],
     ['meta', { property: 'og:title', content: 'UniOHOS Documentation Portal' }],
-    ['meta', { property: 'og:description', content: 'OpenHarmony Ecosystem Porting & Multi-Platform Hardware Adaptation Community (28 Bilingual Topics, Dual-Org 20-Repo Ecosystem, Zero Proprietary Binaries)' }],
+    ['meta', { property: 'og:description', content: 'OpenHarmony Ecosystem Porting & Multi-Platform Hardware Adaptation Community (28 Bilingual Topics, 14 Organization Repos + 6 Companion Repos, Zero Proprietary Binaries)' }],
     ['meta', { property: 'og:url', content: 'https://uniohos.github.io/docs/' }],
     ['meta', { property: 'og:image', content: 'https://uniohos.github.io/docs/og-card.png' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
@@ -74,7 +74,7 @@ export default defineConfig({
             items: [
               { text: 'Changelog (v0.1.0 -> v0.2.0)', link: '/community/changelog' },
               { text: 'Engineering Roadmap', link: '/community/roadmap' },
-              { text: 'GitHub Releases', link: 'https://github.com/UniOHOS/core/releases' }
+              { text: 'Core Releases', link: 'https://github.com/UniOHOS/core/releases' }
             ]
           }
         ],
@@ -181,7 +181,7 @@ export default defineConfig({
             items: [
               { text: '版本演进 (v0.1.0 -> v0.2.0)', link: '/zh/community/changelog' },
               { text: '公开工程路线图', link: '/zh/community/roadmap' },
-              { text: 'GitHub Releases 发布页', link: 'https://github.com/UniOHOS/core/releases' }
+              { text: 'Core Releases 发布页', link: 'https://github.com/UniOHOS/core/releases' }
             ]
           }
         ],

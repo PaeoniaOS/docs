@@ -184,8 +184,8 @@ byof_inputs:
 ## 4. Validating Locally
 
 ```bash
-# Validate a single device manifest
-uniohos-builder validate-device devices/<vendor>/<codename>/device.yaml --json
+# Validate a single device manifest (replace with your own devices/<vendor>/<codename>/device.yaml)
+uniohos-builder validate-device devices/xiaomi/dijun/device.yaml --json
 
 # Validate the entire UniOHOS/devices registry
 python3 scripts/validate_registry.py

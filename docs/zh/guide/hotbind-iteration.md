@@ -21,8 +21,8 @@
 | `HDC_BIN` | `$HOME/.local/bin/hdc` | OpenHarmony `hdc` 宿主机可执行文件路径。 |
 | `FORCE_DRY_RUN` | `0` | 设为 `1` 时无条件强制进入 `--dry-run`，忽略其他执行模式参数。 |
 
-::: info 关于 `--dry-run` 依赖脚本校验
-即使在 `--dry-run` 模式下，脚本在跑静态语法与参数守卫自检前也会校验 `UNIOHOS_PROBE_RW_DIR/probe_rw.py` 与 `UNIOHOS_COLLECTOR_SCRIPT` 是否存在。运行前请将上述两个变量指向你本机的串口/采集辅助工具目录。
+::: info 关于 `--dry-run` 外部辅助脚本接口契约
+`probe_rw.py` 与 `flash_and_verify.py` 属于 `UniOHOS/builder` 之外的外部宿主机工作站依赖。即便在 `--dry-run` 模式下，脚本在跑静态语法与参数守卫自检前也会实际导入这两个模块并校验必需符号与函数签名（空占位文件无法通过）。运行前请将 `UNIOHOS_PROBE_RW_DIR` 与 `UNIOHOS_COLLECTOR_SCRIPT` 指向你本机满足导入与签名契约的辅助工具（或在 CI 中提供满足相同接口契约的测试替身）。
 :::
 
 ## 3. 常用命令示例

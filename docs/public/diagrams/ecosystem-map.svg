@@ -83,7 +83,7 @@
   <rect x="720" y="214" width="84" height="18" rx="5" fill="#1E3A8A"/>
   <text x="762" y="227" text-anchor="middle" fill="#93C5FD" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">Apache-2.0</text>
   <text x="576" y="247" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">6-layer host workbench, 120Hz mirroring,</text>
-  <text x="576" y="263" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">60s GOP forensics, LeaseGate &amp; 12 MCP tools</text>
+  <text x="576" y="263" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">60s GOP, LeaseGate &amp; 13 MCP (v0.2.0: 12)</text>
 
   <rect x="826" y="206" width="254" height="70" rx="9" fill="#111C33" stroke="#7C3AED" stroke-width="1.2"/>
   <text x="838" y="227" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">plugin</text>
@@ -117,7 +117,7 @@
   <rect x="342" y="403" width="56" height="18" rx="5" fill="#064E3B"/>
   <text x="370" y="416" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">v0.2.0</text>
   <text x="250" y="440" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">12 common HAL subsystems</text>
-  <text x="250" y="456" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">10 recovery-platform files</text>
+  <text x="250" y="456" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2">10 host-tested rec bindings (25f)</text>
   <text x="250" y="472" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">dijun Day-0 Enforcing=1</text>
 
   <rect x="454" y="372" width="214" height="108" rx="9" fill="#1A1811" stroke="#D97706" stroke-width="1.2"/>
@@ -168,7 +168,7 @@
   <text x="225" y="570" fill="#60A5FA" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">U-Track (v0.1.0)</text>
   <text x="225" y="587" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">xiaomi-xring-o1-</text>
   <text x="225" y="601" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">user-drivers</text>
-  <text x="225" y="621" fill="#93C5FD" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5">Apache-2.0 + IPC GPL2</text>
+  <text x="225" y="621" fill="#93C5FD" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9">Apache-2.0/MIT + GPL2 IPC</text>
   <text x="225" y="638" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">VPU, NPU, BattSecret,</text>
   <text x="225" y="653" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">CDI &amp; modem-gpl2</text>
 

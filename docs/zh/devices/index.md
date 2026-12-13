@@ -6,10 +6,10 @@
 
 | 机型与代号 | 芯片平台与形态 | 工程阶段 | 详细档案 | 相关仓库 |
 | :--- | :--- | :--- | :--- | :--- |
-| **小米 15S Pro**<br>`dijun` | 小米玄戒 `XRING O1`<br>`phone` / `arm64` | <StageBadge type="stage-3" /><br><small>已验证 Day-0 Enforcing=1</small> | [硬件矩阵](/zh/devices/xiaomi-dijun) | [`devices/xiaomi/dijun`](https://github.com/UniOHOS/devices/tree/main/devices/xiaomi/dijun)<br>[`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel)<br>[开源 K/U/F 伴生轨](/zh/devices/xiaomi-dijun) |
+| **小米 15S Pro**<br>`dijun` | 小米玄戒 `XRING O1`<br>`phone` / `arm64` | <StageBadge type="stage-3" /><br><small>已验证 Day-0 Enforcing=1</small> | [硬件矩阵](/zh/devices/xiaomi-dijun) | [`devices/xiaomi/dijun`](https://github.com/UniOHOS/devices/tree/main/devices/xiaomi/dijun)<br>[`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel)<br>[开源 K/U/F 伴生轨](/zh/architecture/open-silicon-tracks) |
 | **华为擎云 L420x**<br>`qingyun-l420x` | 海思麒麟 `Kirin 9000C`<br>`laptop` / `arm64` | <StageBadge type="stage-1" text="Stage 1 初始建仓" /> | [硬件矩阵](/zh/devices/huawei-qingyun-l420x) | [`hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp)<br>[`hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) |
 
-> 小米 15S Pro（`dijun`）已在真机实证 **Day-0 `SELinux Enforcing=1`**（`t=0.0s` 强控、`neverallow == 0`、冷启运行态可行动 AVC 归零），同时明确了双槽安全刷写屏障与 `Hi-Jiajun/xiaomi-*` 四座 `v0.1.0` 开源伴生仓边界；外设及交互收尾项仍保持客观追踪。
+> 小米 15S Pro（`dijun`）已在真机实证 **Day-0 `SELinux Enforcing=1`**（`t=0.0s` 强控、`neverallow == 0`、冷启运行态可行动 AVC 归零），同时明确了双槽安全刷写屏障与 `Hi-Jiajun/xiaomi-*` 开源伴生仓边界（K/U/F 三仓当前为 `v0.1.0`，独立设备树仓当前为 `v0.2.0`）；外设及交互收尾项仍保持客观追踪。
 
 ## 2. 客观工程阶段定义
 

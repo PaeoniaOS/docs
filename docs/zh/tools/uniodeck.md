@@ -4,15 +4,21 @@
 
 ## 1. 六层单向依赖架构
 
+<div class="uniohos-diagram-wrap">
+
 ![UnioDeck 六层单向架构与双模控制面示意图](/diagrams/uniodeck-workbench.svg)
+
+</div>
+
+<p class="uniohos-diagram-caption"><a href="/docs/diagrams/uniodeck-workbench.svg" target="_blank" rel="noopener">查看原图 SVG</a></p>
 
 UnioDeck 通过单机控制面守护进程（`uniodeckd`，仅监听 `127.0.0.1` 并强制校验 256-bit 随机令牌）严格维护六层单向依赖：
 
-1. **`protocol/`**：固定 16 字节多路复用包头、Protobuf（`nanopb` / `prost`）控制通道（`Ch0`）、零拷贝媒体/输入/日志通道（`Ch1..Ch6`）与跨语言黄金向量测试集。
+1. **`protocol/`**：固定 16 字节多路复用包头、Protobuf（`nanopb` / `prost`）控制通道（`Ch0`）、零拷贝媒体/输入/日志通道（`Ch1..Ch6`）与 33 组跨语言黄金向量测试集（`protocol/vectors/*.bin`）。
 2. **`device-agent/`**：纯 C11 OpenHarmony `aarch64` musl PIE 代理（`uniodeck-agent`），集成 `Monocypher`（`Noise_IK` 信道加密）与 `nanopb`，支持 USB 转加密 Wi-Fi 热切与设备源端隐私遮蔽（Privacy Blanker）。
-3. **`crates/`**：单所有权 Rust Workspace（`uniodeckd`、9 子状态生命周期状态机、60 秒压缩 GOP 环形缓冲与零转码 MP4 封装、SQLite WAL 跨版本基线对比、`uniodeck-mcp` 服务端与 `uniodeck` CLI）。
-4. **`adapters/`**：插件化设备适配与 HIL 边界（通用开源基线 `generic-ohos` 与可选外挂适配器及硬件在环 `hil/` 提供方解耦；核心层零特定机型硬编码）。
-5. **`integrations/`**：自包含工作区 MCP 插件（`integrations/antigravity-plugin` 暴露 12 个粗粒度非 eager 工具，零 Antigravity Sidecar 依赖）与 Python/YAML 自动化回归 SDK（`integrations/python-sdk`）。
+3. **`crates/`**：单所有权 Rust Workspace（`uniodeckd`、**13 变体生命周期状态机（含 `Unknown` 状态）**、60 秒压缩 GOP 环形缓冲与零转码 MP4 封装、SQLite WAL 跨版本基线对比、L1 物理屏健康探针与 L3 宿主机光学回环、`uniodeck-mcp` 服务端与 `uniodeck` CLI）。
+4. **`adapters/` 与 `crates/uniodeck-hil/`**：插件化设备适配边界（`adapters/generic-ohos` 通用开源基线与可选外挂设备适配器解耦），并清晰区分位于 `crates/uniodeck-hil/` 的硬件在环（HIL）Trait 定义层；核心层零特定机型硬编码。
+5. **`integrations/`**：自包含工作区 MCP 插件（`integrations/antigravity-plugin`：**主线提供 13 个粗粒度非 eager MCP 工具**，新增 `physical_snapshot`、L1 物理屏健康探针与 L3 宿主机光学回环；**`v0.2.0` 发布基线提供 12 个工具**；零 Antigravity Sidecar 依赖）与 Python/YAML 自动化回归 SDK（`integrations/python-sdk`）。
 6. **`ui-web/` 与 `desktop-tauri/`**：共享同一 TypeScript 前端与多态 `<VideoSurface>`（WebCodecs / fMP4 / MJPEG 回退），同等交付为原生 Tauri v2 桌面端（`uniodeck-desktop`）与浏览器工作台（`uniodeck ui`）。
 
 ## 2. 双模运行档案与多代理租约门控
@@ -22,12 +28,14 @@ UnioDeck 通过单机控制面守护进程（`uniodeckd`，仅监听 `127.0.0.1`
 | 运行档案 | 启动入口 | 租约与实机安全边界 |
 | :--- | :--- | :--- |
 | **`offline-simulation-v2`** | `uniodeckd --offline-workbench`（`--sim-device demo`）、`uniodeck-desktop --offline` | 用于离线单测与隔离仿真；`live_read` 严格为 `false`，禁用 `"*"` 枚举与物理设备探测，要求显式传 `caller_session_id`（`命名空间:会话`），且拒绝无参裸启或误挂外部台账路径。 |
-| **`live-dev-v2`** | `uniodeckd --live-dev`、`uniodeck daemon start --live-dev`、`uniodeck-desktop`（默认）或 `uniodeck-mcp` 持锁按需自启 | 以只读方式（`--registry-path`、`O_RDONLY | O_NOFOLLOW`，绝不改写外部台账）监听外部租约台账，并只读探查 `/proc/locks` 协同锁状态，经原子 `LeaseGate` 门控放行；若发现外部持锁冲突即返回 `403 ERR_EXTERNAL_FLOCK_CONFLICT`，支持 `live_read=true` 与空闲自动退出（`--idle-exit-secs`）。 |
+| **`live-dev-v2`** | `uniodeckd --live-dev`、`uniodeck daemon start --live-dev`、`uniodeck-desktop`（默认）或 `uniodeck-mcp` 持锁按需自启 | 以只读方式（`--registry-path`、`O_RDONLY \| O_NOFOLLOW`，绝不改写外部台账）监听外部租约台账，并只读探查 `/proc/locks` 协同锁状态，经原子 `LeaseGate` 门控放行；若发现外部持锁冲突即返回 `403 ERR_EXTERNAL_FLOCK_CONFLICT`，支持 `live_read=true` 与空闲自动退出（`--idle-exit-secs`）。 |
 
 - **人工操作只读保护**：当外部台账处于 `held_by_other` 且 `gate_state != HUMAN_OWNED` 时，`uniodeck-desktop` 默认处于只读旁观状态，须点击「人工接管」后方允许人工发送控制指令；`uniodeck ui` 在 URL `#token` 片段传递严格受限于 `human_token` 作用域的本地令牌。
-- **取证录制与防误报基线**：支持 60 秒零转码 GOP 环形录像、多源敏感日志脱敏打包（`dmesg` / `hilog` / 主机日志）、17 字段 SHA-256 基线承诺以及实机证据不足时的严格 `INCONCLUSIVE` 判定。
+- **取证录制与防误报基线**：支持 60 秒零转码 GOP 环形录像、多源敏感日志脱敏打包（`dmesg` / `hilog` / 主机日志）、17 字段 SHA-256 基线承诺、L1 物理屏健康探针、L3 宿主机光学回环，以及实机证据不足时的严格 `INCONCLUSIVE` 判定。
 
-## 3. 纯源码编译与主机测试
+## 3. 纯源码编译、前端构建与离线工作台快速上手
+
+启动 `uniodeckd --offline-workbench` 之前，须**先安装依赖并构建 Web 前端产物（`dist/index.html`）**，确保守护进程首次启动即可挂载浏览器工作台：
 
 ```bash
 git clone https://github.com/UniOHOS/uniodeck.git
@@ -36,17 +44,21 @@ cd uniodeck
 # Ubuntu 24.04 构建前置依赖：
 # sudo apt-get install -y --no-install-recommends protobuf-compiler clang ffmpeg
 
-# Rust 控制面工作区编译与全量单测
-cargo check --workspace
-cargo test --workspace
-
-# 纯 C11 device-agent 主机侧编译
-make -C device-agent host
-
-# Web UI 类型检查、测试与前端产物构建
+# 1. 先安装前端依赖、执行校验并构建 dist/index.html
+pnpm install --frozen-lockfile
 pnpm --filter @uniodeck/ui typecheck
 pnpm --filter @uniodeck/ui test
 pnpm --filter @uniodeck/ui build
+
+# 2. Rust 控制面工作区编译与全量单测
+cargo check --workspace
+cargo test --workspace
+
+# 3. 纯 C11 device-agent 主机侧编译
+make -C device-agent host
+
+# 4. 在 dist/index.html 构建完成后启动离线仿真工作台
+cargo run -p uniodeck-daemon -- --offline-workbench --sim-device demo
 ```
 
 参阅 [快速开始与仓库总览](/zh/guide/getting-started) 查看双组织生态全景，或在 [系统架构总览](/zh/architecture/overview) 了解 `UniOHOS/uniodeck` 如何配合 `UniOHOS/core`、`UniOHOS/recovery` 与 `UniOHOS-Devices/*` 闭环联调。

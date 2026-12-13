@@ -7,7 +7,7 @@
 > **官方文档专题**：[UniOHOS 官方双语文档站（`https://uniohos.github.io/docs/zh/`）](https://uniohos.github.io/docs/zh/)  
 > **开发阶段与合规说明**：UniOHOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md)。
 
-**UniOHOS** 中英双语 VitePress 静态文档站源码仓库，包含 **28 组 1:1 对等双语专题页**、4 套钴蓝 / 曜石黑品牌矢量与分享卡片资产（`og-card.png`）、原生 `sitemap.xml`、顶栏 `v0.2.0` 版本切换菜单、AI 索引文件 `docs/public/llms.txt` 与 `docs/public/schemas/device.schema.json`。
+**UniOHOS** 中英双语 VitePress 静态文档站源码仓库，包含 **28 组 1:1 对等双语专题页**、4 套钴蓝 / 曜石黑品牌矢量与分享卡片资产（`og-card.png`）、原生 `sitemap.xml`、顶栏 `v0.2.0` 版本与更新导航菜单、AI 索引文件 `docs/public/llms.txt` 与 `docs/public/schemas/device.schema.json`。
 
 ---
 
@@ -19,7 +19,7 @@
 | **系统架构（`docs/architecture/`、`docs/zh/architecture/`）** | 6 组双语深度解析 | 双组织边界、`switch_root` 与 `64KB PTE_CONT` EROFS、`TPIDR_EL0` GPU 桥接与 Sidecar、SELinux（通用 Stage 3 vs `dijun` Day-0 `Enforcing=1`）、19 模块恢复隔离与 **芯片级开源 K/U/F 三轨体系**。 |
 | **设备支持矩阵（`docs/devices/`、`docs/zh/devices/`）** | 4 组双语参考 | Stage 0-4 客观矩阵、`Xiaomi 15S Pro（dijun）` 与 `华为擎云 L420x` 硬件档案及 `device.yaml` 清单规范。 |
 | **工具与恢复（`docs/tools/`、`docs/zh/tools/`）** | 6 组双语手册 | `core`、`builder`、9 个 `gki-sdk` 工具、19 模块 `recovery`（嵌入 `recovery-architecture.svg`）、6 层 `uniodeck`（嵌入 `uniodeck-workbench.svg`）与 `plugin`。 |
-| **合规与社区（`docs/legal/`、`docs/community/`）** | 5 组专题 + 双语首页 | 开源合规与 BYOF 政策、**`v0.1.0 -> v0.2.0` 更新日志**、**优先级与依赖顺序路线图**、DCO 1.1 贡献流程、FAQ 与致谢清单。 |
+| **合规与社区（`docs/legal/`、`docs/community/`）** | 6 组专题 + 双语首页 | 开源合规与 BYOF 政策、**`v0.1.0 -> v0.2.0` 更新日志**、**优先级与依赖顺序路线图**、DCO 1.1 贡献流程、FAQ 与致谢清单。 |
 | **公共静态资源（`docs/public/`）** | 视觉与索引资产 | `logo.svg`、`og-card.svg` + `og-card.png`（`1200x630`）、3 套矢量架构图、6 套 SVG 图标、`llms.txt` 与 `schemas/device.schema.json`。 |
 
 ---
@@ -52,6 +52,6 @@ python3 scripts/check_hygiene.py  # 校验零私钥/隐私、零禁止二进制�
 
 ## 5. 开源许可证与合规
 
-- 文档正文遵循 [`CC-BY-4.0`](LICENSE) 开源许可；`scripts/check_hygiene.py` 与 VitePress 主题脚本/组件遵循 `Apache-2.0`。
+- 文档正文遵循 [`CC-BY-4.0`](LICENSE) 开源许可；`scripts/check_hygiene.py` 与 VitePress 主题脚本/组件遵循 [`Apache-2.0`](LICENSE-APACHE)。
 - **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
 - **非官方声明**：本项目为独立开源社区维护，与各芯片及终端厂商无隶属或背书关系，文中品牌名称仅用于硬件兼容说明。

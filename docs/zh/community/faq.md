@@ -27,7 +27,7 @@ ARM64 Android GPU 驱动会在热点路径内联 `mrs xN, tpidr_el0` 按 Bionic 
 :::
 
 ::: details 为什么通用移植规则允许 Stage 3 处于 Permissive，而小米 15S Pro（dijun）在 Stage 3 就已验证 Day-0 SELinux Enforcing=1？
-按 [设备移植指南](/zh/guide/porting-guide) 与 [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power) 的通用工程阶段定义，新机型在 Stage 0 至 Stage 3 允许暂以 **`Permissive=0`** 收集全量 AVC 日志，到 Stage 4 再强制开启 **`SELinux Enforcing=1`**。小米 15S Pro（`dijun`）则已在实机提前打通了冷启 `t=0.0s` 即强控的 **Day-0 `SELinux Enforcing=1`**（`neverallow == 0`、运行态可行动 AVC 为 0），目前仅因少数非安全类外设收尾项（如 SCP 子传感器目录恢复）尚未全部收敛，因此整机评级仍客观标为 **`Stage 3`**。
+按 [设备移植指南](/zh/guide/porting-guide) 与 [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power) 的通用工程阶段定义，新机型在 Stage 0 至 Stage 3 允许暂以 **`Permissive（Enforcing=0）`** 收集全量 AVC 日志，到 Stage 4 再强制开启 **`SELinux Enforcing=1`**。小米 15S Pro（`dijun`）则已在实机提前打通了冷启 `t=0.0s` 即强控的 **Day-0 `SELinux Enforcing=1`**（`neverallow == 0`、运行态可行动 AVC 为 0），目前仅因少数非安全类外设收尾项（如 SCP 子传感器目录恢复）尚未全部收敛，因此整机评级仍客观标为 **`Stage 3`**。
 :::
 
 ::: details 为什么小米 15S Pro（dijun）无法使用 /dev/kvm 硬件虚拟化？

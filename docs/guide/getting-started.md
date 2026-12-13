@@ -17,7 +17,15 @@ See [Approach A vs Approach B (BYOF)](/guide/byof-workflow) for the detailed com
 
 UniOHOS splits repositories across two GitHub organizations so cross-silicon platform code never gets duplicated inside board ports and `Apache-2.0` userland stays physically separated from `GPL-2.0-only` kernel trees. Paired with 6 OS-neutral open-silicon K/U/F and companion repositories under `@Hi-Jiajun`, the public ecosystem spans **20 repositories**:
 
+<div class="uniohos-diagram-wrap">
+
 ![UniOHOS 20-Repository Ecosystem Panorama](/diagrams/ecosystem-map.svg)
+
+</div>
+
+<p class="uniohos-diagram-caption"><a href="/docs/diagrams/ecosystem-map.svg" target="_blank" rel="noopener">View full-size SVG diagram</a></p>
+
+Dual-organization repository cards (`14` public repositories across `UniOHOS` and `UniOHOS-Devices`; all `20` repositories including the `6` companion tracks are indexed in the table below):
 
 <RepoGrid scope="all" />
 
@@ -39,12 +47,12 @@ Devices sharing the same silicon family do not fork separate Git branches. They 
 | **Contribute to host mirroring, 60s GOP forensics, `LeaseGate`, or MCP** | [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) | `Apache-2.0` | `protocol/`, `device-agent/`, `crates/`, `adapters/`, `integrations/`, `ui-web/`, `desktop-tauri/` |
 | **Add an optional copyleft / mixed-license feature plugin** | [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | Multi-license | `plugins/<plugin-id>/` + `registry/plugins.json` (e.g., `cb1-hdr`) |
 | **Propose silicon org rules or per-SoC team governance** | [`UniOHOS-Devices/.github`](https://github.com/UniOHOS-Devices/.github) | `MIT` | `TEAM-GOVERNANCE*`, silicon team onboarding standards |
-| **Adapt XRING O1 HALs, `recovery-platform`, or `dijun` board profile** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | `common/` (12 HALs + 10 recovery bindings) + `profiles/xiaomi/dijun/` |
+| **Adapt XRING O1 HALs, `recovery-platform`, or `dijun` board profile** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | `common/` (12 HALs + 10 host-tested recovery bindings / 25 files) + `profiles/xiaomi/dijun/` |
 | **Patch XRING O1 Linux 6.18 OpenHarmony kernel, overlays, or `.ko`** | [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | `patches/`, `overlays/`, `kmod/` |
 | **Bring up HiSilicon Kirin 9000C / Qingyun L420x PC userspace BSP** | [`UniOHOS-Devices/hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | `Apache-2.0` | `common/` + `profiles/huawei/qingyun-l420x/` |
 | **Patch Kirin 9000C Linux kernel, DeviceTree/ACPI, or `ION` `.ko`** | [`UniOHOS-Devices/hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | `GPL-2.0-only` | `patches/`, `dts/huawei/qingyun-l420x/`, `modules/` |
 | **Develop OS-neutral XRING O1 K-track kernel modules & KUnit gates** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | `xring-modules/`, `kernel-patches/`, `tests/kunit/`, L1-L3 gates |
-| **Develop OS-neutral XRING O1 U-track userspace drivers (VPU/NPU/Batt/RIL)** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` + `GPL-2.0` IPC | `open-batterysecret/`, `vpu-stateless/`, `npu-nnrt/`, `npu-timvx-aot/`, `camera-cdi/`, `modem-gpl2/` |
+| **Develop OS-neutral XRING O1 U-track userspace drivers (VPU/NPU/Batt/RIL)** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT` (`modem-gpl2/` `GPL-2.0-only`) | `open-batterysecret/`, `vpu-stateless/`, `npu-nnrt/`, `npu-timvx-aot/`, `camera-cdi/`, `modem-gpl2/` |
 | **Develop zero-blob F-track firmware safety tools (`F-1`/`F-2`/`F-3`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp/`, `vdsp-xrp/`, `isp-overlay/` (0 vendor binaries) |
 | **Edit `dijun` base DeviceTree (`base.dts` + `8` DTBOs) or KMI symvers** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | 5 branches (`main`, `hyperos-2-6.6-oss`, `hyperos-3-6.6`, `hyperos-4-6.18`, `custom-6.18`) |
 | **Work on native kernel policy gate & 4D runtime privilege broker** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | `kmod/` (GPL-2.0-only) separated from `userspace/` / `manager-app/` (Apache-2.0) |

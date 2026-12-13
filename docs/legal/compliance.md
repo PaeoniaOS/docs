@@ -9,6 +9,7 @@
 ## 1. Git Repositories vs GitHub Releases Boundary
 
 - **Git Source Repositories**: Tracked files across `UniOHOS` and `UniOHOS-Devices` must be pure UTF-8 source text, declarative YAML/JSON recipes, documentation, vector `.svg` assets, documentation images under `docs/`/`brand/`/`assets/`, or valid relative symlinks. Compiled binaries, firmware blobs, commercial packages, and non-OFL font binaries/outlines (`.so`, `.ko`, `.img`, `.erofs`, `.hap`, `.apk`, `.ta`, `.bin`, `.fw`, `.dtb`, `.dtbo`, `.aml`, `.o`, `.a`, `.pyc`, `.ttf`, `.otf`, `.sdf`) are prohibited from Git history.
+- **Approved Repository-Scoped Exception (`UniOHOS/uniodeck`)**: [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) holds an organization-approved allowlist for exactly **`33` deterministic, script-rebuildable protocol golden test vectors** (`protocol/vectors/*.bin`, verified by generator script and checksum manifest) and **`4` PNG application icons** (`desktop-tauri/icons/*.png` and `ui-web/public/*.png`). Proprietary firmware and compiled executables remain strictly prohibited everywhere.
 - **GitHub Releases**: **Zero proprietary vendor blobs** extracted from retail devices or commercial SDKs may be uploaded. Releases may distribute only transparently built open-source artifacts released under the source repository's OSI-approved license (`Apache-2.0`, `MIT`, or `GPL-2.0` kernel/plugin builds) with matching checksums and source provenance.
 
 ## 2. License Domain Separation Matrix
@@ -16,8 +17,9 @@
 | Repository / Scope | License | Isolation Rule |
 | :--- | :--- | :--- |
 | `UniOHOS/.github`, `UniOHOS-Devices/.github`, `UniOHOS/gki-sdk` | `MIT` | Governance docs, CI workflows, and pure-Python offline verification tools. |
-| `UniOHOS/docs` | `CC-BY-4.0` | Documentation portal (`scripts/check_hygiene.py` and theme helpers under `Apache-2.0`). |
+| `UniOHOS/docs` | `CC-BY-4.0` + `Apache-2.0` | Documentation prose under `CC-BY-4.0` (`LICENSE`); `scripts/check_hygiene.py` and VitePress theme scripts/components under `Apache-2.0` (`LICENSE-APACHE`). |
 | `UniOHOS/core`, `UniOHOS/builder`, `UniOHOS/devices`, `UniOHOS-Devices/*-bsp` | `Apache-2.0` | Cross-silicon runtime, build tooling, manifests, and SoC userland adapters communicating with the kernel strictly over `Linux-syscall-note` UAPI. |
+| `UniOHOS/uniodeck` | `Apache-2.0` (+ vendored `CC0-1.0`/`BSD-2-Clause` & `zlib`) | Host workbench core under `Apache-2.0`; vendored `third_party/monocypher` (`CC0-1.0 / BSD-2-Clause`) and `third_party/nanopb` (`zlib`); registered allowlist for 33 rebuildable golden vectors + 4 PNG icons and independent in-repo hygiene/DCO CI (`.github/workflows/ci.yml`). |
 | `UniOHOS/recovery` | `Apache-2.0` + `MIT` | Pure-C11 core (`Apache-2.0`), verbatim LVGL v9.2.2 (`MIT`), SIL OFL 1.1 `Noto Sans Medium` precomputed SDF; `GPL-2.0-only` `f2fs-tools` fetched externally at build time. |
 | `UniOHOS-Devices/*-kernel` | `GPL-2.0-only` | Pure-source Linux kernel patches, `.dts`/`.dtsi`/`.asl` overlays, and custom out-of-tree `.ko` C sources with upstream copyrights preserved. |
 | `UniOHOS/plugin` | Multi-license | Repository-level mere aggregation (`GPLv2 Section 2`). Loading a `GPL-2.0-or-later` plugin (`cb1-hdr`) into an `Apache-2.0` process operates under `GPL-3.0-or-later`; use out-of-process CLI/IPC to keep a host process purely `Apache-2.0`. |
@@ -35,7 +37,7 @@
 - **Authorized Unlock & `Fail-Closed` Security**: UniOHOS targets devices legally owned and unlocked by the user. Bypassing cloud activation locks, spoofing commercial attestation, or extracting DRM private keys is prohibited. Biometrics and keystore paths enforce `Fail-Closed` behavior.
 - **Zero Root & Stealth Patches**: Official branches do not carry kernel root frameworks or mount-hiding / anti-detection patches.
 - **Third-Party Trademark Hygiene**: Unauthorized third-party commercial trademarks must not be embedded in source code, scripts, filenames, or documentation; use neutral technical descriptors instead.
-- **Mandatory DCO 1.1**: Every commit across both organizations requires `Signed-off-by:` (`git commit -s`) and must pass `reusable-hygiene-gate.yml`.
+- **Mandatory DCO 1.1 & Automated Hygiene CI**: Every commit across both organizations requires `Signed-off-by:` (`git commit -s`) and must pass automated hygiene and DCO 1.1 verification before merge: `13` of `14` dual-org repositories call the shared `reusable-hygiene-gate.yml`, while [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) is formally registered with an equivalent independent in-repo hygiene and DCO 1.1 workflow (`.github/workflows/ci.yml`).
 
 ## 5. IP Inquiries & Port Archival
 

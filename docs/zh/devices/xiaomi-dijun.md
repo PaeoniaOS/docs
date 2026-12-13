@@ -78,14 +78,14 @@ UniOHOS 当前 **Stage 3（硬件适配与 Day-0 `Enforcing=1` 已验证）** �
 
 ## 3. 玄戒 `XRING O1` 开源配套 `K/U/F` 伴生轨
 
-与 [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) 双组织仓库并行，维护者 `@Hi-Jiajun` 发布了零厂商闭源二进制、跨操作系统中立的 `v0.1.0` 独立开源内核、用户态驱动、固件工具及设备树伴生仓库（详细分层与安全校验体系见 [芯片级纯开源 K/U/F 替代轨](/zh/architecture/open-silicon-tracks)）：
+与 [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) 双组织仓库并行，维护者 `@Hi-Jiajun` 发布了零厂商闭源二进制、跨操作系统中立的独立开源芯片伴生仓库（K/U/F 三座芯片仓当前为 `v0.1.0`，独立设备树仓当前为 `v0.2.0`，详细分层与安全校验体系见 [芯片级纯开源 K/U/F 替代轨](/zh/architecture/open-silicon-tracks)）：
 
 | 分支轨道 | 公开仓库 | 许可证 | 覆盖范围与客观边界 |
 | :--- | :--- | :--- | :--- |
-| **内核态（`K`）** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 纯源码 Linux 6.18 驱动模块、零 KMI 漂移 `6.18.32-4k` 补丁栈、同源分支找回模块与 KUnit / L1-L3 离线门禁。 |
-| **用户态（`U`）** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0`（`modem-gpl2/` 独立 `GPL-2.0-only`） | 操作系统中立用户态驱动：`open-batterysecret`、`vpu-stateless`（`xring-vpu-vcmd-ctl`）、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi`（`libxrisp_cdi` / `xrisp-raw-ctl` 独立 RAW10/14-bit 探索工具，不干扰日用原生相机栈）以及严格 IPC 隔离的 `modem-gpl2`。 |
-| **固件工具（`F`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | 零闭源固件工具链、安全校验器与协处理器脚本（`cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`）。 |
-| **设备树（`DT`）** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only`（工具脚本 `MIT`） | 纯文本 Linux 设备树（`base.dts` 与 8 份 `dtbo/*.dts`）、`dt-bindings/xring/`、KMI `.symvers` 与 HyperOS 2/3/4 兼容内核栈。 |
+| **内核态（`K`，`v0.1.0`）** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 纯源码 Linux 6.18 驱动模块、零 KMI 漂移 `6.18.32-4k` 补丁栈、同源分支找回模块与 KUnit / L1-L3 离线门禁。 |
+| **用户态（`U`，`v0.1.0`）** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | 操作系统中立用户态驱动：`open-batterysecret`、`vpu-stateless`（`xring-vpu-vcmd-ctl`）、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi`（`libxrisp_cdi` / `xrisp-raw-ctl` 独立 RAW10/14-bit 探索工具，不干扰日用原生相机栈）以及严格 IPC 隔离的 `modem-gpl2`。 |
+| **固件工具（`F`，`v0.1.0`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | 零闭源固件工具链、安全校验器与协处理器脚本（`cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`）。 |
+| **设备树（`DT`，`v0.2.0`）** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only`（工具脚本 `MIT`） | 纯文本 Linux 设备树（`base.dts` 与 8 份 `dtbo/*.dts`）、`dt-bindings/xring/`、KMI `.symvers` 与 HyperOS 2/3/4 兼容内核栈。 |
 
 ## 4. 本地清单校验与内核叠加层构建
 
