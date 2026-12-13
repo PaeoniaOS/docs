@@ -7,7 +7,7 @@
 > **Official Documentation**: [UniOHOS Documentation Portal (`https://uniohos.github.io/docs/`)](https://uniohos.github.io/docs/)  
 > **Early Development & Compliance**: UniOHOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
 
-Bilingual (**English + Simplified Chinese**) VitePress documentation portal for **UniOHOS**, delivering **28 paired bilingual topic pages**, 4 Cobalt Blue / Obsidian vector & OG social visual assets (`og-card.png`), native `sitemap.xml`, `v0.2.0` navigation switcher, machine-readable `docs/public/llms.txt`, and `docs/public/schemas/device.schema.json`.
+Bilingual (**English + Simplified Chinese**) VitePress documentation portal for **UniOHOS**, delivering **28 paired bilingual topic pages**, 4 Cobalt Blue / Obsidian vector & OG social visual assets (`og-card.png`), native `sitemap.xml`, `v0.2.0` version & updates navigation menu, machine-readable `docs/public/llms.txt`, and `docs/public/schemas/device.schema.json`.
 
 ---
 
@@ -19,7 +19,7 @@ Bilingual (**English + Simplified Chinese**) VitePress documentation portal for 
 | **Architecture (`docs/architecture/`, `docs/zh/architecture/`)** | 6 paired deep dives | Dual-org layers, `switch_root` & `64KB PTE_CONT` EROFS, `TPIDR_EL0` GPU bridge & Sidecar, SELinux (Stage 3 vs `dijun` Day-0 `Enforcing=1`), 19-module Recovery isolation, and **Open-Silicon K/U/F Tracks**. |
 | **Devices (`docs/devices/`, `docs/zh/devices/`)** | 4 paired references | Objective Stage 0-4 matrix, `Xiaomi 15S Pro (dijun)` & `Huawei Qingyun L420x` datasheets, and `device.yaml` schema reference. |
 | **Tools & Recovery (`docs/tools/`, `docs/zh/tools/`)** | 6 paired tool docs | `core`, `builder`, 9 `gki-sdk` commands, 19-module `recovery` (with `recovery-architecture.svg`), 6-layer `uniodeck` (with `uniodeck-workbench.svg`), and `plugin`. |
-| **Legal & Community (`docs/legal/`, `docs/community/`)** | 5 paired + home pair | Compliance & BYOF policy, **`v0.1.0 -> v0.2.0` Changelog**, **Priority & Dependency Roadmap**, DCO 1.1 Contributing, FAQ, and Acknowledgements. |
+| **Legal & Community (`docs/legal/`, `docs/community/`)** | 6 paired topics + home pair | Compliance & BYOF policy, **`v0.1.0 -> v0.2.0` Changelog**, **Priority & Dependency Roadmap**, DCO 1.1 Contributing, FAQ, and Acknowledgements. |
 | **Public Assets (`docs/public/`)** | Machine & visual assets | `logo.svg`, `og-card.svg` + `og-card.png` (`1200x630`), 3 architecture `.svg` diagrams, 6 SVG icons, `llms.txt`, and `schemas/device.schema.json`. |
 
 ---
@@ -52,6 +52,6 @@ python3 scripts/check_hygiene.py  # Verify zero secrets, zero forbidden blobs, a
 
 ## 5. License & Compliance
 
-- Documentation prose is licensed under [`CC-BY-4.0`](LICENSE); `scripts/check_hygiene.py` and VitePress theme scripts/components are licensed under `Apache-2.0`.
+- Documentation prose is licensed under [`CC-BY-4.0`](LICENSE); `scripts/check_hygiene.py` and VitePress theme scripts/components are licensed under [`Apache-2.0`](LICENSE-APACHE).
 - **Compliance & Contributing**: Source and configuration only (zero proprietary binaries); commits require DCO 1.1 sign-off (`git commit -s`). See [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) and [`CONTRIBUTING.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.md).
 - **Non-Affiliation**: Independent open-source community, not affiliated with any silicon or device vendor; brand names are used solely for hardware compatibility identification.

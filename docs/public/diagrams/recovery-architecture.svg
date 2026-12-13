@@ -43,8 +43,8 @@
   <!-- Silicon Platform Layer -->
   <rect x="46" y="472" width="560" height="84" rx="8" fill="#0E2226" stroke="#10B981" stroke-width="1.4"/>
   <text x="60" y="494" fill="#34D399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700">UniOHOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-bsp/common/recovery-platform/</text>
-  <text x="60" y="514" fill="#E2E8F0" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">10 SoC bindings + stage1-init router (DRM/KMS 120Hz, touch, linear haptics,</text>
-  <text x="60" y="531" fill="#E2E8F0" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">USB FunctionFS ACM+HDC+Fastbootd, early .ko DAG loader, charger telemetry)</text>
+  <text x="60" y="514" fill="#E2E8F0" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.8">10 host-tested SoC binding sources (25 files total, incl. stage1-init router):</text>
+  <text x="60" y="531" fill="#E2E8F0" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.8">DRM/KMS 120Hz, touch, haptics, USB FunctionFS, early .ko DAG &amp; charger</text>
   <text x="60" y="547" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">Reference: xiaomi-xring-o1-bsp (Apache-2.0) | Paired host testing: UniOHOS/uniodeck</text>
 
   <!-- Right Top: Stage-1 Three-Way Router -->
@@ -103,7 +103,7 @@
   <text x="676" y="444" fill="#F8FAFC" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12" font-weight="700">Mandatory Flashing &amp; Safety Sequence</text>
   <text x="676" y="464" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">1. Zero physical GPT writes; protect xloader/bl2/uefi/tee</text>
   <text x="676" y="483" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">2. Flash small target partitions (boot_b, init_boot_b, dtbo_b)</text>
-  <text x="676" y="502" fill="#93C5FD" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5">3. fastboot reboot-bootloader &amp;&amp; getvar product</text>
+  <text x="676" y="502" fill="#93C5FD" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.8">3. Re-enter bootloader and verify product ID</text>
   <text x="676" y="521" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">4. Only after barrier: stream super sparse logical image</text>
-  <text x="676" y="540" fill="#6EE7B7" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">Fallback: fastboot set_active a restores stock OS instantly</text>
+  <text x="676" y="540" fill="#6EE7B7" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.8">Fallback: set_active a targets stock slot if intact (excl. user data)</text>
 </svg>

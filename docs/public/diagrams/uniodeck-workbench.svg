@@ -9,7 +9,7 @@
 
   <!-- Header -->
   <text x="32" y="42" fill="#F8FAFC" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">UnioDeck Six-Layer Unidirectional Architecture &amp; Dual-Mode Control Plane</text>
-  <text x="32" y="63" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12.5">UniOHOS/uniodeck (v0.2.0, Apache-2.0) | Bound strictly to 127.0.0.1 with 256-bit auth token</text>
+  <text x="32" y="63" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12.5">UniOHOS/uniodeck (main / v0.2.0, Apache-2.0) | Bound strictly to 127.0.0.1 with 256-bit auth token</text>
 
   <!-- Left: 6 Unidirectional Layers -->
   <rect x="28" y="84" width="584" height="450" rx="14" fill="#0B1324" stroke="#0A59F7" stroke-width="1.5"/>
@@ -26,15 +26,15 @@
   <!-- L5 -->
   <rect x="46" y="194" width="548" height="56" rx="9" fill="#13213E" stroke="#2563EB" stroke-width="1.2"/>
   <text x="62" y="216" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">L5: integrations/ (antigravity-plugin &amp; python-sdk)</text>
-  <text x="62" y="236" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.5">12 non-eager MCP tools + YAML regression runner (zero Sidecar coupling)</text>
+  <text x="62" y="236" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.2">13 MCP tools on main (+physical_snapshot; v0.2.0: 12) + YAML regression runner</text>
 
   <line x1="320" y1="250" x2="320" y2="262" stroke="#60A5FA" stroke-width="1.8"/>
   <polygon points="315,258 325,258 320,264" fill="#60A5FA"/>
 
   <!-- L4 -->
   <rect x="46" y="264" width="548" height="56" rx="9" fill="#13213E" stroke="#2563EB" stroke-width="1.2"/>
-  <text x="62" y="286" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">L4: adapters/ (generic-ohos &amp; HIL trait boundary)</text>
-  <text x="62" y="306" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.5">Pluggable open baseline cleanly separated from optional device/HIL traits</text>
+  <text x="62" y="286" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700">L4: adapters/ &amp; crates/uniodeck-hil/ (adapter &amp; HIL traits)</text>
+  <text x="62" y="306" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.2">Pluggable generic-ohos adapters cleanly separated from crates/uniodeck-hil/ traits</text>
 
   <line x1="320" y1="320" x2="320" y2="332" stroke="#60A5FA" stroke-width="1.8"/>
   <polygon points="315,328 325,328 320,334" fill="#60A5FA"/>
@@ -42,7 +42,7 @@
   <!-- L3 -->
   <rect x="46" y="334" width="548" height="56" rx="9" fill="#14294A" stroke="#0A59F7" stroke-width="1.6"/>
   <text x="62" y="356" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">L3: crates/ (uniodeckd Rust single-owner core)</text>
-  <text x="62" y="376" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.5">9-substate FSM | 60s GOP ring + MP4 remux | SQLite WAL 17-field baseline diff</text>
+  <text x="62" y="376" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.2">13-variant lifecycle FSM (+Unknown) | 60s GOP + MP4 remux | SQLite WAL diff</text>
 
   <line x1="320" y1="390" x2="320" y2="402" stroke="#60A5FA" stroke-width="1.8"/>
   <polygon points="315,398 325,398 320,404" fill="#60A5FA"/>
@@ -86,5 +86,5 @@
   <text x="664" y="456" fill="#FBBF24" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12.5" font-weight="700">Observer &amp; Forensic Evidence Guardrails</text>
   <text x="664" y="476" fill="#E2E8F0" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">- UI stays read-only under held_by_other until Take Over</text>
   <text x="664" y="495" fill="#E2E8F0" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">- #token URL fragments scoped strictly to human_token</text>
-  <text x="664" y="512" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">- Incomplete hardware proof emits INCONCLUSIVE (fail-closed)</text>
+  <text x="664" y="512" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.2">- L1 display probe, L3 optical loopback &amp; INCONCLUSIVE guard</text>
 </svg>

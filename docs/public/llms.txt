@@ -6,7 +6,7 @@
 
 - **UniOHOS (Core Platform, 9 Repos)**: `.github` (MIT), `docs` (CC-BY-4.0), `core` (Apache-2.0), `builder` (Apache-2.0), `gki-sdk` (MIT), `devices` (Apache-2.0), `recovery` (Apache-2.0 + MIT LVGL), `uniodeck` (Apache-2.0), `plugin` (Multi-license mere aggregation).
 - **UniOHOS-Devices (Silicon Porting, 5 Public Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp` (Apache-2.0), `xiaomi-xring-o1-kernel` (GPL-2.0-only), `hisilicon-kirin9000c-bsp` (Apache-2.0, Stage 1 bootstrap), `hisilicon-kirin9000c-kernel` (GPL-2.0-only, Stage 1 bootstrap).
-- **Hi-Jiajun (Open-Silicon K/U/F & Companion Track, 6 Public Repos)**: `xiaomi-xring-o1-kernel-modules` (K-Track, GPL-2.0-only), `xiaomi-xring-o1-user-drivers` (U-Track, Apache-2.0 core + IPC-isolated GPL-2.0-only modem-gpl2/), `xiaomi-xring-o1-firmware` (F-Track, Apache-2.0 OR MIT, zero OEM blobs), `xiaomi-dijun-devicetree` (GPL-2.0-only), `unisu` (GPL-2.0-only kmod + Apache-2.0 userspace), `mt6639-wifi7-dijun` (GPL-3.0).
+- **Hi-Jiajun (Open-Silicon K/U/F & Companion Track, 6 Public Repos)**: `xiaomi-xring-o1-kernel-modules` (K-Track, GPL-2.0-only), `xiaomi-xring-o1-user-drivers` (U-Track, Apache-2.0 core / Apache-2.0 OR MIT subdirs + IPC-isolated GPL-2.0-only modem-gpl2/), `xiaomi-xring-o1-firmware` (F-Track, Apache-2.0 OR MIT, zero OEM blobs), `xiaomi-dijun-devicetree` (GPL-2.0-only, MIT tools), `unisu` (GPL-2.0-only kmod + Apache-2.0 userspace), `mt6639-wifi7-dijun` (GPL-3.0).
 
 ## Home & Getting Started
 
@@ -39,7 +39,7 @@
 - [UniOHOS Builder & fs-tools](https://uniohos.github.io/docs/tools/builder): CLI reference for validate-device, open-base-info, byof-plan, 64KB EROFS packer, and hotbind harness.
 - [GKI 6.x Verification SDK](https://uniohos.github.io/docs/tools/gki-sdk): Pure-Python catalog covering all 9 CLI verification commands (gki-abi-gate, gki-kcfi-ko-gate, gki-btf-diff, dtbo tools) and KoElf API.
 - [UniOHOS Graphical Recovery](https://uniohos.github.io/docs/tools/recovery): 19-module pure-C11 LVGL v9.2 recovery engine, rec_charger FSM, rec_boot_ctrl dynamic A/B control, and 3-mode sanitizer tests.
-- [UnioDeck Device Workbench](https://uniohos.github.io/docs/tools/uniodeck): Six-layer architecture, offline-simulation-v2 vs live-dev-v2 LeaseGate profiles, 120Hz mirroring, and 60s GOP forensics.
+- [UnioDeck Device Workbench](https://uniohos.github.io/docs/tools/uniodeck): Six-layer architecture, 13-variant lifecycle FSM, offline-simulation-v2 vs live-dev-v2 LeaseGate profiles, 13 MCP tools on main (v0.2.0: 12), 120Hz mirroring, and 60s GOP forensics.
 - [Optional Plugins (UniOHOS/plugin)](https://uniohos.github.io/docs/tools/plugins): Repository mere aggregation vs runtime GPL compatibility and cb1-hdr dynamic HDR plugin (generic vs xring-o1 sinks).
 
 ## Compliance & Community
@@ -51,8 +51,38 @@
 - [Troubleshooting & FAQ](https://uniohos.github.io/docs/community/faq): Practical answers for Stage-1 PID1 pitfalls, GKI ABI/KCFI mismatches, TPIDR_EL0 crashes, SELinux Stage 3 vs dijun Day-0 Enforcing=1, and licensing.
 - [Community & Acknowledgements](https://uniohos.github.io/docs/community/acknowledgements): GitHub Discussions, Intake Issues, Telegram, QQ Group, security reporting, and upstream open-source acknowledgements.
 
+## Simplified Chinese Mirror (All 28 Direct Routes)
+
+- [Home (ZH)](https://uniohos.github.io/docs/zh/): Simplified Chinese landing overview of UniOHOS.
+- [Quickstart & Repository Map (ZH)](https://uniohos.github.io/docs/zh/guide/getting-started): Simplified Chinese 20-repository map and offline verification commands.
+- [Storage & super Partitions (ZH)](https://uniohos.github.io/docs/zh/guide/storage-and-partitions): Simplified Chinese A/B boot partitions and dynamic super orchestration guide.
+- [Device Porting Guide (Stage 0-4) (ZH)](https://uniohos.github.io/docs/zh/guide/porting-guide): Simplified Chinese Stage 0 to Stage 4 porting guide.
+- [Approach A vs Approach B (BYOF) (ZH)](https://uniohos.github.io/docs/zh/guide/byof-workflow): Simplified Chinese Approach A vs Approach B workflow reference.
+- [Inner-Loop Hotbind Testing (ZH)](https://uniohos.github.io/docs/zh/guide/hotbind-iteration): Simplified Chinese single-file MS_BIND hotbind harness guide.
+- [Architecture Overview (ZH)](https://uniohos.github.io/docs/zh/architecture/overview): Simplified Chinese dual-org four-layer architecture overview.
+- [Boot Chain & Storage (ZH)](https://uniohos.github.io/docs/zh/architecture/boot-and-storage): Simplified Chinese Stage-1 PID1, switch_root, EROFS, and F2FS compatibility guide.
+- [Graphics Bridge & Sidecar (ZH)](https://uniohos.github.io/docs/zh/architecture/graphics-and-sidecar): Simplified Chinese TPIDR_EL0 GPU bridge, Mesa fallback, and Bionic Sidecar guide.
+- [Security, SELinux & Standby (ZH)](https://uniohos.github.io/docs/zh/architecture/security-and-power): Simplified Chinese SELinux enforcement phases, Fail-Closed security, and deep sleep guide.
+- [Recovery & Plugin Isolation (ZH)](https://uniohos.github.io/docs/zh/architecture/recovery-and-plugins): Simplified Chinese 19-module recovery split and plugin aggregation architecture.
+- [Open-Silicon K/U/F Tracks (ZH)](https://uniohos.github.io/docs/zh/architecture/open-silicon-tracks): Simplified Chinese open-silicon K/U/F replacement tracks deep dive.
+- [Device Support Matrix (ZH)](https://uniohos.github.io/docs/zh/devices/): Simplified Chinese supported devices Stage 0-4 matrix.
+- [Xiaomi 15S Pro (dijun) (ZH)](https://uniohos.github.io/docs/zh/devices/xiaomi-dijun): Simplified Chinese Xiaomi 15S Pro hardware matrix and build commands.
+- [Huawei Qingyun L420x (ZH)](https://uniohos.github.io/docs/zh/devices/huawei-qingyun-l420x): Simplified Chinese Huawei Qingyun L420x Stage 1 bootstrap datasheet.
+- [Device Manifest Schema (ZH)](https://uniohos.github.io/docs/zh/devices/manifest-schema): Simplified Chinese device.yaml JSON Schema reference.
+- [Core Runtime (UniOHOS/core) (ZH)](https://uniohos.github.io/docs/zh/tools/core): Simplified Chinese UniOHOS/core subsystems and verification reference.
+- [UniOHOS Builder & fs-tools (ZH)](https://uniohos.github.io/docs/zh/tools/builder): Simplified Chinese uniohos-builder CLI and fs-tools reference.
+- [GKI 6.x Verification SDK (ZH)](https://uniohos.github.io/docs/zh/tools/gki-sdk): Simplified Chinese pure-Python GKI 6.x SDK command catalog.
+- [UniOHOS Graphical Recovery (ZH)](https://uniohos.github.io/docs/zh/tools/recovery): Simplified Chinese 19-module graphical recovery manual.
+- [UnioDeck Device Workbench (ZH)](https://uniohos.github.io/docs/zh/tools/uniodeck): Simplified Chinese UnioDeck architecture, profiles, and verification guide.
+- [Optional Plugins (UniOHOS/plugin) (ZH)](https://uniohos.github.io/docs/zh/tools/plugins): Simplified Chinese UniOHOS/plugin license boundaries and cb1-hdr guide.
+- [Compliance & BYOF Policy (ZH)](https://uniohos.github.io/docs/zh/legal/compliance): Simplified Chinese open-source compliance, exceptions, and license separation policy.
+- [Changelog (v0.1.0 to v0.2.0) (ZH)](https://uniohos.github.io/docs/zh/community/changelog): Simplified Chinese release changelog and post-v0.2.0 portal additions.
+- [Engineering Roadmap (ZH)](https://uniohos.github.io/docs/zh/community/roadmap): Simplified Chinese priority and dependency engineering roadmap.
+- [Contributing, DCO & Governance (ZH)](https://uniohos.github.io/docs/zh/community/contributing): Simplified Chinese DCO 1.1 sign-off and per-repository verification table.
+- [Troubleshooting & FAQ (ZH)](https://uniohos.github.io/docs/zh/community/faq): Simplified Chinese technical troubleshooting FAQ.
+- [Community & Acknowledgements (ZH)](https://uniohos.github.io/docs/zh/community/acknowledgements): Simplified Chinese community channels and open-source acknowledgements.
+
 ## Optional Machine-Readable Resources
 
-- [Simplified Chinese Mirror](https://uniohos.github.io/docs/zh/): Complete 28-page Simplified Chinese translation mirrored under `/zh/`.
 - [Device JSON Schema](https://uniohos.github.io/docs/schemas/device.schema.json): JSON Schema Draft 2020-12 schema for `device.yaml`.
 - [XML Sitemap](https://uniohos.github.io/docs/sitemap.xml): Full canonical URL index generated by VitePress.

@@ -217,6 +217,36 @@ html[lang="zh-CN"] body {
   background-color: var(--vp-c-brand-soft);
 }
 
+/* Mobile-safe horizontal scroll wrapper for high-density architecture SVGs */
+.vp-doc .uniohos-diagram-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--uniohos-border);
+  border-radius: 12px;
+  background: #090d16;
+  padding: 10px;
+  margin: 20px 0 8px;
+  box-shadow: var(--uniohos-shadow-sm);
+}
+
+.vp-doc .uniohos-diagram-wrap img {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.vp-doc .uniohos-diagram-caption {
+  margin: 0 0 20px;
+  font-size: 0.84rem;
+  color: var(--vp-c-text-2);
+  text-align: right;
+}
+
 /* Prevent 768px tablet navbar overflow */
 @media (min-width: 768px) and (max-width: 959px) {
   .VPNavBar .wrapper {

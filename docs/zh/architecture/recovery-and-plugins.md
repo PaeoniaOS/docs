@@ -15,7 +15,7 @@
   - **协议与存储维护**：OpenHarmony `HDC Sideload`、流式 Sparse/ZIP64 用户态 `Fastbootd`、`liblp` 逻辑分区工具、分区备份还原、文件管理、触屏终端、按需 Wi-Fi 与 6 位 PBKDF2-HMAC-SHA256 PIN 锁。
   - **字体与外部工具协议边界**：字标数据由 **SIL OFL 1.1 `Noto Sans Medium`** 离线预计算欧氏 SDF 生成（零闭源字体文件）；上游 **`f2fs-tools 1.17.0`（`GPL-2.0-only`）** 不入 Git 仓库，构建镜像时经 `scripts/fetch_f2fs_tools.sh` 外部拉取独立编译。
 - **芯片硬件适配层（`UniOHOS-Devices/<厂商>-<芯片>-bsp/common/recovery-platform/`，`Apache-2.0`）**：
-  - 独立收敛具体芯片硬件绑定（XRING O1 含 `10` 份恢复平台源码与 `stage1-init/` 路由），负责 DRM/KMS 原子送显、触控与线性马达反馈、USB ConfigFS FunctionFS（`ACM` + `HDC` + `Fastbootd`）、早期 `.ko` 驱动拓扑加载、充电遥测与 Stage-1 智能路由。
+  - 独立收敛具体芯片硬件绑定（XRING O1 在 `common/recovery-platform/` 目录共 25 个文件，包含 `10` 个宿主联测硬件绑定源文件及 `stage1-init/` 路由器），负责 DRM/KMS 原子送显、触控与线性马达反馈、USB ConfigFS FunctionFS（`ACM` + `HDC` + `Fastbootd`）、早期 `.ko` 驱动拓扑加载、充电遥测与 Stage-1 智能路由。
 
 完整主机验证与集成命令见 [UniOHOS 跨芯片图形恢复](/zh/tools/recovery)，主机侧恢复自动化与日志取证配合详见 [UnioDeck 真机测试平台](/zh/tools/uniodeck)。
 

@@ -2,7 +2,13 @@
 
 [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) (`Apache-2.0` core + verbatim `MIT` LVGL v9.2.2 subset) is a chipset-agnostic graphical recovery engine built for OpenHarmony / HarmonyOS porting workflows.
 
+<div class="uniohos-diagram-wrap">
+
 ![UniOHOS Graphical Recovery 19 Modules and Dynamic A/B Slot FSM](/diagrams/recovery-architecture.svg)
+
+</div>
+
+<p class="uniohos-diagram-caption"><a href="/docs/diagrams/recovery-architecture.svg" target="_blank" rel="noopener">View full-size SVG diagram</a></p>
 
 ## 1. Key Capabilities
 

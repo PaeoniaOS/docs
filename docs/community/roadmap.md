@@ -34,6 +34,6 @@ External contributors can land high-impact PRs on a standard Linux `x86_64` or `
 | **GKI Offline Gates** | Add ELF64 edge-case unit tests or extend BTF / DTBO diagnostics in pure Python. | `UniOHOS/gki-sdk` | `python3 -m unittest discover -s tests -v` |
 | **Manifest & Schema** | Improve error diagnostics in `uniohos-builder` or add schema test fixtures for non-A/B laptops/SBCs. | `UniOHOS/builder` | `python3 -m unittest discover -s tests -v` |
 | **Graphical Recovery UI** | Polish LVGL v9.2 layouts, translations, or add unit assertions in `tests/test_recovery_core.c`. | `UniOHOS/recovery` | `make CC=clang verify` |
-| **Host Workbench & MCP** | Extend `offline-simulation-v2` deterministic fixtures or UI accessibility in `@uniodeck/ui`. | `UniOHOS/uniodeck` | `cargo test --workspace` |
+| **Host Workbench & MCP** | Extend `offline-simulation-v2` deterministic fixtures or UI accessibility in `@uniodeck/ui`. | `UniOHOS/uniodeck` | `cargo test --workspace` (control plane); `pnpm install --frozen-lockfile && pnpm --filter @uniodeck/ui typecheck && pnpm --filter @uniodeck/ui test` (UI) |
 | **Optional Plugins** | Add host sanitizer test vectors or build generic plugin adapters (`SINK=generic`). | `UniOHOS/plugin` | `make hygiene && make all && make test` |
-| **Bilingual Portal & Guides** | Improve English/Chinese technical clarity, troubleshooting FAQs, or architecture diagrams. | `UniOHOS/docs` | `npm run docs:build && python3 scripts/check_hygiene.py` |
+| **Bilingual Portal & Guides** | Improve English/Chinese technical clarity, troubleshooting FAQs, or architecture diagrams. | `UniOHOS/docs` | `npm install && npm run docs:build && python3 scripts/check_hygiene.py` (run `npm install` on first clone) |

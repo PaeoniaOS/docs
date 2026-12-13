@@ -34,6 +34,6 @@ UniOHOS 的工程演进严格遵循 **优先级队列** 与 **前后置技术依
 | **GKI 内核离线校验** | 补充 ELF64 边界用例，或扩充纯 Python BTF / DTBO 结构对比诊断输出。 | `UniOHOS/gki-sdk` | `python3 -m unittest discover -s tests -v` |
 | **设备清单与构建 CLI** | 增强 `uniohos-builder` 校验报错提示，或补充非 A/B 笔记本/单板机 Schema 测试夹具。 | `UniOHOS/builder` | `python3 -m unittest discover -s tests -v` |
 | **跨芯片图形恢复界面** | 完善 LVGL v9.2 排版与双语界面，或在 `tests/test_recovery_core.c` 增加边界单元测试。 | `UniOHOS/recovery` | `make CC=clang verify` |
-| **主机测试台与 MCP** | 扩充 `offline-simulation-v2` 仿真夹具，或优化 `@uniodeck/ui` 前端无障碍与调试视图。 | `UniOHOS/uniodeck` | `cargo test --workspace` |
+| **主机测试台与 MCP** | 扩充 `offline-simulation-v2` 仿真夹具，或优化 `@uniodeck/ui` 前端无障碍与调试视图。 | `UniOHOS/uniodeck` | `cargo test --workspace`（控制面）；`pnpm install --frozen-lockfile && pnpm --filter @uniodeck/ui typecheck && pnpm --filter @uniodeck/ui test`（前端 UI） |
 | **可选多协议扩展插件** | 为通用芯片输出后端（`SINK=generic`）补充宿主 Sanitizer 向量或新插件脚手架。 | `UniOHOS/plugin` | `make hygiene && make all && make test` |
-| **双语文档与架构图** | 润色英文/中文移植指南、补充排障 FAQ 条目或更新技术架构示意。 | `UniOHOS/docs` | `npm run docs:build && python3 scripts/check_hygiene.py` |
+| **双语文档与架构图** | 润色英文/中文移植指南、补充排障 FAQ 条目或更新技术架构示意。 | `UniOHOS/docs` | `npm install && npm run docs:build && python3 scripts/check_hygiene.py`（首次克隆须先运行 `npm install`） |

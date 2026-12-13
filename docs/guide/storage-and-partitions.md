@@ -27,7 +27,7 @@ lpdump super.img   # Inspect total super size, alignment, and slot_a / slot_b gr
 Choose the slot strategy that fits your device's free capacity:
 
 1. **Dual-Slot Safe Rollback Layout (Recommended during early bring-up)**:
-   - Keep all stock `slot_a` logical partitions (`*_a`) completely untouched inside `super` so `fastboot set_active a` restores the stock OS immediately.
+   - Keep all stock `slot_a` logical partitions (`*_a`) completely untouched inside `super`; when the stock slot and its boot dependencies remain intact and bootable, `fastboot set_active a` sets it as the next boot target (rollback depends on successful boot and does not guarantee user-data recovery).
    - Compose the OpenHarmony logical partitions inside `slot_b` (`*_b`) within the remaining `super` capacity.
 2. **Full-Capacity Single-Target Layout**:
    - When the target OpenHarmony rootfs and vendor partitions exceed half of `super`, back up the full stock `super.img` offline first, then resize LP group limits cleanly with `lpmake`.

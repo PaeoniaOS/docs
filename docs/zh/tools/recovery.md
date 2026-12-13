@@ -2,7 +2,13 @@
 
 [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery)（`Apache-2.0` 核心 + 原样 `MIT` LVGL v9.2.2 子集）是面向 OpenHarmony / HarmonyOS 移植打造的跨芯片图形恢复引擎。
 
+<div class="uniohos-diagram-wrap">
+
 ![UniOHOS 跨芯片图形恢复 19 模块与动态 A/B 槽位状态机](/diagrams/recovery-architecture.svg)
+
+</div>
+
+<p class="uniohos-diagram-caption"><a href="/docs/diagrams/recovery-architecture.svg" target="_blank" rel="noopener">查看原图 SVG</a></p>
 
 ## 1. 核心特性
 

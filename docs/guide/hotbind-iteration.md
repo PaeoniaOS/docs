@@ -21,8 +21,8 @@ Rebuilding and flashing a multi-gigabyte `super` image for every single VDI or d
 | `HDC_BIN` | `$HOME/.local/bin/hdc` | Path to the OpenHarmony `hdc` host binary. |
 | `FORCE_DRY_RUN` | `0` | Set to `1` to force `--dry-run` regardless of other mode flags. |
 
-::: info Note on `--dry-run` Helper Checks
-Even in `--dry-run` mode, the harness validates that `probe_rw.py` and `flash_and_verify.py` exist at `UNIOHOS_PROBE_RW_DIR` and `UNIOHOS_COLLECTOR_SCRIPT` before executing its static syntax and argument-guard self-checks. Point those two variables at your local bring-up workstation helpers (or stub paths when testing in CI).
+::: info Note on `--dry-run` External Helper Contract
+`probe_rw.py` and `flash_and_verify.py` are external host workstation dependencies not bundled inside `UniOHOS/builder`. Even in `--dry-run` mode, the harness imports both modules and verifies required symbols and function signatures before executing its static syntax and argument-guard self-checks (empty placeholder files will fail). Point `UNIOHOS_PROBE_RW_DIR` and `UNIOHOS_COLLECTOR_SCRIPT` at your local bring-up workstation helpers (or interface-compatible test doubles satisfying the required imports and function signatures in CI).
 :::
 
 ## 3. Command Reference

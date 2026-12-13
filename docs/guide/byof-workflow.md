@@ -11,7 +11,7 @@ UniOHOS keeps all public repositories 100% free of proprietary vendor binaries w
 | **Graphics Stack** | Open-source Mesa (`PanVK` / `Turnip` / `RADV` / `ANV` / `llvmpipe`) | Dual-engine router: local GPU via `hybris-bridge` with automatic Mesa fallback |
 | **Non-GPU Hardware** | Open-source kernel & native VDI drivers | Isolated `Bionic Sidecar` mounting local `/vendor` read-only, incrementally replaceable by open drivers |
 | **Primary Use Case** | Stage 0-2 bring-up, kernel/ABI testing, open driver & firmware development | Stage 3-4 full hardware enablement (`OpenHarmony / HarmonyOS`) on user-owned unlocked devices |
-| **Current `v0.1.0` CLI Support** | `uniohos-builder open-base-info` (spec CLI; automated build recipes & CI preview images planned) | `uniohos-builder validate-device` + `byof-plan --dry-run` + `fs-tools` (end-to-end automated assembly planned iteratively via PRs) |
+| **Current Builder Support (`Release v0.2.0` / Python pkg `0.1.0` / Schema `v1.0`)** | `uniohos-builder open-base-info` (spec CLI; automated build recipes & CI preview images planned) | `uniohos-builder validate-device` + `byof-plan --dry-run` + `fs-tools` (end-to-end automated assembly planned iteratively via PRs) |
 
 ## 2. Approach A: Inspecting the Pure Open-Source Base Spec
 

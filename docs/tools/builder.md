@@ -44,7 +44,7 @@ uniohos-builder byof-plan --device examples/dijun-reference.yaml --dry-run --jso
 | Subcommand | Required Arguments | Optional Flags |
 | :--- | :--- | :--- |
 | `validate-device` | `<device_yaml>` | `--schema <path>`, `--json` |
-| `open-base-info` | *(none)* | `--arch arm64|x86_64` (default `arm64`), `--json` |
+| `open-base-info` | *(none)* | `--arch arm64\|x86_64` (default `arm64`), `--json` |
 | `byof-plan` | `--device <device_yaml>` | `--schema <path>`, `--dry-run` (default true), `--json` |
 
 ## 3. Storage Tooling (`fs-tools/`) & Hotbind Harness (`harness/`)

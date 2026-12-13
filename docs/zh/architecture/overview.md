@@ -32,8 +32,8 @@
 | **安全模型、SELinux 与低功耗** | 已验证 Day-0 `SELinux Enforcing=1`（`dijun`）、`neverallow == 0`、硬件 `Fail-Closed`、`epoll`/`netlink` 守护、`cgroup.freeze`、深睡待机 | [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power) |
 | **跨芯片恢复与插件隔离** | 拆分跨芯片图形恢复（`19` 项纯 C11 模块：LVGL v9.2、`rec_charger`、`rec_boot_ctrl`、`rec_log_export`）与 `recovery-platform` 边界、外部拉取 `f2fs-tools`、`UniOHOS/plugin` 许可隔离 | [跨芯片恢复与插件隔离](/zh/architecture/recovery-and-plugins) |
 | **芯片级纯开源 K/U/F 替代轨** | 操作系统中立的芯片开源替代三轨：K 轨内核模块、U 轨用户态驱动（IPC 隔离 `modem-gpl2/`）、F 轨零原厂二进制固件工具（`F-1`/`F-2`/`F-3`）与设备树分层边界 | [芯片级纯开源 K/U/F 替代轨](/zh/architecture/open-silicon-tracks) |
-| **主机侧真机测试与取证** | `UniOHOS/uniodeck` 双模（`offline-simulation-v2` / `live-dev-v2`）、`/proc/locks` flock `LeaseGate`、60 秒 GOP 环形取证、12 工具低 Token MCP 与 SQLite WAL 对比 | [UnioDeck 真机测试平台](/zh/tools/uniodeck) |
+| **主机侧真机测试与取证** | `UniOHOS/uniodeck` 双模（`offline-simulation-v2` / `live-dev-v2`）、`/proc/locks` flock `LeaseGate`、13 变体生命周期状态机、60 秒 GOP 环形取证、主线 13 工具低 Token MCP（`v0.2.0` 基线 12 工具，新增 `physical_snapshot`、L1 物理屏健康探针与 L3 光学回环）与 SQLite WAL 对比 | [UnioDeck 真机测试平台](/zh/tools/uniodeck) |
 
 ## 3. 当前实机验证范围
 
-目前全栈实机验证主要围绕参考设备 **小米 15S Pro（`dijun` / 小米玄戒 `XRING O1`，Stage 3，已验证 Day-0 `SELinux Enforcing=1` 零可行动 AVC）** 开展，并配套 `4` 座开源 `K/U/F` 芯片伴生仓及 [`UniOHOS/uniodeck`](/zh/tools/uniodeck) 主机端自动化回归；首批笔记本形态目标 **华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`，Stage 1）** 已完成初始建仓。跨芯片参数化改造与其他平台的真机测试报告统一在 [`UniOHOS/core`](https://github.com/UniOHOS/core) 与 [`UniOHOS/devices`](https://github.com/UniOHOS/devices) 追踪。
+目前全栈实机验证主要围绕参考设备 **小米 15S Pro（`dijun` / 小米玄戒 `XRING O1`，Stage 3，已验证 Day-0 `SELinux Enforcing=1` 零可行动 AVC）** 开展，并配套 K/U/F 三轨及独立设备树仓（共四仓）与 [`UniOHOS/uniodeck`](/zh/tools/uniodeck) 主机端自动化回归；首批笔记本形态目标 **华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`，Stage 1）** 已完成初始建仓。跨芯片参数化改造与其他平台的真机测试报告统一在 [`UniOHOS/core`](https://github.com/UniOHOS/core) 与 [`UniOHOS/devices`](https://github.com/UniOHOS/devices) 追踪。

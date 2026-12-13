@@ -95,10 +95,10 @@ Modern consumer phones rarely expose UART test pads without hardware modificatio
    - ARM64 proprietary GPU libraries inline `mrs xN, tpidr_el0` assuming Bionic TCB offsets, which crashes if called directly from Musl threads.
    - `hybris-bridge` uses static ARM64 `bti c` trampolines (`.text` + `.data.rel.ro`, zero `TEXTREL`, PAC/BTI-safe) to swap `TPIDR_EL0` to a paired Bionic TCB on entry and restore Musl `TPIDR_EL0` on return, automatically falling back to Stage 2 open-source Mesa when vendor GPU libraries are absent.
 3. **Register the Device Manifest & Validate Offline**:
-   - Author `devices/<vendor>/<codename>/` (`device.yaml`, `capabilities.json`, `tier0-preload.txt`, bilingual READMEs) following the [Device Manifest Schema](/devices/manifest-schema) and run:
+   - Author `devices/<vendor>/<codename>/` (`device.yaml`, `capabilities.json`, `tier0-preload.txt`, bilingual READMEs) following the [Device Manifest Schema](/devices/manifest-schema) and run against a concrete manifest path (for example `dijun`):
      ```bash
-     uniohos-builder validate-device devices/<vendor>/<codename>/device.yaml
-     uniohos-builder byof-plan --device devices/<vendor>/<codename>/device.yaml --dry-run
+     uniohos-builder validate-device devices/xiaomi/dijun/device.yaml
+     uniohos-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
      ```
    - Sibling devices sharing an existing SoC reuse `UniOHOS-Devices/<vendor>-<soc>-{bsp,kernel}` via `profiles/<vendor>/<codename>/` (or an optional `device_overlay_repo`) and a distinct `dtbo_target`.
 
@@ -112,7 +112,7 @@ Modern consumer phones rarely expose UART test pads without hardware modificatio
 
 1. **`SELinux Enforcing=1` Transition**:
    - Maintain `neverallow == 0` across all incremental `.cil` policy deltas.
-   - Collect and resolve AVC denials during Stage 3 (`Permissive=0` with full audit visibility), verify `/data` security contexts, and switch to Day-0 `Enforcing=1` (`t=0.0s`, as verified on Xiaomi 15S Pro `dijun` with zero actionable runtime AVC).
+   - Collect and resolve AVC denials during Stage 3 (`Permissive (Enforcing=0)` with full audit visibility), verify `/data` security contexts, and switch to Day-0 `Enforcing=1` (`t=0.0s`, as verified on Xiaomi 15S Pro `dijun` with zero actionable runtime AVC).
 2. **Low-Power Standby, Storage Optimization & UnioDeck Regression**:
    - Replace polling loops in custom daemons with event-driven `epoll` / `netlink` / `uevent` listeners and freeze idle background containers (`cgroup.freeze`), targeting `< 1% CPU` combined daemon load in deep sleep (`mem` or `s2idle`).
    - Align hot read-only libraries listed in `tier0-preload.txt` on `64KB` boundaries (`PTE_CONT`) via `UniOHOS/builder/fs-tools` and verify repeated cold boots plus multi-subsystem regression in [`UniOHOS/uniodeck`](/tools/uniodeck).
