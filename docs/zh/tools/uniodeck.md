@@ -4,6 +4,8 @@
 
 ## 1. 六层单向依赖架构
 
+![UnioDeck 六层单向架构与双模控制面示意图](/diagrams/uniodeck-workbench.svg)
+
 UnioDeck 通过单机控制面守护进程（`uniodeckd`，仅监听 `127.0.0.1` 并强制校验 256-bit 随机令牌）严格维护六层单向依赖：
 
 1. **`protocol/`**：固定 16 字节多路复用包头、Protobuf（`nanopb` / `prost`）控制通道（`Ch0`）、零拷贝媒体/输入/日志通道（`Ch1..Ch6`）与跨语言黄金向量测试集。

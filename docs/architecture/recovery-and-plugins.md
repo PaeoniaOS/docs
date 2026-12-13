@@ -9,7 +9,7 @@ Two subsystems require extra architectural care to keep `UniOHOS/core` and per-s
 `UniOHOS/recovery` cleanly separates silicon-independent recovery logic from SoC hardware drivers:
 
 - **Core Layer (`UniOHOS/recovery/core/`, `Apache-2.0`)**:
-  - Pure-C11 implementation (`17` published v0.1.0 modules evolving toward `19` core modules including `rec_charger` and `rec_log_export`) compiling on any Linux x86_64 host or ARM64 target with zero SoC headers.
+  - Pure-C11 implementation (`19` core modules shipped in `v0.2.0`, splitting out standalone `rec_charger` and `rec_log_export` alongside `rec_boot_ctrl`) compiling on any Linux x86_64 host or ARM64 target with zero SoC headers.
   - **UI & Rendering**: Borderless LVGL v9.2 touch interface (`third_party/lvgl/` verbatim `MIT` subset), OLED pure-black default and soft light themes, live English/Chinese switching, 16x analytical SDF icons, full-screen edge-back gestures, and a multi-threaded `120fps` intro renderer (`rec_intro_anim`) with deterministic 1-thread vs N-thread bit-exact output.
   - **Off-Mode Charging State Machine & Dynamic A/B Slot Control (`rec_charger` / `rec_boot_ctrl`)**: Separates off-mode charger FSM UI and battery/thermal protection cleanly from SoC power drivers, and coordinates dynamic A/B slot switching (`BCB` / `BCAB` / extensible one-shot `DJBC`) without writing physical GPT partition tables.
   - **Protocols & Maintenance**: OpenHarmony `HDC Sideload`, streaming Sparse/ZIP64 userspace `Fastbootd`, `liblp` logical partition tools, partition backup/restore, file manager, touch terminal, lazy on-demand Wi-Fi, and a 6-digit PBKDF2-HMAC-SHA256 PIN gate.

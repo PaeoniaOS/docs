@@ -2,6 +2,8 @@
 
 [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) (`Apache-2.0` core + verbatim `MIT` LVGL v9.2.2 subset) is a chipset-agnostic graphical recovery engine built for OpenHarmony / HarmonyOS porting workflows.
 
+![UniOHOS Graphical Recovery 19 Modules and Dynamic A/B Slot FSM](/diagrams/recovery-architecture.svg)
+
 ## 1. Key Capabilities
 
 - **Modern High-Refresh Touch UI**: Borderless LVGL v9.2 interface (reference layout tuned for `1440x3200@120fps`, adaptable per display backend), OLED pure-black default theme, soft light theme, live English/Chinese switching, 16x analytical SDF icons, edge-back gestures, idle blanking, and slide-to-unlock.
@@ -12,7 +14,7 @@
 
 ## 2. Host Build & Three-Mode Verification
 
-All pure-C11 modules in `core/` (17 v0.1.0 published modules expanding toward 19 modules with `rec_charger` and `rec_log_export`) compile and test directly on a Linux x86_64 host under **Normal**, **ASan+UBSan+LSan**, and **TSan** with Ubuntu 24.04's `-D_FORTIFY_SOURCE=3` hardening:
+All **19** pure-C11 core modules in `core/` (including standalone `rec_charger`, `rec_boot_ctrl`, and `rec_log_export` shipped in `v0.2.0`) compile and pass three standalone test suites (`test_recovery_core.c`, `test_rec_log_export.c`, and `test_charger_mode.c`) directly on a Linux x86_64 host under **Normal**, **ASan+UBSan+LSan**, and **TSan** with Ubuntu 24.04's `-D_FORTIFY_SOURCE=3` hardening:
 
 ```bash
 git clone https://github.com/UniOHOS/recovery.git

@@ -78,7 +78,7 @@ Declared in [`devices/xiaomi/dijun/device.yaml`](https://github.com/UniOHOS/devi
 
 ## 3. XRING O1 Open-Source K/U/F Companion Track
 
-In parallel with the [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) repositories, `@Hi-Jiajun` publishes an independent `v0.1.0` open-source silicon stack with zero proprietary OEM binaries and OS-neutral interfaces:
+In parallel with the [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) repositories, `@Hi-Jiajun` publishes an independent `v0.1.0` open-source silicon stack with zero proprietary OEM binaries and OS-neutral interfaces (see the architectural deep dive in [Open-Silicon K/U/F Replacement Tracks](/architecture/open-silicon-tracks)):
 
 | Track | Repository | License | Scope & Objective Status |
 | :--- | :--- | :--- | :--- |
