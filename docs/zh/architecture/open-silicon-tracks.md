@@ -67,9 +67,9 @@
 ### 5.1 宿主机基础快测（零外部 OHOS SDK）
 
 ```bash
-# K 轨：软链接核验、卫生/DCO 门禁与 L1 离线门禁
+# K 轨：软链接核验、卫生/DCO 门禁与 CI 离线模式（--l1-only：覆盖 L1 宿主安全/单元测试 + L2 静态结构断言 + L3 离线黄金回放，无需完整内核源码树）
 git clone https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules.git
-(cd xiaomi-xring-o1-kernel-modules && python3 -B scripts/run_l1_l2_l3_gates.py --only l1 --out-dir .build_tmp/gate-out)
+(cd xiaomi-xring-o1-kernel-modules && python3 -B scripts/run_l1_l2_l3_gates.py --l1-only --out-dir .build_tmp/gate-out)
 
 # U 轨：仓库卫生检查与宿主机基础快测（无需外部 OHOS SDK）
 git clone https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers.git
