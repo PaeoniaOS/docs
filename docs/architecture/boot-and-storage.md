@@ -11,11 +11,11 @@ Running OpenHarmony cleanly on modern Android GKI 6.x A/B hardware requires brid
 `init_boot_{a,b}` carries the first-stage ramdisk and modular PID1 router (`stage1-init`):
 
 1. **Early Pseudo-Filesystems & Permissions**: Mounts `/proc`, `/sys`, and `/dev`, explicitly setting `chmod 0755 /dev` (and socket directories) so non-root OpenHarmony services never hit `EACCES` on Unix domain sockets.
-2. **Solderless Early Diagnostics**:
-   - Initializes a persistent ring buffer at a reserved offset in `misc` (e.g., `misc+0x1000`, leaving standard BCB untouched) to capture `/dev/kmsg` and PID1 checkpoints across panics or watchdog resets.
-   - Starts `usb-udc-guard` to bring up ConfigFS `USB ACM` (`/dev/ttyACM0`) and `hdc` early without physical UART soldering.
+2. **Solderless Early Diagnostics & Mode Routing**:
+   - Initializes a persistent ring buffer at a reserved offset in `misc` (e.g., `misc+0x1000`, leaving standard BCB untouched) to capture `/dev/kmsg` and PID1 checkpoints across panics or watchdog resets, and routes cleanly between normal `switch_root`, graphical recovery (`UniOHOS/recovery`), and off-mode charging (`rec_charger`).
+   - Starts `usb-udc-guard` to bring up ConfigFS `USB ACM` (`/dev/ttyACM0`) and `hdc` early without physical UART soldering; [`UniOHOS/uniodeck`](/tools/uniodeck) consumes early-boot, recovery, and running-OS channels under a single host daemon.
 3. **Dynamic Partition Mapping (`super` / `liblp` / `dm-linear`)**:
-   - Reads AOSP LP metadata headers from the physical `super` block device and creates `/dev/block/mapper/*` `dm-linear` targets for the active target slot (`system_b`, `vendor_b`, `sys_prod_b`, `chip_prod_b`, `odm_b`, `*_dlkm_b`).
+   - Reads AOSP LP metadata headers from the physical `super` block device and creates `/dev/block/mapper/*` `dm-linear` targets for the active target slot (`system_b`, `vendor_b`, `sys_prod_b`, `chip_prod_b`, `odm_b`, `*_dlkm_b`). When updating via `fastboot`, always flash small physical partitions first, run `fastboot reboot-bootloader` to honor the UEFI boundary, verify `getvar product`, and flash `super` only afterward.
 4. **Early Kernel Module Closure**:
    - Loads required early `.ko` modules from `vendor_boot` in topological dependency order, treating `EEXIST` (already loaded) as non-fatal so watchdog and storage drivers always initialize cleanly.
 5. **Staging Mount & `switch_root`**:

@@ -102,6 +102,15 @@ cd plugin
 make hygiene && make all && make test
 ```
 
+```bash [UniOHOS/uniodeck]
+git clone https://github.com/UniOHOS/uniodeck.git
+cd uniodeck
+
+# Run Rust workspace compilation and host test suite (requires protobuf-compiler, clang, ffmpeg)
+cargo check --workspace
+cargo test --workspace
+```
+
 :::
 
 ## 5. Where to Go Next

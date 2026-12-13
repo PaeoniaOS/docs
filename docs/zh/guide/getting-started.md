@@ -13,7 +13,7 @@
 
 详细对比见 [方式 A 与方式 B（BYOF）工作流](/zh/guide/byof-workflow)。
 
-## 2. 双组织 13 仓库生态总览
+## 2. 双组织 14 仓库生态总览
 
 UniOHOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在具体机型仓中重复拷贝，`Apache-2.0` 用户态代码与 `GPL-2.0-only` 内核补丁树严格分仓隔离。
 
@@ -100,6 +100,15 @@ cd plugin
 
 # 运行卫生门禁、构建 generic 与 xring-o1 输出后端并运行主机测试
 make hygiene && make all && make test
+```
+
+```bash [UniOHOS/uniodeck]
+git clone https://github.com/UniOHOS/uniodeck.git
+cd uniodeck
+
+# 运行 Rust 控制面工作区编译与单测（前置依赖：protobuf-compiler clang ffmpeg）
+cargo check --workspace
+cargo test --workspace
 ```
 
 :::

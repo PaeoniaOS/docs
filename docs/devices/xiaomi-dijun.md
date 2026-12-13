@@ -5,7 +5,7 @@ description: Hardware and driver status matrix, protected partitions, and local 
 
 # Xiaomi 15S Pro (`dijun`)
 
-Reference **Stage 3 (Hardware Adaptation)** target for UniOHOS powered by **Xiaomi XRING O1**. Boots **Linux 6.18.32** (optional `6.18.65` LTS backports) with `1440x3200` LTPO `1-120Hz` display, `DP-1` 4K60, dual-engine `Immortalis-G925` / Mesa `PanVK` graphics, `VC9000D/E` video codec, `USB 3.2 Gen 2 (10Gbps)`, 5G NR RIL, and 90W charging while collecting `SELinux Permissive=0` AVC audits ahead of Phase 2 Day-0 `Enforcing=1`.
+Reference **Stage 3 (Hardware Adaptation + Day-0 `Enforcing=1` Verified)** target for UniOHOS powered by **Xiaomi XRING O1**. Boots **Linux 6.18.32** (optional `6.18.65` LTS backports) with `1440x3200` LTPO `1-120Hz` display, `DP-1` 4K60, dual-engine `Immortalis-G925` / Mesa `PanVK` graphics, `VC9000D/E` video codec, `USB 3.2 Gen 2 (10Gbps)`, 5G NR RIL, 90W charging, and verified **Day-0 `SELinux Enforcing=1`** (`t=0.0s`, `neverallow == 0`, zero actionable runtime AVC), alongside open-source `K/U/F` silicon companion repositories.
 
 <DeviceHeader
   model="Xiaomi 15S Pro"
@@ -21,7 +21,7 @@ Reference **Stage 3 (Hardware Adaptation)** target for UniOHOS powered by **Xiao
     { label: 'Display & DP', value: '1440x3200 LTPO 1-120Hz + DP-1 4K60' },
     { label: 'GPU Engines', value: 'Immortalis-G925 MC16 + Mesa PanVK' },
     { label: 'Video & USB', value: 'VC9000D/E + USB 3.2 Gen 2 (10Gbps)' },
-    { label: 'SELinux Status', value: 'Permissive AVC → Day-0 Enforcing' }
+    { label: 'SELinux Status', value: 'Day-0 Enforcing=1 Verified' }
   ]"
   :links="[
     { label: 'Device Manifest', href: 'https://github.com/UniOHOS/devices/tree/main/devices/xiaomi/dijun' },
@@ -64,18 +64,30 @@ Synchronized with [`profiles/xiaomi/dijun/HARDWARE.md`](https://github.com/UniOH
 | **Touch, Bio & Sensors** | Infrared Blaster (IR) | `ir-spi` | <StageBadge type="partial" /> | Kernel SPI IR driver node ready; cold-boot service autostart in progress |
 | **USB Type-C & Power** | USB 3.2 Controller & Type-C PHY | `xring,o1,usb`, `xring,snps,dwc3`, `xring,o1,usb-combophy`, `usb-c-connector`, `usb-repeater,PTN3222` | <StageBadge type="working" /> | Reversible `USB 3.2 Gen 2 (10Gbps)`, `hdc`, OTG, and DP Alt-Mode working |
 | **USB Type-C & Power** | Charging & Fuel Gauge | `mca,buckchg_jeita`, `mca,protocol_pd`, `mca,quick_wireless`, `mca,wireless_revchg`, `ti,bq27z561_master` | <StageBadge type="working" /> | 90W `PD_PPS`, 50W wireless, 10W reverse wireless, and `80%` thermal bypass working |
-| **Security & Virt** | SELinux Access Control | Linux Security Module (`SELinux`) | <StageBadge type="partial" /> | Running `Permissive=0` AVC collection during Stage 3 bring-up; Day-0 `Enforcing=1` transition planned for Phase 2 |
+| **Security & Virt** | SELinux Access Control | Linux Security Module (`SELinux`) | <StageBadge type="working" /> | Verified **Day-0 `Enforcing=1`** (`t=0.0s`, `neverallow == 0`, zero actionable runtime AVC on cold boot) |
 | **Security & Virt** | Hardware Virtualization (KVM) | `xring,xhee-xrvm` | <StageBadge type="unsupported" /> | OEM EL2 hypervisor (`xhee`) occupies EL2; `/dev/kvm` unavailable |
 
-## 2. Protected Partitions & Local BYOF Inputs
+## 2. Protected Partitions, Dual-Slot Flash Barrier & Local BYOF Inputs
 
 Declared in [`devices/xiaomi/dijun/device.yaml`](https://github.com/UniOHOS/devices/blob/main/devices/xiaomi/dijun/device.yaml):
 
 - **Critical Read-Only (`ro,norecovery`) Partitions**: `persist`, `modem_a`, `modem_b`, `nvram`, `nvdata`, `nvcfg`, `protect1`, `protect2`.
-- **Untouched Low-Level Bootchain (Keep Stock Recommended)**: `xloader_{a,b}`, `bl2_{a,b}`, `uefi_{a,b}`, `tee_{a,b}`, and `gpt`.
+- **Untouched Low-Level Bootchain (Never Modify / Keep Stock)**: `xloader_{a,b}`, `bl2_{a,b}`, `uefi_{a,b}`, `tee_{a,b}`, and physical `gpt`. Do not re-lock an active open-source bootloader slot (`flash_all_lock` stays forbidden) so fastboot rollback remains intact.
+- **Dual-Slot Safe Flashing & UEFI Barrier**: Always flash small physical target-slot boot partitions first (`boot_b`, `init_boot_b`, `vendor_boot_b`, `dtbo_b`, `recovery_b`, `vbmeta`), run `fastboot reboot-bootloader`, verify `fastboot getvar product` reports `dijun`, and only then stream the large `super` sparse image onto the target slot. Never modify `boot_logo_{a,b}` blindly across both slots.
 - **Local User-Owned BYOF Inputs (Approach B)**: `vendor_a`, `odm_a`, `vendor_boot_a`, `dtbo_a` (extracted locally on the device owner's computer; never uploaded to Git).
 
-## 3. Local Validation & Kernel Overlay Build
+## 3. XRING O1 Open-Source K/U/F Companion Track
+
+In parallel with the [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) repositories, `@Hi-Jiajun` publishes an independent `v0.1.0` open-source silicon stack with zero proprietary OEM binaries and OS-neutral interfaces:
+
+| Track | Repository | License | Scope & Objective Status |
+| :--- | :--- | :--- | :--- |
+| **Kernel (`K`)** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Pure-source Linux 6.18 kernel modules, zero-KMI-drift `6.18.32-4k` patches, sibling recovered modules, and KUnit / L1-L3 verification gates. |
+| **Userspace (`U`)** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` (`modem-gpl2/` isolated `GPL-2.0-only`) | Independent drivers: `open-batterysecret`, `vpu-stateless` (`xring-vpu-vcmd-ctl`), `npu-nnrt`, `npu-timvx-aot`, `camera-cdi` (`libxrisp_cdi` / `xrisp-raw-ctl` independent 14-bit/RAW10 exploration tool without replacing stock camera service), and IPC-isolated `modem-gpl2`. |
+| **Firmware (`F`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | Open-source firmware tooling, safety validators, and coprocessor scripts (`cirrus-csdsp`, `vdsp-xrp`, `isp-overlay`; zero vendor binaries). |
+| **DeviceTree (`DT`)** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` (`MIT` build tools) | Pure-text Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `dt-bindings/xring/`, KMI `.symvers`, and custom kernel stack across HyperOS 2/3/4. |
+
+## 4. Local Validation & Kernel Overlay Build
 
 ::: code-group
 

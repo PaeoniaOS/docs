@@ -6,12 +6,13 @@
 
 - **Modern High-Refresh Touch UI**: Borderless LVGL v9.2 interface (reference layout tuned for `1440x3200@120fps`, adaptable per display backend), OLED pure-black default theme, soft light theme, live English/Chinese switching, 16x analytical SDF icons, edge-back gestures, idle blanking, and slide-to-unlock.
 - **Deterministic Multi-Threaded Intro Renderer (`rec_intro_anim`)**: Dynamic row-chunk worker pool with bit-exact single-thread vs multi-thread output and SIL OFL 1.1 `Noto Sans Medium` precomputed Euclidean SDF wordmark data.
-- **Multi-Protocol Boot Control & Flashing**: Standard `BCB` / `BCAB` plus extensible platform one-shot `DJBC` (zero physical GPT writes), OpenHarmony **`HDC Sideload`**, streaming Sparse/ZIP64 userspace **`Fastbootd`**, and `liblp` logical partition tooling.
+- **Multi-Protocol Dynamic A/B Boot Control & Flashing (`rec_boot_ctrl`)**: Standard `BCB` / `BCAB` plus extensible platform one-shot `DJBC` (zero physical GPT writes), OpenHarmony **`HDC Sideload`**, streaming Sparse/ZIP64 userspace **`Fastbootd`**, and `liblp` logical partition tooling.
+- **Off-Mode Charging State Machine & Forensic Guardrails (`rec_charger`)**: Split-layer charger UI & thermal/battery FSM paired with kernel/SoC charging telemetry and redacted forensic log export (`rec_log_export`).
 - **On-Device Maintenance**: Partition mount/backup/restore, file manager, touch terminal, on-demand Wi-Fi with strongest-BSSID selection for multi-node Mesh networks, ARMv8 CRC32/SHA-256 verification, and 6-digit PBKDF2-HMAC-SHA256 PIN lock.
 
 ## 2. Host Build & Three-Mode Verification
 
-All 17 modules in `core/` compile and test directly on a Linux x86_64 host under **Normal**, **ASan+UBSan+LSan**, and **TSan** with Ubuntu 24.04's `-D_FORTIFY_SOURCE=3` hardening:
+All pure-C11 modules in `core/` (17 v0.1.0 published modules expanding toward 19 modules with `rec_charger` and `rec_log_export`) compile and test directly on a Linux x86_64 host under **Normal**, **ASan+UBSan+LSan**, and **TSan** with Ubuntu 24.04's `-D_FORTIFY_SOURCE=3` hardening:
 
 ```bash
 git clone https://github.com/UniOHOS/recovery.git
@@ -40,4 +41,4 @@ Never fork `UniOHOS/recovery` per device. Implement your silicon hardware bindin
 UniOHOS-Devices/<vendor>-<soc>-bsp/common/recovery-platform/
 ```
 
-See the reference implementation in [`UniOHOS-Devices/xiaomi-xring-o1-bsp/common/recovery-platform`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/tree/main/common/recovery-platform) and the architectural overview in [Recovery & Plugin Isolation](/architecture/recovery-and-plugins).
+See the reference implementation in [`UniOHOS-Devices/xiaomi-xring-o1-bsp/common/recovery-platform`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/tree/main/common/recovery-platform), pair host regression verification with [`UniOHOS/uniodeck`](/tools/uniodeck), and review the architectural overview in [Recovery & Plugin Isolation](/architecture/recovery-and-plugins).

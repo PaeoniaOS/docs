@@ -112,13 +112,13 @@ function docUrl(path: string): string {
             <span class="spec-chip">G925 + PanVK</span>
             <span class="spec-chip">VC9000D/E</span>
             <span class="spec-chip">USB 3.2 Gen 2 (10Gbps)</span>
-            <span class="spec-chip">{{ isZh ? 'SELinux AVC 采集中' : 'SELinux Permissive AVC' }}</span>
+            <span class="spec-chip">{{ isZh ? 'Day-0 Enforcing=1 已验证' : 'Day-0 Enforcing=1 Verified' }}</span>
           </div>
           <p class="device-snap-note">
             {{
               isZh
-                ? '玄戒 O1 参考适配机型：显示、GPU 双引擎、硬编解码、5G 基带、多摄 ISP、Wi-Fi 6GHz 与 90W 快充已验证，阶段三持续收敛 SELinux 与传感器尾项。'
-                : 'Reference XRING O1 target: display, dual-engine GPU, VC9000D/E video, 5G RIL, multi-camera ISP, Wi-Fi 6GHz, and 90W charging verified; Stage 3 SELinux AVC collection active ahead of Phase 2 Day-0 Enforcing.'
+                ? '玄戒 O1 参考适配机型：显示、GPU 双引擎、硬编解码、5G 基带、多摄 ISP、Wi-Fi 6GHz 与 90W 快充已适配，Day-0 SELinux Enforcing=1 零可行动 AVC 已验证，并配套 4 座开源 K/U/F 伴生仓。'
+                : 'Reference XRING O1 target: display, dual-engine GPU, VC9000D/E video, 5G RIL, multi-camera ISP, Wi-Fi 6GHz, and 90W charging active; Day-0 SELinux Enforcing=1 (zero actionable AVC) verified alongside 4 open K/U/F companion repos.'
             }}
           </p>
         </a>
@@ -156,7 +156,7 @@ function docUrl(path: string): string {
       <div class="uniohos-section-head">
         <div>
           <h2 class="uniohos-section-title">
-            {{ isZh ? '双组织 13 仓库生态版图' : 'Dual-Org Repository Topology' }}
+            {{ isZh ? '双组织 14 仓库生态版图' : 'Dual-Org 14-Repo Topology' }}
           </h2>
           <p class="uniohos-section-sub">
             {{
@@ -199,12 +199,12 @@ function docUrl(path: string): string {
 
         <a :href="docUrl('/tools/core')" class="uniohos-card uniohos-card-link entry-card">
           <div class="entry-kicker">02</div>
-          <h3 class="entry-title">{{ isZh ? '核心运行态与工具链' : 'Core, Builder, GKI SDK & Recovery' }}</h3>
+          <h3 class="entry-title">{{ isZh ? '核心运行态、工具与测试台' : 'Core, Builder, Recovery & UnioDeck' }}</h3>
           <p class="entry-desc">
             {{
               isZh
-                ? '查阅 UniOHOS/core 模块结构、uniohos-builder 校验命令、9 个纯 Python GKI 工具与跨芯片图形恢复构建方法。'
-                : 'Inspect UniOHOS/core runtime modules, uniohos-builder CLI flags, all 9 pure-Python GKI gates, and UniOHOS Recovery.'
+                ? '查阅 UniOHOS/core 模块结构、builder 校验命令、9 个纯 Python GKI 工具、图形恢复架构与 UnioDeck 真机测试平台。'
+                : 'Inspect UniOHOS/core modules, builder CLI flags, 9 GKI gates, UniOHOS Recovery, and the UnioDeck device workbench.'
             }}
           </p>
         </a>

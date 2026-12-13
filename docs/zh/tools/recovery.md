@@ -6,12 +6,13 @@
 
 - **高刷触控图形界面**：无边框 LVGL v9.2 界面（参考布局针对 `1440x3200@120fps` 调优，可按不同显示后端自适应），默认 OLED 纯黑主题与柔和浅色主题、中英文实时切换、16 套解析式 SDF 图标、全屏边缘返回手势、空闲息屏与滑动解锁。
 - **确定性多线程开屏渲染器（`rec_intro_anim`）**：动态行块线程池实现单线程与多线程逐比特一致输出，默认字标由 SIL OFL 1.1 `Noto Sans Medium` 离线预计算欧氏 SDF 生成。
-- **多协议启动控制与刷写**：兼容标准 `BCB` / `BCAB` 及可扩展单次控制协议 `DJBC`（零物理 GPT 写入），内置 OpenHarmony **`HDC Sideload`**、流式 Sparse/ZIP64 用户态 **`Fastbootd`** 与 `liblp` 逻辑分区管理。
+- **多协议动态 A/B 启动控制与刷写（`rec_boot_ctrl`）**：兼容标准 `BCB` / `BCAB` 及可扩展单次控制协议 `DJBC`（零物理 GPT 写入），内置 OpenHarmony **`HDC Sideload`**、流式 Sparse/ZIP64 用户态 **`Fastbootd`** 与 `liblp` 逻辑分区管理。
+- **关机充电状态机与取证日志保护（`rec_charger`）**：独立分层关机充电动画与温控/电量安全状态机，搭配脱敏取证导出模块（`rec_log_export`）。
 - **板端维护工具箱**：分区挂载与备份还原、文件管理器、触屏终端、支持多节点 Mesh 最强 BSSID 优选的按需 Wi-Fi、ARMv8 CRC32/SHA-256 校验与 6 位 PBKDF2-HMAC-SHA256 PIN 安全锁。
 
 ## 2. 主机端三模式编译与验证
 
-`core/` 下的全部 17 个模块均可在 Linux x86_64 主机直接编译并跑通 **Normal**、**ASan+UBSan+LSan** 与 **TSan** 三模式测试（同步启用 Ubuntu 24.04 默认 `-D_FORTIFY_SOURCE=3` 强化）：
+`core/` 下的纯 C11 核心模块（已发布 `17` 项 `v0.1.0` 模块，正扩展至含 `rec_charger` 与 `rec_log_export` 在内的 `19` 项核心模块）均可直接在 Linux x86_64 主机编译并跑通 **Normal**、**ASan+UBSan+LSan** 与 **TSan** 三模式测试（同步启用 Ubuntu 24.04 默认 `-D_FORTIFY_SOURCE=3` 强化）：
 
 ```bash
 git clone https://github.com/UniOHOS/recovery.git
@@ -40,4 +41,4 @@ make CC=clang verify
 UniOHOS-Devices/<厂商>-<芯片>-bsp/common/recovery-platform/
 ```
 
-可参考 [`UniOHOS-Devices/xiaomi-xring-o1-bsp/common/recovery-platform`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/tree/main/common/recovery-platform) 及 [跨芯片恢复与插件隔离](/zh/architecture/recovery-and-plugins)。
+可参考 [`UniOHOS-Devices/xiaomi-xring-o1-bsp/common/recovery-platform`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/tree/main/common/recovery-platform)，并可结合 [`UniOHOS/uniodeck`](/zh/tools/uniodeck) 在主机侧开展真机回溯测试；架构设计详见 [跨芯片恢复与插件隔离](/zh/architecture/recovery-and-plugins)。

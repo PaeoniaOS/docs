@@ -5,7 +5,7 @@ description: 小米 15S Pro（dijun / 玄戒 XRING O1）硬件与驱动状态矩
 
 # 小米 15S Pro（`dijun`）
 
-UniOHOS 当前 **Stage 3（硬件完整适配）** 参考设备，搭载 **小米玄戒 XRING O1**。基于 **Linux 6.18.32**（可选 `6.18.65` LTS 补丁），已验证 `1440x3200` LTPO `1-120Hz` 屏幕与 `DP-1` 4K60、`Immortalis-G925` / Mesa `PanVK` 双引擎图形、`VC9000D/E` 视频硬编解码、`USB 3.2 Gen 2 (10Gbps)`、5G NR 通信与 90W 快充；Stage 3 期间保持 `SELinux Permissive=0` 采集全量 AVC，计划于 Phase 2 切入 Day-0 `Enforcing=1`。
+UniOHOS 当前 **Stage 3（硬件适配与 Day-0 `Enforcing=1` 已验证）** 参考设备，搭载 **小米玄戒 XRING O1**。基于 **Linux 6.18.32**（可选 `6.18.65` LTS 补丁），已验证 `1440x3200` LTPO `1-120Hz` 屏幕与 `DP-1` 4K60、`Immortalis-G925` / Mesa `PanVK` 双引擎图形、`VC9000D/E` 视频硬编解码、`USB 3.2 Gen 2 (10Gbps)`、5G NR 通信与 90W 快充，并在实机达成 **Day-0 `SELinux Enforcing=1`**（`t=0.0s` 强控、`neverallow == 0`、冷启运行态可行动 AVC 为 0），同步配套 4 座开源 `K/U/F` 芯片驱动与设备树伴生仓。
 
 <DeviceHeader
   model="小米 15S Pro"
@@ -21,7 +21,7 @@ UniOHOS 当前 **Stage 3（硬件完整适配）** 参考设备，搭载 **小�
     { label: '屏幕与外接视频', value: '1440x3200 LTPO 1-120Hz + DP-1 4K60' },
     { label: '图形引擎', value: 'Immortalis-G925 MC16 + Mesa PanVK' },
     { label: '视频与接口', value: 'VC9000D/E + USB 3.2 Gen 2 (10Gbps)' },
-    { label: 'SELinux 状态', value: 'Permissive AVC → Day-0 Enforcing' }
+    { label: 'SELinux 状态', value: 'Day-0 Enforcing=1 已验证' }
   ]"
   :links="[
     { label: '机型声明式清单', href: 'https://github.com/UniOHOS/devices/tree/main/devices/xiaomi/dijun' },
@@ -64,18 +64,30 @@ UniOHOS 当前 **Stage 3（硬件完整适配）** 参考设备，搭载 **小�
 | **触控、生物与传感** | 红外遥控（IR） | `ir-spi` | <StageBadge type="partial" /> | 内核 SPI 红外节点就绪，冷启服务自启收敛中 |
 | **USB Type-C 与电源** | USB 3.2 控制器与 Type-C PHY | `xring,o1,usb`, `xring,snps,dwc3`, `xring,o1,usb-combophy`, `usb-c-connector`, `usb-repeater,PTN3222` | <StageBadge type="working" /> | 正反盲插 `USB 3.2 Gen 2（10Gbps）`、`hdc`、OTG 与 DP Alt-Mode 可用 |
 | **USB Type-C 与电源** | 有线/无线快充与电量计 | `mca,buckchg_jeita`, `mca,protocol_pd`, `mca,quick_wireless`, `mca,wireless_revchg`, `ti,bq27z561_master` | <StageBadge type="working" /> | 90W `PD_PPS`、50W 无线快充、10W 反向无线充与 `80%` 温控旁路可用 |
-| **安全与虚拟化** | SELinux 强制访问控制 | Linux Security Module（`SELinux`） | <StageBadge type="partial" /> | Stage 3 硬件适配期保持 `Permissive=0` 采集全量 AVC；计划于 Phase 2 切入 Day-0 `Enforcing=1` |
+| **安全与虚拟化** | SELinux 强制访问控制 | Linux Security Module（`SELinux`） | <StageBadge type="working" /> | 已实机验证 **Day-0 `Enforcing=1`**（`t=0.0s` 极早期强控、`neverallow == 0`、冷启运行态可行动 AVC 为 0） |
 | **安全与虚拟化** | 硬件虚拟化（KVM） | `xring,xhee-xrvm` | <StageBadge type="unsupported" /> | 原厂 EL2 虚拟化层（`xhee`）独占 EL2，`/dev/kvm` 不可用 |
 
-## 2. 受保护分区与本地 BYOF 输入清单
+## 2. 受保护分区、双槽安全刷写屏障与本地 BYOF 输入
 
 在 [`devices/xiaomi/dijun/device.yaml`](https://github.com/UniOHOS/devices/blob/main/devices/xiaomi/dijun/device.yaml) 中显式声明：
 
 - **关键只读保护分区（`ro,norecovery`）**：`persist`、`modem_a`、`modem_b`、`nvram`、`nvdata`、`nvcfg`、`protect1`、`protect2`。
-- **无需修改的底层引导链（建议保持原厂）**：`xloader_{a,b}`、`bl2_{a,b}`、`uefi_{a,b}`、`tee_{a,b}` 与 `gpt`。
+- **严禁触碰的底层引导链（保留原厂）**：`xloader_{a,b}`、`bl2_{a,b}`、`uefi_{a,b}`、`tee_{a,b}` 与物理 `gpt` 分区表。严禁对开源移植槽执行回锁操作（禁止运行 `flash_all_lock`），确保线刷 Fastboot 救砖口始终可用。
+- **双槽安全刷写与 UEFI 屏障**：必须先刷入体积较小的目标槽物理启动分区（`boot_b`、`init_boot_b`、`vendor_boot_b`、`dtbo_b`、`recovery_b`、`vbmeta`），紧接着执行 `fastboot reboot-bootloader` 并校验 `fastboot getvar product` 返回 `dijun`，确认无误后再刷入大体积 Sparse 格式 `super` 镜像；严禁跨双槽盲刷或魔改 `boot_logo_{a,b}`。
 - **本地自有固件输入（方式 B，仅存个人电脑本地）**：`vendor_a`、`odm_a`、`vendor_boot_a`、`dtbo_a`。
 
-## 3. 本地清单校验与内核叠加层构建
+## 3. 玄戒 `XRING O1` 开源配套 `K/U/F` 伴生轨
+
+与 [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) 双组织仓库并行，维护者 `@Hi-Jiajun` 发布了零厂商闭源二进制、跨操作系统中立的 `v0.1.0` 独立开源内核、用户态驱动、固件工具及设备树伴生仓库：
+
+| 分支轨道 | 公开仓库 | 许可证 | 覆盖范围与客观边界 |
+| :--- | :--- | :--- | :--- |
+| **内核态（`K`）** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 纯源码 Linux 6.18 驱动模块、零 KMI 漂移 `6.18.32-4k` 补丁栈、同源分支找回模块与 KUnit / L1-L3 离线门禁。 |
+| **用户态（`U`）** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0`（`modem-gpl2/` 独立 `GPL-2.0-only`） | 操作系统中立用户态驱动：`open-batterysecret`、`vpu-stateless`（`xring-vpu-vcmd-ctl`）、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi`（`libxrisp_cdi` / `xrisp-raw-ctl` 独立 RAW10/14-bit 探索工具，不干扰日用原生相机栈）以及严格 IPC 隔离的 `modem-gpl2`。 |
+| **固件工具（`F`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | 零闭源固件工具链、安全校验器与协处理器脚本（`cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`）。 |
+| **设备树（`DT`）** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only`（工具脚本 `MIT`） | 纯文本 Linux 设备树（`base.dts` 与 8 份 `dtbo/*.dts`）、`dt-bindings/xring/`、KMI `.symvers` 与 HyperOS 2/3/4 兼容内核栈。 |
+
+## 4. 本地清单校验与内核叠加层构建
 
 ::: code-group
 

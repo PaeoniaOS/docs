@@ -31,13 +31,13 @@ ARM64 Bionic GPU 驱动（EGL / GLES / Vulkan）会在热点代码中大量内�
   - 拉起独立的最小化 Bionic 挂载与链接命名空间，保持 `/vendor` 与 `/odm` 严格为 **`MS_RDONLY`**，并锁定基带与校准分区为 **`ro,norecovery`**。
 - **类型化 IPC 与零拷贝文件描述符传递**：
   - OpenHarmony HDI/VDI 前端与 Sidecar 后端通过保留消息边界的 **`SOCK_SEQPACKET`** Unix 域套接字通信，采用 **`SO_PEERCRED`** 校验调用方身份，并通过 **`SCM_RIGHTS`** 零拷贝传递视频、相机与音频 `DMA-BUF` 文件描述符。
-- **渐进式开源替换路径**：
-  - 得益于明确的 IPC / VDI 边界，任意单个硬件子系统（如音频、编解码或相机）一旦具备成熟开源驱动，即可独立替换为原生开源实现，不影响其余子系统。
+- **芯片级 `K/U/F` 开源替代路线**：
+  - 得益于清晰的 IPC / VDI 分层契约，各硬件子系统可逐步平滑替换为原生开源实现。以小米 `XRING O1` 为例，独立配套的 `K/U/F` 仓库组已开源 `xiaomi-xring-o1-kernel-modules`（`GPL-2.0-only`）、操作系统中立用户态驱动 `xiaomi-xring-o1-user-drivers`（`open-batterysecret`、`vpu-stateless`、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi` 与 IPC 隔离的 `modem-gpl2`）、纯开源固件工具 `xiaomi-xring-o1-firmware` 以及纯文本设备树 `xiaomi-dijun-devicetree`。
 
-## 3. `AnCo` 兼容容器运行态（`UniOHOS/core/anco-engine`）
+## 3. 安卓方案（安卓容器方案）原生融合路线（`UniOHOS/core/android-container`）
 
-针对需要并行运行 Android 兼容容器的场景：
+针对需要与 OpenHarmony 原生共存运行的 Android 应用容器工作负载：
 
-- 通过 OpenHarmony **`XComponent`** 视口合成零拷贝承载容器画面；
-- 借助内核 **`FUSE_PASSTHROUGH`** 降低跨容器共享存储 I/O 开销；
-- 息屏待机时经 **`cgroup.freeze`** 冻结空闲后台容器，压低休眠唤醒消耗。
+- **零拷贝视口融合合成**：直接将容器窗口零拷贝接入 OpenHarmony **`XComponent`** 视口，并配套横屏触控坐标映射，避免传统虚拟机割裂感。
+- **原生存储与隔离控制**：借助内核 **`FUSE_PASSTHROUGH`** 保持共享目录原生 I/O 吞吐，并保持容器运行态与 GMS/microG 覆层的严格只读边界。
+- **待机与安全合规**：息屏时经 **`cgroup.freeze`** 冻结空闲后台容器以控制功耗，坚持 `SELinux Enforcing=1`，绝不携带 Root 或绕过安全校验的补丁。

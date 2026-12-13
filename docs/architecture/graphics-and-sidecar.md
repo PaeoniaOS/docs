@@ -31,13 +31,13 @@ Non-GPU vendor hardware stacks — video codecs (`VPU`), neural accelerators (`N
   - Launches a dedicated minimal Bionic mount and linker namespace where `/vendor` and `/odm` stay strictly **`MS_RDONLY`** and modem/calibration partitions remain **`ro,norecovery`**.
 - **Typed IPC & Zero-Copy FD Passing**:
   - OpenHarmony HDI/VDI frontends communicate with Sidecar backends over **`SOCK_SEQPACKET`** Unix domain sockets (preserving message boundaries), authenticated via **`SO_PEERCRED`**, and transferring video/camera/audio `DMA-BUF` descriptors zero-copy over **`SCM_RIGHTS`**.
-- **Incremental Open-Source Replacement**:
-  - Because every subsystem sits behind an explicit IPC or VDI interface, any single subsystem (for example audio, VPU, or camera) can transition to a native open-source implementation independently without disturbing the rest of the system.
+- **Silicon-Level `K/U/F` Open-Source Replacement Path**:
+  - Because every subsystem sits behind an explicit IPC or VDI interface, silicon stacks can migrate incrementally to open-source drivers and tooling. On Xiaomi `XRING O1`, the companion `K/U/F` track publishes kernel modules (`xiaomi-xring-o1-kernel-modules`, `GPL-2.0-only`), OS-neutral userspace drivers (`xiaomi-xring-o1-user-drivers`: `open-batterysecret`, `vpu-stateless`, `npu-nnrt`, `npu-timvx-aot`, `camera-cdi`, and IPC-isolated `modem-gpl2`), firmware validators (`xiaomi-xring-o1-firmware`), and pure-text DeviceTree (`xiaomi-dijun-devicetree`).
 
-## 3. `AnCo` Container Engine (`UniOHOS/core/anco-engine`)
+## 3. Android Container Native Integration (`UniOHOS/core/android-container`)
 
-For workloads needing an Android compatibility container alongside OpenHarmony:
+For workloads requiring a compatible Android runtime alongside OpenHarmony without container-level UI hacks:
 
-- Renders container surfaces into OpenHarmony **`XComponent`** viewports with zero-copy buffer handoff.
-- Uses kernel **`FUSE_PASSTHROUGH`** for native-speed shared file I/O.
-- Suspends idle background container cgroups on screen-off via **`cgroup.freeze`** so standby wakeups remain minimal.
+- **Zero-Copy Viewport Composition**: Renders container windows directly into OpenHarmony **`XComponent`** surfaces with zero-copy buffer handoff and synchronized landscape touch mapping.
+- **Native Storage & Audio Paths**: Uses kernel **`FUSE_PASSTHROUGH`** for native-speed shared file I/O alongside read-only container runtime isolation.
+- **Standby & Security Compliance**: Suspends idle background container cgroups on screen-off via **`cgroup.freeze`**, preserves `SELinux Enforcing=1`, and ships zero root or attestation-bypass payloads.

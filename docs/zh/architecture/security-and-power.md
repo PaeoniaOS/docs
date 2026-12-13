@@ -15,7 +15,7 @@ UniOHOS 将内核安全基线、强制访问控制与休眠功耗控制视为核
 | 阶段 | 策略状态 | 核心工程目标 |
 | :--- | :--- | :--- |
 | **Phase 1（Stage 0 至 Stage 3 硬件适配期）** | `Permissive=0` + 全量 AVC 采集 | 每次增量 `.cil` 策略修改保持 `neverallow == 0`；消除 `dontaudit` 盲区，采集并收敛所有子系统的内核 AVC 与 `hilog` 审计账本。 |
-| **Phase 2（Stage 4 日常可用加固期）** | **Day-0 `Enforcing=1`**（或 `enforcing-boot-guard` 原子切换） | 从冷启极早期（`t=0.0s`）启用 `Enforcing=1`，核验 `/data` 扩展属性上下文（`el1`/`bundle`），达成 `neverallow == 0` 且冷启零未解 AVC。 |
+| **Phase 2（日常强控 — 已在 `dijun` 实机验证）** | **Day-0 `Enforcing=1`**（冷启 `t=0.0s` 起强控） | 从冷启极早期（`t=0.0s`）启用 `Enforcing=1`，核验 `/data` 扩展属性上下文（`el1`/`bundle`），达成 `neverallow == 0` 且冷启运行态可行动 AVC 归零（已在小米 15S Pro `dijun` 多轮实机冷启通过，并可通过 [`UniOHOS/uniodeck`](/zh/tools/uniodeck) 做跨版本审计与脱敏取证）。 |
 
 ## 3. 硬件安全路径 `Fail-Closed` 语义
 

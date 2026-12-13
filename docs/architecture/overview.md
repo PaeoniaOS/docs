@@ -8,8 +8,8 @@
 
 ### Why Two Organizations and Four Layers?
 
-1. **Cross-Silicon Core (`UniOHOS/core`, `recovery`, `builder`, `gki-sdk`, `devices`)**:
-   - Houses silicon-independent C/C++/ArkTS runtime code, graphical recovery core, build schema, and GKI verification tools.
+1. **Cross-Silicon Core (`UniOHOS/core`, `recovery`, `builder`, `gki-sdk`, `uniodeck`, `devices`)**:
+   - Houses silicon-independent C/C++/ArkTS runtime code, graphical recovery core, build schema, GKI verification tools, and host device testing/forensic automation (`UniOHOS/uniodeck`).
    - Device repositories never copy files from `UniOHOS/*`; they declare minimum compatibility versions (`compatibility.core_min_version`, `builder_min_version`) in `device.yaml`.
 2. **Per-Silicon Hardware Adaptation (`UniOHOS-Devices/<vendor>-<soc>-bsp`, `Apache-2.0`)**:
    - Shared silicon adapters live once under `common/` (`display-vdi`, `gpu-hdr-opencl`, `vpu-bridge`, `npu-bridge`, `camera-daemon`, `ril-bridge`, `audio-bt-dac`, `power-typec`, `peripherals`, `security-fingerprint`, `perf-standby`, `recovery-platform`).
@@ -17,7 +17,7 @@
 3. **Linux Kernel UAPI Boundary (`Linux-syscall-note`)**:
    - All userland components (`Apache-2.0` / `MIT`) interact with the Linux kernel (`GPL-2.0-only`) strictly through standard kernel UAPI interfaces (`ioctl`, DRM/KMS, `DMA-BUF`, `sysfs`, `procfs`, `netlink`).
 4. **Pure-Source Kernel & DeviceTree (`UniOHOS-Devices/<vendor>-<soc>-kernel`, `GPL-2.0-only`)**:
-   - Stores only OpenHarmony / HarmonyOS kernel patches, incremental pure-text `.dts`/`.dtsi`/`.asl` overlays, defconfig fragments, and open-source out-of-tree `.ko` C sources.
+   - Stores only OpenHarmony / HarmonyOS kernel patches, incremental pure-text `.dts`/`.dtsi`/`.asl` overlays, defconfig fragments, and open-source out-of-tree `.ko` C sources, complemented by OS-neutral silicon `K/U/F` companion repositories (`Hi-Jiajun/xiaomi-xring-o1-*` and `xiaomi-dijun-devicetree` for `XRING O1`).
 5. **Optional Multi-License Plugins (`UniOHOS/plugin`)**:
    - Independent feature plugins with copyleft or mixed upstream licenses (such as `cb1-hdr` under `GPL-2.0-or-later`) live under `plugins/<id>/` via repository-level mere aggregation (`GPLv2 Section 2`), without statically linking into `UniOHOS/core` or `*-bsp`.
 
@@ -27,11 +27,12 @@ Explore each subsystem in detail:
 
 | Topic | Key Components Covered | Page |
 | :--- | :--- | :--- |
-| **Boot Chain & Storage** | Stage-1 PID1 (`early-bringup`), `misc+0x1000`, `usb-udc-guard`, `super`/`dm-linear`, `switch_root`, `64KB PTE_CONT` EROFS, F2FS `HMFS ioctl` | [Boot Chain & Storage](/architecture/boot-and-storage) |
-| **Graphics & Sidecar** | ARM64 `TPIDR_EL0` static `bti c` GPU bridge, Mesa `PanVK`/`Turnip` fallback, `composer_vdi`/`buffer_vdi`, isolated `Bionic Sidecar` IPC, `AnCo` | [Graphics Bridge & Sidecar](/architecture/graphics-and-sidecar) |
-| **Security & Standby Power** | `SELinux` Day-0 / staged `Enforcing=1`, `neverallow == 0`, hardware `Fail-Closed`, `epoll`/`netlink` daemons, `cgroup.freeze`, deep sleep | [Security, SELinux & Standby](/architecture/security-and-power) |
-| **Recovery & Plugins** | `UniOHOS/recovery` LVGL v9.2 core vs `recovery-platform`, external `f2fs-tools`, `UniOHOS/plugin` mere aggregation vs runtime license rules | [Recovery & Plugin Isolation](/architecture/recovery-and-plugins) |
+| **Boot Chain & Storage** | Stage-1 3-way router (`early-bringup` / recovery / off-mode charger), `misc+0x1000`, `usb-udc-guard`, dual-slot flash barrier, `super`/`dm-linear`, `switch_root`, `64KB PTE_CONT` EROFS, F2FS `HMFS ioctl` | [Boot Chain & Storage](/architecture/boot-and-storage) |
+| **Graphics & Sidecar** | ARM64 `TPIDR_EL0` static `bti c` GPU bridge, Mesa `PanVK`/`Turnip` fallback, `composer_vdi`/`buffer_vdi`, isolated `Bionic Sidecar` IPC, `Android Container` native integration, silicon `K/U/F` OSS replacement path | [Graphics Bridge & Sidecar](/architecture/graphics-and-sidecar) |
+| **Security & Standby Power** | Verified Day-0 `SELinux Enforcing=1` (`dijun`), `neverallow == 0`, hardware `Fail-Closed`, `epoll`/`netlink` daemons, `cgroup.freeze`, deep sleep | [Security, SELinux & Standby](/architecture/security-and-power) |
+| **Recovery & Plugins** | Split cross-silicon `UniOHOS/recovery` (LVGL v9.2, `rec_charger`, `rec_boot_ctrl` dynamic A/B) vs `recovery-platform`, external `f2fs-tools`, `UniOHOS/plugin` license boundaries | [Recovery & Plugin Isolation](/architecture/recovery-and-plugins) |
+| **Host Testing & Forensics** | `UniOHOS/uniodeck` dual-profile (`offline-simulation-v2` / `live-dev-v2`), `/proc/locks` flock `LeaseGate`, 60s GOP ring, 12 lean MCP tools, SQLite WAL diff | [UnioDeck Device Workbench](/tools/uniodeck) |
 
 ## 3. Reference Validation Scope
 
-Current real-hardware verification across the full stack has been conducted primarily on **Xiaomi 15S Pro (`dijun` / Xiaomi `XRING O1`, Stage 3)**, with **Huawei Qingyun L420x (`qingyun-l420x` / HiSilicon `Kirin 9000C`, Stage 1)** bootstrapped as the first PC/laptop target. Cross-device generalization PRs and additional SoC test reports are tracked in [`UniOHOS/core`](https://github.com/UniOHOS/core) and [`UniOHOS/devices`](https://github.com/UniOHOS/devices).
+Current real-hardware verification across the full stack has been conducted primarily on **Xiaomi 15S Pro (`dijun` / Xiaomi `XRING O1`, Stage 3 with Day-0 `SELinux Enforcing=1` verified)**, paired with 4 open-source `K/U/F` silicon companion repositories and automated regression checks in [`UniOHOS/uniodeck`](/tools/uniodeck), while **Huawei Qingyun L420x (`qingyun-l420x` / HiSilicon `Kirin 9000C`, Stage 1)** is bootstrapped as the first PC/laptop target. Cross-device generalization PRs and additional SoC test reports are tracked in [`UniOHOS/core`](https://github.com/UniOHOS/core) and [`UniOHOS/devices`](https://github.com/UniOHOS/devices).

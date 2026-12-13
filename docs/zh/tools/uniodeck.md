@@ -1,0 +1,50 @@
+# UnioDeck 真机测试与脱敏取证平台（`UniOHOS/uniodeck`）
+
+[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck)（核心平台采用 `Apache-2.0`；嵌入组件 `third_party/monocypher` 为 `CC0-1.0 / BSD-2-Clause`、`third_party/nanopb` 为 `zlib`）是面向 OpenHarmony / HarmonyOS 设备移植与驱动调试的全生命周期主机侧平台，覆盖跨阶段设备连接、实时投屏操控、多源日志脱敏取证与租约门控自动化测试。
+
+## 1. 六层单向依赖架构
+
+UnioDeck 通过单机控制面守护进程（`uniodeckd`，仅监听 `127.0.0.1` 并强制校验 256-bit 随机令牌）严格维护六层单向依赖：
+
+1. **`protocol/`**：固定 16 字节多路复用包头、Protobuf（`nanopb` / `prost`）控制通道（`Ch0`）、零拷贝媒体/输入/日志通道（`Ch1..Ch6`）与跨语言黄金向量测试集。
+2. **`device-agent/`**：纯 C11 OpenHarmony `aarch64` musl PIE 代理（`uniodeck-agent`），集成 `Monocypher`（`Noise_IK` 信道加密）与 `nanopb`，支持 USB 转加密 Wi-Fi 热切与设备源端隐私遮蔽（Privacy Blanker）。
+3. **`crates/`**：单所有权 Rust Workspace（`uniodeckd`、9 子状态生命周期状态机、60 秒压缩 GOP 环形缓冲与零转码 MP4 封装、SQLite WAL 跨版本基线对比、`uniodeck-mcp` 服务端与 `uniodeck` CLI）。
+4. **`adapters/`**：插件化设备适配与 HIL 边界（通用开源基线 `generic-ohos` 与可选外挂适配器及硬件在环 `hil/` 提供方解耦；核心层零特定机型硬编码）。
+5. **`integrations/`**：自包含工作区 MCP 插件（`integrations/antigravity-plugin` 暴露 12 个粗粒度非 eager 工具，零 Antigravity Sidecar 依赖）与 Python/YAML 自动化回归 SDK（`integrations/python-sdk`）。
+6. **`ui-web/` 与 `desktop-tauri/`**：共享同一 TypeScript 前端与多态 `<VideoSurface>`（WebCodecs / fMP4 / MJPEG 回退），同等交付为原生 Tauri v2 桌面端（`uniodeck-desktop`）与浏览器工作台（`uniodeck ui`）。
+
+## 2. 双模运行档案与多代理租约门控
+
+通过 `/api/v1/health` 的 `profile` 字段区分当前运行档案：
+
+| 运行档案 | 启动入口 | 租约与实机安全边界 |
+| :--- | :--- | :--- |
+| **`offline-simulation-v2`** | `uniodeckd --offline-workbench`（`--sim-device demo`）、`uniodeck-desktop --offline` | 用于离线单测与隔离仿真；`live_read` 严格为 `false`，禁用 `"*"` 枚举与物理设备探测，要求显式传 `caller_session_id`（`命名空间:会话`），且拒绝无参裸启或误挂外部台账路径。 |
+| **`live-dev-v2`** | `uniodeckd --live-dev`、`uniodeck daemon start --live-dev`、`uniodeck-desktop`（默认）或 `uniodeck-mcp` 持锁按需自启 | 以只读方式（`--registry-path`、`O_RDONLY | O_NOFOLLOW`，绝不改写外部台账）监听外部租约台账，并只读探查 `/proc/locks` 协同锁状态，经原子 `LeaseGate` 门控放行；若发现外部持锁冲突即返回 `403 ERR_EXTERNAL_FLOCK_CONFLICT`，支持 `live_read=true` 与空闲自动退出（`--idle-exit-secs`）。 |
+
+- **人工操作只读保护**：当外部台账处于 `held_by_other` 且 `gate_state != HUMAN_OWNED` 时，`uniodeck-desktop` 默认处于只读旁观状态，须点击「人工接管」后方允许人工发送控制指令；`uniodeck ui` 在 URL `#token` 片段传递严格受限于 `human_token` 作用域的本地令牌。
+- **取证录制与防误报基线**：支持 60 秒零转码 GOP 环形录像、多源敏感日志脱敏打包（`dmesg` / `hilog` / 主机日志）、17 字段 SHA-256 基线承诺以及实机证据不足时的严格 `INCONCLUSIVE` 判定。
+
+## 3. 纯源码编译与主机测试
+
+```bash
+git clone https://github.com/UniOHOS/uniodeck.git
+cd uniodeck
+
+# Ubuntu 24.04 构建前置依赖：
+# sudo apt-get install -y --no-install-recommends protobuf-compiler clang ffmpeg
+
+# Rust 控制面工作区编译与全量单测
+cargo check --workspace
+cargo test --workspace
+
+# 纯 C11 device-agent 主机侧编译
+make -C device-agent host
+
+# Web UI 类型检查、测试与前端产物构建
+pnpm --filter @uniodeck/ui typecheck
+pnpm --filter @uniodeck/ui test
+pnpm --filter @uniodeck/ui build
+```
+
+参阅 [快速开始与仓库总览](/zh/guide/getting-started) 查看双组织生态全景，或在 [系统架构总览](/zh/architecture/overview) 了解 `UniOHOS/uniodeck` 如何配合 `UniOHOS/core`、`UniOHOS/recovery` 与 `UniOHOS-Devices/*` 闭环联调。

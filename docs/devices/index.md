@@ -6,8 +6,10 @@ Devices indexed in [`UniOHOS/devices`](https://github.com/UniOHOS/devices) and [
 
 | Device | Platform & Form | Stage | Detail Page | Upstream Repositories |
 | :--- | :--- | :--- | :--- | :--- |
-| **Xiaomi 15S Pro**<br>`dijun` | Xiaomi `XRING O1`<br>`phone` / `arm64` | <StageBadge type="stage-3" /> | [Device Profile](/devices/xiaomi-dijun) | [`devices/xiaomi/dijun`](https://github.com/UniOHOS/devices/tree/main/devices/xiaomi/dijun)<br>[`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) |
+| **Xiaomi 15S Pro**<br>`dijun` | Xiaomi `XRING O1`<br>`phone` / `arm64` | <StageBadge type="stage-3" /><br><small>Day-0 Enforcing=1 Verified</small> | [Device Profile](/devices/xiaomi-dijun) | [`devices/xiaomi/dijun`](https://github.com/UniOHOS/devices/tree/main/devices/xiaomi/dijun)<br>[`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel)<br>[Open K/U/F Track](/devices/xiaomi-dijun) |
 | **Huawei Qingyun L420x**<br>`qingyun-l420x` | HiSilicon `Kirin 9000C`<br>`laptop` / `arm64` | <StageBadge type="stage-1" text="Stage 1: Bootstrap" /> | [Device Profile](/devices/huawei-qingyun-l420x) | [`hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp)<br>[`hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) |
+
+> On `dijun`, **Day-0 `SELinux Enforcing=1`** (`t=0.0s`, `neverallow == 0`, zero actionable runtime AVC) is verified on real hardware alongside the dual-slot safe flashing boundary and the 4 public `Hi-Jiajun/xiaomi-*` open-source kernel/driver/firmware/DeviceTree companion repositories. Remaining Stage 3 peripheral and interactive tail items continue to be tracked transparently.
 
 ## 2. Engineering Stage Scale
 

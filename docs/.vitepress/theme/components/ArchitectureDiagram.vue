@@ -35,7 +35,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <rect x="328" y="132" width="130" height="24" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
       <text x="393" y="148" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">hybris-bridge</text>
       <rect x="468" y="132" width="126" height="24" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
-      <text x="531" y="148" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">anco-engine</text>
+      <text x="531" y="148" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">android-container</text>
       <text x="44" y="178" fill="var(--uniohos-svg-muted)" font-size="11.5">
         {{ isZh ? 'device-parts (control-center, bootanimation) | 跨平台运行态共享底座' : 'device-parts (control-center, bootanimation) | Cross-silicon shared runtime' }}
       </text>
@@ -210,7 +210,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <rect x="36" y="160" width="256" height="28" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
       <text x="164" y="178" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">Audio HDI / Cellular HRil</text>
       <rect x="36" y="196" width="256" height="28" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
-      <text x="164" y="214" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">AnCo XComponent Host</text>
+      <text x="164" y="214" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">Android Container Host</text>
 
       <!-- Middle: Typed IPC Channel -->
       <line x1="316" y1="116" x2="364" y2="116" stroke="var(--uniohos-svg-border-brand)" stroke-width="2" marker-end="url(#arr-i)" />
@@ -250,7 +250,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
         UniOHOS/recovery (core/ Apache-2.0 + third_party/lvgl MIT)
       </text>
       <text x="44" y="65" fill="var(--uniohos-svg-text)" font-size="12">
-        {{ isZh ? '纯 C11 核心: LVGL v9.2 120fps 界面 | 多线程 SDF 开屏 | BCB/BCAB/DJBC 控制' : 'Pure C11 Core: LVGL v9.2 120fps UI | Multi-threaded SDF | BCB/BCAB/DJBC' }}
+        {{ isZh ? '纯 C11 核心: LVGL v9.2 120fps | 关机充电状态机 (rec_charger) | 动态 A/B BCB/BCAB/DJBC' : 'Pure C11 Core: LVGL v9.2 120fps | Off-mode Charger FSM | Dynamic A/B rec_boot_ctrl' }}
       </text>
       <text x="44" y="87" fill="var(--uniohos-svg-muted)" font-size="11.5">
         HDC Sideload | Streaming Sparse/ZIP64 Fastbootd | liblp | Backup/Restore
