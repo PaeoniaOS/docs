@@ -16,8 +16,9 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 
 | 贡献内容类型 | 目标仓库 | 许可证 |
 | :--- | :--- | :--- |
-| 跨芯片核心运行态（`early-bringup`、`sidecar-runtime`、`hybris-bridge`、`anco-engine`、`device-parts`） | [`UniOHOS/core`](https://github.com/UniOHOS/core) | `Apache-2.0` |
+| 跨芯片核心运行态（`early-bringup`、`sidecar-runtime`、`hybris-bridge`、`android-container`、`device-parts`） | [`UniOHOS/core`](https://github.com/UniOHOS/core) | `Apache-2.0` |
 | 跨芯片图形恢复核心（`LVGL`、`Fastbootd`、`HDC Sideload`、`liblp`） | [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) | `Apache-2.0` |
+| 主机侧真机测试、实时投屏、多源日志脱敏取证与租约门控自动化平台 | [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) | `Apache-2.0` |
 | 设备 Schema、`uniohos-builder` CLI、通用 `fs-tools` 与 `hotbind` 工装 | [`UniOHOS/builder`](https://github.com/UniOHOS/builder) | `Apache-2.0` |
 | 纯 Python GKI ABI/KMI/KCFI/BTF/FDT 离线验证脚本 | [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) | `MIT` |
 | 设备注册档案（`devices/<厂商>/<代号>/device.yaml`、`capabilities.json`） | [`UniOHOS/devices`](https://github.com/UniOHOS/devices) | `Apache-2.0` |

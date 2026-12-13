@@ -16,8 +16,9 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 
 | Type of Contribution | Target Repository | License |
 | :--- | :--- | :--- |
-| Cross-silicon runtime (`early-bringup`, `sidecar-runtime`, `hybris-bridge`, `anco-engine`, `device-parts`) | [`UniOHOS/core`](https://github.com/UniOHOS/core) | `Apache-2.0` |
+| Cross-silicon runtime (`early-bringup`, `sidecar-runtime`, `hybris-bridge`, `android-container`, `device-parts`) | [`UniOHOS/core`](https://github.com/UniOHOS/core) | `Apache-2.0` |
 | Cross-silicon graphical recovery core (`LVGL`, `Fastbootd`, `HDC Sideload`, `liblp`) | [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) | `Apache-2.0` |
+| Host device testing, mirroring, log redaction forensics & automation workbench | [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) | `Apache-2.0` |
 | Device manifest schema, `uniohos-builder` CLI, generic `fs-tools`, `hotbind` harness | [`UniOHOS/builder`](https://github.com/UniOHOS/builder) | `Apache-2.0` |
 | Pure-Python GKI ABI/KMI/KCFI/BTF/FDT verification scripts | [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) | `MIT` |
 | Device manifest (`devices/<vendor>/<codename>/device.yaml`, `capabilities.json`) | [`UniOHOS/devices`](https://github.com/UniOHOS/devices) | `Apache-2.0` |

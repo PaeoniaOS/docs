@@ -104,6 +104,7 @@ export default defineConfig({
               { text: 'UniOHOS Builder CLI & fs-tools', link: '/tools/builder' },
               { text: 'GKI 6.x Verification SDK', link: '/tools/gki-sdk' },
               { text: 'UniOHOS Graphical Recovery', link: '/tools/recovery' },
+              { text: 'UnioDeck Device Platform', link: '/tools/uniodeck' },
               { text: 'Optional Plugins (UniOHOS/plugin)', link: '/tools/plugins' }
             ]
           },
@@ -210,6 +211,7 @@ export default defineConfig({
               { text: 'UniOHOS Builder 与 fs-tools', link: '/zh/tools/builder' },
               { text: 'GKI 6.x 内核验证工具包', link: '/zh/tools/gki-sdk' },
               { text: 'UniOHOS 跨芯片图形恢复', link: '/zh/tools/recovery' },
+              { text: 'UnioDeck 真机测试平台', link: '/zh/tools/uniodeck' },
               { text: '可选扩展插件（UniOHOS/plugin）', link: '/zh/tools/plugins' }
             ]
           },

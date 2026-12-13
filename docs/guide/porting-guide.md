@@ -112,9 +112,9 @@ Modern consumer phones rarely expose UART test pads without hardware modificatio
 
 1. **`SELinux Enforcing=1` Transition**:
    - Maintain `neverallow == 0` across all incremental `.cil` policy deltas.
-   - Collect and resolve AVC denials during Stage 3 (`Permissive=0` with full audit visibility), verify `/data` security contexts, then switch to Day-0 `Enforcing=1` (or atomic switch at `BOOT_DONE` via `enforcing-boot-guard`).
-2. **Low-Power Standby & Storage Optimization**:
+   - Collect and resolve AVC denials during Stage 3 (`Permissive=0` with full audit visibility), verify `/data` security contexts, and switch to Day-0 `Enforcing=1` (`t=0.0s`, as verified on Xiaomi 15S Pro `dijun` with zero actionable runtime AVC).
+2. **Low-Power Standby, Storage Optimization & UnioDeck Regression**:
    - Replace polling loops in custom daemons with event-driven `epoll` / `netlink` / `uevent` listeners and freeze idle background containers (`cgroup.freeze`), targeting `< 1% CPU` combined daemon load in deep sleep (`mem` or `s2idle`).
-   - Align hot read-only libraries listed in `tier0-preload.txt` on `64KB` boundaries (`PTE_CONT`) via `UniOHOS/builder/fs-tools` and verify repeated cold boots plus multi-subsystem stability regression (`bench-suite`).
+   - Align hot read-only libraries listed in `tier0-preload.txt` on `64KB` boundaries (`PTE_CONT`) via `UniOHOS/builder/fs-tools` and verify repeated cold boots plus multi-subsystem regression in [`UniOHOS/uniodeck`](/tools/uniodeck).
 
 **Stage 4 Exit Criterion**: `getenforce == Enforcing`, `neverallow == 0`, deep sleep power budget verified, and repeated cold-boot regressions green.

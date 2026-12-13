@@ -19,14 +19,14 @@ hero:
       text: "Architecture"
       link: /architecture/overview
     - theme: alt
-      text: "简体中文"
+      text: "Chinese (zh-CN)"
       link: /zh/
 
 features:
   - icon:
       src: /icons/layers.svg
     title: "Dual-Org Modular Topology"
-    details: "UniOHOS hosts 8 cross-platform core, recovery, tooling, and plugin repositories while UniOHOS-Devices isolates per-silicon Apache-2.0 BSP and GPL-2.0-only kernel teams."
+    details: "UniOHOS hosts 9 cross-platform core, recovery, testing, tooling, and plugin repositories while UniOHOS-Devices isolates per-silicon Apache-2.0 BSP and GPL-2.0-only kernel teams."
   - icon:
       src: /icons/split-branch.svg
     title: "Approach A & Approach B (BYOF)"

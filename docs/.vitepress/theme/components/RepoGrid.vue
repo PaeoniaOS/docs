@@ -41,8 +41,8 @@ const coreRepos: RepoItem[] = [
     name: 'core',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'Cross-silicon runtime: early-bringup, sidecar-runtime, TPIDR_EL0 hybris-bridge, anco-engine, device-parts.',
-    zhDesc: '跨芯片核心运行态：early-bringup、sidecar-runtime、hybris-bridge、anco-engine 与 device-parts。'
+    enDesc: 'Cross-silicon runtime: early-bringup, sidecar-runtime, TPIDR_EL0 hybris-bridge, android-container, device-parts.',
+    zhDesc: '跨芯片核心运行态：early-bringup、sidecar-runtime、hybris-bridge、android-container 与 device-parts。'
   },
   {
     org: 'UniOHOS',
@@ -75,6 +75,14 @@ const coreRepos: RepoItem[] = [
     licenseText: 'Apache-2.0',
     enDesc: 'Chipset-agnostic LVGL v9.2 graphical recovery engine, HDC Sideload, streaming Fastbootd, and liblp.',
     zhDesc: '跨芯片 LVGL v9.2 图形恢复核心，集成 HDC Sideload、流式 Fastbootd 与 liblp 分区工具。'
+  },
+  {
+    org: 'UniOHOS',
+    name: 'uniodeck',
+    licenseType: 'apache',
+    licenseText: 'Apache-2.0',
+    enDesc: 'Host device testing, live mirroring, redacted log forensics, and lease-gated automation workbench.',
+    zhDesc: '主机侧真机调试、实时投屏操控、日志脱敏取证与租约门控自动化工作台。'
   },
   {
     org: 'UniOHOS',
@@ -142,10 +150,10 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
           UniOHOS
         </a>
         <span class="repo-group-meta">
-          {{ isZh ? '核心平台组织 (8 个跨平台仓库)' : 'Core Platform Organization (8 Cross-Platform Repositories)' }}
+          {{ isZh ? '核心平台组织 (9 个跨平台仓库)' : 'Core Platform Organization (9 Cross-Platform Repositories)' }}
         </span>
       </div>
-      <div class="uniohos-grid-4">
+      <div class="uniohos-grid-3">
         <a
           v-for="r in coreRepos"
           :key="r.name"

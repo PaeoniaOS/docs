@@ -160,7 +160,7 @@ byof_inputs:
       "supported": true,
       "styles": ["natural", "vivid", "mono_natural", "mono_high_contrast", "identity_bypass"]
     },
-    "anco_container": true
+    "android_container": true
   }
 }
 ```

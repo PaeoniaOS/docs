@@ -32,7 +32,7 @@ Choose the slot strategy that fits your device's free capacity:
 2. **Full-Capacity Single-Target Layout**:
    - When the target OpenHarmony rootfs and vendor partitions exceed half of `super`, back up the full stock `super.img` offline first, then resize LP group limits cleanly with `lpmake`.
 3. **External Loop-Mounted Auxiliary Images**:
-   - Large optional runtime images (such as an `AnCo` compatibility container rootfs) do not need to occupy `super`; keep them as read-only `.erofs` files under `/data` and attach them via loop devices on demand.
+   - Large optional runtime images (such as an Android Container rootfs image) do not need to occupy `super`; keep them as read-only `.erofs` files under `/data` and attach them via loop devices on demand.
 
 ## 3. Logical Partition Composition Inside `super`
 
@@ -61,7 +61,7 @@ Both Approach A (pure open-source OpenHarmony build) and Approach B (local user-
 | `userdata` (`/data`) | **Backup & initialize as needed** | Keep native **F2FS**. Back up personal data before first boot into OpenHarmony; initialize `/data` if needed, or ensure clean directory separation and SELinux xattr labeling. |
 | `misc` | **Optional offset use only** | Preserve the standard BCB region; during Stage 0 bring-up, early logging may write checkpoints to a reserved offset (such as `misc+0x1000`). |
 | `persist`, `modem_*`, `nvram`, `nvdata`, `nvcfg`, `protect1`, `protect2` | **Prerequisite: keep read-only** | Critical modem, EFS, and hardware calibration partitions. Keep completely untouched and mount strictly `ro,norecovery` in both `fstab` and Sidecar. |
-| `xloader_*`, `bl2_*`, `uefi_*`, `tee_*`, GPT table | **No changes needed (keep stock recommended)** | Low-level bootloader chain and partition table. OpenHarmony porting does not require modifying these partitions; keeping them stock preserves fastboot recovery. |
+| `xloader_*`, `bl2_*`, `uefi_*`, `tee_*`, GPT table | **No changes needed (keep stock recommended)** | Low-level bootloader chain and partition table. OpenHarmony porting does not require modifying these partitions; keeping them stock preserves fastboot recovery. When flashing an updated build, always flash small physical target-slot partitions first (`boot`, `init_boot`, `vendor_boot`, `dtbo`, `recovery`, `vbmeta`), execute `fastboot reboot-bootloader`, verify `fastboot getvar product`, and only then stream `super`. |
 
 ## 5. Filesystem Selection & `64KB` Alignment
 

@@ -378,6 +378,7 @@ html[lang="zh-CN"] body {
 }
 
 /* Keep RepoGrid spacious inside 688px doc pages (while Home uses full 1152px width) */
+.VPDoc .repo-groups .uniohos-grid-3,
 .VPDoc .repo-groups .uniohos-grid-4 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -387,6 +388,7 @@ html[lang="zh-CN"] body {
 }
 
 @media (max-width: 680px) {
+  .VPDoc .repo-groups .uniohos-grid-3,
   .VPDoc .repo-groups .uniohos-grid-4 {
     grid-template-columns: 1fr;
   }

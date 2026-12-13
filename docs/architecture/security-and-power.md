@@ -15,7 +15,7 @@ Transitioning a complex multi-subsystem port to `SELinux Enforcing=1` without si
 | Phase | Enforcement State | Engineering Goal |
 | :--- | :--- | :--- |
 | **Phase 1 (Stage 0 to Stage 3 Hardware Bring-up)** | `Permissive=0` + full AVC collection | Keep `neverallow == 0` across every incremental `.cil` delta; collect complete kernel AVC and `hilog` audit logs across all subsystems (eliminating `dontaudit` blind spots before lock-down). |
-| **Phase 2 (Stage 4 Daily-Driver Hardening)** | **Day-0 `Enforcing=1`** (or atomic switch via `enforcing-boot-guard`) | Lock SELinux into `Enforcing=1` from early boot (`t=0.0s`) with verified `/data` xattr security contexts (`el1`/`bundle`), `neverallow == 0`, and zero unresolved AVC denials on clean cold boot. |
+| **Phase 2 (Daily-Driver Enforcement — Verified on `dijun`)** | **Day-0 `Enforcing=1`** (active from `t=0.0s`) | Lock SELinux into `Enforcing=1` from early boot (`t=0.0s`) with verified `/data` xattr security contexts (`el1`/`bundle`), `neverallow == 0`, and zero unresolved actionable AVC denials on cold boot (verified across multi-boot runs on Xiaomi 15S Pro `dijun`, regression-audited via [`UniOHOS/uniodeck`](/tools/uniodeck)). |
 
 ## 3. Hardware `Fail-Closed` Guarantee
 

@@ -9,14 +9,15 @@ Two subsystems require extra architectural care to keep `UniOHOS/core` and per-s
 `UniOHOS/recovery` cleanly separates silicon-independent recovery logic from SoC hardware drivers:
 
 - **Core Layer (`UniOHOS/recovery/core/`, `Apache-2.0`)**:
-  - Compiles on any Linux x86_64 host or ARM64 target with zero SoC headers.
+  - Pure-C11 implementation (`17` published v0.1.0 modules evolving toward `19` core modules including `rec_charger` and `rec_log_export`) compiling on any Linux x86_64 host or ARM64 target with zero SoC headers.
   - **UI & Rendering**: Borderless LVGL v9.2 touch interface (`third_party/lvgl/` verbatim `MIT` subset), OLED pure-black default and soft light themes, live English/Chinese switching, 16x analytical SDF icons, full-screen edge-back gestures, and a multi-threaded `120fps` intro renderer (`rec_intro_anim`) with deterministic 1-thread vs N-thread bit-exact output.
-  - **Protocols & Storage**: Multi-protocol boot control (standard `BCB` / `BCAB` plus extensible one-shot `DJBC`, zero physical GPT sector writes), OpenHarmony `HDC Sideload`, streaming Sparse/ZIP64 userspace `Fastbootd`, `liblp` logical partition tools, partition backup/restore, file manager, touch terminal, lazy on-demand Wi-Fi, and a 6-digit PBKDF2-HMAC-SHA256 PIN gate.
+  - **Off-Mode Charging State Machine & Dynamic A/B Slot Control (`rec_charger` / `rec_boot_ctrl`)**: Separates off-mode charger FSM UI and battery/thermal protection cleanly from SoC power drivers, and coordinates dynamic A/B slot switching (`BCB` / `BCAB` / extensible one-shot `DJBC`) without writing physical GPT partition tables.
+  - **Protocols & Maintenance**: OpenHarmony `HDC Sideload`, streaming Sparse/ZIP64 userspace `Fastbootd`, `liblp` logical partition tools, partition backup/restore, file manager, touch terminal, lazy on-demand Wi-Fi, and a 6-digit PBKDF2-HMAC-SHA256 PIN gate.
   - **Font & Tooling License Hygiene**: Ships precomputed Euclidean SDF wordmark data generated reproducibly from **SIL OFL 1.1 `Noto Sans Medium`** (zero proprietary fonts). Upstream **`f2fs-tools 1.17.0` (`GPL-2.0-only`)** is never committed to Git and is fetched externally at image-build time via `scripts/fetch_f2fs_tools.sh`.
 - **Silicon Adaptation Layer (`UniOHOS-Devices/<vendor>-<soc>-bsp/common/recovery-platform/`, `Apache-2.0`)**:
-  - Implements DRM/KMS atomic modeset, touchscreen and linear haptics bindings, USB ConfigFS FunctionFS (`ACM` + `HDC` + `Fastbootd`), early `.ko` DAG loading, and Stage-1 smart boot routing.
+  - Keeps SoC hardware bindings isolated (for XRING O1: `10` recovery platform sources plus `stage1-init/` routing) covering DRM/KMS atomic modeset, touchscreen and linear haptics bindings, USB ConfigFS FunctionFS (`ACM` + `HDC` + `Fastbootd`), early `.ko` DAG loading, charger telemetry, and Stage-1 smart boot routing.
 
-See [UniOHOS Graphical Recovery](/tools/recovery) for build and host-test commands.
+See [UniOHOS Graphical Recovery](/tools/recovery) for build/host-test commands and [UnioDeck Device Workbench](/tools/uniodeck) for host-side recovery and early-boot test automation.
 
 ## 2. Optional Multi-License Plugins (`UniOHOS/plugin`)
 
