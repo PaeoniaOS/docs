@@ -18,9 +18,9 @@
 | **入门与移植（`docs/guide/`、`docs/zh/guide/`）** | 5 组双语指南 | 快速开始与全生态 20 仓归仓表（嵌入 `ecosystem-map.svg`）、`super` 动态分区编排、Stage 0-4 指南、方式 A/B BYOF 工作流与热挂载调试。 |
 | **系统架构（`docs/architecture/`、`docs/zh/architecture/`）** | 6 组双语深度解析 | 双组织边界、`switch_root` 与 `64KB PTE_CONT` EROFS、`TPIDR_EL0` GPU 桥接与 Sidecar、SELinux（通用 Stage 3 vs `dijun` Day-0 `Enforcing=1`）、19 模块恢复隔离与 **芯片级开源 K/U/F 三轨体系**。 |
 | **设备支持矩阵（`docs/devices/`、`docs/zh/devices/`）** | 4 组双语参考 | Stage 0-4 客观矩阵、`Xiaomi 15S Pro（dijun）` 与 `华为擎云 L420x` 硬件档案及 `device.yaml` 清单规范。 |
-| **工具与恢复（`docs/tools/`、`docs/zh/tools/`）** | 6 组双语手册 | `core`、`builder`、9 个 `gki-sdk` 工具、19 模块 `recovery`（嵌入 `recovery-architecture.svg`）、6 层 `uniodeck`（嵌入 `uniodeck-workbench.svg`）与 `plugin`。 |
-| **合规与社区（`docs/legal/`、`docs/community/`）** | 6 组专题 + 双语首页 | 开源合规与 BYOF 政策、**`v0.1.0 -> v0.2.0` 更新日志**、**优先级与依赖顺序路线图**、DCO 1.1 贡献流程、FAQ 与致谢清单。 |
-| **公共静态资源（`docs/public/`）** | 视觉与索引资产 | `logo.svg`、`og-card.svg` + `og-card.png`（`1200x630`）、3 套矢量架构图、6 套 SVG 图标、`llms.txt` 与 `schemas/device.schema.json`。 |
+| **工具与恢复（`docs/tools/`、`docs/zh/tools/`）** | 6 组双语手册 | `core`、`builder`、9 个 `gki-sdk` 工具、19 模块 `recovery`（嵌入 `recovery-architecture.svg`）、**`uniodeck` `v2.0.0`**（嵌入 `uniodeck-workbench.svg` 与 `uniodeck-brand.svg`）与 `plugin`。 |
+| **合规与社区（`docs/legal/`、`docs/community/`）** | 6 组专题 + 双语首页 | 开源合规与 BYOF 政策、**`v0.1.0 -> v0.2.0` 与 UnioDeck `v2.0.0` 更新日志**、**优先级与依赖顺序路线图**、DCO 1.1 贡献流程、FAQ 与致谢清单。 |
+| **公共静态资源（`docs/public/`）** | 视觉与索引资产 | `logo.svg`、`og-card.svg` + `og-card.png`（`1200x630`）、3 套矢量架构图、7 套 SVG 图标（含 `uniodeck-brand.svg`）、`llms.txt` 与 `schemas/device.schema.json`。 |
 
 ---
 

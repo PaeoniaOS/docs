@@ -32,7 +32,7 @@ Explore each subsystem in detail:
 | **Security & Standby Power** | Verified Day-0 `SELinux Enforcing=1` (`dijun`), `neverallow == 0`, hardware `Fail-Closed`, `epoll`/`netlink` daemons, `cgroup.freeze`, deep sleep | [Security, SELinux & Standby](/architecture/security-and-power) |
 | **Recovery & Plugins** | Split cross-silicon `UniOHOS/recovery` (19 pure-C11 modules: LVGL v9.2, `rec_charger`, `rec_boot_ctrl`, `rec_log_export`) vs `recovery-platform`, external `f2fs-tools`, `UniOHOS/plugin` license boundaries | [Recovery & Plugin Isolation](/architecture/recovery-and-plugins) |
 | **Open-Silicon K/U/F Tracks** | OS-neutral silicon replacement stack: K-track kernel modules, U-track userspace drivers (IPC-isolated `modem-gpl2/`), F-track zero-blob firmware (`F-1`/`F-2`/`F-3`), and DeviceTree layers | [Open-Silicon K/U/F Tracks](/architecture/open-silicon-tracks) |
-| **Host Testing & Forensics** | `UniOHOS/uniodeck` dual-profile (`offline-simulation-v2` / `live-dev-v2`), `/proc/locks` flock `LeaseGate`, 13-variant lifecycle FSM, 60s GOP ring, 13 lean MCP tools on `main` (`v0.2.0`: 12; incl. `physical_snapshot`, L1 display probe & L3 optical loopback), SQLite WAL diff | [UnioDeck Device Workbench](/tools/uniodeck) |
+| **Host Testing & Forensics** | `UniOHOS/uniodeck` `v2.0.0`: dual-profile (`offline-simulation-v2` / `live-dev-v2`), native three-pane workbench & 67 UI symbols, persistent 65k `hilog`/`kmsg` log engine & read-only FaultLogger/Pstore forensics, `/proc/locks` flock `LeaseGate`, 13-variant lifecycle FSM, 60s GOP ring, L1 display probe, L3 USB optical loopback, 13 lean MCP tools (`physical_snapshot`), HistFix-4 hardening, SQLite WAL diff | [UnioDeck Device Workbench](/tools/uniodeck) |
 
 ## 3. Reference Validation Scope
 

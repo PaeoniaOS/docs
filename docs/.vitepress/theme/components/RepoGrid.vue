@@ -81,8 +81,8 @@ const coreRepos: RepoItem[] = [
     name: 'uniodeck',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'Host device testing, live mirroring, redacted log forensics, and lease-gated automation workbench.',
-    zhDesc: '主机侧真机调试、实时投屏操控、日志脱敏取证与租约门控自动化工作台。'
+    enDesc: 'v2.0.0 native three-pane host workbench, 120Hz mirroring, 65k streaming logs, FaultLogger/Pstore forensics, L1/L3 verification, and 13-tool MCP.',
+    zhDesc: 'v2.0.0 原生三段式主机工作台、120Hz 实时投屏、65k 流式日志与 FaultLogger/Pstore 只读取证、L1/L3 校验与 13 工具 MCP。'
   },
   {
     org: 'UniOHOS',

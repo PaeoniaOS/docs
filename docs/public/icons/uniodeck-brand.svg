@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="160" y1="80" x2="850" y2="952">
+      <stop stop-color="#42C9FF"/>
+      <stop offset=".27" stop-color="#168BFF"/>
+      <stop offset=".58" stop-color="#1767E8"/>
+      <stop offset=".82" stop-color="#2447C9"/>
+      <stop offset="1" stop-color="#292B92"/>
+    </linearGradient>
+    <linearGradient id="porcelain" x2="0" y2="1">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".48" stop-color="#F5FCFF"/>
+      <stop offset="1" stop-color="#CAE8FF"/>
+    </linearGradient>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#D7FAFF"/>
+      <stop offset=".45" stop-color="#8DE6FF"/>
+      <stop offset="1" stop-color="#49C1FF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M512 64
+    C762.5 64 844 64 902 122
+    C960 180 960 261.5 960 512
+    C960 762.5 960 844 902 902
+    C844 960 762.5 960 512 960
+    C261.5 960 180 960 122 902
+    C64 844 64 762.5 64 512
+    C64 261.5 64 180 122 122
+    C180 64 261.5 64 512 64
+    Z"/>
+  <path id="window" fill="url(#porcelain)" fill-rule="evenodd" d="M428 168 H596
+    Q680 168 680 252
+    V532 Q680 616 596 616
+    H428 Q344 616 344 532
+    V252 Q344 168 428 168 Z
+    M428 228 H596
+    Q620 228 620 252
+    V532 Q620 556 596 556
+    H428 Q404 556 404 532
+    V252 Q404 228 428 228 Z"/>
+  <path id="deck" fill="url(#ice)" d="M248 600
+    L497 697
+    Q512 703 527 697
+    L776 600
+    Q800 591 800 617
+    V654
+    Q800 670 784 676
+    L530 775
+    Q512 782 494 775
+    L240 676
+    Q224 670 224 654
+    V617
+    Q224 591 248 600
+    Z"/>
+</svg>

@@ -25,7 +25,7 @@
   <!-- Layer 1: UniOHOS Core Organization (9 Repos) -->
   <rect x="24" y="84" width="1072" height="206" rx="14" fill="#0D1629" stroke="#0A59F7" stroke-width="1.6"/>
   <text x="42" y="110" fill="#60A5FA" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700">Layer 1: UniOHOS Organization (Cross-Silicon Core Platform - 9 Repositories)</text>
-  <text x="1076" y="110" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11">v0.2.0 Released (8 core/tool repos) + .github (v0.1.0)</text>
+  <text x="1076" y="110" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5">v0.2.0 (7 repos) + uniodeck (v2.0.0) + .github (v0.1.0)</text>
 
   <!-- Row 1 (5 cards x 200w) -->
   <rect x="40" y="124" width="200" height="72" rx="9" fill="#111C33" stroke="#2563EB" stroke-width="1.2"/>
@@ -82,8 +82,8 @@
   <text x="576" y="227" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">uniodeck</text>
   <rect x="720" y="214" width="84" height="18" rx="5" fill="#1E3A8A"/>
   <text x="762" y="227" text-anchor="middle" fill="#93C5FD" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">Apache-2.0</text>
-  <text x="576" y="247" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">6-layer host workbench, 120Hz mirroring,</text>
-  <text x="576" y="263" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">60s GOP, LeaseGate &amp; 13 MCP (v0.2.0: 12)</text>
+  <text x="576" y="247" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">v2.0.0: 3-pane workbench, 65k logs,</text>
+  <text x="576" y="263" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">FaultLogger/Pstore, L1/L3, 13 MCP</text>
 
   <rect x="826" y="206" width="254" height="70" rx="9" fill="#111C33" stroke="#7C3AED" stroke-width="1.2"/>
   <text x="838" y="227" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">plugin</text>

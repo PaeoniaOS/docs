@@ -18,9 +18,9 @@ Bilingual (**English + Simplified Chinese**) VitePress documentation portal for 
 | **Guide (`docs/guide/`, `docs/zh/guide/`)** | 5 paired guides | Quickstart & 20-repo PR routing table with `ecosystem-map.svg`, `super` layout, Stage 0-4 porting, Approach A/B BYOF, and hotbind testing. |
 | **Architecture (`docs/architecture/`, `docs/zh/architecture/`)** | 6 paired deep dives | Dual-org layers, `switch_root` & `64KB PTE_CONT` EROFS, `TPIDR_EL0` GPU bridge & Sidecar, SELinux (Stage 3 vs `dijun` Day-0 `Enforcing=1`), 19-module Recovery isolation, and **Open-Silicon K/U/F Tracks**. |
 | **Devices (`docs/devices/`, `docs/zh/devices/`)** | 4 paired references | Objective Stage 0-4 matrix, `Xiaomi 15S Pro (dijun)` & `Huawei Qingyun L420x` datasheets, and `device.yaml` schema reference. |
-| **Tools & Recovery (`docs/tools/`, `docs/zh/tools/`)** | 6 paired tool docs | `core`, `builder`, 9 `gki-sdk` commands, 19-module `recovery` (with `recovery-architecture.svg`), 6-layer `uniodeck` (with `uniodeck-workbench.svg`), and `plugin`. |
-| **Legal & Community (`docs/legal/`, `docs/community/`)** | 6 paired topics + home pair | Compliance & BYOF policy, **`v0.1.0 -> v0.2.0` Changelog**, **Priority & Dependency Roadmap**, DCO 1.1 Contributing, FAQ, and Acknowledgements. |
-| **Public Assets (`docs/public/`)** | Machine & visual assets | `logo.svg`, `og-card.svg` + `og-card.png` (`1200x630`), 3 architecture `.svg` diagrams, 6 SVG icons, `llms.txt`, and `schemas/device.schema.json`. |
+| **Tools & Recovery (`docs/tools/`, `docs/zh/tools/`)** | 6 paired tool docs | `core`, `builder`, 9 `gki-sdk` commands, 19-module `recovery` (with `recovery-architecture.svg`), **`uniodeck` `v2.0.0`** (with `uniodeck-workbench.svg` & `uniodeck-brand.svg`), and `plugin`. |
+| **Legal & Community (`docs/legal/`, `docs/community/`)** | 6 paired topics + home pair | Compliance & BYOF policy, **`v0.1.0 -> v0.2.0` & UnioDeck `v2.0.0` Changelog**, **Priority & Dependency Roadmap**, DCO 1.1 Contributing, FAQ, and Acknowledgements. |
+| **Public Assets (`docs/public/`)** | Machine & visual assets | `logo.svg`, `og-card.svg` + `og-card.png` (`1200x630`), 3 architecture `.svg` diagrams, 7 SVG icons (incl. `uniodeck-brand.svg`), `llms.txt`, and `schemas/device.schema.json`. |
 
 ---
 

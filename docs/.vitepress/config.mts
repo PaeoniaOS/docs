@@ -74,7 +74,8 @@ export default defineConfig({
             items: [
               { text: 'Changelog (v0.1.0 -> v0.2.0)', link: '/community/changelog' },
               { text: 'Engineering Roadmap', link: '/community/roadmap' },
-              { text: 'Core Releases', link: 'https://github.com/UniOHOS/core/releases' }
+              { text: 'Core Releases', link: 'https://github.com/UniOHOS/core/releases' },
+              { text: 'UnioDeck v2.0.0 Release', link: 'https://github.com/UniOHOS/uniodeck/releases/tag/v2.0.0' }
             ]
           }
         ],
@@ -181,7 +182,8 @@ export default defineConfig({
             items: [
               { text: '版本演进 (v0.1.0 -> v0.2.0)', link: '/zh/community/changelog' },
               { text: '公开工程路线图', link: '/zh/community/roadmap' },
-              { text: 'Core Releases 发布页', link: 'https://github.com/UniOHOS/core/releases' }
+              { text: 'Core Releases 发布页', link: 'https://github.com/UniOHOS/core/releases' },
+              { text: 'UnioDeck v2.0.0 发布页', link: 'https://github.com/UniOHOS/uniodeck/releases/tag/v2.0.0' }
             ]
           }
         ],
