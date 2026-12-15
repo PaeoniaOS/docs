@@ -9,7 +9,7 @@
 ## 1. Git 源码仓与 GitHub Releases 分发边界
 
 - **Git 源码仓库**：`UniOHOS` 与 `UniOHOS-Devices` 仅收录纯 UTF-8 源码、声明式 YAML/JSON 配方、文档、矢量 `.svg`、位于 `docs/`/`brand/`/`assets/` 内的文档配图以及有效相对软链。严禁向 Git 历史提交任何编译产物、闭源固件、商业包或非 OFL 字体/字形轮廓（`.so`、`.ko`、`.img`、`.erofs`、`.hap`、`.apk`、`.ta`、`.bin`、`.fw`、`.dtb`、`.dtbo`、`.aml`、`.o`、`.a`、`.pyc`、`.ttf`、`.otf`、`.sdf`）。
-- **经批准的单仓白名单例外（`UniOHOS/uniodeck`）**：[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) 获组织正式批准仅限保留 **`33` 个可由仓内脚本确定性重建的协议黄金测试向量**（`protocol/vectors/*.bin`，由 `protocol/vectors/generate_vectors.py` 生成、在 `protocol/vectors/golden_frames.json` 中记录可重建的预期十六进制字节清单，并由 `crates/uniodeck-proto/tests/golden_vectors.rs` 逐字节校验）以及 **`4` 个应用 PNG 图标**（`desktop-tauri/src-tauri/icons/128x128.png`、`desktop-tauri/src-tauri/icons/32x32.png`、`desktop-tauri/src-tauri/icons/icon.png` 与 `ui-web/src/assets/uniodeck-icon.png`）。其余所有仓库严禁提交 `.bin` 或非文档图片，所有仓库均严禁提交任何专有固件或编译二进制。
+- **经批准的单仓白名单例外（`UniOHOS/uniodeck`）**：[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) 获组织正式批准仅限保留 **`33` 个可由仓内脚本确定性重建的协议黄金测试向量**（`protocol/vectors/*.bin`，由 `protocol/vectors/generate_vectors.py` 生成、在 `protocol/vectors/golden_frames.json` 中记录可重建的预期十六进制字节清单，并由 `crates/uniodeck-proto/tests/golden_vectors.rs` 逐字节校验）以及 **`4` 个确定性零元数据应用 PNG 图标**（`desktop-tauri/src-tauri/icons/128x128.png`、`desktop-tauri/src-tauri/icons/32x32.png`、`desktop-tauri/src-tauri/icons/icon.png` 与 `ui-web/src/assets/uniodeck-icon.png`，均由 `tools/render_brand.py` 从 `integrations/antigravity-plugin/assets/logo.svg` 确定性生成）。其余所有仓库严禁提交 `.bin` 或非文档图片，所有仓库均严禁提交任何专有固件或编译二进制。
 - **GitHub Releases**：**零专有厂商闭源固件托管**；仅允许托管由公开源码经透明构建、附带校验和与源码溯源的开源产物（按各仓库对应 OSI 协议发布，含 `Apache-2.0`、`MIT` 以及 `GPL-2.0` 内核/插件产物）。
 
 ## 2. 全组织许可证物理隔离矩阵

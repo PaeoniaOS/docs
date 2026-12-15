@@ -39,13 +39,13 @@
 - [UniOHOS Builder & fs-tools](https://uniohos.github.io/docs/tools/builder): CLI reference for validate-device, open-base-info, byof-plan, 64KB EROFS packer, and hotbind harness.
 - [GKI 6.x Verification SDK](https://uniohos.github.io/docs/tools/gki-sdk): Pure-Python catalog covering all 9 CLI verification commands (gki-abi-gate, gki-kcfi-ko-gate, gki-btf-diff, dtbo tools) and KoElf API.
 - [UniOHOS Graphical Recovery](https://uniohos.github.io/docs/tools/recovery): 19-module pure-C11 LVGL v9.2 recovery engine, rec_charger FSM, rec_boot_ctrl dynamic A/B control, and 3-mode sanitizer tests.
-- [UnioDeck Device Workbench](https://uniohos.github.io/docs/tools/uniodeck): Six-layer architecture, 13-variant lifecycle FSM, offline-simulation-v2 vs live-dev-v2 LeaseGate profiles, 13 MCP tools on main (v0.2.0: 12), 120Hz mirroring, and 60s GOP forensics.
+- [UnioDeck Device Workbench](https://uniohos.github.io/docs/tools/uniodeck): v2.0.0 six-layer architecture, native three-pane workbench with 67 optical-bound UI icons and superellipse brand, persistent streaming 65k hilog/kmsg log engine, read-only FaultLogger/Pstore forensics, 13-variant lifecycle FSM, offline-simulation-v2 vs live-dev-v2 LeaseGate profiles, L1 physical display probe, L3 USB optical loopback, 13 MCP tools, 120Hz mirroring, 60s GOP forensics, and HistFix-4 hardening.
 - [Optional Plugins (UniOHOS/plugin)](https://uniohos.github.io/docs/tools/plugins): Repository mere aggregation vs runtime GPL compatibility and cb1-hdr dynamic HDR plugin (generic vs xring-o1 sinks).
 
 ## Compliance & Community
 
 - [Compliance & BYOF Policy](https://uniohos.github.io/docs/legal/compliance): Zero-blob Git vs GitHub Releases rules, license domain separation matrix, Fail-Closed security, and non-affiliation notice.
-- [Changelog (v0.1.0 to v0.2.0)](https://uniohos.github.io/docs/community/changelog): Milestone summary of 12 v0.2.0 source-only releases, 3 open-silicon K/U/F v0.1.0 repos, Day-0 SELinux Enforcing=1, and org governance rollout.
+- [Changelog (v0.1.0, v0.2.0 & UnioDeck v2.0.0)](https://uniohos.github.io/docs/community/changelog): Milestone summary of 11 v0.2.0 source-only releases, UniOHOS/uniodeck v2.0.0, 3 open-silicon K/U/F v0.1.0 repos, Day-0 SELinux Enforcing=1, and org governance rollout.
 - [Engineering Roadmap](https://uniohos.github.io/docs/community/roadmap): Priority and dependency-ordered engineering queues (zero calendar timelines), silicon expansion, open K/U/F tracks, and Good First Contributions.
 - [Contributing, DCO & Governance](https://uniohos.github.io/docs/community/contributing): DCO 1.1 sign-off workflow, 20-repo PR routing rules, Ubuntu 24.04 FORTIFY_SOURCE=3 checklist, and silicon team onboarding.
 - [Troubleshooting & FAQ](https://uniohos.github.io/docs/community/faq): Practical answers for Stage-1 PID1 pitfalls, GKI ABI/KCFI mismatches, TPIDR_EL0 crashes, SELinux Stage 3 vs dijun Day-0 Enforcing=1, and licensing.
@@ -73,10 +73,10 @@
 - [UniOHOS Builder & fs-tools (ZH)](https://uniohos.github.io/docs/zh/tools/builder): Simplified Chinese uniohos-builder CLI and fs-tools reference.
 - [GKI 6.x Verification SDK (ZH)](https://uniohos.github.io/docs/zh/tools/gki-sdk): Simplified Chinese pure-Python GKI 6.x SDK command catalog.
 - [UniOHOS Graphical Recovery (ZH)](https://uniohos.github.io/docs/zh/tools/recovery): Simplified Chinese 19-module graphical recovery manual.
-- [UnioDeck Device Workbench (ZH)](https://uniohos.github.io/docs/zh/tools/uniodeck): Simplified Chinese UnioDeck architecture, profiles, and verification guide.
+- [UnioDeck Device Workbench (ZH)](https://uniohos.github.io/docs/zh/tools/uniodeck): Simplified Chinese UnioDeck v2.0.0 architecture, three-pane workbench, 65k streaming logs, FaultLogger/Pstore forensics, L1/L3 verification, 13 MCP tools, and Quick Start guide.
 - [Optional Plugins (UniOHOS/plugin) (ZH)](https://uniohos.github.io/docs/zh/tools/plugins): Simplified Chinese UniOHOS/plugin license boundaries and cb1-hdr guide.
 - [Compliance & BYOF Policy (ZH)](https://uniohos.github.io/docs/zh/legal/compliance): Simplified Chinese open-source compliance, exceptions, and license separation policy.
-- [Changelog (v0.1.0 to v0.2.0) (ZH)](https://uniohos.github.io/docs/zh/community/changelog): Simplified Chinese release changelog and post-v0.2.0 portal additions.
+- [Changelog (v0.1.0, v0.2.0 & UnioDeck v2.0.0) (ZH)](https://uniohos.github.io/docs/zh/community/changelog): Simplified Chinese release changelog covering v0.2.0 baselines and UnioDeck v2.0.0.
 - [Engineering Roadmap (ZH)](https://uniohos.github.io/docs/zh/community/roadmap): Simplified Chinese priority and dependency engineering roadmap.
 - [Contributing, DCO & Governance (ZH)](https://uniohos.github.io/docs/zh/community/contributing): Simplified Chinese DCO 1.1 sign-off and per-repository verification table.
 - [Troubleshooting & FAQ (ZH)](https://uniohos.github.io/docs/zh/community/faq): Simplified Chinese technical troubleshooting FAQ.

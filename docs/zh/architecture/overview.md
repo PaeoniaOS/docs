@@ -32,7 +32,7 @@
 | **安全模型、SELinux 与低功耗** | 已验证 Day-0 `SELinux Enforcing=1`（`dijun`）、`neverallow == 0`、硬件 `Fail-Closed`、`epoll`/`netlink` 守护、`cgroup.freeze`、深睡待机 | [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power) |
 | **跨芯片恢复与插件隔离** | 拆分跨芯片图形恢复（`19` 项纯 C11 模块：LVGL v9.2、`rec_charger`、`rec_boot_ctrl`、`rec_log_export`）与 `recovery-platform` 边界、外部拉取 `f2fs-tools`、`UniOHOS/plugin` 许可隔离 | [跨芯片恢复与插件隔离](/zh/architecture/recovery-and-plugins) |
 | **芯片级纯开源 K/U/F 替代轨** | 操作系统中立的芯片开源替代三轨：K 轨内核模块、U 轨用户态驱动（IPC 隔离 `modem-gpl2/`）、F 轨零原厂二进制固件工具（`F-1`/`F-2`/`F-3`）与设备树分层边界 | [芯片级纯开源 K/U/F 替代轨](/zh/architecture/open-silicon-tracks) |
-| **主机侧真机测试与取证** | `UniOHOS/uniodeck` 双模（`offline-simulation-v2` / `live-dev-v2`）、`/proc/locks` flock `LeaseGate`、13 变体生命周期状态机、60 秒 GOP 环形取证、主线 13 工具低 Token MCP（`v0.2.0` 基线 12 工具，新增 `physical_snapshot`、L1 物理屏健康探针与 L3 光学回环）与 SQLite WAL 对比 | [UnioDeck 真机测试平台](/zh/tools/uniodeck) |
+| **主机侧真机测试与取证** | `UniOHOS/uniodeck` `v2.0.0`：双模（`offline-simulation-v2` / `live-dev-v2`）、新一代原生三段式工作台与 67 枚 UI 图标、常驻流式 65k `hilog`/`kmsg` 日志引擎与 FaultLogger/Pstore 只读取证、`/proc/locks` flock `LeaseGate`、13 变体生命周期状态机、60 秒 GOP 环形取证、L1 物理屏探针、L3 USB 光学回环、13 工具低 Token MCP（`physical_snapshot`）、HistFix-4 全栈加固与 SQLite WAL 对比 | [UnioDeck 真机测试平台](/zh/tools/uniodeck) |
 
 ## 3. 当前实机验证范围
 
