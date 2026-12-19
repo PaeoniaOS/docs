@@ -1,6 +1,6 @@
 # 芯片级纯开源 K / U / F 替代三轨体系
 
-虽然 **方式 B（本地 BYOF）** 允许设备持有人在本地只读复用自有已解锁设备的固件分区快速跑通硬件，但 UniOHOS 的长期芯片工程体系同步推进「**将内核模块、用户态驱动与底层明文固件工具逐层替换为界面清晰、跨操作系统中立的纯开源实现**」，按职责与开源协议严格拆分为 **K 轨（内核）**、**U 轨（用户态驱动）** 与 **F 轨（固件工具与安全校验）**。
+虽然 **方式 B（本地 BYOF）** 允许设备持有人在本地只读复用自有已解锁设备的固件分区快速跑通硬件，但 PaeoniaOS 的长期芯片工程体系同步推进「**将内核模块、用户态驱动与底层明文固件工具逐层替换为界面清晰、跨操作系统中立的纯开源实现**」，按职责与开源协议严格拆分为 **K 轨（内核）**、**U 轨（用户态驱动）** 与 **F 轨（固件工具与安全校验）**。
 
 以 **小米玄戒 `XRING O1`（`dijun` / `violin`）** 为旗舰参考平台，维护者 `@Hi-Jiajun` 通过独立公开的 `v0.1.0` / `v0.2.0` 伴生仓库交付完整三轨基础设施，仓内绝对零原厂闭源二进制并守住严格的许可证物理边界。
 
@@ -8,14 +8,14 @@
 
 | 轨道 / 层级 | 公开仓库 | 开源许可证 | 覆盖范围与清晰物理边界 |
 | :--- | :--- | :--- | :--- |
-| **K 轨（内核模块）** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 跨操作系统中立的 Linux 6.18 纯源码驱动骨架、15 份附完整 SHA-256 溯源的同源分支找回模块（已剔除超大原厂 UFS 固件数组）、零 KMI 漂移 `6.18.32-4k` 补丁栈与四层离线门禁（四模内存安全、原生 KUnit、`_Static_assert` ABI 断言与 4 核 SMP QEMU）。 |
+| **K 轨（内核模块）** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 跨操作系统中立的 Linux 6.18 纯源码驱动骨架、15 份附完整 SHA-256 溯源的同源分支找回模块（已剔除超大原厂 UFS 固件数组）、零 KMI 漂移 `6.18.32-4k` 与 `6.18.67-4k` LTS 补丁栈与四层离线门禁（四模内存安全，含 `dp_link_status_618`、`r8r8_lane_e`、`wave_h1b_hw_native` 三组宿主测试，原生 KUnit、`_Static_assert` ABI 断言与 4 核 SMP QEMU）。 |
 | **U 轨（用户态驱动）** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | 跨 OS 中立用户态驱动与守护进程（`open-batterysecret`、`vpu-stateless`、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi`）及严格仅通过 IPC/Socket 交互的独立进程目录 `modem-gpl2/`（`OpenMIPC`、`OpenThinMD`、`OpenSpeechCCCI`、`xring-wfc-xcap-ctl`）；仓内零原厂 `.so` 且原厂 HMAC/种子密钥为 0 字节。 |
 | **F 轨（开源固件工具）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | 纯源码底层固件安全校验器、线缆格式解析器与协处理器覆盖框架（`F-1` `cirrus-csdsp`、`F-2` `vdsp-xrp`、`F-3` `isp-overlay`）。**绝对零原厂固件二进制**、零 DSP 指令转储，并对 Tier 4-5 带签名/加密固件执行零算力物理隔离。 |
 | **基础设备树（`DT`）** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only`（工具 `MIT`） | 纯文本 Linux 设备树（`base.dts` + 8 份 `dtbo/*.dts`）、`dt-bindings/xring/`、KMI `.symvers` 与 5 条版本分支的唯一归口仓库（K 轨仓库绝不重复拷贝设备树）。 |
-| **UniOHOS 芯片消费端** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) 与 [`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | `Apache-2.0`（`bsp`）/ `GPL-2.0-only`（`kernel`） | 经由 OpenHarmony VDI/HDI 与 Sidecar IPC 契约消费中立的 `K/U/F` 成果（如 `common/npu-bridge/`、`common/vpu-bridge/`、`common/audio-bt-dac/`、`common/camera-daemon/`，开源 NPU 后端对应 U 轨 [`npu-nnrt/`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers/tree/main/npu-nnrt) 与 [`npu-timvx-aot/`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers/tree/main/npu-timvx-aot)），并承担鸿蒙专属内核叠加层与配置。 |
+| **PaeoniaOS 芯片消费端** | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) 与 [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | `Apache-2.0`（`bsp`）/ `GPL-2.0-only`（`kernel`） | 经由 OpenHarmony VDI/HDI 与 Sidecar IPC 契约消费中立的 `K/U/F` 成果（如 `common/npu-bridge/`、`common/vpu-bridge/`、`common/audio-bt-dac/`、`common/camera-daemon/`，开源 NPU 后端对应 U 轨 [`npu-nnrt/`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers/tree/main/npu-nnrt) 与 [`npu-timvx-aot/`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers/tree/main/npu-timvx-aot)），并承担鸿蒙专属内核叠加层与配置。 |
 
 ::: tip 无线芯片研究伴生仓（`Hi-Jiajun/mt6639-wifi7-dijun`）
-覆盖 `dijun`、`violin` 与 `jinghu` 的 `MT6639` Wi-Fi 7 / 6GHz `320MHz` EHT 热点与 LE Audio 无线研究源码独立归口于 [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun)（`GPL-3.0`），确保 `UniOHOS-Devices/xiaomi-xring-o1-bsp` 与 `core` 保持纯 `Apache-2.0` 协议纯净，仅通过清晰用户态 HAL 边界对接。
+覆盖 `dijun`、`violin` 与 `jinghu` 的 `MT6639` Wi-Fi 7 / 6GHz `320MHz` EHT 热点与 LE Audio 无线研究源码独立归口于 [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun)（`GPL-3.0`），确保 `PaeoniaOS-Devices/xiaomi-xring-o1-bsp` 与 `core` 保持纯 `Apache-2.0` 协议纯净，仅通过清晰用户态 HAL 边界对接。
 :::
 
 ## 2. K 轨：纯源码内核驱动与四层 KUnit / ABI 离线门禁
@@ -23,10 +23,10 @@
 `Hi-Jiajun/xiaomi-xring-o1-kernel-modules` 将纯源码芯片内核驱动与特定操作系统用户态及设备树清晰拆离：
 
 - **零设备树重复**：设备树统一留在 `Hi-Jiajun/xiaomi-dijun-devicetree`；K 轨专注 `xring-modules/`、`xiaomi-modules/`、`graphics/dpu_hw/`、`platform/O1/`、`xring-uapi/` C 源码驱动与 15 份 SHA-256 核验同源找回模块。
-- **零 KMI 漂移 `6.18.32-4k` 补丁栈**：涵盖 BBML2/BBML3 硅片勘误白名单、`rodata=noalias` 块映射、容器 KABI 兼容栈与 `mt6639-r2/` 网络命名空间与卸载补丁。
+- **零 KMI 漂移 `6.18.32-4k` 与 `6.18.67-4k` LTS 补丁栈**：涵盖 BBML2/BBML3 硅片勘误白名单、`rodata=noalias` 块映射、容器 KABI 兼容栈、`O1_Xhee2KVM`、纯内存 `rust_binder.ko`、`CONFIG_SND_VERBOSE_PROCFS` 与 `mt6639-r2/` 网络命名空间与卸载补丁。
 - **四层纯离线验证（`L1-L3` + KUnit）**：
   - **L1 宿主机并发与内存安全**：覆盖 Normal、`ASan+UBSan+LSan`、`TSan` 与 `-D_FORTIFY_SOURCE=3`，并附原生 Linux KUnit 测试套件（`tests/kunit/xring_o1_kunit_suite.c`）。
-  - **L2 编译期 ABI 断言**：`_Static_assert` 结构体布局检查，搭配 `UniOHOS/gki-sdk`（`gki-abi-gate`、`gki-kcfi-ko-gate`）联合拦截内核接口漂移。
+  - **L2 编译期 ABI 断言**：`_Static_assert` 结构体布局检查，搭配 `PaeoniaOS/gki-sdk`（`gki-abi-gate`、`gki-kcfi-ko-gate`）联合拦截内核接口漂移。
   - **L3 黄金向量与 SMP QEMU 压测**：支持黄金协议向量回放、4 核 SMP QEMU `6.18.32-4k` 压测，以及面向 Linux 7.x 演进的 `scripts/audit_k7_readiness.py` 就绪度审计。
 
 ## 3. U 轨：跨 OS 中立用户态驱动与 `modem-gpl2/` 进程隔离

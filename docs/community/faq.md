@@ -19,11 +19,11 @@ Do not leave stock AOSP `first_stage_init` `CHECKCALL(mount(...))` calls running
 ## Kernel ABI & Hardware Capabilities
 
 ::: details Why do stock vendor .ko modules refuse to load on a custom Linux 6.18 kernel?
-GKI 6.6 / 6.18 kernels enforce `EXTENDED_MODVERSIONS` symbol CRCs, exact `.gnu.linkonce.this_module` struct sizing, and zero ARM64 GOT (`311/312`) relocations under `KCFI`. Run `gki-abi-gate`, `gki-kcfi-ko-gate`, and `gki-btf-diff` from [`UniOHOS/gki-sdk`](/tools/gki-sdk) offline before flashing to catch mismatches immediately.
+GKI 6.6 / 6.18 kernels enforce `EXTENDED_MODVERSIONS` symbol CRCs, exact `.gnu.linkonce.this_module` struct sizing, and zero ARM64 GOT (`311/312`) relocations under `KCFI`. Run `gki-abi-gate`, `gki-kcfi-ko-gate`, and `gki-btf-diff` from [`PaeoniaOS/gki-sdk`](/tools/gki-sdk) offline before flashing to catch mismatches immediately.
 :::
 
 ::: details Why does calling a vendor GPU library directly from OpenHarmony Musl crash?
-ARM64 Android GPU drivers inline `mrs xN, tpidr_el0` assuming Bionic TCB slot offsets, which are incompatible with Musl libc's TLS layout. Start Stage 2 bring-up on open-source Mesa (`PanVK` / `Turnip`), then enable [`UniOHOS/core/hybris-bridge`](/architecture/graphics-and-sidecar) static `bti c` dual-TLS trampolines in Stage 3.
+ARM64 Android GPU drivers inline `mrs xN, tpidr_el0` assuming Bionic TCB slot offsets, which are incompatible with Musl libc's TLS layout. Start Stage 2 bring-up on open-source Mesa (`PanVK` / `Turnip`), then enable [`PaeoniaOS/core/hybris-bridge`](/architecture/graphics-and-sidecar) static `bti c` dual-TLS trampolines in Stage 3.
 :::
 
 ::: details Why does Xiaomi 15S Pro (dijun) enforce Day-0 SELinux Enforcing=1 while the general guide allows Permissive during Stage 3?
@@ -37,7 +37,7 @@ On retail Xiaomi `XRING O1` hardware, the OEM EL2 hypervisor (`xhee`) occupies E
 ## Licensing, BYOF & Community
 
 ::: details Can I upload a prebuilt Approach B image or stock vendor blobs to GitHub Releases or PRs?
-No. All Git repositories and GitHub Releases under `UniOHOS` and `UniOHOS-Devices` maintain zero proprietary binary hosting. Share only open-source code, build scripts, patches, and `device.yaml` recipes; Approach B synthesis runs strictly on the device owner's local computer.
+No. All Git repositories and GitHub Releases under `PaeoniaOS` and `PaeoniaOS-Devices` maintain zero proprietary binary hosting. Share only open-source code, build scripts, patches, and `device.yaml` recipes; Approach B synthesis runs strictly on the device owner's local computer.
 :::
 
 ::: details How do I keep a host process purely Apache-2.0 if I want functionality from a GPL-2.0-or-later plugin?
@@ -45,5 +45,5 @@ Run the plugin out-of-process over CLI or IPC (or omit the optional plugin). Dyn
 :::
 
 ::: details How do I report a security vulnerability or IP/trademark concern?
-Use **GitHub Private Vulnerability Reporting** (`Security -> Advisories -> Report a vulnerability`) on the affected repository, or [`UniOHOS/.github/security/advisories/new`](https://github.com/UniOHOS/.github/security/advisories/new).
+Use **GitHub Private Vulnerability Reporting** (`Security -> Advisories -> Report a vulnerability`) on the affected repository, or [`PaeoniaOS/.github/security/advisories/new`](https://github.com/PaeoniaOS/.github/security/advisories/new).
 :::

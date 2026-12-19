@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: "UniOHOS"
+  name: "PaeoniaOS"
   text: "面向开源鸿蒙的跨平台移植与多硬件适配社区"
   tagline: "覆盖模块化用户态桥接、GKI 6.x 内核离线验证、跨芯片图形恢复与本地 BYOF 合成方案，支持 ARM64 与 x86_64 硬件，社区零闭源固件托管。"
   image:
     src: /logo.svg
-    alt: UniOHOS 标志
+    alt: PaeoniaOS 标志
   actions:
     - theme: brand
       text: "快速开始"
@@ -26,7 +26,7 @@ features:
   - icon:
       src: /icons/layers.svg
     title: "双组织模块化拓扑"
-    details: "UniOHOS 主组织维护 9 个跨平台核心、恢复、真机测试、工具链与插件仓库；UniOHOS-Devices 分组织按芯片族隔离 Apache-2.0 用户态 BSP 与 GPL-2.0-only 内核团队。"
+    details: "PaeoniaOS 主组织维护 9 个跨平台核心、恢复、真机测试、工具链与插件仓库；PaeoniaOS-Devices 分组织按芯片族隔离 Apache-2.0 用户态 BSP 与 GPL-2.0-only 内核团队。"
   - icon:
       src: /icons/split-branch.svg
     title: "方式 A 与方式 B（本地 BYOF）"
@@ -46,7 +46,7 @@ features:
   - icon:
       src: /icons/recovery-gear.svg
     title: "跨芯片图形恢复环境"
-    details: "UniOHOS/recovery 将纯 C11 LVGL v9.2 界面、HDC Sideload、流式 Fastbootd 与 liblp 逻辑分区工具同芯片专属硬件适配层彻底解耦。"
+    details: "PaeoniaOS/recovery 将纯 C11 LVGL v9.2 界面、HDC Sideload、流式 Fastbootd 与 liblp 逻辑分区工具同芯片专属硬件适配层彻底解耦。"
 ---
 
 <HomeShowcase />

@@ -1,6 +1,6 @@
 # 设备移植指南（Stage 0 至 Stage 4）
 
-本指南系统梳理将 **OpenHarmony / HarmonyOS** 移植到现代 ARM64 A/B 动态分区（`super`）设备（以及非 A/B 笔记本/单板机）的完整工程流程，与 [`DEVICE-GUIDELINES.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md) 定义的客观工程阶段保持一致。
+本指南系统梳理将 **OpenHarmony / HarmonyOS** 移植到现代 ARM64 A/B 动态分区（`super`）设备（以及非 A/B 笔记本/单板机）的完整工程流程，与 [`DEVICE-GUIDELINES.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md) 定义的客观工程阶段保持一致。
 
 ::: info 前提条件与工程建议
 - **前置步骤（存储与分区编排）**：动手改写镜像前先完成 `super` 与物理分区规划，详见 [存储布局与 `super` 分区编排](/zh/guide/storage-and-partitions)。
@@ -18,7 +18,7 @@
 现代量产手机通常不外露物理 UART 串口焊盘。Stage 0 的核心目标是建立「即使系统卡死或内核 panic 也能完整取回日志」的观测通道，并验证可靠回退路径。
 
 1. **离线备份原厂启动分区**：先在 Git 仓库外的本地目录完整备份当前槽位的 `boot`、`init_boot`、`vendor_boot`、`dtbo` 与 `vbmeta`。
-2. **基于 `UniOHOS/core/early-bringup` 定制带仪表的 `init_boot`**：
+2. **基于 `PaeoniaOS/core/early-bringup` 定制带仪表的 `init_boot`**：
    - **`misc` 持久化环形日志区**：将极早期 `/dev/kmsg` 与 PID1 各阶段检查点写入 `misc+0x1000` 保留偏移；哪怕发生硬重启或看门狗复位，切回原系统或通过 fastboot 读回 `misc` 即可精确定位崩溃前最后执行点。
    - **早期 ConfigFS `USB ACM` 虚拟串口**：通过 `usb-udc-guard` 在进入用户态前拉起 USB ConfigFS，暴露 `/dev/ttyACM0`（可与 `hdc` 共存），无需拆机焊线即可实时抓日志与交互排障。
    - **PC / 单板机形态**：具备网口或实体串口的设备（如华为擎云 L420x）可直接采用以太网串口或 UART 控制台作为 Stage 0 通道。
@@ -37,7 +37,7 @@
 
 <StageBadge type="stage-1" />
 
-1. **锁死 GKI 6.x 内核与原厂 `.ko` 兼容性（`UniOHOS/gki-sdk`）**：
+1. **锁死 GKI 6.x 内核与原厂 `.ko` 兼容性（`PaeoniaOS/gki-sdk`）**：
    - 现代 Linux 6.6 / 6.18 GKI 内核强制校验 `EXTENDED_MODVERSIONS` 符号 CRC、`KCFI` 以及 ARM64 模块结构约束（`.gnu.linkonce.this_module` 精确尺寸且零 GOT `311/312` 重定位）。
    - 每次编译内核或自定义树外 `.ko` 模块后，刷机前先在主机端运行离线门禁（完整参数见 [GKI 6.x 内核验证工具包](/zh/tools/gki-sdk)）：
      ```bash
@@ -84,23 +84,23 @@
 
 <StageBadge type="stage-3" />
 
-1. **隔离态 `Bionic Sidecar`（`UniOHOS/core/sidecar-runtime`）**：
+1. **隔离态 `Bionic Sidecar`（`PaeoniaOS/core/sidecar-runtime`）**：
    - 不把 Android Bionic 动态库混入 OpenHarmony Musl 根目录，而是在独立的挂载与链接命名空间中只读挂载 `/vendor`（`MS_RDONLY`）并保护关键基带/校准分区（`ro,norecovery`）。
    - 两侧通过带消息边界校验的 **`SOCK_SEQPACKET`** Unix 域套接字、**`SO_PEERCRED`** 身份鉴权与 **`SCM_RIGHTS`** 零拷贝 `DMA-BUF` 文件描述符传递协作：
      - **视频硬编解码（VPU）**：零拷贝传递 `DMA-BUF` 接入 OpenHarmony Codec HDI（`AVC`/`HEVC`/`VP9`/`AV1`）。
      - **相机 ISP 与 NPU**：承载多摄 ISP 守护进程与 NPU RPC 桥接。
      - **音频与蜂窝通信（RIL）**：桥接扬声器/听筒/蓝牙/USB DAC 音频服务与 `HRil` 调制解调器适配层。
    - 每个子系统都被隔离在清晰的 IPC/VDI 边界之后，任意硬件一旦出现成熟开源驱动，即可独立替换而无需牵动其他子系统。
-2. **`TPIDR_EL0` 双 TLS 进程内 GPU 桥接（`UniOHOS/core/hybris-bridge`）**：
+2. **`TPIDR_EL0` 双 TLS 进程内 GPU 桥接（`PaeoniaOS/core/hybris-bridge`）**：
    - ARM64 闭源 GPU 驱动大量内联 `mrs xN, tpidr_el0` 按 Bionic 线程控制块（TCB）固定槽位读写 TLS，在 Musl 线程直接调用会立即崩溃。
    - `hybris-bridge` 通过静态生成的 ARM64 `bti c` 跳板（跳转表位于 `.data.rel.ro`，零 `TEXTREL`，兼容 ARMv9 PAC/BTI）原子切换与恢复 `TPIDR_EL0`，实现进程内零拷贝 EGL/GLES/Vulkan 渲染；本机无闭源 GPU 库时自动回退至 Stage 2 开源 Mesa。
 3. **登记机型声明式清单并执行离线校验**：
-   - 在 `UniOHOS/devices` 编写 `devices/<厂商>/<代号>/`（`device.yaml`、`capabilities.json`、`tier0-preload.txt` 与双语 README），对照 [设备清单规范](/zh/devices/manifest-schema) 并以真实机型清单路径执行校验（例如 `dijun`）：
+   - 在 `PaeoniaOS/devices` 编写 `devices/<厂商>/<代号>/`（`device.yaml`、`capabilities.json`、`tier0-preload.txt` 与双语 README），对照 [设备清单规范](/zh/devices/manifest-schema) 并以真实机型清单路径执行校验（例如 `dijun`）：
      ```bash
-     uniohos-builder validate-device devices/xiaomi/dijun/device.yaml
-     uniohos-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
+     paeonia-builder validate-device devices/xiaomi/dijun/device.yaml
+     paeonia-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
      ```
-   - 同芯片的新机型直接复用既有 `UniOHOS-Devices/<厂商>-<芯片>-{bsp,kernel}` 仓库，通过 `profiles/<厂商>/<代号>/`（或可选 `device_overlay_repo`）和独立 `dtbo_target` 区分板级差异。
+   - 同芯片的新机型直接复用既有 `PaeoniaOS-Devices/<厂商>-<芯片>-{bsp,kernel}` 仓库，通过 `profiles/<厂商>/<代号>/`（或可选 `device_overlay_repo`）和独立 `dtbo_target` 区分板级差异。
 
 **Stage 3 验收判据**：核心硬件子系统可用、`device.yaml` 通过 Schema 校验且 Git 历史零闭源二进制。
 
@@ -115,6 +115,6 @@
    - 在 Stage 3 阶段以 `Permissive（Enforcing=0）` 完整采集并收敛全量 AVC 拒绝项、核验 `/data` 目录安全上下文，随后切入 Day-0 `Enforcing=1`（`t=0.0s` 起即强控；已在小米 15S Pro `dijun` 实机验证冷启运行态可行动 AVC 为 0）。
 2. **低功耗深睡、存储优化与 UnioDeck 自动化回归**：
    - 将自定义守护进程的轮询改为 `epoll` / `netlink` / `uevent` 事件驱动，息屏态对后台容器执行 `cgroup.freeze`，将深睡（`mem` 或 `s2idle`）后台守护 CPU 占比压低至 `< 1%`。
-   - 结合 `UniOHOS/builder/fs-tools` 对 `tier0-preload.txt` 中的高频核心库做 `64KB` 对齐（激活 ARM64 `PTE_CONT` TLB 合并），并在 [`UniOHOS/uniodeck`](/zh/tools/uniodeck) 上完成多轮冷启与基线回归验收。
+   - 结合 `PaeoniaOS/builder/fs-tools` 对 `tier0-preload.txt` 中的高频核心库做 `64KB` 对齐（激活 ARM64 `PTE_CONT` TLB 合并），并在 [`PaeoniaOS/uniodeck`](/zh/tools/uniodeck) 上完成多轮冷启与基线回归验收。
 
 **Stage 4 验收判据**：`getenforce == Enforcing`、`neverallow == 0`、深睡待机功耗达标且连续冷启回归全绿。

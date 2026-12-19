@@ -84,12 +84,12 @@ function resolveHref(href: string): string {
 
 <style scoped>
 .device-hero-card {
-  background: var(--uniohos-surface);
-  border: 1px solid var(--uniohos-border);
+  background: var(--paeonia-surface);
+  border: 1px solid var(--paeonia-border);
   border-radius: 16px;
   padding: 20px 22px;
   margin: 18px 0 28px;
-  box-shadow: var(--uniohos-shadow-sm);
+  box-shadow: var(--paeonia-shadow-sm);
 }
 
 .device-hero-bar {
@@ -114,8 +114,8 @@ function resolveHref(href: string): string {
   font-weight: 600;
   padding: 2px 9px;
   border-radius: 6px;
-  background: var(--uniohos-surface-soft);
-  border: 1px solid var(--uniohos-border);
+  background: var(--paeonia-surface-soft);
+  border: 1px solid var(--paeonia-border);
   color: var(--vp-c-text-2);
 }
 
@@ -124,7 +124,7 @@ function resolveHref(href: string): string {
   font-weight: 600;
   color: var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);
-  border: 1px solid rgba(10, 89, 247, 0.24);
+  border: 1px solid rgba(214, 40, 70, 0.24);
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -174,8 +174,8 @@ function resolveHref(href: string): string {
 }
 
 .device-spec-cell {
-  background: var(--uniohos-surface-soft);
-  border: 1px solid var(--uniohos-border);
+  background: var(--paeonia-surface-soft);
+  border: 1px solid var(--paeonia-border);
   border-radius: 10px;
   padding: 10px 12px;
 }
@@ -203,7 +203,7 @@ function resolveHref(href: string): string {
   justify-content: space-between;
   gap: 10px;
   padding-top: 14px;
-  border-top: 1px solid var(--uniohos-border);
+  border-top: 1px solid var(--paeonia-border);
 }
 
 .device-links-heading {
@@ -228,7 +228,7 @@ function resolveHref(href: string): string {
   text-decoration: none !important;
   color: var(--vp-c-brand-1) !important;
   background: var(--vp-c-brand-soft);
-  border: 1px solid rgba(10, 89, 247, 0.24);
+  border: 1px solid rgba(214, 40, 70, 0.24);
   transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 

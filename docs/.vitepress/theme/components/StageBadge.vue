@@ -50,8 +50,8 @@ const label = computed(() => {
 </script>
 
 <template>
-  <span :class="['uniohos-badge', type]">
-    <span v-if="dot !== false" class="uniohos-badge-dot" />
+  <span :class="['paeonia-badge', type]">
+    <span v-if="dot !== false" class="paeonia-badge-dot" />
     <span>{{ label }}</span>
   </span>
 </template>

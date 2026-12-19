@@ -16,13 +16,13 @@ function docUrl(path: string): string {
 <template>
   <div class="home-showcase">
     <!-- Section 1: Two System Build Directions -->
-    <section class="uniohos-section">
-      <div class="uniohos-section-head">
+    <section class="paeonia-section">
+      <div class="paeonia-section-head">
         <div>
-          <h2 class="uniohos-section-title">
+          <h2 class="paeonia-section-title">
             {{ isZh ? '两种系统构建方向' : 'Two System Build Directions' }}
           </h2>
-          <p class="uniohos-section-sub">
+          <p class="paeonia-section-sub">
             {{
               isZh
                 ? '社区公开仓库严格零闭源固件托管，同时支持纯开源 OpenHarmony 基座与本地自有固件（BYOF）合成。'
@@ -35,8 +35,8 @@ function docUrl(path: string): string {
         </a>
       </div>
 
-      <div class="uniohos-grid-2">
-        <div class="uniohos-card track-card">
+      <div class="paeonia-grid-2">
+        <div class="paeonia-card track-card">
           <div class="track-header">
             <span class="track-kicker">{{ isZh ? '方式 A' : 'Approach A' }}</span>
             <StageBadge type="apache" text="100% Apache-2.0" />
@@ -51,10 +51,10 @@ function docUrl(path: string): string {
                 : 'Built directly on upstream OpenHarmony with zero proprietary binaries. Ideal for early bring-up, GKI kernel verification, DRM/KMS display bring-up, open-source Mesa (PanVK / Turnip) rendering, and open driver development.'
             }}
           </p>
-          <div class="track-cmd"><code>uniohos-builder open-base-info --arch arm64</code></div>
+          <div class="track-cmd"><code>paeonia-builder open-base-info --arch arm64</code></div>
         </div>
 
-        <div class="uniohos-card track-card">
+        <div class="paeonia-card track-card">
           <div class="track-header">
             <span class="track-kicker">{{ isZh ? '方式 B' : 'Approach B' }}</span>
             <StageBadge type="working" :text="isZh ? '本地零托管合成' : 'Zero Remote Blobs'" />
@@ -65,23 +65,23 @@ function docUrl(path: string): string {
           <p class="track-desc">
             {{
               isZh
-                ? '设备持有人在本人电脑上只读复用自有已解锁设备的厂商分区（vendor / odm / vendor_boot / dtbo），结合 UniOHOS 开源适配层完成 OpenHarmony / HarmonyOS 硬件全能力启用。'
-                : 'Device owners combine read-only firmware partitions from their own unlocked device locally with UniOHOS open-source adaptation layers to enable full OpenHarmony / HarmonyOS hardware capabilities.'
+                ? '设备持有人在本人电脑上只读复用自有已解锁设备的厂商分区（vendor / odm / vendor_boot / dtbo），结合 PaeoniaOS 开源适配层完成 OpenHarmony / HarmonyOS 硬件全能力启用。'
+                : 'Device owners combine read-only firmware partitions from their own unlocked device locally with PaeoniaOS open-source adaptation layers to enable full OpenHarmony / HarmonyOS hardware capabilities.'
             }}
           </p>
-          <div class="track-cmd"><code>uniohos-builder byof-plan --device device.yaml --dry-run</code></div>
+          <div class="track-cmd"><code>paeonia-builder byof-plan --device device.yaml --dry-run</code></div>
         </div>
       </div>
     </section>
 
     <!-- Section 2: Active Devices Snapshot -->
-    <section class="uniohos-section">
-      <div class="uniohos-section-head">
+    <section class="paeonia-section">
+      <div class="paeonia-section-head">
         <div>
-          <h2 class="uniohos-section-title">
+          <h2 class="paeonia-section-title">
             {{ isZh ? '活跃适配设备进展' : 'Active Porting Targets' }}
           </h2>
-          <p class="uniohos-section-sub">
+          <p class="paeonia-section-sub">
             {{
               isZh
                 ? '依据客观工程阶段（Stage 0 至 Stage 4）如实披露硬件子系统状态与已知边界。'
@@ -94,8 +94,8 @@ function docUrl(path: string): string {
         </a>
       </div>
 
-      <div class="uniohos-grid-2">
-        <a :href="docUrl('/devices/xiaomi-dijun')" class="uniohos-card uniohos-card-link device-snap-card">
+      <div class="paeonia-grid-2">
+        <a :href="docUrl('/devices/xiaomi-dijun')" class="paeonia-card paeonia-card-link device-snap-card">
           <div class="device-snap-top">
             <div>
               <div class="device-snap-name">{{ isZh ? '小米 15S Pro' : 'Xiaomi 15S Pro' }}</div>
@@ -107,23 +107,25 @@ function docUrl(path: string): string {
             <StageBadge type="stage-3" />
           </div>
           <div class="device-snap-tags">
-            <span class="spec-chip">Linux 6.18.32</span>
+            <span class="spec-chip">Linux 6.18.67-4k LTS</span>
             <span class="spec-chip">1440x3200 LTPO 1-120Hz</span>
+            <span class="spec-chip">1Hz GRAM AOD</span>
             <span class="spec-chip">G925 + PanVK</span>
             <span class="spec-chip">VC9000D/E</span>
             <span class="spec-chip">USB 3.2 Gen 2 (10Gbps)</span>
+            <span class="spec-chip">Alpha 1</span>
             <span class="spec-chip">{{ isZh ? 'Day-0 Enforcing=1 已验证' : 'Day-0 Enforcing=1 Verified' }}</span>
           </div>
           <p class="device-snap-note">
             {{
               isZh
-                ? '玄戒 O1 参考适配机型：显示、GPU 双引擎、硬编解码、5G 基带、多摄 ISP、Wi-Fi 6GHz 与 90W 快充已适配，Day-0 SELinux Enforcing=1 零可行动 AVC 已验证，并配套 4 座开源 K/U/F 伴生仓。'
-                : 'Reference XRING O1 target: display, dual-engine GPU, VC9000D/E video, 5G RIL, multi-camera ISP, Wi-Fi 6GHz, and 90W charging active; Day-0 SELinux Enforcing=1 (zero actionable AVC) verified alongside 4 open K/U/F companion repos.'
+                ? '玄戒 O1 参考适配机型：显示、1Hz GRAM AOD、GPU 双引擎、硬编解码、5G 基带、多摄 ISP、Wi-Fi 6GHz 与 90W 快充已适配（Type-C DP-1 暂列 Partial 待回归复核），Day-0 SELinux Enforcing=1 零可行动 AVC 已验证，并配套 4 座开源 K/U/F 伴生仓。'
+                : 'Reference XRING O1 target: display, 1Hz GRAM AOD, dual-engine GPU, VC9000D/E video, 5G RIL, multi-camera ISP, Wi-Fi 6GHz, and 90W charging active (Type-C DP-1 Partial pending retest); Day-0 SELinux Enforcing=1 verified alongside 4 open K/U/F companion repos.'
             }}
           </p>
         </a>
 
-        <a :href="docUrl('/devices/huawei-qingyun-l420x')" class="uniohos-card uniohos-card-link device-snap-card">
+        <a :href="docUrl('/devices/huawei-qingyun-l420x')" class="paeonia-card paeonia-card-link device-snap-card">
           <div class="device-snap-top">
             <div>
               <div class="device-snap-name">{{ isZh ? '华为擎云 L420x' : 'Huawei Qingyun L420x' }}</div>
@@ -152,13 +154,13 @@ function docUrl(path: string): string {
     </section>
 
     <!-- Section 3: Dual-Org Ecosystem Map -->
-    <section class="uniohos-section">
-      <div class="uniohos-section-head">
+    <section class="paeonia-section">
+      <div class="paeonia-section-head">
         <div>
-          <h2 class="uniohos-section-title">
+          <h2 class="paeonia-section-title">
             {{ isZh ? '双组织 14 仓库生态版图' : 'Dual-Org 14-Repo Topology' }}
           </h2>
-          <p class="uniohos-section-sub">
+          <p class="paeonia-section-sub">
             {{
               isZh
                 ? '跨芯片核心平台与芯片移植分组织物理分离，并联合 6 座开源 K/U/F 及无线伴生仓构成全生态 20 仓拓扑。'
@@ -175,17 +177,17 @@ function docUrl(path: string): string {
     </section>
 
     <!-- Section 4: Role-Based Reading Paths -->
-    <section class="uniohos-section">
-      <div class="uniohos-section-head">
+    <section class="paeonia-section">
+      <div class="paeonia-section-head">
         <div>
-          <h2 class="uniohos-section-title">
+          <h2 class="paeonia-section-title">
             {{ isZh ? '按角色进入文档' : 'Choose Your Entry Point' }}
           </h2>
         </div>
       </div>
 
-      <div class="uniohos-grid-3">
-        <a :href="docUrl('/guide/porting-guide')" class="uniohos-card uniohos-card-link entry-card">
+      <div class="paeonia-grid-3">
+        <a :href="docUrl('/guide/porting-guide')" class="paeonia-card paeonia-card-link entry-card">
           <div class="entry-kicker">01</div>
           <h3 class="entry-title">{{ isZh ? '我要移植一台新设备' : 'Porting a New Device' }}</h3>
           <p class="entry-desc">
@@ -197,19 +199,19 @@ function docUrl(path: string): string {
           </p>
         </a>
 
-        <a :href="docUrl('/tools/core')" class="uniohos-card uniohos-card-link entry-card">
+        <a :href="docUrl('/tools/core')" class="paeonia-card paeonia-card-link entry-card">
           <div class="entry-kicker">02</div>
           <h3 class="entry-title">{{ isZh ? '核心运行态、工具与测试台' : 'Core, Builder, Recovery & UnioDeck' }}</h3>
           <p class="entry-desc">
             {{
               isZh
-                ? '查阅 UniOHOS/core 模块结构、builder 校验命令、9 个纯 Python GKI 工具、图形恢复架构与 UnioDeck 真机测试平台。'
-                : 'Inspect UniOHOS/core modules, builder CLI flags, 9 GKI gates, UniOHOS Recovery, and the UnioDeck device workbench.'
+                ? '查阅 PaeoniaOS/core 模块结构、builder 校验命令、9 个纯 Python GKI 工具、图形恢复架构与 UnioDeck 真机测试平台。'
+                : 'Inspect PaeoniaOS/core modules, builder CLI flags, 9 GKI gates, PaeoniaOS Recovery, and the UnioDeck device workbench.'
             }}
           </p>
         </a>
 
-        <a :href="docUrl('/legal/compliance')" class="uniohos-card uniohos-card-link entry-card">
+        <a :href="docUrl('/legal/compliance')" class="paeonia-card paeonia-card-link entry-card">
           <div class="entry-kicker">03</div>
           <h3 class="entry-title">{{ isZh ? '审查合规与参与贡献' : 'Compliance & Contributing' }}</h3>
           <p class="entry-desc">
@@ -224,15 +226,15 @@ function docUrl(path: string): string {
     </section>
 
     <!-- Section 5: Cohesive Community & Open-Source Status Band -->
-    <section class="uniohos-section">
-      <div class="uniohos-grid-2">
-        <div class="uniohos-card status-band-card">
+    <section class="paeonia-section">
+      <div class="paeonia-grid-2">
+        <div class="paeonia-card status-band-card">
           <div class="status-kicker">{{ isZh ? '开放状态与零闭源边界' : 'Development Status & Zero-Blob Policy' }}</div>
           <p class="status-text">
             {{
               isZh
-                ? 'UniOHOS 处于早期积极迭代阶段，接口与目录结构仍可能调整。所有公开 Git 仓库仅存放纯 UTF-8 源码、声明式配方、矢量资源与文档（零闭源固件与零商业二进制）。欢迎通过 GitHub Issues、Discussions 与附带 DCO 1.1 签名的 PR 参与共建。'
-                : 'UniOHOS is under active early development and interfaces may evolve. All public Git repositories hold UTF-8 source code, declarative recipes, vector assets, and documentation only (zero proprietary firmware or commercial binaries). Issues, Discussions, and DCO-signed PRs are welcome.'
+                ? 'PaeoniaOS 处于早期积极迭代阶段，接口与目录结构仍可能调整。所有公开 Git 仓库仅存放纯 UTF-8 源码、声明式配方、矢量资源与文档（零闭源固件与零商业二进制）。欢迎通过 GitHub Issues、Discussions 与附带 DCO 1.1 签名的 PR 参与共建。'
+                : 'PaeoniaOS is under active early development and interfaces may evolve. All public Git repositories hold UTF-8 source code, declarative recipes, vector assets, and documentation only (zero proprietary firmware or commercial binaries). Issues, Discussions, and DCO-signed PRs are welcome.'
             }}
           </p>
           <div class="status-links">
@@ -245,20 +247,17 @@ function docUrl(path: string): string {
           </div>
         </div>
 
-        <div class="uniohos-card status-band-card">
+        <div class="paeonia-card status-band-card">
           <div class="status-kicker">{{ isZh ? '社区交流渠道与非官方声明' : 'Community Channels & Non-Affiliation' }}</div>
           <div class="channel-grid">
-            <a href="https://github.com/UniOHOS" target="_blank" rel="noopener noreferrer" class="channel-chip">
-              <span>GitHub</span><code>UniOHOS</code>
+            <a href="https://github.com/PaeoniaOS" target="_blank" rel="noopener noreferrer" class="channel-chip">
+              <span>GitHub</span><code>PaeoniaOS</code>
             </a>
-            <a href="https://github.com/UniOHOS-Devices" target="_blank" rel="noopener noreferrer" class="channel-chip">
-              <span>GitHub</span><code>UniOHOS-Devices</code>
+            <a href="https://github.com/PaeoniaOS-Devices" target="_blank" rel="noopener noreferrer" class="channel-chip">
+              <span>GitHub</span><code>PaeoniaOS-Devices</code>
             </a>
-            <a href="https://github.com/UniOHOS/.github/discussions" target="_blank" rel="noopener noreferrer" class="channel-chip">
+            <a href="https://github.com/PaeoniaOS/.github/discussions" target="_blank" rel="noopener noreferrer" class="channel-chip">
               <span>Discussions</span><code>.github</code>
-            </a>
-            <a href="https://t.me/UniOHOS" target="_blank" rel="noopener noreferrer" class="channel-chip">
-              <span>Telegram</span><code>t.me/UniOHOS</code>
             </a>
             <div class="channel-chip channel-static">
               <span>{{ isZh ? 'QQ 交流群' : 'QQ Group' }}</span><code>913205784</code>
@@ -267,8 +266,8 @@ function docUrl(path: string): string {
           <p class="non-affil-note">
             {{
               isZh
-                ? 'UniOHOS 为独立非营利开源技术社区，与华为、海思、开放原子开源基金会、小米、高通、联发科、Arm 及任何终端厂商均无隶属、合作或官方背书关系。'
-                : 'UniOHOS is an independent, non-profit open-source community with no affiliation with or endorsement from Huawei, HiSilicon, the OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, Arm, or any OEM.'
+                ? 'PaeoniaOS 为独立非营利开源技术社区，与华为、海思、开放原子开源基金会、小米、高通、联发科、Arm 及任何终端厂商均无隶属、合作或官方背书关系。'
+                : 'PaeoniaOS is an independent, non-profit open-source community with no affiliation with or endorsement from Huawei, HiSilicon, the OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, Arm, or any OEM.'
             }}
           </p>
         </div>
@@ -335,8 +334,8 @@ function docUrl(path: string): string {
   margin-top: auto;
   padding: 9px 12px;
   border-radius: 8px;
-  background: var(--uniohos-surface-soft);
-  border: 1px solid var(--uniohos-border);
+  background: var(--paeonia-surface-soft);
+  border: 1px solid var(--paeonia-border);
   overflow-x: auto;
 }
 
@@ -385,8 +384,8 @@ function docUrl(path: string): string {
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 6px;
-  background: var(--uniohos-surface-soft);
-  border: 1px solid var(--uniohos-border);
+  background: var(--paeonia-surface-soft);
+  border: 1px solid var(--paeonia-border);
   color: var(--vp-c-text-2);
 }
 
@@ -422,7 +421,7 @@ function docUrl(path: string): string {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: var(--uniohos-surface-soft);
+  background: var(--paeonia-surface-soft);
 }
 
 .status-kicker {
@@ -455,7 +454,7 @@ function docUrl(path: string): string {
   text-decoration: none !important;
   color: var(--vp-c-brand-1) !important;
   background: var(--vp-c-brand-soft);
-  border: 1px solid rgba(10, 89, 247, 0.22);
+  border: 1px solid rgba(214, 40, 70, 0.22);
 }
 
 .status-pill-link:hover {
@@ -475,15 +474,15 @@ function docUrl(path: string): string {
   padding: 5px 10px;
   border-radius: 8px;
   font-size: 0.8rem;
-  background: var(--uniohos-surface);
-  border: 1px solid var(--uniohos-border);
+  background: var(--paeonia-surface);
+  border: 1px solid var(--paeonia-border);
   color: var(--vp-c-text-2) !important;
   text-decoration: none !important;
   transition: border-color 0.16s ease;
 }
 
 .channel-chip:not(.channel-static):hover {
-  border-color: var(--uniohos-border-hover);
+  border-color: var(--paeonia-border-hover);
 }
 
 .channel-chip code {

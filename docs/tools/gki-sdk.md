@@ -1,11 +1,11 @@
-# GKI 6.x Kernel Verification SDK (`UniOHOS/gki-sdk`)
+# GKI 6.x Kernel Verification SDK (`PaeoniaOS/gki-sdk`)
 
-[`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) (`MIT`, Python `>= 3.9`, **zero third-party dependencies**) verifies Android GKI 6.6 / 6.18 kernel ABI, KMI symbol coverage, KCFI/GOT module invariants, BTF struct layouts, module load closures, and DeviceTree overlays completely offline before flashing.
+[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) (`MIT`, Python `>= 3.9`, **zero third-party dependencies**) verifies Android GKI 6.6 / 6.18 kernel ABI, KMI symbol coverage, KCFI/GOT module invariants, BTF struct layouts, module load closures, and DeviceTree overlays completely offline before flashing.
 
 ## 1. Installation
 
 ```bash
-git clone https://github.com/UniOHOS/gki-sdk.git
+git clone https://github.com/PaeoniaOS/gki-sdk.git
 cd gki-sdk
 pip install -e .
 ```

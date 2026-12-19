@@ -1,6 +1,6 @@
 # Inner-Loop Hotbind Testing (`hotbind_test_harness.sh`)
 
-Rebuilding and flashing a multi-gigabyte `super` image for every single VDI or daemon code change wastes time and increases flash wear. [`UniOHOS/builder/harness/hotbind_test_harness.sh`](https://github.com/UniOHOS/builder/blob/main/harness/hotbind_test_harness.sh) supports fast inner-loop testing by bind-mounting a single compiled binary inside the device's `PID1` mount namespace and restarting only the target OpenHarmony service.
+Rebuilding and flashing a multi-gigabyte `super` image for every single VDI or daemon code change wastes time and increases flash wear. [`PaeoniaOS/builder/harness/hotbind_test_harness.sh`](https://github.com/PaeoniaOS/builder/blob/main/harness/hotbind_test_harness.sh) supports fast inner-loop testing by bind-mounting a single compiled binary inside the device's `PID1` mount namespace and restarting only the target OpenHarmony service.
 
 ## 1. Safety Defaults & Design Guarantees
 
@@ -11,18 +11,18 @@ Rebuilding and flashing a multi-gigabyte `super` image for every single VDI or d
 
 ## 2. Host Environment Prerequisites
 
-`hotbind_test_harness.sh` delegates device serial control and safe remote command execution to local host helper scripts configured via environment variables (defaulting to paths under `UNIOHOS_WORKSPACE`, which defaults to `$(pwd)`):
+`hotbind_test_harness.sh` delegates device serial control and safe remote command execution to local host helper scripts configured via environment variables (defaulting to paths under `PAEONIA_WORKSPACE`, with legacy `UNIOHOS_WORKSPACE` fallback, or `$(pwd)`):
 
 | Environment Variable | Default | Purpose |
 | :--- | :--- | :--- |
-| `UNIOHOS_WORKSPACE` | `$(pwd)` | Base directory used to resolve default helper script paths. |
-| `UNIOHOS_PROBE_RW_DIR` | `$UNIOHOS_WORKSPACE/tools/oled-guard` | Directory containing your host serial helper `probe_rw.py`. |
-| `UNIOHOS_COLLECTOR_SCRIPT` | `$UNIOHOS_WORKSPACE/tools/flash_and_verify.py` | Safe remote execution helper script (`safe_exec`). |
+| `PAEONIA_WORKSPACE` (`UNIOHOS_WORKSPACE` fallback) | `$(pwd)` | Base directory used to resolve default helper script paths. |
+| `PAEONIA_PROBE_RW_DIR` (`UNIOHOS_PROBE_RW_DIR` fallback) | `$PAEONIA_WORKSPACE/tools/oled-guard` | Directory containing your host serial helper `probe_rw.py`. |
+| `PAEONIA_COLLECTOR_SCRIPT` (`UNIOHOS_COLLECTOR_SCRIPT` fallback) | `$PAEONIA_WORKSPACE/tools/flash_and_verify.py` | Safe remote execution helper script (`safe_exec`). |
 | `HDC_BIN` | `$HOME/.local/bin/hdc` | Path to the OpenHarmony `hdc` host binary. |
 | `FORCE_DRY_RUN` | `0` | Set to `1` to force `--dry-run` regardless of other mode flags. |
 
 ::: info Note on `--dry-run` External Helper Contract
-`probe_rw.py` and `flash_and_verify.py` are external host workstation dependencies not bundled inside `UniOHOS/builder`. Even in `--dry-run` mode, the harness imports both modules and verifies required symbols and function signatures before executing its static syntax and argument-guard self-checks (empty placeholder files will fail). Point `UNIOHOS_PROBE_RW_DIR` and `UNIOHOS_COLLECTOR_SCRIPT` at your local bring-up workstation helpers (or interface-compatible test doubles satisfying the required imports and function signatures in CI).
+`probe_rw.py` and `flash_and_verify.py` are external host workstation dependencies not bundled inside `PaeoniaOS/builder`. Even in `--dry-run` mode, the harness imports both modules and verifies required symbols and function signatures before executing its static syntax and argument-guard self-checks (empty placeholder files will fail). Point `PAEONIA_PROBE_RW_DIR` and `PAEONIA_COLLECTOR_SCRIPT` (legacy `UNIOHOS_*` also accepted) at your local bring-up workstation helpers (or interface-compatible test doubles satisfying the required imports and function signatures in CI).
 :::
 
 ## 3. Command Reference
@@ -65,7 +65,7 @@ sh harness/hotbind_test_harness.sh   --unmount   --target /vendor/lib64/libdispl
 | `--sandbox <mode>` | Target mount namespace mode: `pid1` (default), `chipset`, or `system`. |
 | `--hdc-check <subsys_id>` | Optional post-apply host-side `hdc shell hidumper -s <id>` verification. |
 | `--keep-screen` | Skip post-run `BRI=0` screen blanking when actively viewing the screen. |
-| `--log-dir <dir>` | Custom log output directory (defaults to `.uniohos-logs/hb_<ts>`). |
+| `--log-dir <dir>` | Custom log output directory (defaults to `.paeonia-logs/hb_<ts>`). |
 
 ::: tip Inner Loop vs Outer Loop
 Use `hotbind_test_harness.sh` for fast single-variable debugging during bring-up. Because `MS_BIND` overlays live in memory only and disappear on reboot, always fold verified changes back into your EROFS partition build and validate a clean cold boot before closing a milestone.

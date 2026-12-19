@@ -1,11 +1,11 @@
-# GKI 6.x 内核验证工具包（`UniOHOS/gki-sdk`）
+# GKI 6.x 内核验证工具包（`PaeoniaOS/gki-sdk`）
 
-[`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk)（`MIT`，纯 Python `>= 3.9`，**零第三方依赖**）用于在主机端纯离线校验 Android GKI 6.6 / 6.18 内核 ABI、KMI 符号覆盖、KCFI/GOT 模块结构、BTF 结构体布局、模块依赖闭包与设备树叠加层，提前在刷机前拦截启动崩溃。
+[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)（`MIT`，纯 Python `>= 3.9`，**零第三方依赖**）用于在主机端纯离线校验 Android GKI 6.6 / 6.18 内核 ABI、KMI 符号覆盖、KCFI/GOT 模块结构、BTF 结构体布局、模块依赖闭包与设备树叠加层，提前在刷机前拦截启动崩溃。
 
 ## 1. 安装方式
 
 ```bash
-git clone https://github.com/UniOHOS/gki-sdk.git
+git clone https://github.com/PaeoniaOS/gki-sdk.git
 cd gki-sdk
 pip install -e .
 ```

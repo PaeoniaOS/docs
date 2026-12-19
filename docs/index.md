@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: "UniOHOS"
+  name: "PaeoniaOS"
   text: "OpenHarmony Porting & Multi-Platform Hardware Adaptation"
   tagline: "Modular userland bridges, GKI 6.x kernel verification, graphical recovery, and local BYOF synthesis across ARM64 and x86_64 hardware. Zero proprietary binary hosting."
   image:
     src: /logo.svg
-    alt: UniOHOS Emblem
+    alt: PaeoniaOS Emblem
   actions:
     - theme: brand
       text: "Get Started"
@@ -26,7 +26,7 @@ features:
   - icon:
       src: /icons/layers.svg
     title: "Dual-Org Modular Topology"
-    details: "UniOHOS hosts 9 cross-platform core, recovery, testing, tooling, and plugin repositories while UniOHOS-Devices isolates per-silicon Apache-2.0 BSP and GPL-2.0-only kernel teams."
+    details: "PaeoniaOS hosts 9 cross-platform core, recovery, testing, tooling, and plugin repositories while PaeoniaOS-Devices isolates per-silicon Apache-2.0 BSP and GPL-2.0-only kernel teams."
   - icon:
       src: /icons/split-branch.svg
     title: "Approach A & Approach B (BYOF)"
@@ -46,7 +46,7 @@ features:
   - icon:
       src: /icons/recovery-gear.svg
     title: "Cross-Silicon Graphical Recovery"
-    details: "UniOHOS/recovery separates pure-C11 LVGL v9.2 UI, HDC Sideload, streaming Fastbootd, and liblp tooling from per-silicon hardware platform layers."
+    details: "PaeoniaOS/recovery separates pure-C11 LVGL v9.2 UI, HDC Sideload, streaming Fastbootd, and liblp tooling from per-silicon hardware platform layers."
 ---
 
 <HomeShowcase />

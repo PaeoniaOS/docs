@@ -4,7 +4,7 @@ import { useData } from 'vitepress'
 import StageBadge from './StageBadge.vue'
 
 interface RepoItem {
-  org: 'UniOHOS' | 'UniOHOS-Devices'
+  org: 'PaeoniaOS' | 'PaeoniaOS-Devices'
   name: string
   licenseType: 'apache' | 'mit' | 'gpl' | 'cc' | 'multi'
   licenseText: string
@@ -21,7 +21,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
 
 const coreRepos: RepoItem[] = [
   {
-    org: 'UniOHOS',
+    org: 'PaeoniaOS',
     name: '.github',
     licenseType: 'mit',
     licenseText: 'MIT',
@@ -29,7 +29,7 @@ const coreRepos: RepoItem[] = [
     zhDesc: '组织主页、开源合规政策、设备移植准则、品牌视觉资产与复用 CI 门禁。'
   },
   {
-    org: 'UniOHOS',
+    org: 'PaeoniaOS',
     name: 'docs',
     licenseType: 'cc',
     licenseText: 'CC-BY-4.0',
@@ -37,7 +37,7 @@ const coreRepos: RepoItem[] = [
     zhDesc: '中英双语 VitePress 文档站、系统架构详解与公开设备 JSON Schema。'
   },
   {
-    org: 'UniOHOS',
+    org: 'PaeoniaOS',
     name: 'core',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
@@ -45,7 +45,7 @@ const coreRepos: RepoItem[] = [
     zhDesc: '跨芯片核心运行态：early-bringup、sidecar-runtime、hybris-bridge、android-container 与 device-parts。'
   },
   {
-    org: 'UniOHOS',
+    org: 'PaeoniaOS',
     name: 'builder',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
@@ -53,7 +53,7 @@ const coreRepos: RepoItem[] = [
     zhDesc: '声明式 device.yaml 校验器、方式 A/B 本地规划 CLI、fs-tools 与单文件热挂载工装。'
   },
   {
-    org: 'UniOHOS',
+    org: 'PaeoniaOS',
     name: 'gki-sdk',
     licenseType: 'mit',
     licenseText: 'MIT',
@@ -61,7 +61,7 @@ const coreRepos: RepoItem[] = [
     zhDesc: '零外部依赖纯 Python GKI 6.x ABI、KMI、KCFI、BTF、模块拓扑与设备树验证工具包。'
   },
   {
-    org: 'UniOHOS',
+    org: 'PaeoniaOS',
     name: 'devices',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
@@ -69,7 +69,7 @@ const coreRepos: RepoItem[] = [
     zhDesc: '官方设备注册表与声明式机型清单，按 devices/<厂商>/<代号>/ 二级目录归档。'
   },
   {
-    org: 'UniOHOS',
+    org: 'PaeoniaOS',
     name: 'recovery',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
@@ -77,15 +77,15 @@ const coreRepos: RepoItem[] = [
     zhDesc: '跨芯片 LVGL v9.2 图形恢复核心，集成 HDC Sideload、流式 Fastbootd 与 liblp 分区工具。'
   },
   {
-    org: 'UniOHOS',
+    org: 'PaeoniaOS',
     name: 'uniodeck',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'v2.0.0 native three-pane host workbench, 120Hz mirroring, 65k streaming logs, FaultLogger/Pstore forensics, L1/L3 verification, and 13-tool MCP.',
-    zhDesc: 'v2.0.0 原生三段式主机工作台、120Hz 实时投屏、65k 流式日志与 FaultLogger/Pstore 只读取证、L1/L3 校验与 13 工具 MCP。'
+    enDesc: 'Host device testing, live mirroring, redacted log forensics, and lease-gated automation workbench.',
+    zhDesc: '主机侧真机调试、实时投屏操控、日志脱敏取证与租约门控自动化工作台。'
   },
   {
-    org: 'UniOHOS',
+    org: 'PaeoniaOS',
     name: 'plugin',
     licenseType: 'multi',
     licenseText: 'Multi-license',
@@ -95,7 +95,7 @@ const coreRepos: RepoItem[] = [
 ]
 
 const deviceOrgMeta: RepoItem = {
-  org: 'UniOHOS-Devices',
+  org: 'PaeoniaOS-Devices',
   name: '.github',
   licenseType: 'mit',
   licenseText: 'MIT',
@@ -105,7 +105,7 @@ const deviceOrgMeta: RepoItem = {
 
 const siliconRepos: RepoItem[] = [
   {
-    org: 'UniOHOS-Devices',
+    org: 'PaeoniaOS-Devices',
     name: 'xiaomi-xring-o1-bsp',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
@@ -113,7 +113,7 @@ const siliconRepos: RepoItem[] = [
     zhDesc: '玄戒 XRING O1 共享用户态硬件适配层（12 子系统）与小米 15S Pro（dijun）板级档案。'
   },
   {
-    org: 'UniOHOS-Devices',
+    org: 'PaeoniaOS-Devices',
     name: 'xiaomi-xring-o1-kernel',
     licenseType: 'gpl',
     licenseText: 'GPL-2.0-only',
@@ -121,7 +121,7 @@ const siliconRepos: RepoItem[] = [
     zhDesc: '玄戒 XRING O1 的 Linux 6.18 补丁栈、设备树叠加层与开源树外 .ko 模块源码。'
   },
   {
-    org: 'UniOHOS-Devices',
+    org: 'PaeoniaOS-Devices',
     name: 'hisilicon-kirin9000c-bsp',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
@@ -129,7 +129,7 @@ const siliconRepos: RepoItem[] = [
     zhDesc: '海思麒麟 9000C 用户态 BSP 与华为擎云 L420x（PC）Stage 1 初始建仓档案。'
   },
   {
-    org: 'UniOHOS-Devices',
+    org: 'PaeoniaOS-Devices',
     name: 'hisilicon-kirin9000c-kernel',
     licenseType: 'gpl',
     licenseText: 'GPL-2.0-only',
@@ -146,21 +146,21 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
   <div class="repo-groups">
     <div v-if="showCore" class="repo-group">
       <div class="repo-group-head">
-        <a href="https://github.com/UniOHOS" target="_blank" rel="noopener noreferrer" class="repo-org-link">
-          UniOHOS
+        <a href="https://github.com/PaeoniaOS" target="_blank" rel="noopener noreferrer" class="repo-org-link">
+          PaeoniaOS
         </a>
         <span class="repo-group-meta">
           {{ isZh ? '核心平台组织 (9 个跨平台仓库)' : 'Core Platform Organization (9 Cross-Platform Repositories)' }}
         </span>
       </div>
-      <div class="uniohos-grid-3">
+      <div class="paeonia-grid-3">
         <a
           v-for="r in coreRepos"
           :key="r.name"
           :href="`https://github.com/${r.org}/${r.name}`"
           target="_blank"
           rel="noopener noreferrer"
-          class="uniohos-card uniohos-card-link repo-card"
+          class="paeonia-card paeonia-card-link repo-card"
         >
           <div class="repo-card-top">
             <span class="repo-name">{{ r.name }}</span>
@@ -173,8 +173,8 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
 
     <div v-if="showDevices" class="repo-group">
       <div class="repo-group-head">
-        <a href="https://github.com/UniOHOS-Devices" target="_blank" rel="noopener noreferrer" class="repo-org-link">
-          UniOHOS-Devices
+        <a href="https://github.com/PaeoniaOS-Devices" target="_blank" rel="noopener noreferrer" class="repo-org-link">
+          PaeoniaOS-Devices
         </a>
         <span class="repo-group-meta">
           {{ isZh ? '芯片与设备移植分组织 (治理仓库 + 按芯片族成对维护 bsp 与 kernel)' : 'Silicon & Device Porting Organization (Governance + Paired per-SoC bsp & kernel)' }}
@@ -186,11 +186,11 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
         :href="`https://github.com/${deviceOrgMeta.org}/${deviceOrgMeta.name}`"
         target="_blank"
         rel="noopener noreferrer"
-        class="uniohos-card uniohos-card-link repo-card repo-org-strip"
+        class="paeonia-card paeonia-card-link repo-card repo-org-strip"
       >
         <div class="repo-strip-inner">
           <div class="repo-strip-left">
-            <span class="repo-name">UniOHOS-Devices/.github</span>
+            <span class="repo-name">PaeoniaOS-Devices/.github</span>
             <StageBadge :type="deviceOrgMeta.licenseType" :text="deviceOrgMeta.licenseText" :dot="false" />
           </div>
           <p class="repo-desc">{{ isZh ? deviceOrgMeta.zhDesc : deviceOrgMeta.enDesc }}</p>
@@ -198,14 +198,14 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
       </a>
 
       <!-- Paired 2-column silicon grid (balanced rows, zero badge wrapping) -->
-      <div class="uniohos-grid-2">
+      <div class="paeonia-grid-2">
         <a
           v-for="r in siliconRepos"
           :key="r.name"
           :href="`https://github.com/${r.org}/${r.name}`"
           target="_blank"
           rel="noopener noreferrer"
-          class="uniohos-card uniohos-card-link repo-card"
+          class="paeonia-card paeonia-card-link repo-card"
         >
           <div class="repo-card-top">
             <span class="repo-name">{{ r.name }}</span>
@@ -256,7 +256,7 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
 
 .repo-org-strip {
   margin-bottom: 14px;
-  background: var(--uniohos-surface-soft);
+  background: var(--paeonia-surface-soft);
 }
 
 .repo-strip-inner {

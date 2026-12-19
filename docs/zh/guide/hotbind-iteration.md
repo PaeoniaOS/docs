@@ -1,6 +1,6 @@
 # 单文件热挂载高效调试（`hotbind_test_harness.sh`）
 
-在硬件适配阶段，每修改一行 VDI 或守护进程代码就重打并刷写数 GB 的 `super` 镜像不仅耗时，也会加速闪存磨损。[`UniOHOS/builder/harness/hotbind_test_harness.sh`](https://github.com/UniOHOS/builder/blob/main/harness/hotbind_test_harness.sh) 通过在设备 `PID1` 挂载命名空间内执行单文件 `MS_BIND` 热挂载并仅重启目标服务，实现秒级内环验证。
+在硬件适配阶段，每修改一行 VDI 或守护进程代码就重打并刷写数 GB 的 `super` 镜像不仅耗时，也会加速闪存磨损。[`PaeoniaOS/builder/harness/hotbind_test_harness.sh`](https://github.com/PaeoniaOS/builder/blob/main/harness/hotbind_test_harness.sh) 通过在设备 `PID1` 挂载命名空间内执行单文件 `MS_BIND` 热挂载并仅重启目标服务，实现秒级内环验证。
 
 ## 1. 安全默认与设计保障
 
@@ -11,18 +11,18 @@
 
 ## 2. 宿主机环境变量前置说明
 
-`hotbind_test_harness.sh` 通过宿主机辅助脚本完成设备串口控制与安全远端命令执行，脚本路径由以下环境变量定位（默认相对于 `UNIOHOS_WORKSPACE`，未设置时取当前目录 `$(pwd)`）：
+`hotbind_test_harness.sh` 通过宿主机辅助脚本完成设备串口控制与安全远端命令执行，脚本路径由以下环境变量定位（默认相对于 `PAEONIA_WORKSPACE`，兼容旧 `UNIOHOS_WORKSPACE` 回退，未设置时取当前目录 `$(pwd)`）：
 
 | 环境变量 | 默认路径 | 用途 |
 | :--- | :--- | :--- |
-| `UNIOHOS_WORKSPACE` | `$(pwd)` | 默认辅助脚本解析基准目录。 |
-| `UNIOHOS_PROBE_RW_DIR` | `$UNIOHOS_WORKSPACE/tools/oled-guard` | 包含宿主机串口读写辅助脚本 `probe_rw.py` 的目录。 |
-| `UNIOHOS_COLLECTOR_SCRIPT` | `$UNIOHOS_WORKSPACE/tools/flash_and_verify.py` | 远端安全执行封装脚本（`safe_exec`）。 |
+| `PAEONIA_WORKSPACE`（兼容 `UNIOHOS_WORKSPACE`） | `$(pwd)` | 默认辅助脚本解析基准目录。 |
+| `PAEONIA_PROBE_RW_DIR`（兼容 `UNIOHOS_PROBE_RW_DIR`） | `$PAEONIA_WORKSPACE/tools/oled-guard` | 包含宿主机串口读写辅助脚本 `probe_rw.py` 的目录。 |
+| `PAEONIA_COLLECTOR_SCRIPT`（兼容 `UNIOHOS_COLLECTOR_SCRIPT`） | `$PAEONIA_WORKSPACE/tools/flash_and_verify.py` | 远端安全执行封装脚本（`safe_exec`）。 |
 | `HDC_BIN` | `$HOME/.local/bin/hdc` | OpenHarmony `hdc` 宿主机可执行文件路径。 |
 | `FORCE_DRY_RUN` | `0` | 设为 `1` 时无条件强制进入 `--dry-run`，忽略其他执行模式参数。 |
 
 ::: info 关于 `--dry-run` 外部辅助脚本接口契约
-`probe_rw.py` 与 `flash_and_verify.py` 属于 `UniOHOS/builder` 之外的外部宿主机工作站依赖。即便在 `--dry-run` 模式下，脚本在跑静态语法与参数守卫自检前也会实际导入这两个模块并校验必需符号与函数签名（空占位文件无法通过）。运行前请将 `UNIOHOS_PROBE_RW_DIR` 与 `UNIOHOS_COLLECTOR_SCRIPT` 指向你本机满足导入与签名契约的辅助工具（或在 CI 中提供满足相同接口契约的测试替身）。
+`probe_rw.py` 与 `flash_and_verify.py` 属于 `PaeoniaOS/builder` 之外的外部宿主机工作站依赖。即便在 `--dry-run` 模式下，脚本在跑静态语法与参数守卫自检前也会实际导入这两个模块并校验必需符号与函数签名（空占位文件无法通过）。运行前请将 `PAEONIA_PROBE_RW_DIR` 与 `PAEONIA_COLLECTOR_SCRIPT`（兼容旧 `UNIOHOS_*` 变量）指向你本机满足导入与签名契约的辅助工具（或在 CI 中提供满足相同接口契约的测试替身）。
 :::
 
 ## 3. 常用命令示例
@@ -65,7 +65,7 @@ sh harness/hotbind_test_harness.sh   --unmount   --target /vendor/lib64/libdispl
 | `--sandbox <mode>` | 目标挂载命名空间模式：`pid1`（默认）、`chipset` 或 `system`。 |
 | `--hdc-check <subsys_id>` | 可选：在 `--apply` 完成后于宿主机通过 `hdc shell hidumper -s <id>` 验证。 |
 | `--keep-screen` | 跳过操作后的 `BRI=0` 自动息屏（人眼观察屏幕调试时使用）。 |
-| `--log-dir <dir>` | 指定日志目录（默认 `.uniohos-logs/hb_<时间戳>`）。 |
+| `--log-dir <dir>` | 指定日志目录（默认 `.paeonia-logs/hb_<时间戳>`）。 |
 
 ::: tip 内环调试与外环固化
 单文件 `MS_BIND` 热挂载仅存在于内存中，重启后会恢复原镜像。验证通过的修改务必合入只读 EROFS 分区构建并执行一次完整冷启动验证，再标记里程碑完成。
