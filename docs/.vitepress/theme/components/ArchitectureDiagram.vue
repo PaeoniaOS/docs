@@ -11,73 +11,73 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
 </script>
 
 <template>
-  <div class="uniohos-diagram-wrap">
+  <div class="paeonia-diagram-wrap">
     <!-- 1. Layered Stack & Dual-Org Boundary -->
-    <svg v-if="diagram === 'layered-stack'" viewBox="0 0 960 444" role="img" :aria-label="isZh ? 'UniOHOS 分层架构与双组织边界图' : 'UniOHOS Layered Architecture and Dual-Org Boundary'">
+    <svg v-if="diagram === 'layered-stack'" viewBox="0 0 960 444" role="img" :aria-label="isZh ? 'PaeoniaOS 分层架构与双组织边界图' : 'PaeoniaOS Layered Architecture and Dual-Org Boundary'">
       <!-- Layer 1: OpenHarmony Userland -->
-      <rect x="24" y="16" width="912" height="62" rx="10" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" stroke-width="1.5" />
-      <text x="44" y="42" fill="var(--uniohos-svg-text)" font-size="14" font-weight="700">
-        {{ isZh ? 'OpenHarmony / UniOHOS 用户态环境' : 'OpenHarmony / UniOHOS Userland' }}
+      <rect x="24" y="16" width="912" height="62" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" />
+      <text x="44" y="42" fill="var(--paeonia-svg-text)" font-size="14" font-weight="700">
+        {{ isZh ? 'OpenHarmony / PaeoniaOS 用户态环境' : 'OpenHarmony / PaeoniaOS Userland' }}
       </text>
-      <text x="44" y="64" fill="var(--uniohos-svg-muted)" font-size="12">
+      <text x="44" y="64" fill="var(--paeonia-svg-muted)" font-size="12">
         {{ isZh ? 'Musl libc | ArkUI | RenderService | samgr | hilogd | HDF / HDI 接口层' : 'Musl libc | ArkUI | RenderService | samgr | hilogd | HDF / HDI Contracts' }}
       </text>
 
-      <!-- Layer 2: UniOHOS Core Org -->
-      <rect x="24" y="94" width="590" height="98" rx="10" fill="var(--uniohos-svg-card-brand)" stroke="var(--uniohos-svg-border-brand)" stroke-width="1.6" />
-      <text x="44" y="120" fill="var(--uniohos-svg-border-brand)" font-size="14" font-weight="700">
-        UniOHOS/core (Apache-2.0)
+      <!-- Layer 2: PaeoniaOS Core Org -->
+      <rect x="24" y="94" width="590" height="98" rx="10" fill="var(--paeonia-svg-card-brand)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
+      <text x="44" y="120" fill="var(--paeonia-svg-border-brand)" font-size="14" font-weight="700">
+        PaeoniaOS/core (Apache-2.0)
       </text>
-      <rect x="44" y="132" width="126" height="24" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
-      <text x="107" y="148" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">early-bringup</text>
-      <rect x="180" y="132" width="138" height="24" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
-      <text x="249" y="148" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">sidecar-runtime</text>
-      <rect x="328" y="132" width="130" height="24" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
-      <text x="393" y="148" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">hybris-bridge</text>
-      <rect x="468" y="132" width="126" height="24" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
-      <text x="531" y="148" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">android-container</text>
-      <text x="44" y="178" fill="var(--uniohos-svg-muted)" font-size="11.5">
+      <rect x="44" y="132" width="126" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="107" y="148" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">early-bringup</text>
+      <rect x="180" y="132" width="138" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="249" y="148" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">sidecar-runtime</text>
+      <rect x="328" y="132" width="130" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="393" y="148" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">hybris-bridge</text>
+      <rect x="468" y="132" width="126" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="531" y="148" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">android-container</text>
+      <text x="44" y="178" fill="var(--paeonia-svg-muted)" font-size="11.5">
         {{ isZh ? 'device-parts (control-center, bootanimation) | 跨平台运行态共享底座' : 'device-parts (control-center, bootanimation) | Cross-silicon shared runtime' }}
       </text>
 
       <!-- Side boxes: Recovery & Plugin -->
-      <rect x="632" y="94" width="304" height="45" rx="10" fill="var(--uniohos-svg-card-teal)" stroke="var(--uniohos-svg-border-teal)" stroke-width="1.5" />
-      <text x="648" y="114" fill="var(--uniohos-svg-text)" font-size="12.5" font-weight="700">UniOHOS/recovery (Apache-2.0)</text>
-      <text x="648" y="130" fill="var(--uniohos-svg-muted)" font-size="11">LVGL v9.2 | HDC Sideload | Fastbootd</text>
+      <rect x="632" y="94" width="304" height="45" rx="10" fill="var(--paeonia-svg-card-teal)" stroke="var(--paeonia-svg-border-teal)" stroke-width="1.5" />
+      <text x="648" y="114" fill="var(--paeonia-svg-text)" font-size="12.5" font-weight="700">PaeoniaOS/recovery (Apache-2.0)</text>
+      <text x="648" y="130" fill="var(--paeonia-svg-muted)" font-size="11">LVGL v9.2 | HDC Sideload | Fastbootd</text>
 
-      <rect x="632" y="147" width="304" height="45" rx="10" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" stroke-width="1.5" stroke-dasharray="5 3" />
-      <text x="648" y="167" fill="var(--uniohos-svg-text)" font-size="12.5" font-weight="700">UniOHOS/plugin (Multi-license)</text>
-      <text x="648" y="183" fill="var(--uniohos-svg-muted)" font-size="11">
+      <rect x="632" y="147" width="304" height="45" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" stroke-dasharray="5 3" />
+      <text x="648" y="167" fill="var(--paeonia-svg-text)" font-size="12.5" font-weight="700">PaeoniaOS/plugin (Multi-license)</text>
+      <text x="648" y="183" fill="var(--paeonia-svg-muted)" font-size="11">
         {{ isZh ? '可选插件单纯聚合 (cb1-hdr GPL-2.0+)' : 'Mere aggregation (cb1-hdr GPL-2.0+)' }}
       </text>
 
-      <!-- Layer 3: UniOHOS-Devices BSP (all 12 subsystems accurately listed) -->
-      <rect x="24" y="208" width="912" height="98" rx="10" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border-brand)" stroke-width="1.5" />
-      <text x="44" y="232" fill="var(--uniohos-svg-text)" font-size="13.5" font-weight="700">
-        UniOHOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-bsp (Apache-2.0)
+      <!-- Layer 3: PaeoniaOS-Devices BSP (all 12 subsystems accurately listed) -->
+      <rect x="24" y="208" width="912" height="98" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.5" />
+      <text x="44" y="232" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">
+        PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-bsp (Apache-2.0)
       </text>
-      <text x="44" y="254" fill="var(--uniohos-svg-muted)" font-size="11.5">
+      <text x="44" y="254" fill="var(--paeonia-svg-muted)" font-size="11.5">
         common/ (12): display-vdi, gpu-hdr-opencl, vpu-bridge, npu-bridge, camera-daemon, ril-bridge
       </text>
-      <text x="44" y="272" fill="var(--uniohos-svg-muted)" font-size="11.5">
+      <text x="44" y="272" fill="var(--paeonia-svg-muted)" font-size="11.5">
         audio-bt-dac, power-typec, peripherals, security-fingerprint, perf-standby, recovery-platform
       </text>
-      <text x="44" y="294" fill="var(--uniohos-svg-border-brand)" font-size="11.5" font-weight="600">
+      <text x="44" y="294" fill="var(--paeonia-svg-border-brand)" font-size="11.5" font-weight="600">
         {{ isZh ? 'profiles/<厂商>/<代号>/: 单芯片多机型板级配置与 HARDWARE.md 矩阵（共享 main，不切分叉分支）' : 'profiles/<vendor>/<codename>/: Per-board configs & HARDWARE.md matrix on shared main branch' }}
       </text>
 
       <!-- UAPI Boundary -->
-      <rect x="24" y="320" width="912" height="32" rx="8" fill="var(--uniohos-svg-card-uapi)" stroke="var(--uniohos-svg-border)" stroke-width="1.2" stroke-dasharray="6 4" />
-      <text x="480" y="341" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="12" font-weight="700">
+      <rect x="24" y="320" width="912" height="32" rx="8" fill="var(--paeonia-svg-card-uapi)" stroke="var(--paeonia-svg-border)" stroke-width="1.2" stroke-dasharray="6 4" />
+      <text x="480" y="341" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="12" font-weight="700">
         {{ isZh ? 'Linux 内核 UAPI 边界 (Linux-syscall-note: ioctl / DRM-KMS / DMA-BUF / sysfs / procfs)' : 'Linux Kernel UAPI Boundary (Linux-syscall-note: ioctl / DRM-KMS / DMA-BUF / sysfs / procfs)' }}
       </text>
 
       <!-- Layer 4: Kernel -->
-      <rect x="24" y="366" width="912" height="62" rx="10" fill="var(--uniohos-svg-card-kernel)" stroke="var(--uniohos-svg-border-kernel)" stroke-width="1.6" />
-      <text x="44" y="392" fill="var(--uniohos-svg-border-kernel)" font-size="14" font-weight="700">
-        UniOHOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-kernel (GPL-2.0-only)
+      <rect x="24" y="366" width="912" height="62" rx="10" fill="var(--paeonia-svg-card-kernel)" stroke="var(--paeonia-svg-border-kernel)" stroke-width="1.6" />
+      <text x="44" y="392" fill="var(--paeonia-svg-border-kernel)" font-size="14" font-weight="700">
+        PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-kernel (GPL-2.0-only)
       </text>
-      <text x="44" y="413" fill="var(--uniohos-svg-muted)" font-size="12">
+      <text x="44" y="413" fill="var(--paeonia-svg-muted)" font-size="12">
         {{ isZh ? '纯文本 DTS/ACPI 叠加层 | Linux 6.x GKI 补丁栈 (OHOS IPC + F2FS HMFS ioctl) | 开源树外 .ko 源码' : 'Pure-text DTS/ACPI Overlays | Linux 6.x GKI Patch Stack (OHOS IPC + F2FS HMFS ioctl) | Out-of-tree .ko Sources' }}
       </text>
     </svg>
@@ -86,55 +86,55 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
     <svg v-else-if="diagram === 'boot-pipeline'" viewBox="0 0 960 272" role="img" :aria-label="isZh ? '两级启动链与 switch_root 流程图' : 'Two-Stage Boot and switch_root Pipeline'">
       <defs>
         <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--uniohos-svg-border-brand)" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--paeonia-svg-border-brand)" />
         </marker>
       </defs>
 
       <!-- Step 1 -->
-      <rect x="16" y="34" width="180" height="176" rx="10" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" stroke-width="1.5" />
-      <text x="32" y="60" fill="var(--uniohos-svg-muted)" font-size="11" font-weight="700">01 / BOOTLOADER</text>
-      <text x="32" y="82" fill="var(--uniohos-svg-text)" font-size="13.5" font-weight="700">{{ isZh ? '原厂引导链与 AVB' : 'Stock Boot &amp; AVB' }}</text>
-      <text x="32" y="108" fill="var(--uniohos-svg-muted)" font-size="11.5">boot_{a,b} (GKI Image)</text>
-      <text x="32" y="129" fill="var(--uniohos-svg-muted)" font-size="11.5">init_boot + vendor_boot</text>
-      <text x="32" y="150" fill="var(--uniohos-svg-muted)" font-size="11.5">dtbo + vbmeta flags</text>
-      <text x="32" y="182" fill="var(--uniohos-svg-border-teal)" font-size="11" font-weight="600">{{ isZh ? '保留底层引导链不变' : 'Low-level chain stock' }}</text>
+      <rect x="16" y="34" width="180" height="176" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" />
+      <text x="32" y="60" fill="var(--paeonia-svg-muted)" font-size="11" font-weight="700">01 / BOOTLOADER</text>
+      <text x="32" y="82" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">{{ isZh ? '原厂引导链与 AVB' : 'Stock Boot &amp; AVB' }}</text>
+      <text x="32" y="108" fill="var(--paeonia-svg-muted)" font-size="11.5">boot_{a,b} (GKI Image)</text>
+      <text x="32" y="129" fill="var(--paeonia-svg-muted)" font-size="11.5">init_boot + vendor_boot</text>
+      <text x="32" y="150" fill="var(--paeonia-svg-muted)" font-size="11.5">dtbo + vbmeta flags</text>
+      <text x="32" y="182" fill="var(--paeonia-svg-border-teal)" font-size="11" font-weight="600">{{ isZh ? '保留底层引导链不变' : 'Low-level chain stock' }}</text>
 
-      <line x1="196" y1="122" x2="224" y2="122" stroke="var(--uniohos-svg-border-brand)" stroke-width="2" marker-end="url(#arr-b)" />
+      <line x1="196" y1="122" x2="224" y2="122" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-b)" />
 
       <!-- Step 2 -->
-      <rect x="228" y="20" width="264" height="204" rx="10" fill="var(--uniohos-svg-card-brand)" stroke="var(--uniohos-svg-border-brand)" stroke-width="1.6" />
-      <text x="244" y="46" fill="var(--uniohos-svg-border-brand)" font-size="11" font-weight="700">02 / STAGE-1 PID1</text>
-      <text x="244" y="68" fill="var(--uniohos-svg-text)" font-size="13.5" font-weight="700">early-bringup / init_early</text>
-      <text x="244" y="94" fill="var(--uniohos-svg-muted)" font-size="11.5">1. /proc, /sys, /dev (chmod 0755)</text>
-      <text x="244" y="114" fill="var(--uniohos-svg-muted)" font-size="11.5">2. misc+0x1000 + USB ACM console</text>
-      <text x="244" y="134" fill="var(--uniohos-svg-muted)" font-size="11.5">3. Parse super LP &rarr; dm-linear</text>
-      <text x="244" y="154" fill="var(--uniohos-svg-muted)" font-size="11.5">4. Load early .ko (EEXIST safe)</text>
-      <text x="244" y="174" fill="var(--uniohos-svg-muted)" font-size="11.5">5. Mount OpenHarmony root &rarr; /usr</text>
-      <text x="244" y="202" fill="var(--uniohos-svg-border-brand)" font-size="11.5" font-weight="600">fstab.required &rarr; switch_root</text>
+      <rect x="228" y="20" width="264" height="204" rx="10" fill="var(--paeonia-svg-card-brand)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
+      <text x="244" y="46" fill="var(--paeonia-svg-border-brand)" font-size="11" font-weight="700">02 / STAGE-1 PID1</text>
+      <text x="244" y="68" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">early-bringup / init_early</text>
+      <text x="244" y="94" fill="var(--paeonia-svg-muted)" font-size="11.5">1. /proc, /sys, /dev (chmod 0755)</text>
+      <text x="244" y="114" fill="var(--paeonia-svg-muted)" font-size="11.5">2. misc+0x1000 + USB ACM console</text>
+      <text x="244" y="134" fill="var(--paeonia-svg-muted)" font-size="11.5">3. Parse super LP &rarr; dm-linear</text>
+      <text x="244" y="154" fill="var(--paeonia-svg-muted)" font-size="11.5">4. Load early .ko (EEXIST safe)</text>
+      <text x="244" y="174" fill="var(--paeonia-svg-muted)" font-size="11.5">5. Mount OpenHarmony root &rarr; /usr</text>
+      <text x="244" y="202" fill="var(--paeonia-svg-border-brand)" font-size="11.5" font-weight="600">fstab.required &rarr; switch_root</text>
 
-      <line x1="492" y1="122" x2="520" y2="122" stroke="var(--uniohos-svg-border-brand)" stroke-width="2" marker-end="url(#arr-b)" />
+      <line x1="492" y1="122" x2="520" y2="122" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-b)" />
 
       <!-- Step 3 -->
-      <rect x="524" y="34" width="204" height="176" rx="10" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" stroke-width="1.5" />
-      <text x="540" y="60" fill="var(--uniohos-svg-muted)" font-size="11" font-weight="700">03 / STAGE-2 INIT</text>
-      <text x="540" y="82" fill="var(--uniohos-svg-text)" font-size="13" font-weight="700">/bin/init --second-stage</text>
-      <text x="540" y="108" fill="var(--uniohos-svg-muted)" font-size="11.5">/system, /vendor (EROFS)</text>
-      <text x="540" y="129" fill="var(--uniohos-svg-muted)" font-size="11.5">/sys_prod, /chip_prod</text>
-      <text x="540" y="150" fill="var(--uniohos-svg-muted)" font-size="11.5">/data (F2FS + HMFS ioctl)</text>
-      <text x="540" y="182" fill="var(--uniohos-svg-border-teal)" font-size="11" font-weight="600">modem/nvram: ro,norecovery</text>
+      <rect x="524" y="34" width="204" height="176" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" />
+      <text x="540" y="60" fill="var(--paeonia-svg-muted)" font-size="11" font-weight="700">03 / STAGE-2 INIT</text>
+      <text x="540" y="82" fill="var(--paeonia-svg-text)" font-size="13" font-weight="700">/bin/init --second-stage</text>
+      <text x="540" y="108" fill="var(--paeonia-svg-muted)" font-size="11.5">/system, /vendor (EROFS)</text>
+      <text x="540" y="129" fill="var(--paeonia-svg-muted)" font-size="11.5">/sys_prod, /chip_prod</text>
+      <text x="540" y="150" fill="var(--paeonia-svg-muted)" font-size="11.5">/data (F2FS + HMFS ioctl)</text>
+      <text x="540" y="182" fill="var(--paeonia-svg-border-teal)" font-size="11" font-weight="600">modem/nvram: ro,norecovery</text>
 
-      <line x1="728" y1="122" x2="756" y2="122" stroke="var(--uniohos-svg-border-brand)" stroke-width="2" marker-end="url(#arr-b)" />
+      <line x1="728" y1="122" x2="756" y2="122" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-b)" />
 
       <!-- Step 4 -->
-      <rect x="760" y="34" width="184" height="176" rx="10" fill="var(--uniohos-svg-card-teal)" stroke="var(--uniohos-svg-border-teal)" stroke-width="1.5" />
-      <text x="776" y="60" fill="var(--uniohos-svg-border-teal)" font-size="11" font-weight="700">04 / USERLAND</text>
-      <text x="776" y="82" fill="var(--uniohos-svg-text)" font-size="13.5" font-weight="700">{{ isZh ? '服务与图形就绪' : 'Services Ready' }}</text>
-      <text x="776" y="108" fill="var(--uniohos-svg-muted)" font-size="11.5">samgr / hilogd / hdcd</text>
-      <text x="776" y="129" fill="var(--uniohos-svg-muted)" font-size="11.5">hdf_devmgr / VDI</text>
-      <text x="776" y="150" fill="var(--uniohos-svg-muted)" font-size="11.5">Bionic Sidecar (ro)</text>
-      <text x="776" y="182" fill="var(--uniohos-svg-text)" font-size="11" font-weight="600">RenderService + ArkUI</text>
+      <rect x="760" y="34" width="184" height="176" rx="10" fill="var(--paeonia-svg-card-teal)" stroke="var(--paeonia-svg-border-teal)" stroke-width="1.5" />
+      <text x="776" y="60" fill="var(--paeonia-svg-border-teal)" font-size="11" font-weight="700">04 / USERLAND</text>
+      <text x="776" y="82" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">{{ isZh ? '服务与图形就绪' : 'Services Ready' }}</text>
+      <text x="776" y="108" fill="var(--paeonia-svg-muted)" font-size="11.5">samgr / hilogd / hdcd</text>
+      <text x="776" y="129" fill="var(--paeonia-svg-muted)" font-size="11.5">hdf_devmgr / VDI</text>
+      <text x="776" y="150" fill="var(--paeonia-svg-muted)" font-size="11.5">Bionic Sidecar (ro)</text>
+      <text x="776" y="182" fill="var(--paeonia-svg-text)" font-size="11" font-weight="600">RenderService + ArkUI</text>
 
-      <text x="480" y="252" text-anchor="middle" fill="var(--uniohos-svg-muted)" font-size="11.5">
+      <text x="480" y="252" text-anchor="middle" fill="var(--paeonia-svg-muted)" font-size="11.5">
         {{ isZh ? '故障快速回退: 保留 _a 槽原厂逻辑分区不动，fastboot set_active a 即可切回原系统' : 'Safe Rollback: Keep stock _a logical partitions untouched; fastboot set_active a restores stock OS' }}
       </text>
     </svg>
@@ -143,143 +143,143 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
     <svg v-else-if="diagram === 'gpu-bridge'" viewBox="0 0 960 294" role="img" :aria-label="isZh ? '双引擎图形路由器与 TPIDR_EL0 静态跳板架构' : 'Dual-Engine Graphics Router and TPIDR_EL0 Trampoline'">
       <defs>
         <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--uniohos-svg-border-brand)" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--paeonia-svg-border-brand)" />
         </marker>
         <marker id="arr-g-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--uniohos-svg-border-teal)" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--paeonia-svg-border-teal)" />
         </marker>
       </defs>
 
       <!-- Caller -->
-      <rect x="16" y="90" width="194" height="110" rx="10" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" stroke-width="1.5" />
-      <text x="32" y="118" fill="var(--uniohos-svg-text)" font-size="13.5" font-weight="700">{{ isZh ? 'OpenHarmony 渲染线程' : 'OpenHarmony Thread' }}</text>
-      <text x="32" y="142" fill="var(--uniohos-svg-muted)" font-size="12">Musl libc TPIDR_EL0</text>
-      <text x="32" y="168" fill="var(--uniohos-svg-border-brand)" font-size="11.5" font-weight="600">EGL / GLES / Vulkan</text>
+      <rect x="16" y="90" width="194" height="110" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" />
+      <text x="32" y="118" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">{{ isZh ? 'OpenHarmony 渲染线程' : 'OpenHarmony Thread' }}</text>
+      <text x="32" y="142" fill="var(--paeonia-svg-muted)" font-size="12">Musl libc TPIDR_EL0</text>
+      <text x="32" y="168" fill="var(--paeonia-svg-border-brand)" font-size="11.5" font-weight="600">EGL / GLES / Vulkan</text>
 
-      <line x1="210" y1="145" x2="244" y2="145" stroke="var(--uniohos-svg-border-brand)" stroke-width="2" marker-end="url(#arr-g)" />
+      <line x1="210" y1="145" x2="244" y2="145" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-g)" />
 
       <!-- Router -->
-      <rect x="248" y="74" width="224" height="142" rx="10" fill="var(--uniohos-svg-card-brand)" stroke="var(--uniohos-svg-border-brand)" stroke-width="1.6" />
-      <text x="264" y="102" fill="var(--uniohos-svg-border-brand)" font-size="13.5" font-weight="700">hybris-bridge Router</text>
-      <text x="264" y="124" fill="var(--uniohos-svg-muted)" font-size="11.5">UniOHOS/core/hybris-bridge</text>
-      <text x="264" y="149" fill="var(--uniohos-svg-text)" font-size="11.5">{{ isZh ? '自动检测本地 GPU 引擎' : 'Detects available GPU engine' }}</text>
-      <text x="264" y="171" fill="var(--uniohos-svg-muted)" font-size="11.5">{{ isZh ? '统一零拷贝 DMA-BUF 缓冲' : 'Unified zero-copy DMA-BUF' }}</text>
-      <text x="264" y="193" fill="var(--uniohos-svg-muted)" font-size="11">sync_file fence &rarr; composer_vdi</text>
+      <rect x="248" y="74" width="224" height="142" rx="10" fill="var(--paeonia-svg-card-brand)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
+      <text x="264" y="102" fill="var(--paeonia-svg-border-brand)" font-size="13.5" font-weight="700">hybris-bridge Router</text>
+      <text x="264" y="124" fill="var(--paeonia-svg-muted)" font-size="11.5">PaeoniaOS/core/hybris-bridge</text>
+      <text x="264" y="149" fill="var(--paeonia-svg-text)" font-size="11.5">{{ isZh ? '自动检测本地 GPU 引擎' : 'Detects available GPU engine' }}</text>
+      <text x="264" y="171" fill="var(--paeonia-svg-muted)" font-size="11.5">{{ isZh ? '统一零拷贝 DMA-BUF 缓冲' : 'Unified zero-copy DMA-BUF' }}</text>
+      <text x="264" y="193" fill="var(--paeonia-svg-muted)" font-size="11">sync_file fence &rarr; composer_vdi</text>
 
       <!-- Branch A: Mesa (matching teal arrowhead) -->
-      <path d="M 472 112 L 496 112 L 496 68 L 516 68" fill="none" stroke="var(--uniohos-svg-border-teal)" stroke-width="2" marker-end="url(#arr-g-teal)" />
-      <rect x="520" y="20" width="424" height="96" rx="10" fill="var(--uniohos-svg-card-teal)" stroke="var(--uniohos-svg-border-teal)" stroke-width="1.5" />
-      <text x="538" y="48" fill="var(--uniohos-svg-border-teal)" font-size="13.5" font-weight="700">
+      <path d="M 472 112 L 496 112 L 496 68 L 516 68" fill="none" stroke="var(--paeonia-svg-border-teal)" stroke-width="2" marker-end="url(#arr-g-teal)" />
+      <rect x="520" y="20" width="424" height="96" rx="10" fill="var(--paeonia-svg-card-teal)" stroke="var(--paeonia-svg-border-teal)" stroke-width="1.5" />
+      <text x="538" y="48" fill="var(--paeonia-svg-border-teal)" font-size="13.5" font-weight="700">
         {{ isZh ? '路径 A / 回退: 开源 Mesa 3D 驱动' : 'Path A / Fallback: Open-Source Mesa 3D' }}
       </text>
-      <text x="538" y="72" fill="var(--uniohos-svg-text)" font-size="12">PanVK / Panfrost (Mali) | Turnip / Zink (Adreno)</text>
-      <text x="538" y="94" fill="var(--uniohos-svg-muted)" font-size="11.5">
+      <text x="538" y="72" fill="var(--paeonia-svg-text)" font-size="12">PanVK / Panfrost (Mali) | Turnip / Zink (Adreno)</text>
+      <text x="538" y="94" fill="var(--paeonia-svg-muted)" font-size="11.5">
         {{ isZh ? 'RADV / ANV / Iris / llvmpipe (PC/x86_64) | 零闭源依赖' : 'RADV / ANV / Iris / llvmpipe (PC/x86_64) | Zero proprietary blobs' }}
       </text>
 
       <!-- Branch B: Static Trampoline -->
-      <path d="M 472 178 L 496 178 L 496 206 L 516 206" fill="none" stroke="var(--uniohos-svg-border-brand)" stroke-width="2" marker-end="url(#arr-g)" />
-      <rect x="520" y="136" width="424" height="138" rx="10" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border-brand)" stroke-width="1.6" />
-      <text x="538" y="164" fill="var(--uniohos-svg-text)" font-size="13.5" font-weight="700">
+      <path d="M 472 178 L 496 178 L 496 206 L 516 206" fill="none" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-g)" />
+      <rect x="520" y="136" width="424" height="138" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
+      <text x="538" y="164" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">
         {{ isZh ? '路径 B: ARM64 静态 bti c 双 TLS 跳板' : 'Path B: Static ARM64 bti c Dual-TLS Trampoline' }}
       </text>
-      <text x="538" y="188" fill="var(--uniohos-svg-muted)" font-size="11.5">1. {{ isZh ? '保存 Musl TPIDR_EL0，切换至配对 Bionic TCB' : 'Save Musl TPIDR_EL0 and switch to paired Bionic TCB' }}</text>
-      <text x="538" y="209" fill="var(--uniohos-svg-muted)" font-size="11.5">2. {{ isZh ? '进程内调用本地驱动 (零拷贝 DMA-BUF + sync_file)' : 'Call local vendor GPU (0-copy DMA-BUF + sync_file)' }}</text>
-      <text x="538" y="230" fill="var(--uniohos-svg-muted)" font-size="11.5">3. {{ isZh ? '原子恢复 Musl TPIDR_EL0 并返回调用线程' : 'Restore Musl TPIDR_EL0 and return to caller thread' }}</text>
-      <text x="538" y="256" fill="var(--uniohos-svg-border-brand)" font-size="11.5" font-weight="600">.text + .data.rel.ro | Zero TEXTREL | ARMv9 PAC/BTI safe</text>
+      <text x="538" y="188" fill="var(--paeonia-svg-muted)" font-size="11.5">1. {{ isZh ? '保存 Musl TPIDR_EL0，切换至配对 Bionic TCB' : 'Save Musl TPIDR_EL0 and switch to paired Bionic TCB' }}</text>
+      <text x="538" y="209" fill="var(--paeonia-svg-muted)" font-size="11.5">2. {{ isZh ? '进程内调用本地驱动 (零拷贝 DMA-BUF + sync_file)' : 'Call local vendor GPU (0-copy DMA-BUF + sync_file)' }}</text>
+      <text x="538" y="230" fill="var(--paeonia-svg-muted)" font-size="11.5">3. {{ isZh ? '原子恢复 Musl TPIDR_EL0 并返回调用线程' : 'Restore Musl TPIDR_EL0 and return to caller thread' }}</text>
+      <text x="538" y="256" fill="var(--paeonia-svg-border-brand)" font-size="11.5" font-weight="600">.text + .data.rel.ro | Zero TEXTREL | ARMv9 PAC/BTI safe</text>
     </svg>
 
     <!-- 4. Isolated Bionic Sidecar IPC -->
     <svg v-else-if="diagram === 'sidecar-ipc'" viewBox="0 0 960 270" role="img" :aria-label="isZh ? '隔离态 Bionic Sidecar 与跨命名空间 IPC 架构' : 'Isolated Bionic Sidecar and Cross-Namespace IPC'">
       <defs>
         <marker id="arr-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--uniohos-svg-border-brand)" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--paeonia-svg-border-brand)" />
         </marker>
       </defs>
 
       <!-- Left: OpenHarmony Musl Namespace -->
-      <rect x="16" y="22" width="296" height="224" rx="12" fill="var(--uniohos-svg-card-brand)" stroke="var(--uniohos-svg-border-brand)" stroke-width="1.6" />
-      <text x="36" y="50" fill="var(--uniohos-svg-border-brand)" font-size="13.5" font-weight="700">
+      <rect x="16" y="22" width="296" height="224" rx="12" fill="var(--paeonia-svg-card-brand)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
+      <text x="36" y="50" fill="var(--paeonia-svg-border-brand)" font-size="13.5" font-weight="700">
         {{ isZh ? 'OpenHarmony Musl 命名空间' : 'OpenHarmony Musl Namespace' }}
       </text>
-      <text x="36" y="72" fill="var(--uniohos-svg-muted)" font-size="11.5">{{ isZh ? '标准 HDI / VDI 前端服务' : 'Standard HDI / VDI Frontends' }}</text>
-      <rect x="36" y="88" width="256" height="28" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
-      <text x="164" y="106" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">Codec HDI (VPU) / Media DRM</text>
-      <rect x="36" y="124" width="256" height="28" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
-      <text x="164" y="142" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">Camera HDI / NPU Client</text>
-      <rect x="36" y="160" width="256" height="28" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
-      <text x="164" y="178" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">Audio HDI / Cellular HRil</text>
-      <rect x="36" y="196" width="256" height="28" rx="6" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border)" />
-      <text x="164" y="214" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">Android Container Host</text>
+      <text x="36" y="72" fill="var(--paeonia-svg-muted)" font-size="11.5">{{ isZh ? '标准 HDI / VDI 前端服务' : 'Standard HDI / VDI Frontends' }}</text>
+      <rect x="36" y="88" width="256" height="28" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="164" y="106" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">Codec HDI (VPU) / Media DRM</text>
+      <rect x="36" y="124" width="256" height="28" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="164" y="142" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">Camera HDI / NPU Client</text>
+      <rect x="36" y="160" width="256" height="28" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="164" y="178" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">Audio HDI / Cellular HRil</text>
+      <rect x="36" y="196" width="256" height="28" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="164" y="214" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">Android Container Host</text>
 
       <!-- Middle: Typed IPC Channel -->
-      <line x1="316" y1="116" x2="364" y2="116" stroke="var(--uniohos-svg-border-brand)" stroke-width="2" marker-end="url(#arr-i)" />
-      <line x1="364" y1="154" x2="316" y2="154" stroke="var(--uniohos-svg-border-brand)" stroke-width="2" marker-end="url(#arr-i)" />
+      <line x1="316" y1="116" x2="364" y2="116" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-i)" />
+      <line x1="364" y1="154" x2="316" y2="154" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-i)" />
 
-      <rect x="368" y="44" width="224" height="178" rx="10" fill="var(--uniohos-svg-card-uapi)" stroke="var(--uniohos-svg-border)" stroke-width="1.4" stroke-dasharray="5 3" />
-      <text x="480" y="74" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="13.5" font-weight="700">Typed Unix IPC</text>
-      <text x="480" y="102" text-anchor="middle" fill="var(--uniohos-svg-border-brand)" font-size="12" font-weight="600">SOCK_SEQPACKET</text>
-      <text x="480" y="126" text-anchor="middle" fill="var(--uniohos-svg-muted)" font-size="11.5">SO_PEERCRED auth</text>
-      <text x="480" y="150" text-anchor="middle" fill="var(--uniohos-svg-border-teal)" font-size="11.5" font-weight="600">SCM_RIGHTS FD pass</text>
-      <text x="480" y="174" text-anchor="middle" fill="var(--uniohos-svg-muted)" font-size="11.5">0-copy DMA-BUF handles</text>
-      <text x="480" y="202" text-anchor="middle" fill="var(--uniohos-svg-muted)" font-size="11">{{ isZh ? '可逐子系统替换为开源驱动' : 'Swappable with OSS drivers' }}</text>
+      <rect x="368" y="44" width="224" height="178" rx="10" fill="var(--paeonia-svg-card-uapi)" stroke="var(--paeonia-svg-border)" stroke-width="1.4" stroke-dasharray="5 3" />
+      <text x="480" y="74" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">Typed Unix IPC</text>
+      <text x="480" y="102" text-anchor="middle" fill="var(--paeonia-svg-border-brand)" font-size="12" font-weight="600">SOCK_SEQPACKET</text>
+      <text x="480" y="126" text-anchor="middle" fill="var(--paeonia-svg-muted)" font-size="11.5">SO_PEERCRED auth</text>
+      <text x="480" y="150" text-anchor="middle" fill="var(--paeonia-svg-border-teal)" font-size="11.5" font-weight="600">SCM_RIGHTS FD pass</text>
+      <text x="480" y="174" text-anchor="middle" fill="var(--paeonia-svg-muted)" font-size="11.5">0-copy DMA-BUF handles</text>
+      <text x="480" y="202" text-anchor="middle" fill="var(--paeonia-svg-muted)" font-size="11">{{ isZh ? '可逐子系统替换为开源驱动' : 'Swappable with OSS drivers' }}</text>
 
-      <line x1="596" y1="116" x2="644" y2="116" stroke="var(--uniohos-svg-border-brand)" stroke-width="2" marker-end="url(#arr-i)" />
-      <line x1="644" y1="154" x2="596" y2="154" stroke="var(--uniohos-svg-border-brand)" stroke-width="2" marker-end="url(#arr-i)" />
+      <line x1="596" y1="116" x2="644" y2="116" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-i)" />
+      <line x1="644" y1="154" x2="596" y2="154" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-i)" />
 
       <!-- Right: Isolated Bionic Sidecar -->
-      <rect x="648" y="22" width="296" height="224" rx="12" fill="var(--uniohos-svg-card)" stroke="var(--uniohos-svg-border-kernel)" stroke-width="1.6" />
-      <text x="668" y="50" fill="var(--uniohos-svg-border-kernel)" font-size="13.5" font-weight="700">
+      <rect x="648" y="22" width="296" height="224" rx="12" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border-kernel)" stroke-width="1.6" />
+      <text x="668" y="50" fill="var(--paeonia-svg-border-kernel)" font-size="13.5" font-weight="700">
         {{ isZh ? '隔离 Bionic Sidecar 命名空间' : 'Isolated Bionic Sidecar' }}
       </text>
-      <text x="668" y="72" fill="var(--uniohos-svg-muted)" font-size="11.5">{{ isZh ? '独立 mount + linker 命名空间' : 'Isolated mount + linker namespace' }}</text>
-      <rect x="668" y="88" width="256" height="28" rx="6" fill="var(--uniohos-svg-card-kernel)" stroke="var(--uniohos-svg-border-kernel)" />
-      <text x="796" y="106" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">/vendor &amp; /odm (MS_RDONLY)</text>
-      <rect x="668" y="124" width="256" height="28" rx="6" fill="var(--uniohos-svg-card-teal)" stroke="var(--uniohos-svg-border-teal)" />
-      <text x="796" y="142" text-anchor="middle" fill="var(--uniohos-svg-text)" font-size="11.5">modem / persist (ro,norecovery)</text>
-      <text x="668" y="176" fill="var(--uniohos-svg-muted)" font-size="11.5">{{ isZh ? '承载本地只读硬件服务:' : 'Hosts local read-only HALs:' }}</text>
-      <text x="668" y="198" fill="var(--uniohos-svg-text)" font-size="11.5">VPU / NPU / Multi-Camera ISP</text>
-      <text x="668" y="218" fill="var(--uniohos-svg-text)" font-size="11.5">Audio DSP / Cellular RIL</text>
+      <text x="668" y="72" fill="var(--paeonia-svg-muted)" font-size="11.5">{{ isZh ? '独立 mount + linker 命名空间' : 'Isolated mount + linker namespace' }}</text>
+      <rect x="668" y="88" width="256" height="28" rx="6" fill="var(--paeonia-svg-card-kernel)" stroke="var(--paeonia-svg-border-kernel)" />
+      <text x="796" y="106" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">/vendor &amp; /odm (MS_RDONLY)</text>
+      <rect x="668" y="124" width="256" height="28" rx="6" fill="var(--paeonia-svg-card-teal)" stroke="var(--paeonia-svg-border-teal)" />
+      <text x="796" y="142" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">modem / persist (ro,norecovery)</text>
+      <text x="668" y="176" fill="var(--paeonia-svg-muted)" font-size="11.5">{{ isZh ? '承载本地只读硬件服务:' : 'Hosts local read-only HALs:' }}</text>
+      <text x="668" y="198" fill="var(--paeonia-svg-text)" font-size="11.5">VPU / NPU / Multi-Camera ISP</text>
+      <text x="668" y="218" fill="var(--paeonia-svg-text)" font-size="11.5">Audio DSP / Cellular RIL</text>
     </svg>
 
     <!-- 5. Recovery & Plugin Separation -->
-    <svg v-else-if="diagram === 'recovery-layers'" viewBox="0 0 960 266" role="img" :aria-label="isZh ? 'UniOHOS 跨芯片恢复环境分层架构' : 'UniOHOS Cross-Silicon Recovery Layered Architecture'">
+    <svg v-else-if="diagram === 'recovery-layers'" viewBox="0 0 960 266" role="img" :aria-label="isZh ? 'PaeoniaOS 跨芯片恢复环境分层架构' : 'PaeoniaOS Cross-Silicon Recovery Layered Architecture'">
       <!-- Top: Recovery Core -->
-      <rect x="24" y="16" width="612" height="122" rx="12" fill="var(--uniohos-svg-card-brand)" stroke="var(--uniohos-svg-border-brand)" stroke-width="1.6" />
-      <text x="44" y="42" fill="var(--uniohos-svg-border-brand)" font-size="14" font-weight="700">
-        UniOHOS/recovery (core/ Apache-2.0 + third_party/lvgl MIT)
+      <rect x="24" y="16" width="612" height="122" rx="12" fill="var(--paeonia-svg-card-brand)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
+      <text x="44" y="42" fill="var(--paeonia-svg-border-brand)" font-size="14" font-weight="700">
+        PaeoniaOS/recovery (core/ Apache-2.0 + third_party/lvgl MIT)
       </text>
-      <text x="44" y="65" fill="var(--uniohos-svg-text)" font-size="12">
+      <text x="44" y="65" fill="var(--paeonia-svg-text)" font-size="12">
         {{ isZh ? '纯 C11 核心: LVGL v9.2 120fps | 关机充电状态机 (rec_charger) | 动态 A/B BCB/BCAB/DJBC' : 'Pure C11 Core: LVGL v9.2 120fps | Off-mode Charger FSM | Dynamic A/B rec_boot_ctrl' }}
       </text>
-      <text x="44" y="87" fill="var(--uniohos-svg-muted)" font-size="11.5">
+      <text x="44" y="87" fill="var(--paeonia-svg-muted)" font-size="11.5">
         HDC Sideload | Streaming Sparse/ZIP64 Fastbootd | liblp | Backup/Restore
       </text>
-      <text x="44" y="106" fill="var(--uniohos-svg-muted)" font-size="11.5">
+      <text x="44" y="106" fill="var(--paeonia-svg-muted)" font-size="11.5">
         {{ isZh ? '文件管理器 | 触屏终端 | 按需 Wi-Fi | 6 位 PBKDF2 PIN 锁' : 'File Manager | Touch Terminal | On-Demand Wi-Fi | 6-Digit PBKDF2 PIN' }}
       </text>
-      <text x="44" y="126" fill="var(--uniohos-svg-muted)" font-size="11">
+      <text x="44" y="126" fill="var(--paeonia-svg-muted)" font-size="11">
         {{ isZh ? '字标: SIL OFL 1.1 Noto Sans Medium 预计算欧氏 SDF (零闭源字体)' : 'Wordmark: Precomputed Euclidean SDF from SIL OFL 1.1 Noto Sans Medium' }}
       </text>
 
       <!-- Right: External GPL fetch -->
-      <rect x="652" y="16" width="284" height="122" rx="12" fill="var(--uniohos-svg-card-kernel)" stroke="var(--uniohos-svg-border-kernel)" stroke-width="1.5" stroke-dasharray="5 3" />
-      <text x="670" y="42" fill="var(--uniohos-svg-border-kernel)" font-size="13.5" font-weight="700">
+      <rect x="652" y="16" width="284" height="122" rx="12" fill="var(--paeonia-svg-card-kernel)" stroke="var(--paeonia-svg-border-kernel)" stroke-width="1.5" stroke-dasharray="5 3" />
+      <text x="670" y="42" fill="var(--paeonia-svg-border-kernel)" font-size="13.5" font-weight="700">
         {{ isZh ? '构建期外部拉取 (不入 Git)' : 'Build-Time External Fetch' }}
       </text>
-      <text x="670" y="68" fill="var(--uniohos-svg-text)" font-size="12">f2fs-tools 1.17.0 (GPL-2.0-only)</text>
-      <text x="670" y="92" fill="var(--uniohos-svg-muted)" font-size="11.5">scripts/fetch_f2fs_tools.sh</text>
-      <text x="670" y="118" fill="var(--uniohos-svg-muted)" font-size="11">{{ isZh ? '独立静态编译，核心仓保持纯 Apache-2.0' : 'External build keeps core Apache-2.0' }}</text>
+      <text x="670" y="68" fill="var(--paeonia-svg-text)" font-size="12">f2fs-tools 1.17.0 (GPL-2.0-only)</text>
+      <text x="670" y="92" fill="var(--paeonia-svg-muted)" font-size="11.5">scripts/fetch_f2fs_tools.sh</text>
+      <text x="670" y="118" fill="var(--paeonia-svg-muted)" font-size="11">{{ isZh ? '独立静态编译，核心仓保持纯 Apache-2.0' : 'External build keeps core Apache-2.0' }}</text>
 
       <!-- Bottom: Silicon platform -->
-      <rect x="24" y="156" width="912" height="92" rx="12" fill="var(--uniohos-svg-card-teal)" stroke="var(--uniohos-svg-border-teal)" stroke-width="1.5" />
-      <text x="44" y="184" fill="var(--uniohos-svg-border-teal)" font-size="14" font-weight="700">
-        UniOHOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-bsp/common/recovery-platform/ (Apache-2.0)
+      <rect x="24" y="156" width="912" height="92" rx="12" fill="var(--paeonia-svg-card-teal)" stroke="var(--paeonia-svg-border-teal)" stroke-width="1.5" />
+      <text x="44" y="184" fill="var(--paeonia-svg-border-teal)" font-size="14" font-weight="700">
+        PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-bsp/common/recovery-platform/ (Apache-2.0)
       </text>
-      <text x="44" y="208" fill="var(--uniohos-svg-text)" font-size="12">
+      <text x="44" y="208" fill="var(--paeonia-svg-text)" font-size="12">
         {{ isZh ? '芯片硬件适配: DRM/KMS 原子送显 | 触控与线性马达反馈 | USB ConfigFS FunctionFS (ACM + HDC + Fastbootd)' : 'Silicon Adaptation: DRM/KMS Atomic Modeset | Touch &amp; Haptics | USB ConfigFS FunctionFS (ACM + HDC + Fastbootd)' }}
       </text>
-      <text x="44" y="230" fill="var(--uniohos-svg-muted)" font-size="11.5">
+      <text x="44" y="230" fill="var(--paeonia-svg-muted)" font-size="11.5">
         {{ isZh ? '参考实现: xiaomi-xring-o1-bsp (1440x3200@120Hz DRM, CS40L26A 触觉, Stage-1 路由)' : 'Reference: xiaomi-xring-o1-bsp (1440x3200@120Hz DRM, CS40L26A haptics, Stage-1 router)' }}
       </text>
     </svg>

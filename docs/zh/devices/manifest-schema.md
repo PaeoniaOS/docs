@@ -1,8 +1,8 @@
 # 设备清单规范（`device.yaml`）
 
-凡登记在 [`UniOHOS/devices`](https://github.com/UniOHOS/devices) 中的设备均按 `devices/<厂商>/<代号>/` 二级目录组织，并由机器对照公开 JSON Schema 执行严格校验：
+凡登记在 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 中的设备均按 `devices/<厂商>/<代号>/` 二级目录组织，并由机器对照公开 JSON Schema 执行严格校验：
 
-- **公开 Schema 地址**：[`/schemas/device.schema.json`](/schemas/device.schema.json)（与 [`UniOHOS/builder/schemas/device.schema.json`](https://github.com/UniOHOS/builder/blob/main/schemas/device.schema.json) 逐字节完全一致）
+- **公开 Schema 地址**：[`/schemas/device.schema.json`](/schemas/device.schema.json)（与 [`PaeoniaOS/builder/schemas/device.schema.json`](https://github.com/PaeoniaOS/builder/blob/main/schemas/device.schema.json) 逐字节完全一致）
 - **Schema 标准**：JSON Schema Draft 2020-12（`schema_version: "1.0"`）
 
 ## 1. 标准目录结构
@@ -10,7 +10,7 @@
 ```text
 devices/<厂商>/<代号>/
 ├── device.yaml          # 对照 device.schema.json 校验的声明式机型清单
-├── capabilities.json    # 供 UniOHOS/core/device-parts/control-center 读取的硬件能力开关
+├── capabilities.json    # 供 PaeoniaOS/core/device-parts/control-center 读取的硬件能力开关
 ├── tier0-preload.txt    # 参与 EROFS 64KB PTE_CONT 对齐的高频共享库清单
 ├── README.md            # 英文机型简介与本地校验命令
 └── README.zh-CN.md      # 简体中文伴生说明
@@ -24,8 +24,8 @@ devices/<厂商>/<代号>/
 | :--- | :--- | :--- |
 | `schema_version` | string | 固定常量 `"1.0"`。 |
 | `device` | `vendor`, `model`, `codename`, `form_factor`, `arch` | `codename` 须匹配 `^[a-z0-9_-]+$`；`form_factor` 取值 `phone` / `tablet` / `sbc` / `laptop`；`arch` 取值 `arm64` / `x86_64`；可选 `model_number`。 |
-| `soc` | `family`, `bsp_repo`, `kernel_repo` | 指向 `UniOHOS-Devices/<厂商>-<芯片>-{bsp,kernel}`；可选 `cpu_clusters`、`bsp_profile`（如 `xiaomi/dijun`）及兄弟机型的 `device_overlay_repo`。 |
-| `compatibility` | `core_min_version`, `builder_min_version` | 声明所需的 `UniOHOS/core` 与 `UniOHOS/builder` 最低兼容版本。 |
+| `soc` | `family`, `bsp_repo`, `kernel_repo` | 指向 `PaeoniaOS-Devices/<厂商>-<芯片>-{bsp,kernel}`；可选 `cpu_clusters`、`bsp_profile`（如 `xiaomi/dijun`）及兄弟机型的 `device_overlay_repo`。 |
+| `compatibility` | `core_min_version`, `builder_min_version` | 声明所需的 `PaeoniaOS/core` 与 `PaeoniaOS/builder` 最低兼容版本。 |
 | `engineering_stage` | string | 取值范围：`stage-0`、`stage-1`、`stage-2`、`stage-3`、`stage-4`。 |
 | `bootloader` | `ab_slots` | 布尔值 `ab_slots`；可选 `target_slot`（`"a"` 或 `"b"`）与 `official_unlock_required`。 |
 | `kernel` | `version`, `branch`, `tag`, `custom_kmods` | 内核版本、`kernel_repo` 分支/标签与开源树外模块列表；可选 `dtbo_target` 与 `lz4p_ultra`。 |
@@ -55,9 +55,9 @@ device:
 soc:
   family: "xiaomi-xring-o1"
   cpu_clusters: "2x Cortex-X925 + 4x Cortex-A725 + 2x Cortex-A725 + 2x Cortex-A520"
-  bsp_repo: "UniOHOS-Devices/xiaomi-xring-o1-bsp"
+  bsp_repo: "PaeoniaOS-Devices/xiaomi-xring-o1-bsp"
   bsp_profile: "xiaomi/dijun"
-  kernel_repo: "UniOHOS-Devices/xiaomi-xring-o1-kernel"
+  kernel_repo: "PaeoniaOS-Devices/xiaomi-xring-o1-kernel"
 
 compatibility:
   core_min_version: "0.1.0"
@@ -70,7 +70,7 @@ bootloader:
   target_slot: "b"
 
 kernel:
-  version: "6.18.32"
+  version: "6.18.67-4k"
   branch: "main"
   tag: "v0.1.0"
   dtbo_target: "6.18.21-os4.0.5.0/dtbo/entry05_id090f0000_rev0.dts"
@@ -86,7 +86,7 @@ display:
   max_refresh_hz: 120
   ltpo: true
   dpi: 640
-  dp_alt_mode: "4K60"
+  dp_alt_mode: "4K60 (partial on 6.18.67-4k; fix merged pending retest)"
 
 gpu:
   hardware: "Arm Immortalis-G925 MC16"
@@ -106,7 +106,7 @@ sidecar:
 selinux:
   target_mode: "enforcing"
   enforcement_model: "day-0"
-  two_stage_boot_done: false
+  two_stage_boot_done: true
   zero_neverallow: true
 
 power:
@@ -155,7 +155,8 @@ byof_inputs:
     "charge_bypass_80pct": true,
     "ltpo_adaptive_refresh": [1, 10, 24, 30, 60, 90, 120],
     "smart_aod_1hz_pixel_shift": true,
-    "dp_alt_mode_4k60": true,
+    "dp_alt_mode_4k60": false,
+    "dp_alt_mode_4k60_status": "partial on 6.18.67-4k (drm_dp_dpcd_read_link_status regression; fix merged pending retest)",
     "hald8_color_classic_film_lut": {
       "supported": true,
       "styles": ["natural", "vivid", "mono_natural", "mono_high_contrast", "identity_bypass"]
@@ -185,9 +186,9 @@ byof_inputs:
 
 ```bash
 # 校验单个机型清单（按需替换为自己的 devices/<厂商>/<代号>/device.yaml）
-uniohos-builder validate-device devices/xiaomi/dijun/device.yaml --json
+paeonia-builder validate-device devices/xiaomi/dijun/device.yaml --json
 
-# 校验整个 UniOHOS/devices 注册表与卫生门禁
+# 校验整个 PaeoniaOS/devices 注册表与卫生门禁
 python3 scripts/validate_registry.py
 python3 scripts/check_hygiene.py
 ```

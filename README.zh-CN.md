@@ -1,13 +1,13 @@
 [English](README.md) | **简体中文**
 
-# UniOHOS/docs
+# PaeoniaOS/docs
 
-[![CI 状态](https://github.com/UniOHOS/docs/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/UniOHOS/docs/actions/workflows/deploy-pages.yml) [![最新版本](https://img.shields.io/github/v/release/UniOHOS/docs?include_prereleases&label=Release)](https://github.com/UniOHOS/docs/releases) [![开源许可证: CC-BY-4.0](https://img.shields.io/badge/License-CC--BY--4.0-2563eb)](LICENSE) [![官方文档站](https://img.shields.io/badge/Docs-UniOHOS_Portal-0A59F7)](https://uniohos.github.io/docs/zh/)
+[![CI 状态](https://github.com/PaeoniaOS/docs/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/PaeoniaOS/docs/actions/workflows/deploy-pages.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/docs?include_prereleases&label=Release)](https://github.com/PaeoniaOS/docs/releases) [![开源许可证: CC-BY-4.0](https://img.shields.io/badge/License-CC--BY--4.0-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.github.io/docs/zh/)
 
-> **官方文档专题**：[UniOHOS 官方双语文档站（`https://uniohos.github.io/docs/zh/`）](https://uniohos.github.io/docs/zh/)  
-> **开发阶段与合规说明**：UniOHOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md)。
+> **官方文档专题**：[PaeoniaOS 官方双语文档站（`https://paeoniaos.github.io/docs/zh/`）](https://paeoniaos.github.io/docs/zh/)  
+> **开发阶段与合规说明**：PaeoniaOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
-**UniOHOS** 中英双语 VitePress 静态文档站源码仓库，包含 **28 组 1:1 对等双语专题页**、4 套钴蓝 / 曜石黑品牌矢量与分享卡片资产（`og-card.png`）、原生 `sitemap.xml`、顶栏 `v0.2.0` 版本与更新导航菜单、AI 索引文件 `docs/public/llms.txt` 与 `docs/public/schemas/device.schema.json`。
+**PaeoniaOS** 中英双语 VitePress 静态文档站源码仓库，包含 **28 组 1:1 对等双语专题页**、4 套国色朱绯 / 曜石黑品牌矢量与分享卡片资产（`og-card.png`）、原生 `sitemap.xml`、顶栏 `v0.2.0` 版本与更新导航菜单、AI 索引文件 `docs/public/llms.txt` 与 `docs/public/schemas/device.schema.json`。
 
 ---
 
@@ -16,11 +16,11 @@
 | 模块 / 目录 | 覆盖规模 | 核心内容摘要 |
 | :--- | :--- | :--- |
 | **入门与移植（`docs/guide/`、`docs/zh/guide/`）** | 5 组双语指南 | 快速开始与全生态 20 仓归仓表（嵌入 `ecosystem-map.svg`）、`super` 动态分区编排、Stage 0-4 指南、方式 A/B BYOF 工作流与热挂载调试。 |
-| **系统架构（`docs/architecture/`、`docs/zh/architecture/`）** | 6 组双语深度解析 | 双组织边界、`switch_root` 与 `64KB PTE_CONT` EROFS、`TPIDR_EL0` GPU 桥接与 Sidecar、SELinux（通用 Stage 3 vs `dijun` Day-0 `Enforcing=1`）、19 模块恢复隔离与 **芯片级开源 K/U/F 三轨体系**。 |
+| **系统架构（`docs/architecture/`、`docs/zh/architecture/`）** | 6 组双语深度解析 | 双组织边界、`switch_root` 与统一 16 核单档 EROFS、`TPIDR_EL0` GPU 桥接与 Sidecar、SELinux（通用 Stage 3 vs `dijun` Day-0 `Enforcing=1`）、20 模块恢复隔离与 **芯片级开源 K/U/F 三轨体系**。 |
 | **设备支持矩阵（`docs/devices/`、`docs/zh/devices/`）** | 4 组双语参考 | Stage 0-4 客观矩阵、`Xiaomi 15S Pro（dijun）` 与 `华为擎云 L420x` 硬件档案及 `device.yaml` 清单规范。 |
-| **工具与恢复（`docs/tools/`、`docs/zh/tools/`）** | 6 组双语手册 | `core`、`builder`、9 个 `gki-sdk` 工具、19 模块 `recovery`（嵌入 `recovery-architecture.svg`）、**`uniodeck` `v2.0.0`**（嵌入 `uniodeck-workbench.svg` 与 `uniodeck-brand.svg`）与 `plugin`。 |
-| **合规与社区（`docs/legal/`、`docs/community/`）** | 6 组专题 + 双语首页 | 开源合规与 BYOF 政策、**`v0.1.0 -> v0.2.0` 与 UnioDeck `v2.0.0` 更新日志**、**优先级与依赖顺序路线图**、DCO 1.1 贡献流程、FAQ 与致谢清单。 |
-| **公共静态资源（`docs/public/`）** | 视觉与索引资产 | `logo.svg`、`og-card.svg` + `og-card.png`（`1200x630`）、3 套矢量架构图、7 套 SVG 图标（含 `uniodeck-brand.svg`）、`llms.txt` 与 `schemas/device.schema.json`。 |
+| **工具与恢复（`docs/tools/`、`docs/zh/tools/`）** | 6 组双语手册 | `core`、`builder`、9 个 `gki-sdk` 工具、20 模块 `recovery`（嵌入 `recovery-architecture.svg`）、6 层 `uniodeck` v2.0.0（嵌入 `uniodeck-workbench.svg`）与 `plugin`。 |
+| **合规与社区（`docs/legal/`、`docs/community/`）** | 6 组专题 + 双语首页 | 开源合规与 BYOF 政策、**`v0.1.0 -> v0.2.0` 更新日志**、**优先级与依赖顺序路线图**、DCO 1.1 贡献流程、FAQ 与致谢清单。 |
+| **公共静态资源（`docs/public/`）** | 视觉与索引资产 | `logo.svg`、`paeonia-icon.svg`、`paeonia-lockup-light.svg`, `paeonia-lockup-dark.svg`、`favicon.png`、`paeonia-icon-512.png`、`og-card.svg` + `og-card.png`（`1200x630`）、3 套矢量架构图、6 套 SVG 图标、`llms.txt` 与 `schemas/device.schema.json`。 |
 
 ---
 
@@ -44,14 +44,14 @@ python3 scripts/check_hygiene.py  # 校验零私钥/隐私、零禁止二进制�
 
 ## 4. 上下游协同与生态仓库
 
-- **线上文档官网**：[`https://uniohos.github.io/docs/zh/`](https://uniohos.github.io/docs/zh/)（[`llms.txt`](https://uniohos.github.io/docs/llms.txt) | [`sitemap.xml`](https://uniohos.github.io/docs/sitemap.xml)）
-- **双组织宪法与 20 仓全景图**：[`UniOHOS/.github`](https://github.com/UniOHOS/.github) 与 [`UniOHOS-Devices/.github`](https://github.com/UniOHOS-Devices/.github)
-- **核心平台与工具仓库**：[`UniOHOS/core`](https://github.com/UniOHOS/core)、[`UniOHOS/builder`](https://github.com/UniOHOS/builder)、[`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk)、[`UniOHOS/devices`](https://github.com/UniOHOS/devices)、[`UniOHOS/recovery`](https://github.com/UniOHOS/recovery)、[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck)、[`UniOHOS/plugin`](https://github.com/UniOHOS/plugin)
+- **线上文档官网**：[`https://paeoniaos.github.io/docs/zh/`](https://paeoniaos.github.io/docs/zh/)（[`llms.txt`](https://paeoniaos.github.io/docs/llms.txt) | [`sitemap.xml`](https://paeoniaos.github.io/docs/sitemap.xml)）
+- **双组织宪法与 20 仓全景图**：[`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) 与 [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github)
+- **核心平台与工具仓库**：[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)、[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck)、[`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)
 
 ---
 
 ## 5. 开源许可证与合规
 
 - 文档正文遵循 [`CC-BY-4.0`](LICENSE) 开源许可；`scripts/check_hygiene.py` 与 VitePress 主题脚本/组件遵循 [`Apache-2.0`](LICENSE-APACHE)。
-- **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
+- **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
 - **非官方声明**：本项目为独立开源社区维护，与各芯片及终端厂商无隶属或背书关系，文中品牌名称仅用于硬件兼容说明。

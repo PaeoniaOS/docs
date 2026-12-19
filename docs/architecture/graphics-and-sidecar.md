@@ -1,6 +1,6 @@
 # Dual-Engine Graphics Bridge & Isolated Bionic Sidecar
 
-On modern ARM64 hardware, OpenHarmony userland links against **Musl libc**, whereas vendor GPU and hardware HAL libraries from Android BSPs link against **Bionic libc**. UniOHOS solves these two cases with separate, cleanly isolated mechanisms: **in-process dual-TLS bridging** for latency-critical graphics, and an **isolated mount/linker namespace Sidecar** for non-GPU hardware services.
+On modern ARM64 hardware, OpenHarmony userland links against **Musl libc**, whereas vendor GPU and hardware HAL libraries from Android BSPs link against **Bionic libc**. PaeoniaOS solves these two cases with separate, cleanly isolated mechanisms: **in-process dual-TLS bridging** for latency-critical graphics, and an **isolated mount/linker namespace Sidecar** for non-GPU hardware services.
 
 ## 1. Dual-Engine Graphics & In-Process `TPIDR_EL0` GPU Bridge
 
@@ -10,7 +10,7 @@ On modern ARM64 hardware, OpenHarmony userland links against **Musl libc**, wher
 
 ARM64 Bionic GPU drivers (EGL, GLES, Vulkan) inline `mrs xN, tpidr_el0` instructions to read thread-local storage directly from fixed Bionic Thread Control Block (TCB) slot offsets. Invoking a vendor GPU symbol directly from an OpenHarmony Musl thread immediately reads the wrong memory layout and crashes.
 
-### How `UniOHOS/core/hybris-bridge` Resolves It
+### How `PaeoniaOS/core/hybris-bridge` Resolves It
 
 1. **Dual-Engine Router**:
    - In **Approach A** (pure open-source OpenHarmony) or when vendor GPU libraries are absent/disabled, the router selects open-source **Mesa 3D** (`PanVK` / `Panfrost` for Arm Mali/Immortalis, `Turnip` / `Zink` for Qualcomm Adreno, `RADV` / `ANV` / `Iris` / `llvmpipe` on x86_64/PC).
@@ -27,14 +27,14 @@ ARM64 Bionic GPU drivers (EGL, GLES, Vulkan) inline `mrs xN, tpidr_el0` instruct
 
 Non-GPU vendor hardware stacks — video codecs (`VPU`), neural accelerators (`NPU`), multi-camera `ISP` pipelines, audio DSPs, and cellular `RIL` — expect Android Bionic runtime conventions that must never pollute OpenHarmony's Musl root filesystem.
 
-- **Mount & Linker Namespace Isolation (`UniOHOS/core/sidecar-runtime`)**:
+- **Mount & Linker Namespace Isolation (`PaeoniaOS/core/sidecar-runtime`)**:
   - Launches a dedicated minimal Bionic mount and linker namespace where `/vendor` and `/odm` stay strictly **`MS_RDONLY`** and modem/calibration partitions remain **`ro,norecovery`**.
 - **Typed IPC & Zero-Copy FD Passing**:
   - OpenHarmony HDI/VDI frontends communicate with Sidecar backends over **`SOCK_SEQPACKET`** Unix domain sockets (preserving message boundaries), authenticated via **`SO_PEERCRED`**, and transferring video/camera/audio `DMA-BUF` descriptors zero-copy over **`SCM_RIGHTS`**.
 - **Silicon-Level `K/U/F` Open-Source Replacement Path**:
   - Because every subsystem sits behind an explicit IPC or VDI interface, silicon stacks can migrate incrementally to open-source drivers and tooling. On Xiaomi `XRING O1`, the companion `K/U/F` track publishes kernel modules (`xiaomi-xring-o1-kernel-modules`, `GPL-2.0-only`), OS-neutral userspace drivers (`xiaomi-xring-o1-user-drivers`: `open-batterysecret`, `vpu-stateless`, `npu-nnrt`, `npu-timvx-aot`, `camera-cdi`, and IPC-isolated `modem-gpl2`), firmware validators (`xiaomi-xring-o1-firmware`), and pure-text DeviceTree (`xiaomi-dijun-devicetree`).
 
-## 3. Android Container Native Integration (`UniOHOS/core/android-container`)
+## 3. Android Container Native Integration (`PaeoniaOS/core/android-container`)
 
 For workloads requiring a compatible Android runtime alongside OpenHarmony without container-level UI hacks:
 

@@ -1,8 +1,8 @@
 # Device Manifest Schema (`device.yaml`)
 
-Every device officially registered in [`UniOHOS/devices`](https://github.com/UniOHOS/devices) lives under `devices/<vendor>/<codename>/` and is validated mechanically against the published JSON Schema:
+Every device officially registered in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) lives under `devices/<vendor>/<codename>/` and is validated mechanically against the published JSON Schema:
 
-- **Published Schema URL**: [`/schemas/device.schema.json`](/schemas/device.schema.json) (byte-for-byte identical to [`UniOHOS/builder/schemas/device.schema.json`](https://github.com/UniOHOS/builder/blob/main/schemas/device.schema.json))
+- **Published Schema URL**: [`/schemas/device.schema.json`](/schemas/device.schema.json) (byte-for-byte identical to [`PaeoniaOS/builder/schemas/device.schema.json`](https://github.com/PaeoniaOS/builder/blob/main/schemas/device.schema.json))
 - **Schema Draft**: JSON Schema Draft 2020-12 (`schema_version: "1.0"`)
 
 ## 1. Required Directory Layout
@@ -10,7 +10,7 @@ Every device officially registered in [`UniOHOS/devices`](https://github.com/Uni
 ```text
 devices/<vendor>/<codename>/
 ├── device.yaml          # Declarative device manifest validated against device.schema.json
-├── capabilities.json    # Feature flags consumed by UniOHOS/core/device-parts/control-center
+├── capabilities.json    # Feature flags consumed by PaeoniaOS/core/device-parts/control-center
 ├── tier0-preload.txt    # Hot shared libraries eligible for 64KB PTE_CONT EROFS alignment
 ├── README.md            # English device summary & validation commands
 └── README.zh-CN.md      # Simplified Chinese companion summary
@@ -24,8 +24,8 @@ All 14 top-level keys below are **required** by `device.schema.json`:
 | :--- | :--- | :--- |
 | `schema_version` | string | Constant `"1.0"`. |
 | `device` | `vendor`, `model`, `codename`, `form_factor`, `arch` | `codename` matches `^[a-z0-9_-]+$`; `form_factor` in `phone`, `tablet`, `sbc`, `laptop`; `arch` in `arm64`, `x86_64`. Optional `model_number`. |
-| `soc` | `family`, `bsp_repo`, `kernel_repo` | Points to `UniOHOS-Devices/<vendor>-<soc>-{bsp,kernel}`. Optional `cpu_clusters`, `bsp_profile` (e.g., `xiaomi/dijun`), and `device_overlay_repo` for sibling devices. |
-| `compatibility` | `core_min_version`, `builder_min_version` | Minimum compatible versions of `UniOHOS/core` and `UniOHOS/builder`. |
+| `soc` | `family`, `bsp_repo`, `kernel_repo` | Points to `PaeoniaOS-Devices/<vendor>-<soc>-{bsp,kernel}`. Optional `cpu_clusters`, `bsp_profile` (e.g., `xiaomi/dijun`), and `device_overlay_repo` for sibling devices. |
+| `compatibility` | `core_min_version`, `builder_min_version` | Minimum compatible versions of `PaeoniaOS/core` and `PaeoniaOS/builder`. |
 | `engineering_stage` | string | One of `stage-0`, `stage-1`, `stage-2`, `stage-3`, `stage-4`. |
 | `bootloader` | `ab_slots` | Boolean `ab_slots`; optional `target_slot` (`"a"` or `"b"`) and `official_unlock_required`. |
 | `kernel` | `version`, `branch`, `tag`, `custom_kmods` | Kernel version string, branch/tag in `kernel_repo`, list of open-source out-of-tree modules; optional `dtbo_target` and `lz4p_ultra`. |
@@ -55,9 +55,9 @@ device:
 soc:
   family: "xiaomi-xring-o1"
   cpu_clusters: "2x Cortex-X925 + 4x Cortex-A725 + 2x Cortex-A725 + 2x Cortex-A520"
-  bsp_repo: "UniOHOS-Devices/xiaomi-xring-o1-bsp"
+  bsp_repo: "PaeoniaOS-Devices/xiaomi-xring-o1-bsp"
   bsp_profile: "xiaomi/dijun"
-  kernel_repo: "UniOHOS-Devices/xiaomi-xring-o1-kernel"
+  kernel_repo: "PaeoniaOS-Devices/xiaomi-xring-o1-kernel"
 
 compatibility:
   core_min_version: "0.1.0"
@@ -70,7 +70,7 @@ bootloader:
   target_slot: "b"
 
 kernel:
-  version: "6.18.32"
+  version: "6.18.67-4k"
   branch: "main"
   tag: "v0.1.0"
   dtbo_target: "6.18.21-os4.0.5.0/dtbo/entry05_id090f0000_rev0.dts"
@@ -86,7 +86,7 @@ display:
   max_refresh_hz: 120
   ltpo: true
   dpi: 640
-  dp_alt_mode: "4K60"
+  dp_alt_mode: "4K60 (partial on 6.18.67-4k; fix merged pending retest)"
 
 gpu:
   hardware: "Arm Immortalis-G925 MC16"
@@ -106,7 +106,7 @@ sidecar:
 selinux:
   target_mode: "enforcing"
   enforcement_model: "day-0"
-  two_stage_boot_done: false
+  two_stage_boot_done: true
   zero_neverallow: true
 
 power:
@@ -155,7 +155,8 @@ byof_inputs:
     "charge_bypass_80pct": true,
     "ltpo_adaptive_refresh": [1, 10, 24, 30, 60, 90, 120],
     "smart_aod_1hz_pixel_shift": true,
-    "dp_alt_mode_4k60": true,
+    "dp_alt_mode_4k60": false,
+    "dp_alt_mode_4k60_status": "partial on 6.18.67-4k (drm_dp_dpcd_read_link_status regression; fix merged pending retest)",
     "hald8_color_classic_film_lut": {
       "supported": true,
       "styles": ["natural", "vivid", "mono_natural", "mono_high_contrast", "identity_bypass"]
@@ -185,9 +186,9 @@ byof_inputs:
 
 ```bash
 # Validate a single device manifest (replace with your own devices/<vendor>/<codename>/device.yaml)
-uniohos-builder validate-device devices/xiaomi/dijun/device.yaml --json
+paeonia-builder validate-device devices/xiaomi/dijun/device.yaml --json
 
-# Validate the entire UniOHOS/devices registry
+# Validate the entire PaeoniaOS/devices registry
 python3 scripts/validate_registry.py
 python3 scripts/check_hygiene.py
 ```

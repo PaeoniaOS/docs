@@ -1,6 +1,6 @@
 # Device Porting Guide (Stage 0 to Stage 4)
 
-This guide defines the end-to-end engineering workflow for porting **OpenHarmony / HarmonyOS** onto modern ARM64 A/B Dynamic-Partition (`super`) devices (as well as non-A/B laptops and SBCs), aligned with [`DEVICE-GUIDELINES.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md).
+This guide defines the end-to-end engineering workflow for porting **OpenHarmony / HarmonyOS** onto modern ARM64 A/B Dynamic-Partition (`super`) devices (as well as non-A/B laptops and SBCs), aligned with [`DEVICE-GUIDELINES.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md).
 
 ::: info Prerequisites & Recommendations
 - **Prerequisite (Partition Storage Plan)**: Plan your `super` logical partitions and physical boot partitions first; see [Storage Layout & `super` Orchestration](/guide/storage-and-partitions).
@@ -18,7 +18,7 @@ This guide defines the end-to-end engineering workflow for porting **OpenHarmony
 Modern consumer phones rarely expose UART test pads without hardware modification. Stage 0 establishes reliable early observability and instant rollback before attempting full userland boot.
 
 1. **Archive Stock Boot Partitions**: Back up active-slot `boot`, `init_boot`, `vendor_boot`, `dtbo`, and `vbmeta` images offline outside Git.
-2. **Instrument `init_boot` with `UniOHOS/core/early-bringup`**:
+2. **Instrument `init_boot` with `PaeoniaOS/core/early-bringup`**:
    - **`misc` Persistent Ring Buffer**: Write early `/dev/kmsg` and PID1 stage checkpoints into a reserved offset (`misc+0x1000`). Even after a hard reboot or kernel panic, booting back into stock OS or fastboot lets you read back the exact last checkpoint.
    - **Early ConfigFS `USB ACM` Console**: Bring up `usb-udc-guard` early in PID1 to expose `/dev/ttyACM0` over USB alongside `hdc`, providing live interactive logging without soldering UART wires.
    - **PC / Laptop Targets**: On laptops and SBCs with Ethernet or exposed UART (such as Huawei Qingyun L420x), configure Ethernet serial transport or UART console as the Stage 0 channel.
@@ -37,7 +37,7 @@ Modern consumer phones rarely expose UART test pads without hardware modificatio
 
 <StageBadge type="stage-1" />
 
-1. **Lock Down GKI 6.x Kernel & Vendor `.ko` Compatibility (`UniOHOS/gki-sdk`)**:
+1. **Lock Down GKI 6.x Kernel & Vendor `.ko` Compatibility (`PaeoniaOS/gki-sdk`)**:
    - Modern Linux 6.6 / 6.18 GKI kernels enforce `EXTENDED_MODVERSIONS` symbol CRCs, `KCFI`, and strict ARM64 module relocations (exact `.gnu.linkonce.this_module` size and zero GOT `311/312` relocations).
    - Run offline verification gates on your host before every kernel or out-of-tree `.ko` flash (see full flag documentation in [GKI 6.x Verification SDK](/tools/gki-sdk)):
      ```bash
@@ -84,23 +84,23 @@ Modern consumer phones rarely expose UART test pads without hardware modificatio
 
 <StageBadge type="stage-3" />
 
-1. **Isolated `Bionic Sidecar` (`UniOHOS/core/sidecar-runtime`)**:
+1. **Isolated `Bionic Sidecar` (`PaeoniaOS/core/sidecar-runtime`)**:
    - Never mix Android Bionic shared libraries into OpenHarmony's Musl rootfs. Launch an isolated mount and linker namespace mounting `/vendor` strictly `MS_RDONLY` and calibration/modem partitions `ro,norecovery`.
    - Bridge hardware services over typed **`SOCK_SEQPACKET`** Unix sockets with **`SO_PEERCRED`** caller verification and **`SCM_RIGHTS`** zero-copy `DMA-BUF` FD passing:
      - **Video Codec (VPU)**: Zero-copy `DMA-BUF` hardware decode/encode (`AVC`/`HEVC`/`VP9`/`AV1`) into OpenHarmony Codec HDI.
      - **Camera ISP & NPU**: Multi-camera ISP daemon, frame/metadata transport, and NPU RPC bridge.
      - **Audio & Cellular RIL**: Speaker/earpiece/BT/USB-DAC audio bridge and `HRil` <-> modem RIL adapter.
    - Because each subsystem sits behind an explicit IPC/VDI boundary, any service can be replaced independently by a native open-source driver once available.
-2. **In-Process `TPIDR_EL0` Dual-TLS GPU Bridge (`UniOHOS/core/hybris-bridge`)**:
+2. **In-Process `TPIDR_EL0` Dual-TLS GPU Bridge (`PaeoniaOS/core/hybris-bridge`)**:
    - ARM64 proprietary GPU libraries inline `mrs xN, tpidr_el0` assuming Bionic TCB offsets, which crashes if called directly from Musl threads.
    - `hybris-bridge` uses static ARM64 `bti c` trampolines (`.text` + `.data.rel.ro`, zero `TEXTREL`, PAC/BTI-safe) to swap `TPIDR_EL0` to a paired Bionic TCB on entry and restore Musl `TPIDR_EL0` on return, automatically falling back to Stage 2 open-source Mesa when vendor GPU libraries are absent.
 3. **Register the Device Manifest & Validate Offline**:
    - Author `devices/<vendor>/<codename>/` (`device.yaml`, `capabilities.json`, `tier0-preload.txt`, bilingual READMEs) following the [Device Manifest Schema](/devices/manifest-schema) and run against a concrete manifest path (for example `dijun`):
      ```bash
-     uniohos-builder validate-device devices/xiaomi/dijun/device.yaml
-     uniohos-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
+     paeonia-builder validate-device devices/xiaomi/dijun/device.yaml
+     paeonia-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
      ```
-   - Sibling devices sharing an existing SoC reuse `UniOHOS-Devices/<vendor>-<soc>-{bsp,kernel}` via `profiles/<vendor>/<codename>/` (or an optional `device_overlay_repo`) and a distinct `dtbo_target`.
+   - Sibling devices sharing an existing SoC reuse `PaeoniaOS-Devices/<vendor>-<soc>-{bsp,kernel}` via `profiles/<vendor>/<codename>/` (or an optional `device_overlay_repo`) and a distinct `dtbo_target`.
 
 **Stage 3 Exit Criterion**: Core hardware subsystems operational, `device.yaml` passing schema validation, and Git history strictly free of proprietary binaries.
 
@@ -115,6 +115,6 @@ Modern consumer phones rarely expose UART test pads without hardware modificatio
    - Collect and resolve AVC denials during Stage 3 (`Permissive (Enforcing=0)` with full audit visibility), verify `/data` security contexts, and switch to Day-0 `Enforcing=1` (`t=0.0s`, as verified on Xiaomi 15S Pro `dijun` with zero actionable runtime AVC).
 2. **Low-Power Standby, Storage Optimization & UnioDeck Regression**:
    - Replace polling loops in custom daemons with event-driven `epoll` / `netlink` / `uevent` listeners and freeze idle background containers (`cgroup.freeze`), targeting `< 1% CPU` combined daemon load in deep sleep (`mem` or `s2idle`).
-   - Align hot read-only libraries listed in `tier0-preload.txt` on `64KB` boundaries (`PTE_CONT`) via `UniOHOS/builder/fs-tools` and verify repeated cold boots plus multi-subsystem regression in [`UniOHOS/uniodeck`](/tools/uniodeck).
+   - Align hot read-only libraries listed in `tier0-preload.txt` on `64KB` boundaries (`PTE_CONT`) via `PaeoniaOS/builder/fs-tools` and verify repeated cold boots plus multi-subsystem regression in [`PaeoniaOS/uniodeck`](/tools/uniodeck).
 
 **Stage 4 Exit Criterion**: `getenforce == Enforcing`, `neverallow == 0`, deep sleep power budget verified, and repeated cold-boot regressions green.

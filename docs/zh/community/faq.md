@@ -19,11 +19,11 @@
 ## 内核 ABI 与硬件边界
 
 ::: details 为什么原厂 vendor .ko 模块在自编 Linux 6.18 内核上加载失败？
-现代 GKI 6.6 / 6.18 内核强制检查 `EXTENDED_MODVERSIONS` 符号 CRC、`.gnu.linkonce.this_module` 精确尺寸，以及 `KCFI` 下的零 ARM64 GOT（`311/312`）重定位。刷机前先运行 [`UniOHOS/gki-sdk`](/zh/tools/gki-sdk) 中的 `gki-abi-gate`、`gki-kcfi-ko-gate` 与 `gki-btf-diff` 即可离线精准定位。
+现代 GKI 6.6 / 6.18 内核强制检查 `EXTENDED_MODVERSIONS` 符号 CRC、`.gnu.linkonce.this_module` 精确尺寸，以及 `KCFI` 下的零 ARM64 GOT（`311/312`）重定位。刷机前先运行 [`PaeoniaOS/gki-sdk`](/zh/tools/gki-sdk) 中的 `gki-abi-gate`、`gki-kcfi-ko-gate` 与 `gki-btf-diff` 即可离线精准定位。
 :::
 
 ::: details 为什么在 OpenHarmony Musl 线程里直接调用厂商 GPU 动态库会立刻崩溃？
-ARM64 Android GPU 驱动会在热点路径内联 `mrs xN, tpidr_el0` 按 Bionic 线程控制块（TCB）固定槽位读写 TLS，与 Musl libc 布局不兼容。建议在 Stage 2 先用开源 Mesa（`PanVK` / `Turnip`）打通显示，Stage 3 再启用 [`UniOHOS/core/hybris-bridge`](/zh/architecture/graphics-and-sidecar) 的静态 `bti c` 双 TLS 跳板。
+ARM64 Android GPU 驱动会在热点路径内联 `mrs xN, tpidr_el0` 按 Bionic 线程控制块（TCB）固定槽位读写 TLS，与 Musl libc 布局不兼容。建议在 Stage 2 先用开源 Mesa（`PanVK` / `Turnip`）打通显示，Stage 3 再启用 [`PaeoniaOS/core/hybris-bridge`](/zh/architecture/graphics-and-sidecar) 的静态 `bti c` 双 TLS 跳板。
 :::
 
 ::: details 为什么通用移植规则允许 Stage 3 处于 Permissive，而小米 15S Pro（dijun）在 Stage 3 就已验证 Day-0 SELinux Enforcing=1？
@@ -37,7 +37,7 @@ ARM64 Android GPU 驱动会在热点路径内联 `mrs xN, tpidr_el0` 按 Bionic 
 ## 许可边界、BYOF 与社区协作
 
 ::: details 可以把本地合成的方式 B 镜像或提取的 vendor 闭源固件上传到 GitHub Releases 或 PR 吗？
-不可以。`UniOHOS` 与 `UniOHOS-Devices` 的所有 Git 仓库与 GitHub Releases 均严格坚持零闭源二进制托管。公开分享请仅提交开源代码、构建脚本、内核补丁与 `device.yaml` 清单，方式 B 本地合成仅在设备持有人自己的电脑上执行。
+不可以。`PaeoniaOS` 与 `PaeoniaOS-Devices` 的所有 Git 仓库与 GitHub Releases 均严格坚持零闭源二进制托管。公开分享请仅提交开源代码、构建脚本、内核补丁与 `device.yaml` 清单，方式 B 本地合成仅在设备持有人自己的电脑上执行。
 :::
 
 ::: details 如果我想使用 GPL-2.0-or-later 插件的能力，同时让宿主进程保持纯 Apache-2.0，应该怎么做？
@@ -45,5 +45,5 @@ ARM64 Android GPU 驱动会在热点路径内联 `mrs xN, tpidr_el0` 按 Bionic 
 :::
 
 ::: details 如何私密反馈安全漏洞或知识产权/商标问题？
-请在受影响仓库使用 **GitHub Private Vulnerability Reporting**（`Security -> Advisories -> Report a vulnerability`），或直接提交至 [`UniOHOS/.github/security/advisories/new`](https://github.com/UniOHOS/.github/security/advisories/new)。
+请在受影响仓库使用 **GitHub Private Vulnerability Reporting**（`Security -> Advisories -> Report a vulnerability`），或直接提交至 [`PaeoniaOS/.github/security/advisories/new`](https://github.com/PaeoniaOS/.github/security/advisories/new)。
 :::

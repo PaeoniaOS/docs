@@ -1,11 +1,11 @@
 # Security Model, SELinux & Standby Power Architecture
 
-UniOHOS treats platform security and standby power efficiency as core architectural constraints rather than afterthoughts.
+PaeoniaOS treats platform security and standby power efficiency as core architectural constraints rather than afterthoughts.
 
 ## 1. Kernel Hardening & Zero Root / Stealth Policy
 
-- **Hardware & Kernel Protections Preserved**: Official UniOHOS branches retain ARM64 `KCFI`, `PAC/BTI`, and `PAN` memory protections. Every out-of-tree kernel module is checked offline by `gki-kcfi-ko-gate` to enforce zero GOT (`311/312`) relocations and matching `.gnu.linkonce.this_module` sizing.
-- **No Root or Anti-Detection Frameworks**: Public `UniOHOS` and `UniOHOS-Devices` repositories do not include kernel root frameworks, mount-hiding patches, or attestation-spoofing mechanisms.
+- **Hardware & Kernel Protections Preserved**: Official PaeoniaOS branches retain ARM64 `KCFI`, `PAC/BTI`, and `PAN` memory protections. Every out-of-tree kernel module is checked offline by `gki-kcfi-ko-gate` to enforce zero GOT (`311/312`) relocations and matching `.gnu.linkonce.this_module` sizing.
+- **No Root or Anti-Detection Frameworks**: Public `PaeoniaOS` and `PaeoniaOS-Devices` repositories do not include kernel root frameworks, mount-hiding patches, or attestation-spoofing mechanisms.
 - **EL2 Hypervisor Boundaries**: On retail devices where an OEM EL2 hypervisor occupies EL2 (for example `xhee` on Xiaomi `XRING O1`), `/dev/kvm` hardware virtualization is honestly documented as `Unsupported` rather than bypassed.
 
 ## 2. Two-Phase `SELinux` Enforcement Roadmap
@@ -15,10 +15,10 @@ Transitioning a complex multi-subsystem port to `SELinux Enforcing=1` without si
 | Phase | Enforcement State | Engineering Goal |
 | :--- | :--- | :--- |
 | **Phase 1 (General Stage 0 to Stage 3 Porting Guideline)** | `Permissive (Enforcing=0)` + full AVC collection | Keep `neverallow == 0` across every incremental `.cil` delta; collect complete kernel AVC and `hilog` audit logs across all subsystems (eliminating `dontaudit` blind spots before lock-down). |
-| **Phase 2 (Stage 4 Requirement — Early-Verified on `dijun`)** | **Day-0 `Enforcing=1`** (active from `t=0.0s`) | Lock SELinux into `Enforcing=1` from early boot (`t=0.0s`) with verified `/data` xattr security contexts (`el1`/`bundle`), `neverallow == 0`, and zero unresolved actionable AVC denials on cold boot (verified across multi-boot runs on Xiaomi 15S Pro `dijun`, regression-audited via [`UniOHOS/uniodeck`](/tools/uniodeck)). |
+| **Phase 2 (Stage 4 Requirement — Early-Verified on `dijun`)** | **Day-0 `Enforcing=1`** (active from `t=0.0s`) | Lock SELinux into `Enforcing=1` from early boot (`t=0.0s`) with verified `/data` xattr security contexts (`el1`/`bundle`), `neverallow == 0`, and zero unresolved actionable AVC denials on cold boot (verified across multi-boot runs on Xiaomi 15S Pro `dijun`, regression-audited via [`PaeoniaOS/uniodeck`](/tools/uniodeck)). |
 
 ::: info General Porting Stage Rule vs Xiaomi 15S Pro (`dijun`) Verified State
-Under UniOHOS's general engineering scale ([Device Porting Guide](/guide/porting-guide)), new device ports may remain in **`Permissive`** during Stage 0-3 while gathering complete AVC traces, whereas **`SELinux Enforcing=1` is mandatory at Stage 4**. On reference device **Xiaomi 15S Pro (`dijun`)**, the overall board stage remains listed conservatively as **`Stage 3`** while minor non-security peripheral tail items (such as full SCP sub-sensor catalog recovery) finish closing, yet its SELinux policy has **already passed Phase 2 on real hardware (`Day-0 Enforcing=1` from `t=0.0s`, `neverallow == 0`, zero actionable runtime AVC)**.
+Under PaeoniaOS's general engineering scale ([Device Porting Guide](/guide/porting-guide)), new device ports may remain in **`Permissive`** during Stage 0-3 while gathering complete AVC traces, whereas **`SELinux Enforcing=1` is mandatory at Stage 4**. On reference device **Xiaomi 15S Pro (`dijun`)**, the overall board stage remains listed conservatively as **`Stage 3`** while minor non-security peripheral tail items (such as full SCP sub-sensor catalog recovery) finish closing, yet its SELinux policy has **already passed Phase 2 on real hardware (`Day-0 Enforcing=1` from `t=0.0s`, `neverallow == 0`, zero actionable runtime AVC)**.
 :::
 
 ## 3. Hardware `Fail-Closed` Guarantee

@@ -1,8 +1,8 @@
 {
-  "name": "@uniohos/docs",
+  "name": "@paeoniaos/docs",
   "version": "1.0.0",
   "private": true,
-  "description": "UniOHOS bilingual VitePress documentation portal (English + Simplified Chinese)",
+  "description": "PaeoniaOS bilingual VitePress documentation portal (English + Simplified Chinese)",
   "license": "CC-BY-4.0",
   "type": "module",
   "scripts": {

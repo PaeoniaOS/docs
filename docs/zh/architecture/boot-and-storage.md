@@ -6,14 +6,14 @@
 
 <ArchitectureDiagram diagram="boot-pipeline" />
 
-### 第一阶段 PID1（`UniOHOS/core/early-bringup`）
+### 第一阶段 PID1（`PaeoniaOS/core/early-bringup`）
 
 `init_boot_{a,b}` 承载第一阶段 ramdisk 与模块化 PID1 路由器（`stage1-init`）：
 
 1. **伪文件系统初始化与目录权限修正**：挂载 `/proc`、`/sys` 与 `/dev`，显式执行 `chmod 0755 /dev`（及 Unix Socket 目录），避免非 root 服务在后续阶段遭遇 `EACCES`。
 2. **无串口早期观测通道与三路启动路由**：
-   - 在 `misc` 分区保留偏移（例如 `misc+0x1000`，不动标准 BCB 区域）初始化持久化环形日志区，即使遇到内核 panic 或看门狗硬复位也能完整保留启动检查点，并明确路由正常 OpenHarmony（`switch_root`）、图形恢复（`UniOHOS/recovery`）与关机充电（`rec_charger`）。
-   - 提前拉起 `usb-udc-guard` 暴露 ConfigFS `USB ACM`（`/dev/ttyACM0`）与 `hdc`，无需拆机飞线即可实时抓取串口日志；[`UniOHOS/uniodeck`](/zh/tools/uniodeck) 可通过单一宿主机守护进程贯通早期启动、恢复模式与运行态观测通道。
+   - 在 `misc` 分区保留偏移（例如 `misc+0x1000`，不动标准 BCB 区域）初始化持久化环形日志区，即使遇到内核 panic 或看门狗硬复位也能完整保留启动检查点，并明确路由正常 OpenHarmony（`switch_root`）、图形恢复（`PaeoniaOS/recovery`）与关机充电（`rec_charger`）。
+   - 提前拉起 `usb-udc-guard` 暴露 ConfigFS `USB ACM`（`/dev/ttyACM0`）与 `hdc`，无需拆机飞线即可实时抓取串口日志；[`PaeoniaOS/uniodeck`](/zh/tools/uniodeck) 可通过单一宿主机守护进程贯通早期启动、恢复模式与运行态观测通道。
 3. **解析 `super` 动态分区（`liblp` / `dm-linear`）**：
    - 解析物理 `super` 分区上的 AOSP LP 元数据头，为目标槽位动态建立 `/dev/block/mapper/*` 块设备（`system_b`、`vendor_b`、`sys_prod_b`、`chip_prod_b`、`odm_b`、`*_dlkm_b`）。通过 `fastboot` 刷新双槽镜像时，须先刷较小物理分区并执行 `fastboot reboot-bootloader`（跨越 UEFI 保护边界并核验 `getvar product`），再刷入大体积 `super` 镜像。
 4. **加载早期内核模块闭包**：
@@ -28,14 +28,18 @@
 
 `/bin/init --second-stage` 接管 Musl 用户态 PID1 后，依次挂载 `/system`、`/vendor`、`/sys_prod`、`/chip_prod` 与 `/data`，拉起 `samgr`、`hilogd`、`hdf_devmgr` 与 `hdcd`，并启动显示合成与隔离态 Sidecar 服务。
 
-## 2. 分层只读 EROFS 与 `64KB` `PTE_CONT` 对齐
+## 2. 统一 16 核单档只读 EROFS 打包规范（2026-12-19）
 
-只读系统分区（`system`、`vendor`、`sys_prod`、`chip_prod`、`odm`）统一采用 **EROFS**（`LZ4`、`LZ4HC` 或 `ZSTD`）：
+只读系统分区（`system`、`vendor`、`sys_prod`、`chip_prod`、`odm`）统一采用单档性能优先参数（取消快/精双档与旧别名，禁用 `-Ededupe`）：
 
-- **Tier-0 高频核心库（`tier0-preload.txt`）**：冷启高频动态库（如 `librender_service.z.so`、`libace_compatible.z.so`、`libipc_single.z.so` 及显示 VDI）可由 `UniOHOS/builder/fs-tools/tools/erofs_v2_64k_packer.py` 打包为免压 `FLAT_PLAIN` 并对齐到 `64KB` 物理边界（`16 x 4KB` 块）。
-- **ARM64 `PTE_CONT` 连续页表合并**：在支持 large folio 的 4KB 页 ARM64 内核上，`64KB` 对齐的代码段可触发 `PTE_CONT` 连续 TLB 合并（1 条 TLB 覆盖 16 个 4KB 页），降低冷启动指令 TLB 缺失率。
-- **离线确定性验证**：`fs-tools` 使用未修改的原版 `fsck.erofs --extract` 执行逐字节 SHA-256 往返核验，并验证双遍构建完全一致（`R1 == R2`）。
+```bash
+mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking <out.img> <src_dir>
+```
+
+- **容量硬红线**：`system_b` 上限 **`4.0 GiB`**（`4,294,967,296 B`）；`super` 剩余空间最低预警线 **`2200.0 MiB`**（`MIN_SUPER_HEADROOM_MIB = 2200.0`）。
+- **零空洞与热代码免压**：依据内核 `contpte.c:459` 实证，取消 `--uncompressed-alignblks=16` 零空洞填充并保留 `>= 64 KiB` 热代码免压。
+- **离线确定性验证**：每次打包落盘 NVMe 临时目录（禁写 `/tmp` 或 `/dev/shm`），并执行双遍一致校验（`R1 == R2`）与全量 `fsck.erofs` 门禁。
 
 ## 3. 原生 F2FS `/data` 与轻量 `HMFS ioctl` 兼容层
 
-UniOHOS 不要求将 `/data` 破坏性格式化为闭源文件格式，而是保持设备原生 Linux **F2FS**，并在 `GPL-2.0-only` 内核补丁栈（`patches/20-hmos/`）中补充轻量 `HMFS ioctl` 兼容层（`0xf5xx`，对应 `UniOHOS/builder/fs-tools/tools/hmfs_ioctl_compat.h`），完整保留开源 F2FS 工具链、`fscrypt` 与恢复环境兼容性。
+PaeoniaOS 不要求将 `/data` 破坏性格式化为闭源文件格式，而是保持设备原生 Linux **F2FS**，并在 `GPL-2.0-only` 内核补丁栈（`patches/20-hmos/`）中补充轻量 `HMFS ioctl` 兼容层（`0xf5xx`，对应 `PaeoniaOS/builder/fs-tools/tools/hmfs_ioctl_compat.h`），完整保留开源 F2FS 工具链、`fscrypt` 与恢复环境兼容性。

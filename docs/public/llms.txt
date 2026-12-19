@@ -1,88 +1,88 @@
-# UniOHOS Documentation
+# PaeoniaOS Documentation
 
-> OpenHarmony Ecosystem Porting & Multi-Platform Hardware Adaptation Community. Zero proprietary binary hosting across all public Git repositories and GitHub Releases; supports pure open-source Approach A builds and local user-owned BYOF Approach B synthesis across ARM64 and x86_64 devices.
+> Porting HarmonyOS & OpenHarmony to non-native hardware. Zero proprietary binary hosting across all public Git repositories and GitHub Releases; supports pure open-source Approach A builds and local user-owned BYOF Approach B synthesis across ARM64 and x86_64 devices.
 
 ## Ecosystem Topology (20 Public Repositories)
 
-- **UniOHOS (Core Platform, 9 Repos)**: `.github` (MIT), `docs` (CC-BY-4.0), `core` (Apache-2.0), `builder` (Apache-2.0), `gki-sdk` (MIT), `devices` (Apache-2.0), `recovery` (Apache-2.0 + MIT LVGL), `uniodeck` (Apache-2.0), `plugin` (Multi-license mere aggregation).
-- **UniOHOS-Devices (Silicon Porting, 5 Public Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp` (Apache-2.0), `xiaomi-xring-o1-kernel` (GPL-2.0-only), `hisilicon-kirin9000c-bsp` (Apache-2.0, Stage 1 bootstrap), `hisilicon-kirin9000c-kernel` (GPL-2.0-only, Stage 1 bootstrap).
-- **Hi-Jiajun (Open-Silicon K/U/F & Companion Track, 6 Public Repos)**: `xiaomi-xring-o1-kernel-modules` (K-Track, GPL-2.0-only), `xiaomi-xring-o1-user-drivers` (U-Track, Apache-2.0 core / Apache-2.0 OR MIT subdirs + IPC-isolated GPL-2.0-only modem-gpl2/), `xiaomi-xring-o1-firmware` (F-Track, Apache-2.0 OR MIT, zero OEM blobs), `xiaomi-dijun-devicetree` (GPL-2.0-only, MIT tools), `unisu` (GPL-2.0-only kmod + Apache-2.0 userspace), `mt6639-wifi7-dijun` (GPL-3.0).
+- **PaeoniaOS (Core Platform, 9 Repos)**: `.github` (MIT), `docs` (CC-BY-4.0), `core` (Apache-2.0), `builder` (Apache-2.0), `gki-sdk` (MIT), `devices` (Apache-2.0), `recovery` (Apache-2.0 + MIT LVGL), `uniodeck` (Apache-2.0), `plugin` (Multi-license mere aggregation).
+- **PaeoniaOS-Devices (Silicon Porting, 5 Public Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp` (Apache-2.0), `xiaomi-xring-o1-kernel` (GPL-2.0-only), `hisilicon-kirin9000c-bsp` (Apache-2.0, Stage 1 bootstrap), `hisilicon-kirin9000c-kernel` (GPL-2.0-only, Stage 1 bootstrap).
+- **Hi-Jiajun (Open-Silicon K/U/F & Companion Track, 6 Public Repos)**: `xiaomi-xring-o1-kernel-modules` (K-Track, GPL-2.0-only), `xiaomi-xring-o1-user-drivers` (U-Track, Apache-2.0 core / Apache-2.0 OR MIT subdirs + IPC-isolated GPL-2.0-only modem-gpl2/), `xiaomi-xring-o1-firmware` (F-Track, Apache-2.0 OR MIT, zero OEM blobs), `xiaomi-dijun-devicetree` (GPL-2.0-only, MIT tools), `unisu` (OmniSU, GPL-2.0-only kmod + Apache-2.0 userspace), `mt6639-wifi7-dijun` (GPL-3.0).
 
 ## Home & Getting Started
 
-- [Home](https://uniohos.github.io/docs/): Landing overview of UniOHOS dual-org architecture, Approach A/B workflows, active targets, and community links.
-- [Quickstart & Repository Map](https://uniohos.github.io/docs/guide/getting-started): 20-repository ecosystem diagram, PR routing table, workstation setup, and 5-minute offline verification commands.
-- [Storage & super Partitions](https://uniohos.github.io/docs/guide/storage-and-partitions): Physical A/B boot partitions, dynamic super LP geometry, tiered EROFS, and read-only calibration partition guards.
-- [Device Porting Guide (Stage 0-4)](https://uniohos.github.io/docs/guide/porting-guide): End-to-end engineering playbook from solderless Stage 0 logging and GKI ABI alignment to SELinux Enforcing=1 and deep sleep.
-- [Approach A vs Approach B (BYOF)](https://uniohos.github.io/docs/guide/byof-workflow): Side-by-side comparison and CLI workflows for pure open-source builds vs local user-owned firmware synthesis.
-- [Inner-Loop Hotbind Testing](https://uniohos.github.io/docs/guide/hotbind-iteration): Single-file MS_BIND testing inside PID1 mount namespaces without repacking multi-gigabyte super images.
+- [Home](https://paeoniaos.github.io/docs/): Landing overview of PaeoniaOS dual-org architecture, Approach A/B workflows, active targets, and community links.
+- [Quickstart & Repository Map](https://paeoniaos.github.io/docs/guide/getting-started): 20-repository ecosystem diagram, PR routing table, workstation setup, and 5-minute offline verification commands.
+- [Storage & super Partitions](https://paeoniaos.github.io/docs/guide/storage-and-partitions): Physical A/B boot partitions, dynamic super LP geometry, tiered EROFS, and read-only calibration partition guards.
+- [Device Porting Guide (Stage 0-4)](https://paeoniaos.github.io/docs/guide/porting-guide): End-to-end engineering playbook from solderless Stage 0 logging and GKI ABI alignment to SELinux Enforcing=1 and deep sleep.
+- [Approach A vs Approach B (BYOF)](https://paeoniaos.github.io/docs/guide/byof-workflow): Side-by-side comparison and CLI workflows for pure open-source builds vs local user-owned firmware synthesis.
+- [Inner-Loop Hotbind Testing](https://paeoniaos.github.io/docs/guide/hotbind-iteration): Single-file MS_BIND testing inside PID1 mount namespaces without repacking multi-gigabyte super images.
 
 ## System Architecture
 
-- [Architecture Overview](https://uniohos.github.io/docs/architecture/overview): Four-layer dual-organization architecture separating Apache-2.0 userland, Linux-syscall-note UAPI, GPL-2.0-only kernels, and plugins.
-- [Boot Chain & Storage](https://uniohos.github.io/docs/architecture/boot-and-storage): Stage-1 three-way PID1 router, misc+0x1000 persistent log, switch_root /usr, 64KB PTE_CONT EROFS, and F2FS HMFS ioctl compatibility.
-- [Graphics Bridge & Sidecar](https://uniohos.github.io/docs/architecture/graphics-and-sidecar): ARM64 TPIDR_EL0 static bti c GPU trampolines, Mesa PanVK/Turnip fallback, isolated Bionic Sidecar IPC, and Android Container integration.
-- [Security, SELinux & Standby](https://uniohos.github.io/docs/architecture/security-and-power): General Stage 0-3 Permissive vs Stage 4 Enforcing rules, dijun verified Day-0 Enforcing=1, Fail-Closed biometrics/keystore, and cgroup.freeze standby.
-- [Recovery & Plugin Isolation](https://uniohos.github.io/docs/architecture/recovery-and-plugins): Decoupled 19-module C11 recovery core vs per-silicon recovery-platform and GPLv2 Section 2 plugin mere aggregation boundaries.
-- [Open-Silicon K/U/F Tracks](https://uniohos.github.io/docs/architecture/open-silicon-tracks): Deep dive into Kernel (K), Userspace (U), and Firmware (F-1/F-2/F-3) open-source replacement repositories and boundaries.
+- [Architecture Overview](https://paeoniaos.github.io/docs/architecture/overview): Four-layer dual-organization architecture separating Apache-2.0 userland, Linux-syscall-note UAPI, GPL-2.0-only kernels, and plugins.
+- [Boot Chain & Storage](https://paeoniaos.github.io/docs/architecture/boot-and-storage): Stage-1 three-way PID1 router, misc+0x1000 persistent log, switch_root /usr, unified 16-worker EROFS single profile, and F2FS HMFS ioctl compatibility.
+- [Graphics Bridge & Sidecar](https://paeoniaos.github.io/docs/architecture/graphics-and-sidecar): ARM64 TPIDR_EL0 static bti c GPU trampolines, Mesa PanVK/Turnip fallback, isolated Bionic Sidecar IPC, and Android Container integration.
+- [Security, SELinux & Standby](https://paeoniaos.github.io/docs/architecture/security-and-power): General Stage 0-3 Permissive vs Stage 4 Enforcing rules, dijun verified Day-0 Enforcing=1, Fail-Closed biometrics/keystore, and cgroup.freeze standby.
+- [Recovery & Plugin Isolation](https://paeoniaos.github.io/docs/architecture/recovery-and-plugins): Decoupled 20-module C11 recovery core vs per-silicon recovery-platform and GPLv2 Section 2 plugin mere aggregation boundaries.
+- [Open-Silicon K/U/F Tracks](https://paeoniaos.github.io/docs/architecture/open-silicon-tracks): Deep dive into Kernel (K), Userspace (U), and Firmware (F-1/F-2/F-3) open-source replacement repositories and boundaries.
 
 ## Supported Devices & Manifest Schema
 
-- [Device Support Matrix](https://uniohos.github.io/docs/devices/): Objective Stage 0 to Stage 4 status table for Xiaomi 15S Pro (dijun) and Huawei Qingyun L420x plus archival rules.
-- [Xiaomi 15S Pro (dijun)](https://uniohos.github.io/docs/devices/xiaomi-dijun): Stage 3 (Day-0 SELinux Enforcing=1 verified) hardware matrix, dual-slot flash barrier, open K/U/F links, and build commands.
-- [Huawei Qingyun L420x](https://uniohos.github.io/docs/devices/huawei-qingyun-l420x): Stage 1 laptop bootstrap status on HiSilicon Kirin 9000C with Ethernet serial + HDC debug and non-A/B SSD storage layout.
-- [Device Manifest Schema](https://uniohos.github.io/docs/devices/manifest-schema): JSON Schema Draft 2020-12 reference for device.yaml, capabilities.json, tier0-preload.txt, and SELinux stage rules.
+- [Device Support Matrix](https://paeoniaos.github.io/docs/devices/): Objective Stage 0 to Stage 4 status table for Xiaomi 15S Pro (dijun) and Huawei Qingyun L420x plus archival rules.
+- [Xiaomi 15S Pro (dijun)](https://paeoniaos.github.io/docs/devices/xiaomi-dijun): Stage 3 (Alpha 1, Linux 6.18.67-4k LTS, Day-0 SELinux Enforcing=1 verified, 1Hz GRAM AOD, DP-1 Partial pending retest) hardware matrix, dual-slot flash barrier, open K/U/F links, and build commands.
+- [Huawei Qingyun L420x](https://paeoniaos.github.io/docs/devices/huawei-qingyun-l420x): Stage 1 laptop bootstrap status on HiSilicon Kirin 9000C with Ethernet serial + HDC debug and non-A/B SSD storage layout.
+- [Device Manifest Schema](https://paeoniaos.github.io/docs/devices/manifest-schema): JSON Schema Draft 2020-12 reference for device.yaml, capabilities.json, tier0-preload.txt, and SELinux stage rules.
 
 ## Tools, SDK & Recovery
 
-- [Core Runtime (UniOHOS/core)](https://uniohos.github.io/docs/tools/core): Five cross-silicon runtime subsystems (early-bringup, sidecar-runtime, hybris-bridge, android-container, device-parts) and parameterization status.
-- [UniOHOS Builder & fs-tools](https://uniohos.github.io/docs/tools/builder): CLI reference for validate-device, open-base-info, byof-plan, 64KB EROFS packer, and hotbind harness.
-- [GKI 6.x Verification SDK](https://uniohos.github.io/docs/tools/gki-sdk): Pure-Python catalog covering all 9 CLI verification commands (gki-abi-gate, gki-kcfi-ko-gate, gki-btf-diff, dtbo tools) and KoElf API.
-- [UniOHOS Graphical Recovery](https://uniohos.github.io/docs/tools/recovery): 19-module pure-C11 LVGL v9.2 recovery engine, rec_charger FSM, rec_boot_ctrl dynamic A/B control, and 3-mode sanitizer tests.
-- [UnioDeck Device Workbench](https://uniohos.github.io/docs/tools/uniodeck): v2.0.0 six-layer architecture, native three-pane workbench with 67 optical-bound UI icons and superellipse brand, persistent streaming 65k hilog/kmsg log engine, read-only FaultLogger/Pstore forensics, 13-variant lifecycle FSM, offline-simulation-v2 vs live-dev-v2 LeaseGate profiles, L1 physical display probe, L3 USB optical loopback, 13 MCP tools, 120Hz mirroring, 60s GOP forensics, and HistFix-4 hardening.
-- [Optional Plugins (UniOHOS/plugin)](https://uniohos.github.io/docs/tools/plugins): Repository mere aggregation vs runtime GPL compatibility and cb1-hdr dynamic HDR plugin (generic vs xring-o1 sinks).
+- [Core Runtime (PaeoniaOS/core)](https://paeoniaos.github.io/docs/tools/core): Five cross-silicon runtime subsystems (early-bringup, sidecar-runtime, hybris-bridge, android-container, device-parts) and parameterization status.
+- [PaeoniaOS Builder & fs-tools](https://paeoniaos.github.io/docs/tools/builder): CLI reference for paeonia-builder (compat alias uniohos-builder), validate-device, open-base-info, byof-plan, unified 16-worker EROFS profile, and hotbind harness.
+- [GKI 6.x Verification SDK](https://paeoniaos.github.io/docs/tools/gki-sdk): Pure-Python catalog covering all 9 CLI verification commands (gki-abi-gate, gki-kcfi-ko-gate, gki-btf-diff, dtbo tools) and KoElf API.
+- [PaeoniaOS Graphical Recovery](https://paeoniaos.github.io/docs/tools/recovery): 20-module pure-C11 LVGL v9.2 recovery engine, R-B1 120fps flat peony intro, 34 WCAG 2.1 AA screens, rec_charger FSM, rec_boot_ctrl dynamic A/B control, and 3-mode sanitizer tests.
+- [UnioDeck Device Workbench](https://paeoniaos.github.io/docs/tools/uniodeck): UnioDeck v2.0.0 six-layer architecture, Tauri v2 desktop app, 13-variant lifecycle FSM, offline-simulation-v2 vs live-dev-v2 LeaseGate profiles, 13 MCP tools, 13 CLI commands, 33 golden vectors, 120Hz mirroring, and 60s GOP forensics.
+- [Optional Plugins (PaeoniaOS/plugin)](https://paeoniaos.github.io/docs/tools/plugins): Repository mere aggregation vs runtime GPL compatibility and cb1-hdr dynamic HDR plugin (generic vs xring-o1 sinks).
 
 ## Compliance & Community
 
-- [Compliance & BYOF Policy](https://uniohos.github.io/docs/legal/compliance): Zero-blob Git vs GitHub Releases rules, license domain separation matrix, Fail-Closed security, and non-affiliation notice.
-- [Changelog (v0.1.0, v0.2.0 & UnioDeck v2.0.0)](https://uniohos.github.io/docs/community/changelog): Milestone summary of 11 v0.2.0 source-only releases, UniOHOS/uniodeck v2.0.0, 3 open-silicon K/U/F v0.1.0 repos, Day-0 SELinux Enforcing=1, and org governance rollout.
-- [Engineering Roadmap](https://uniohos.github.io/docs/community/roadmap): Priority and dependency-ordered engineering queues (zero calendar timelines), silicon expansion, open K/U/F tracks, and Good First Contributions.
-- [Contributing, DCO & Governance](https://uniohos.github.io/docs/community/contributing): DCO 1.1 sign-off workflow, 20-repo PR routing rules, Ubuntu 24.04 FORTIFY_SOURCE=3 checklist, and silicon team onboarding.
-- [Troubleshooting & FAQ](https://uniohos.github.io/docs/community/faq): Practical answers for Stage-1 PID1 pitfalls, GKI ABI/KCFI mismatches, TPIDR_EL0 crashes, SELinux Stage 3 vs dijun Day-0 Enforcing=1, and licensing.
-- [Community & Acknowledgements](https://uniohos.github.io/docs/community/acknowledgements): GitHub Discussions, Intake Issues, Telegram, QQ Group, security reporting, and upstream open-source acknowledgements.
+- [Compliance & BYOF Policy](https://paeoniaos.github.io/docs/legal/compliance): Zero-blob Git vs GitHub Releases rules, license domain separation matrix, Fail-Closed security, and non-affiliation notice.
+- [Changelog (v0.2.0 & 2026-12 Alignment)](https://paeoniaos.github.io/docs/community/changelog): Milestone summary of PaeoniaOS rebrand, Linux 6.18.67-4k LTS, paeonia-bootanim, 20-module 34-screen Recovery, OmniSU, unified 16-worker EROFS, and UnioDeck v2.0.0.
+- [Engineering Roadmap](https://paeoniaos.github.io/docs/community/roadmap): Priority and dependency-ordered engineering queues (zero calendar timelines), silicon expansion, open K/U/F tracks, and Good First Contributions.
+- [Contributing, DCO & Governance](https://paeoniaos.github.io/docs/community/contributing): DCO 1.1 sign-off workflow, 20-repo PR routing rules, Ubuntu 24.04 FORTIFY_SOURCE=3 checklist, and silicon team onboarding.
+- [Troubleshooting & FAQ](https://paeoniaos.github.io/docs/community/faq): Practical answers for Stage-1 PID1 pitfalls, GKI ABI/KCFI mismatches, TPIDR_EL0 crashes, SELinux Stage 3 vs dijun Day-0 Enforcing=1, and licensing.
+- [Community & Acknowledgements](https://paeoniaos.github.io/docs/community/acknowledgements): GitHub Discussions, Intake Issues, QQ Group, security reporting, and upstream open-source acknowledgements.
 
 ## Simplified Chinese Mirror (All 28 Direct Routes)
 
-- [Home (ZH)](https://uniohos.github.io/docs/zh/): Simplified Chinese landing overview of UniOHOS.
-- [Quickstart & Repository Map (ZH)](https://uniohos.github.io/docs/zh/guide/getting-started): Simplified Chinese 20-repository map and offline verification commands.
-- [Storage & super Partitions (ZH)](https://uniohos.github.io/docs/zh/guide/storage-and-partitions): Simplified Chinese A/B boot partitions and dynamic super orchestration guide.
-- [Device Porting Guide (Stage 0-4) (ZH)](https://uniohos.github.io/docs/zh/guide/porting-guide): Simplified Chinese Stage 0 to Stage 4 porting guide.
-- [Approach A vs Approach B (BYOF) (ZH)](https://uniohos.github.io/docs/zh/guide/byof-workflow): Simplified Chinese Approach A vs Approach B workflow reference.
-- [Inner-Loop Hotbind Testing (ZH)](https://uniohos.github.io/docs/zh/guide/hotbind-iteration): Simplified Chinese single-file MS_BIND hotbind harness guide.
-- [Architecture Overview (ZH)](https://uniohos.github.io/docs/zh/architecture/overview): Simplified Chinese dual-org four-layer architecture overview.
-- [Boot Chain & Storage (ZH)](https://uniohos.github.io/docs/zh/architecture/boot-and-storage): Simplified Chinese Stage-1 PID1, switch_root, EROFS, and F2FS compatibility guide.
-- [Graphics Bridge & Sidecar (ZH)](https://uniohos.github.io/docs/zh/architecture/graphics-and-sidecar): Simplified Chinese TPIDR_EL0 GPU bridge, Mesa fallback, and Bionic Sidecar guide.
-- [Security, SELinux & Standby (ZH)](https://uniohos.github.io/docs/zh/architecture/security-and-power): Simplified Chinese SELinux enforcement phases, Fail-Closed security, and deep sleep guide.
-- [Recovery & Plugin Isolation (ZH)](https://uniohos.github.io/docs/zh/architecture/recovery-and-plugins): Simplified Chinese 19-module recovery split and plugin aggregation architecture.
-- [Open-Silicon K/U/F Tracks (ZH)](https://uniohos.github.io/docs/zh/architecture/open-silicon-tracks): Simplified Chinese open-silicon K/U/F replacement tracks deep dive.
-- [Device Support Matrix (ZH)](https://uniohos.github.io/docs/zh/devices/): Simplified Chinese supported devices Stage 0-4 matrix.
-- [Xiaomi 15S Pro (dijun) (ZH)](https://uniohos.github.io/docs/zh/devices/xiaomi-dijun): Simplified Chinese Xiaomi 15S Pro hardware matrix and build commands.
-- [Huawei Qingyun L420x (ZH)](https://uniohos.github.io/docs/zh/devices/huawei-qingyun-l420x): Simplified Chinese Huawei Qingyun L420x Stage 1 bootstrap datasheet.
-- [Device Manifest Schema (ZH)](https://uniohos.github.io/docs/zh/devices/manifest-schema): Simplified Chinese device.yaml JSON Schema reference.
-- [Core Runtime (UniOHOS/core) (ZH)](https://uniohos.github.io/docs/zh/tools/core): Simplified Chinese UniOHOS/core subsystems and verification reference.
-- [UniOHOS Builder & fs-tools (ZH)](https://uniohos.github.io/docs/zh/tools/builder): Simplified Chinese uniohos-builder CLI and fs-tools reference.
-- [GKI 6.x Verification SDK (ZH)](https://uniohos.github.io/docs/zh/tools/gki-sdk): Simplified Chinese pure-Python GKI 6.x SDK command catalog.
-- [UniOHOS Graphical Recovery (ZH)](https://uniohos.github.io/docs/zh/tools/recovery): Simplified Chinese 19-module graphical recovery manual.
-- [UnioDeck Device Workbench (ZH)](https://uniohos.github.io/docs/zh/tools/uniodeck): Simplified Chinese UnioDeck v2.0.0 architecture, three-pane workbench, 65k streaming logs, FaultLogger/Pstore forensics, L1/L3 verification, 13 MCP tools, and Quick Start guide.
-- [Optional Plugins (UniOHOS/plugin) (ZH)](https://uniohos.github.io/docs/zh/tools/plugins): Simplified Chinese UniOHOS/plugin license boundaries and cb1-hdr guide.
-- [Compliance & BYOF Policy (ZH)](https://uniohos.github.io/docs/zh/legal/compliance): Simplified Chinese open-source compliance, exceptions, and license separation policy.
-- [Changelog (v0.1.0, v0.2.0 & UnioDeck v2.0.0) (ZH)](https://uniohos.github.io/docs/zh/community/changelog): Simplified Chinese release changelog covering v0.2.0 baselines and UnioDeck v2.0.0.
-- [Engineering Roadmap (ZH)](https://uniohos.github.io/docs/zh/community/roadmap): Simplified Chinese priority and dependency engineering roadmap.
-- [Contributing, DCO & Governance (ZH)](https://uniohos.github.io/docs/zh/community/contributing): Simplified Chinese DCO 1.1 sign-off and per-repository verification table.
-- [Troubleshooting & FAQ (ZH)](https://uniohos.github.io/docs/zh/community/faq): Simplified Chinese technical troubleshooting FAQ.
-- [Community & Acknowledgements (ZH)](https://uniohos.github.io/docs/zh/community/acknowledgements): Simplified Chinese community channels and open-source acknowledgements.
+- [Home (ZH)](https://paeoniaos.github.io/docs/zh/): Simplified Chinese landing overview of PaeoniaOS.
+- [Quickstart & Repository Map (ZH)](https://paeoniaos.github.io/docs/zh/guide/getting-started): Simplified Chinese 20-repository map and offline verification commands.
+- [Storage & super Partitions (ZH)](https://paeoniaos.github.io/docs/zh/guide/storage-and-partitions): Simplified Chinese A/B boot partitions and dynamic super orchestration guide.
+- [Device Porting Guide (Stage 0-4) (ZH)](https://paeoniaos.github.io/docs/zh/guide/porting-guide): Simplified Chinese Stage 0 to Stage 4 porting guide.
+- [Approach A vs Approach B (BYOF) (ZH)](https://paeoniaos.github.io/docs/zh/guide/byof-workflow): Simplified Chinese Approach A vs Approach B workflow reference.
+- [Inner-Loop Hotbind Testing (ZH)](https://paeoniaos.github.io/docs/zh/guide/hotbind-iteration): Simplified Chinese single-file MS_BIND hotbind harness guide.
+- [Architecture Overview (ZH)](https://paeoniaos.github.io/docs/zh/architecture/overview): Simplified Chinese dual-org four-layer architecture overview.
+- [Boot Chain & Storage (ZH)](https://paeoniaos.github.io/docs/zh/architecture/boot-and-storage): Simplified Chinese Stage-1 PID1, switch_root, EROFS, and F2FS compatibility guide.
+- [Graphics Bridge & Sidecar (ZH)](https://paeoniaos.github.io/docs/zh/architecture/graphics-and-sidecar): Simplified Chinese TPIDR_EL0 GPU bridge, Mesa fallback, and Bionic Sidecar guide.
+- [Security, SELinux & Standby (ZH)](https://paeoniaos.github.io/docs/zh/architecture/security-and-power): Simplified Chinese SELinux enforcement phases, Fail-Closed security, and deep sleep guide.
+- [Recovery & Plugin Isolation (ZH)](https://paeoniaos.github.io/docs/zh/architecture/recovery-and-plugins): Simplified Chinese 20-module recovery split and plugin aggregation architecture.
+- [Open-Silicon K/U/F Tracks (ZH)](https://paeoniaos.github.io/docs/zh/architecture/open-silicon-tracks): Simplified Chinese open-silicon K/U/F replacement tracks deep dive.
+- [Device Support Matrix (ZH)](https://paeoniaos.github.io/docs/zh/devices/): Simplified Chinese supported devices Stage 0-4 matrix.
+- [Xiaomi 15S Pro (dijun) (ZH)](https://paeoniaos.github.io/docs/zh/devices/xiaomi-dijun): Simplified Chinese Xiaomi 15S Pro hardware matrix and build commands.
+- [Huawei Qingyun L420x (ZH)](https://paeoniaos.github.io/docs/zh/devices/huawei-qingyun-l420x): Simplified Chinese Huawei Qingyun L420x Stage 1 bootstrap datasheet.
+- [Device Manifest Schema (ZH)](https://paeoniaos.github.io/docs/zh/devices/manifest-schema): Simplified Chinese device.yaml JSON Schema reference.
+- [Core Runtime (PaeoniaOS/core) (ZH)](https://paeoniaos.github.io/docs/zh/tools/core): Simplified Chinese PaeoniaOS/core subsystems and verification reference.
+- [PaeoniaOS Builder & fs-tools (ZH)](https://paeoniaos.github.io/docs/zh/tools/builder): Simplified Chinese paeonia-builder CLI and fs-tools reference.
+- [GKI 6.x Verification SDK (ZH)](https://paeoniaos.github.io/docs/zh/tools/gki-sdk): Simplified Chinese pure-Python GKI 6.x SDK command catalog.
+- [PaeoniaOS Graphical Recovery (ZH)](https://paeoniaos.github.io/docs/zh/tools/recovery): Simplified Chinese 20-module graphical recovery manual.
+- [UnioDeck Device Workbench (ZH)](https://paeoniaos.github.io/docs/zh/tools/uniodeck): Simplified Chinese UnioDeck architecture, profiles, and verification guide.
+- [Optional Plugins (PaeoniaOS/plugin) (ZH)](https://paeoniaos.github.io/docs/zh/tools/plugins): Simplified Chinese PaeoniaOS/plugin license boundaries and cb1-hdr guide.
+- [Compliance & BYOF Policy (ZH)](https://paeoniaos.github.io/docs/zh/legal/compliance): Simplified Chinese open-source compliance, exceptions, and license separation policy.
+- [Changelog (v0.2.0 & 2026-12 Alignment) (ZH)](https://paeoniaos.github.io/docs/zh/community/changelog): Simplified Chinese release changelog and 2026-12 alignment.
+- [Engineering Roadmap (ZH)](https://paeoniaos.github.io/docs/zh/community/roadmap): Simplified Chinese priority and dependency engineering roadmap.
+- [Contributing, DCO & Governance (ZH)](https://paeoniaos.github.io/docs/zh/community/contributing): Simplified Chinese DCO 1.1 sign-off and per-repository verification table.
+- [Troubleshooting & FAQ (ZH)](https://paeoniaos.github.io/docs/zh/community/faq): Simplified Chinese technical troubleshooting FAQ.
+- [Community & Acknowledgements (ZH)](https://paeoniaos.github.io/docs/zh/community/acknowledgements): Simplified Chinese community channels and open-source acknowledgements.
 
 ## Optional Machine-Readable Resources
 
-- [Device JSON Schema](https://uniohos.github.io/docs/schemas/device.schema.json): JSON Schema Draft 2020-12 schema for `device.yaml`.
-- [XML Sitemap](https://uniohos.github.io/docs/sitemap.xml): Full canonical URL index generated by VitePress.
+- [Device JSON Schema](https://paeoniaos.github.io/docs/schemas/device.schema.json): JSON Schema Draft 2020-12 schema for `device.yaml`.
+- [XML Sitemap](https://paeoniaos.github.io/docs/sitemap.xml): Full canonical URL index generated by VitePress.

@@ -1,61 +1,61 @@
 # 快速开始与仓库总览
 
-本页帮助你快速理清 **UniOHOS** 的双组织仓库分工、本地 Linux 开发机环境要求，并在不触碰真机的前提下，5 分钟内跑通离线配方校验与单元测试。
+本页帮助你快速理清 **PaeoniaOS** 的双组织仓库分工、本地 Linux 开发机环境要求，并在不触碰真机的前提下，5 分钟内跑通离线配方校验与单元测试。
 
-## 1. UniOHOS 提供什么
+## 1. PaeoniaOS 提供什么
 
-**UniOHOS** 围绕 **OpenHarmony** 跨硬件适配，提供独立的开源硬件适配层、GKI 内核验证工具包、跨芯片图形恢复环境与声明式构建清单，覆盖手机、平板、笔记本电脑（PC）与单板机等 ARM64 / x86_64 硬件。
+**PaeoniaOS** 围绕 **OpenHarmony** 跨硬件适配，提供独立的开源硬件适配层、GKI 内核验证工具包、跨芯片图形恢复环境与声明式构建清单，覆盖手机、平板、笔记本电脑（PC）与单板机等 ARM64 / x86_64 硬件。
 
 为了同时守住纯开源合规边界与消费级设备的真实硬件可用性，社区明确区分两种系统构建方向：
 
 - **方式 A（纯开源 OpenHarmony 基座）**：直接基于上游开源 `OpenHarmony`（`Apache-2.0`）构建，零闭源固件依赖。适合新硬件早期启动验证、内核 ABI 检查、DRM/KMS 送显、开源 Mesa 图形栈与开源驱动研发。
-- **方式 B（本地自有固件合成，BYOF）**：设备持有人在本人电脑上，将自有已解锁设备的本地只读固件分区（**BYOF**，Bring Your Own Firmware）与 UniOHOS 开源适配层组合，用于 `OpenHarmony / HarmonyOS` 完整硬件适配。社区绝不托管或再分发任何商业镜像或闭源固件。
+- **方式 B（本地自有固件合成，BYOF）**：设备持有人在本人电脑上，将自有已解锁设备的本地只读固件分区（**BYOF**，Bring Your Own Firmware）与 PaeoniaOS 开源适配层组合，用于 `OpenHarmony / HarmonyOS` 完整硬件适配。社区绝不托管或再分发任何商业镜像或闭源固件。
 
 详细对比见 [方式 A 与方式 B（BYOF）工作流](/zh/guide/byof-workflow)。
 
 ## 2. 双组织与全生态 20 仓库全景拓扑
 
-UniOHOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在具体机型仓中重复拷贝，`Apache-2.0` 用户态代码与 `GPL-2.0-only` 内核补丁树严格分仓隔离；加上 `@Hi-Jiajun` 维护的 6 座操作系统中立芯片开源 K/U/F 与生态伴生公开仓，共组成 **20 座公开仓全景架构**：
+PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在具体机型仓中重复拷贝，`Apache-2.0` 用户态代码与 `GPL-2.0-only` 内核补丁树严格分仓隔离；加上 `@Hi-Jiajun` 维护的 6 座操作系统中立芯片开源 K/U/F 与生态伴生公开仓，共组成 **20 座公开仓全景架构**：
 
-<div class="uniohos-diagram-wrap">
+<div class="paeonia-diagram-wrap">
 
-![UniOHOS 全生态 20 仓库全景架构图](/diagrams/ecosystem-map.svg)
+![PaeoniaOS 全生态 20 仓库全景架构图](/diagrams/ecosystem-map.svg)
 
 </div>
 
-<p class="uniohos-diagram-caption"><a href="/docs/diagrams/ecosystem-map.svg" target="_blank" rel="noopener">查看原图 SVG</a></p>
+<p class="paeonia-diagram-caption"><a href="/docs/diagrams/ecosystem-map.svg" target="_blank" rel="noopener">查看原图 SVG</a></p>
 
-双组织仓库卡片（展示 `UniOHOS` 与 `UniOHOS-Devices` 共 `14` 座双组织公开仓；含 `6` 座伴生仓在内的完整 `20` 仓归仓路由见下方表格）：
+双组织仓库卡片（展示 `PaeoniaOS` 与 `PaeoniaOS-Devices` 共 `14` 座双组织公开仓；含 `6` 座伴生仓在内的完整 `20` 仓归仓路由见下方表格）：
 
 <RepoGrid scope="all" />
 
 ::: tip 同芯片多机型不切分叉分支
-使用同一颗 SoC 的不同设备共享 `UniOHOS-Devices/<厂商>-<芯片>-bsp/common/`，板级差异收敛在 `profiles/<厂商>/<代号>/` 中；每款机型分别在 `UniOHOS/devices/devices/<厂商>/<代号>/` 登记自己的声明式清单。
+使用同一颗 SoC 的不同设备共享 `PaeoniaOS-Devices/<厂商>-<芯片>-bsp/common/`，板级差异收敛在 `profiles/<厂商>/<代号>/` 中；每款机型分别在 `PaeoniaOS/devices/devices/<厂商>/<代号>/` 登记自己的声明式清单。
 :::
 
 ### 你想做什么 -> 该提哪个仓库 PR（全生态 20 仓归仓决策表）
 
 | 你想贡献或修改什么 | 目标公开仓库 | 开源协议 | 主要目录与职责说明 |
 | :--- | :--- | :--- | :--- |
-| **修改组织主页、合规准则、可复用 CI 或品牌资产** | [`UniOHOS/.github`](https://github.com/UniOHOS/.github) | `MIT` | `profile/README.*`、`LEGAL*`、`DEVICE-GUIDELINES*`、`.github/workflows/reusable-*` |
-| **补充或修订双语文档、架构图与 `llms.txt`** | [`UniOHOS/docs`](https://github.com/UniOHOS/docs) | `CC-BY-4.0` | `docs/`（英文）+ `docs/zh/`（中文）+ `docs/public/` |
-| **演进跨芯片 PID1、Sidecar、GPU 跳板、容器或开机动画** | [`UniOHOS/core`](https://github.com/UniOHOS/core) | `Apache-2.0` | `early-bringup/`、`sidecar-runtime/`、`hybris-bridge/`、`android-container/`、`device-parts/` |
-| **更新 `uniohos-builder` CLI、Schema、`fs-tools` 或热挂载工装** | [`UniOHOS/builder`](https://github.com/UniOHOS/builder) | `Apache-2.0` | `uniohos_builder/`、`schemas/device.schema.json`、`fs-tools/`、`harness/` |
-| **增强纯 Python GKI 6.x ABI/KMI/KCFI/BTF/DTBO 校验工具** | [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) | `MIT` | `gki_porting_sdk/tools/`（9 个 CLI 工具 + `_elfmod.py`） |
-| **提交新适配机型的声明式清单（`device.yaml`）** | [`UniOHOS/devices`](https://github.com/UniOHOS/devices) | `Apache-2.0` | `devices/<厂商>/<代号>/`（`device.yaml`、`capabilities.json`、`tier0-preload.txt`） |
-| **改进跨芯片图形恢复核心（`19` 个纯 C11 模块）** | [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) | `Apache-2.0` + `MIT` | `core/`（`rec_ui`、`rec_charger`、`rec_boot_ctrl`、`rec_log_export`、`Fastbootd`、`HDC`） |
-| **贡献主机投屏、60 秒 GOP 取证、`LeaseGate` 或 MCP 工作台** | [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) | `Apache-2.0` | `protocol/`、`device-agent/`、`crates/`、`adapters/`、`integrations/`、`ui-web/`、`desktop-tauri/` |
-| **提交可选强著佐权或混合协议扩展插件** | [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | 多协议独立授权 | `plugins/<插件名>/` 与 `registry/plugins.json`（如 `cb1-hdr`） |
-| **修订芯片分组织主页或芯片团队治理规范** | [`UniOHOS-Devices/.github`](https://github.com/UniOHOS-Devices/.github) | `MIT` | `TEAM-GOVERNANCE*` 与芯片移植团队准入准则 |
-| **适配玄戒 XRING O1 HAL、`recovery-platform` 或 `dijun` 板级配置** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | `common/`（12 个硬件适配 + 10 个宿主联测恢复绑定源文件 / 目录共 25 文件）+ `profiles/xiaomi/dijun/` |
-| **修改 XRING O1 Linux 6.18 鸿蒙补丁栈、设备树叠加层或 `.ko`** | [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | `patches/`、`overlays/`、`kmod/` |
-| **推进海思麒麟 Kirin 9000C / 华为擎云 L420x PC 用户态 BSP** | [`UniOHOS-Devices/hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | `Apache-2.0` | `common/` + `profiles/huawei/qingyun-l420x/` |
-| **修改麒麟 Kirin 9000C 内核补丁、设备树/ACPI 或 `ION` `.ko`** | [`UniOHOS-Devices/hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | `GPL-2.0-only` | `patches/`、`dts/huawei/qingyun-l420x/`、`modules/` |
+| **修改组织主页、合规准则、可复用 CI 或品牌资产** | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | `profile/README.*`、`LEGAL*`、`DEVICE-GUIDELINES*`、`.github/workflows/reusable-*` |
+| **补充或修订双语文档、架构图与 `llms.txt`** | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | `docs/`（英文）+ `docs/zh/`（中文）+ `docs/public/` |
+| **演进跨芯片 PID1、Sidecar、GPU 跳板、容器或开机动画** | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` | `early-bringup/`、`sidecar-runtime/`、`hybris-bridge/`、`android-container/`、`device-parts/` |
+| **更新 `paeonia-builder` CLI、Schema、`fs-tools` 或热挂载工装** | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | `uniohos_builder/`、`schemas/device.schema.json`、`fs-tools/`、`harness/` |
+| **增强纯 Python GKI 6.x ABI/KMI/KCFI/BTF/DTBO 校验工具** | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | `gki_porting_sdk/tools/`（9 个 CLI 工具 + `_elfmod.py`） |
+| **提交新适配机型的声明式清单（`device.yaml`）** | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | `devices/<厂商>/<代号>/`（`device.yaml`、`capabilities.json`、`tier0-preload.txt`） |
+| **改进跨芯片图形恢复核心（`20` 个纯 C11 模块）** | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` | `core/`（`rec_ui`、`rec_charger`、`rec_boot_ctrl`、`rec_log_export`、`paeonia_vec_raster`、`Fastbootd`、`HDC`） |
+| **贡献主机投屏、60 秒 GOP 取证、`LeaseGate` 或 MCP 工作台** | [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) | `Apache-2.0` | `protocol/`、`device-agent/`、`crates/`、`adapters/`、`integrations/`、`ui-web/`、`desktop-tauri/` |
+| **提交可选强著佐权或混合协议扩展插件** | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | 多协议独立授权 | `plugins/<插件名>/` 与 `registry/plugins.json`（如 `cb1-hdr`） |
+| **修订芯片分组织主页或芯片团队治理规范** | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | `TEAM-GOVERNANCE*` 与芯片移植团队准入准则 |
+| **适配玄戒 XRING O1 HAL、`recovery-platform` 或 `dijun` 板级配置** | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | `common/`（12 个硬件适配 + 10 个宿主联测恢复绑定源文件 / 目录共 25 文件）+ `profiles/xiaomi/dijun/` |
+| **修改 XRING O1 Linux 6.18 鸿蒙补丁栈、设备树叠加层或 `.ko`** | [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | `patches/`、`overlays/`、`kmod/` |
+| **推进海思麒麟 Kirin 9000C / 华为擎云 L420x PC 用户态 BSP** | [`PaeoniaOS-Devices/hisilicon-kirin9000c-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp) | `Apache-2.0` | `common/` + `profiles/huawei/qingyun-l420x/` |
+| **修改麒麟 Kirin 9000C 内核补丁、设备树/ACPI 或 `ION` `.ko`** | [`PaeoniaOS-Devices/hisilicon-kirin9000c-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-kernel) | `GPL-2.0-only` | `patches/`、`dts/huawei/qingyun-l420x/`、`modules/` |
 | **开发跨 OS 中立 XRING O1 K 轨内核模块与 KUnit 门禁** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | `xring-modules/`、`kernel-patches/`、`tests/kunit/`、L1-L3 离线门禁 |
 | **开发跨 OS 中立 XRING O1 U 轨用户态驱动（VPU/NPU/充电/RIL）** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | `open-batterysecret/`、`vpu-stateless/`、`npu-nnrt/`、`npu-timvx-aot/`、`camera-cdi/`、`modem-gpl2/` |
 | **开发零原厂固件 F 轨安全校验器与覆盖工具（`F-1`/`F-2`/`F-3`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp/`、`vdsp-xrp/`、`isp-overlay/`（零原厂二进制） |
 | **修改 `dijun` 基础设备树（`base.dts` + `8` 份 `dtbo`）或 KMI symvers** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | 5 条版本分支（`main`、`hyperos-2-6.6-oss`、`hyperos-3-6.6`、`hyperos-4-6.18`、`custom-6.18`） |
-| **改进原生内核策略门禁与四维运行时权限代理** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | `kmod/`（GPL-2.0-only）与 `userspace/` / `manager-app/`（Apache-2.0）严格物理隔离 |
+| **改进原生内核策略门禁与四维运行时权限代理（`OmniSU`）** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | `kmod/`（GPL-2.0-only）与 `userspace/` / `manager-app/`（Apache-2.0）严格物理隔离 |
 | **研究 MT6639 Wi-Fi 7 / 6GHz EHT / LE Audio 跨同芯适配** | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `GPL-3.0` | `dijun`/`violin`/`jinghu` 无线驱动研究、补丁与验证说明 |
 
 ## 3. 本地开发机准备
@@ -64,7 +64,7 @@ UniOHOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在具
 
 | 工具类别 | 软件包 / 命令 | 用途 |
 | :--- | :--- | :--- |
-| **核心脚本与构建** | `python3 >= 3.9`、`git`、`make` | 运行 `uniohos-builder`、`gki-sdk`、仓库卫生门禁与单元测试 |
+| **核心脚本与构建** | `python3 >= 3.9`、`git`、`make` | 运行 `paeonia-builder`、`gki-sdk`、仓库卫生门禁与单元测试 |
 | **C/C++ 工具链** | `clang`、`lld`、`llvm`（支持 `-D_FORTIFY_SOURCE=3`） | 编译 `core`、`recovery`、`plugin` 以及主机侧 ASan/UBSan/TSan 测试 |
 | **设备树与内核** | `device-tree-compiler`（`dtc`）、`bc`、`flex`、`bison` | 编译 `.dts`/`.dtbo` 叠加层与 Linux 6.x 内核补丁树 |
 | **分区与镜像工具** | `erofs-utils`（`mkfs.erofs`、`fsck.erofs`）、AOSP `lpdump`/`lpunpack`/`lpmake` | 查看与重排 `super` 动态分区、构建只读 EROFS 系统镜像 |
@@ -83,27 +83,27 @@ git config --global user.email "<ID>+YourGitHubHandle@users.noreply.github.com"
 
 ::: code-group
 
-```bash [UniOHOS/builder]
-git clone https://github.com/UniOHOS/builder.git
+```bash [PaeoniaOS/builder]
+git clone https://github.com/PaeoniaOS/builder.git
 cd builder
 pip install -e .
 
 # 校验参考机型（小米 15S Pro / dijun）声明式配方
-uniohos-builder validate-device examples/dijun-reference.yaml
+paeonia-builder validate-device examples/dijun-reference.yaml
 
 # 查看方式 A 纯开源 OpenHarmony 基座规格
-uniohos-builder open-base-info --arch arm64
+paeonia-builder open-base-info --arch arm64
 
 # 离线预演方式 B 五步本地合成规划（零远端闭源下载）
-uniohos-builder byof-plan --device examples/dijun-reference.yaml --dry-run
+paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run
 
 # 运行单元测试与仓库卫生检查
 python3 -m unittest discover -s tests -v
 python3 scripts/check_hygiene.py
 ```
 
-```bash [UniOHOS/gki-sdk]
-git clone https://github.com/UniOHOS/gki-sdk.git
+```bash [PaeoniaOS/gki-sdk]
+git clone https://github.com/PaeoniaOS/gki-sdk.git
 cd gki-sdk
 pip install -e .
 
@@ -112,8 +112,8 @@ python3 -m unittest discover -s tests -v
 python3 scripts/check_hygiene.py
 ```
 
-```bash [UniOHOS/core]
-git clone https://github.com/UniOHOS/core.git
+```bash [PaeoniaOS/core]
+git clone https://github.com/PaeoniaOS/core.git
 cd core
 
 # 运行仓库卫生门禁与原生开机动画 CPU 自测
@@ -121,24 +121,24 @@ python3 scripts/check_hygiene.py
 make -C device-parts/bootanimation/native-player test-cpu
 ```
 
-```bash [UniOHOS/recovery]
-git clone https://github.com/UniOHOS/recovery.git
+```bash [PaeoniaOS/recovery]
+git clone https://github.com/PaeoniaOS/recovery.git
 cd recovery
 
 # 运行卫生门禁 + 三模式主机全量验证（Normal、ASan+UBSan、TSan）
 make CC=clang verify
 ```
 
-```bash [UniOHOS/plugin]
-git clone https://github.com/UniOHOS/plugin.git
+```bash [PaeoniaOS/plugin]
+git clone https://github.com/PaeoniaOS/plugin.git
 cd plugin
 
 # 运行卫生门禁、构建 generic 与 xring-o1 输出后端并运行主机测试
 make hygiene && make all && make test
 ```
 
-```bash [UniOHOS/uniodeck]
-git clone https://github.com/UniOHOS/uniodeck.git
+```bash [PaeoniaOS/uniodeck]
+git clone https://github.com/PaeoniaOS/uniodeck.git
 cd uniodeck
 
 # 运行 Rust 控制面工作区编译与单测（前置依赖：protobuf-compiler clang ffmpeg）

@@ -5,7 +5,7 @@ description: Hardware and driver status matrix, protected partitions, and local 
 
 # Xiaomi 15S Pro (`dijun`)
 
-Reference **Stage 3 (Hardware Adaptation + Day-0 `Enforcing=1` Verified)** target for UniOHOS powered by **Xiaomi XRING O1**. Boots **Linux 6.18.32** (optional `6.18.65` LTS backports) with `1440x3200` LTPO `1-120Hz` display, `DP-1` 4K60, dual-engine `Immortalis-G925` / Mesa `PanVK` graphics, `VC9000D/E` video codec, `USB 3.2 Gen 2 (10Gbps)`, 5G NR RIL, 90W charging, and verified **Day-0 `SELinux Enforcing=1`** (`t=0.0s`, `neverallow == 0`, zero actionable runtime AVC), alongside open-source `K/U/F` silicon companion repositories.
+Reference **Stage 3 (`Alpha 1`, Hardware Adaptation + Day-0 `Enforcing=1` Verified)** target for PaeoniaOS powered by **Xiaomi XRING O1**. Boots **Linux 6.18.67-4k LTS** (`KMI_GENERATION=6`, `O1_Xhee2KVM`, pure-memory `rust_binder.ko`, `CONFIG_SND_VERBOSE_PROCFS`; stock `6.18.32` compatible) with `1440x3200` LTPO `1-120Hz` display + **`1Hz` GRAM AOD**, `DP-1` (`Partial`, fix merged pending retest), dual-engine `Immortalis-G925` / Mesa `PanVK` graphics, `VC9000D/E` video codec, `USB 3.2 Gen 2 (10Gbps)`, 5G NR RIL, 90W charging, and verified **Day-0 `SELinux Enforcing=1`** (`t=0.0s`, `neverallow == 0`, `REQUIRE_HW_TEE=1`, `SOFTWARE_FALLBACK=0`), alongside open-source `K/U/F` silicon companion repositories.
 
 <DeviceHeader
   model="Xiaomi 15S Pro"
@@ -17,33 +17,33 @@ Reference **Stage 3 (Hardware Adaptation + Day-0 `Enforcing=1` Verified)** targe
   stage="stage-3"
   :specs="[
     { label: 'Model Number', value: '25042PN24C' },
-    { label: 'Kernel Baseline', value: 'Linux 6.18.32 (opt. 6.18.65 LTS)' },
-    { label: 'Display & DP', value: '1440x3200 LTPO 1-120Hz + DP-1 4K60' },
+    { label: 'Kernel Baseline', value: 'Linux 6.18.67-4k LTS' },
+    { label: 'Display & DP', value: '1440x3200 LTPO 1-120Hz, 1Hz AOD (DP-1 Partial)' },
     { label: 'GPU Engines', value: 'Immortalis-G925 MC16 + Mesa PanVK' },
     { label: 'Video & USB', value: 'VC9000D/E + USB 3.2 Gen 2 (10Gbps)' },
     { label: 'SELinux Status', value: 'Day-0 Enforcing=1 Verified' }
   ]"
   :links="[
-    { label: 'Device Manifest', href: 'https://github.com/UniOHOS/devices/tree/main/devices/xiaomi/dijun' },
-    { label: 'xiaomi-xring-o1-bsp', href: 'https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp' },
-    { label: 'xiaomi-xring-o1-kernel', href: 'https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel' },
-    { label: 'Upstream HARDWARE.md', href: 'https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md' }
+    { label: 'Device Manifest', href: 'https://github.com/PaeoniaOS/devices/tree/main/devices/xiaomi/dijun' },
+    { label: 'xiaomi-xring-o1-bsp', href: 'https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp' },
+    { label: 'xiaomi-xring-o1-kernel', href: 'https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel' },
+    { label: 'Upstream HARDWARE.md', href: 'https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md' }
   ]"
 />
 
 ## 1. Hardware & Driver Status Matrix
 
-Synchronized with [`profiles/xiaomi/dijun/HARDWARE.md`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md) and grouped by the Linux 6.18 DeviceTree (`Hi-Jiajun/xiaomi-dijun-devicetree` + OpenHarmony / HarmonyOS incremental overlays in `xiaomi-xring-o1-kernel`).
+Synchronized with [`profiles/xiaomi/dijun/HARDWARE.md`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md) and grouped by the Linux 6.18 DeviceTree (`Hi-Jiajun/xiaomi-dijun-devicetree` + OpenHarmony / HarmonyOS incremental overlays in `xiaomi-xring-o1-kernel`).
 
 | Subsystem | Hardware Component | DeviceTree Compatible / Node | Status | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **SoC & Core** | CPU / L3 / DDR DVFS | `XiaoMi,Xring_o1-o2s-phone`, `xring,xr-cpufreq`, `xring,l3_devfreq`, `xring,ddr_devfreq` | <StageBadge type="working" /> | Linux `6.18.32` baseline (optional `6.18.65` LTS backports) boots cleanly with full cluster DVFS |
+| **SoC & Core** | CPU / L3 / DDR DVFS | `XiaoMi,Xring_o1-o2s-phone`, `xring,xr-cpufreq`, `xring,l3_devfreq`, `xring,ddr_devfreq` | <StageBadge type="working" /> | Linux `6.18.67-4k` LTS (`KMI_GENERATION=6`, `O1_Xhee2KVM`, `rust_binder.ko`, `CONFIG_SND_VERBOSE_PROCFS`; stock `6.18.32` compatible) boots cleanly with full cluster DVFS |
 | **SoC & Core** | UFS Storage Controller | `xring,ufs` | <StageBadge type="working" /> | Dynamic `super` + `8/8` modem/calibration partitions mounted `ro,norecovery` |
 | **SoC & Core** | PMIC, Power Key & RTC | `xring,pmic-regulator`, `xring,pmic-pwrkey`, `xring,pmic-rtc` | <StageBadge type="working" /> | Regulators, power key, and RTC operational |
 | **SoC & Core** | Watchdog, Buses & Pinctrl | `snps,dw-wdt`, `xring,adsp-wdt`, `xring,dw-apb-uart`, `xring,dw-apb-ssi`, `xring,pinctrl` | <StageBadge type="working" /> | Watchdog closure, UART/SPI/I2C, and GPIO pinctrl working |
 | **Display & Video** | Display Processor (DPU KMS) | `xring,dpu-kms`, `xring,dpu-cmdlist`, `xring,dpu-wb` | <StageBadge type="working" /> | DRM/KMS Atomic composition across 8 hardware planes |
-| **Display & Video** | Primary Panel (MIPI DSI LTPO) | `xring,dsi-ctrl`, `xring,dsi-phy`, `xring,dsi-display`, `wp,wp_panel` | <StageBadge type="working" /> | `1440x3200` LTPO `1-120Hz` and `1Hz` AOD working |
-| **Display & Video** | External Video (DP Alt-Mode) | `xring,dp-display` | <StageBadge type="working" /> | Type-C `DP-1` 4K60 output working |
+| **Display & Video** | Primary Panel (MIPI DSI LTPO) | `xring,dsi-ctrl`, `xring,dsi-phy`, `xring,dsi-display`, `wp,wp_panel` | <StageBadge type="working" /> | `1440x3200` LTPO `1-120Hz` and hardware `1Hz` GRAM AOD lit and verified |
+| **Display & Video** | External Video (DP Alt-Mode) | `xring,dp-display` | <StageBadge type="partial" /> | `drm_dp_dpcd_read_link_status` regression observed on `Linux 6.18.67-4k`; fix merged in `Hi-Jiajun/xiaomi-xring-o1-kernel-modules`, pending next joint on-device retest |
 | **GPU, Media & NPU** | GPU (`Immortalis-G925 MC16`) | `arm,mali-midgard`, `xring,gpufreq` | <StageBadge type="working" /> | In-process `TPIDR_EL0` EGL/GLES/Vulkan bridge + open-source Mesa `PanVK` fallback |
 | **GPU, Media & NPU** | Video Codec (`VC9000D/E`) | `xring,vpu-dec`, `xring,vpu-enc` | <StageBadge type="working" /> | Hardware AVC/HEVC/VP9/AV1 decode & 10-bit `P010` 4K60 encode via zero-copy `DMA-BUF` |
 | **GPU, Media & NPU** | 6-Core NPU | `xring,npu_freq`, `xring,npu_dym`, `xring,hpc` | <StageBadge type="working" /> | Cross-namespace NPU RPC bridge operational |
@@ -62,14 +62,14 @@ Synchronized with [`profiles/xiaomi/dijun/HARDWARE.md`](https://github.com/UniOH
 | **Touch, Bio & Sensors** | NFC & Embedded Secure Element | `nxp,sn-nci` | <StageBadge type="working" /> | NFC reader/writer working (`Fail-Closed` hardware path) |
 | **Touch, Bio & Sensors** | Ultra-Wideband (UWB) | `nxp,sr200` | <StageBadge type="working" /> | Kernel node and userland service ready |
 | **Touch, Bio & Sensors** | Infrared Blaster (IR) | `ir-spi` | <StageBadge type="partial" /> | Kernel SPI IR driver node ready; cold-boot service autostart in progress |
-| **USB Type-C & Power** | USB 3.2 Controller & Type-C PHY | `xring,o1,usb`, `xring,snps,dwc3`, `xring,o1,usb-combophy`, `usb-c-connector`, `usb-repeater,PTN3222` | <StageBadge type="working" /> | Reversible `USB 3.2 Gen 2 (10Gbps)`, `hdc`, OTG, and DP Alt-Mode working |
+| **USB Type-C & Power** | USB 3.2 Controller & Type-C PHY | `xring,o1,usb`, `xring,snps,dwc3`, `xring,o1,usb-combophy`, `usb-c-connector`, `usb-repeater,PTN3222` | <StageBadge type="working" /> | USB 3.2 Gen 2 (10Gbps), `hdc`, and OTG working (DP Alt-Mode currently Partial on 6.18.67-4k; see Display row) |
 | **USB Type-C & Power** | Charging & Fuel Gauge | `mca,buckchg_jeita`, `mca,protocol_pd`, `mca,quick_wireless`, `mca,wireless_revchg`, `ti,bq27z561_master` | <StageBadge type="working" /> | 90W `PD_PPS`, 50W wireless, 10W reverse wireless, and `80%` thermal bypass working |
-| **Security & Virt** | SELinux Access Control | Linux Security Module (`SELinux`) | <StageBadge type="working" /> | Verified **Day-0 `Enforcing=1`** (`t=0.0s`, `neverallow == 0`, zero actionable runtime AVC on cold boot) |
+| **Security & Virt** | SELinux Access Control | Linux Security Module (`SELinux`) | <StageBadge type="working" /> | Verified **Day-0 `Enforcing=1`** (`t=0.0s`, `neverallow == 0`, `REQUIRE_HW_TEE=1`, `SOFTWARE_FALLBACK=0`, `Alpha 1`) |
 | **Security & Virt** | Hardware Virtualization (KVM) | `xring,xhee-xrvm` | <StageBadge type="unsupported" /> | OEM EL2 hypervisor (`xhee`) occupies EL2; `/dev/kvm` unavailable |
 
 ## 2. Protected Partitions, Dual-Slot Flash Barrier & Local BYOF Inputs
 
-Declared in [`devices/xiaomi/dijun/device.yaml`](https://github.com/UniOHOS/devices/blob/main/devices/xiaomi/dijun/device.yaml):
+Declared in [`devices/xiaomi/dijun/device.yaml`](https://github.com/PaeoniaOS/devices/blob/main/devices/xiaomi/dijun/device.yaml):
 
 - **Critical Read-Only (`ro,norecovery`) Partitions**: `persist`, `modem_a`, `modem_b`, `nvram`, `nvdata`, `nvcfg`, `protect1`, `protect2`.
 - **Untouched Low-Level Bootchain (Never Modify / Keep Stock)**: `xloader_{a,b}`, `bl2_{a,b}`, `uefi_{a,b}`, `tee_{a,b}`, and physical `gpt`. Do not re-lock an active open-source bootloader slot (`flash_all_lock` stays forbidden) so fastboot rollback remains intact.
@@ -78,11 +78,11 @@ Declared in [`devices/xiaomi/dijun/device.yaml`](https://github.com/UniOHOS/devi
 
 ## 3. XRING O1 Open-Source K/U/F Companion Track
 
-In parallel with the [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices`](https://github.com/UniOHOS-Devices) repositories, `@Hi-Jiajun` publishes an independent open-source silicon stack with zero proprietary OEM binaries and OS-neutral interfaces — the three K/U/F repositories are currently at `v0.1.0`, while the independent DeviceTree repository is currently at `v0.2.0` (see the architectural deep dive in [Open-Silicon K/U/F Replacement Tracks](/architecture/open-silicon-tracks)):
+In parallel with the [`PaeoniaOS`](https://github.com/PaeoniaOS) / [`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) repositories, `@Hi-Jiajun` publishes an independent open-source silicon stack with zero proprietary OEM binaries and OS-neutral interfaces — the three K/U/F repositories are currently at `v0.1.0`, while the independent DeviceTree repository is currently at `v0.2.0` (see the architectural deep dive in [Open-Silicon K/U/F Replacement Tracks](/architecture/open-silicon-tracks)):
 
 | Track | Repository | License | Scope & Objective Status |
 | :--- | :--- | :--- | :--- |
-| **Kernel (`K`, `v0.1.0`)** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Pure-source Linux 6.18 kernel modules, zero-KMI-drift `6.18.32-4k` patches, sibling recovered modules, and KUnit / L1-L3 verification gates. |
+| **Kernel (`K`, `v0.1.0`)** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | Pure-source Linux 6.18 kernel modules, zero-KMI-drift `6.18.32-4k` / `6.18.67-4k` LTS patches, sibling recovered modules, and KUnit / L1-L3 verification gates (incl. `dp_link_status_618`, `r8r8_lane_e`, `wave_h1b_hw_native`). |
 | **Userspace (`U`, `v0.1.0`)** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT` (`modem-gpl2/` isolated `GPL-2.0-only`) | Independent drivers: `open-batterysecret`, `vpu-stateless` (`xring-vpu-vcmd-ctl`), `npu-nnrt`, `npu-timvx-aot`, `camera-cdi` (`libxrisp_cdi` / `xrisp-raw-ctl` independent 14-bit/RAW10 exploration tool without replacing stock camera service), and IPC-isolated `modem-gpl2`. |
 | **Firmware (`F`, `v0.1.0`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | Open-source firmware tooling, safety validators, and coprocessor scripts (`cirrus-csdsp`, `vdsp-xrp`, `isp-overlay`; zero vendor binaries). |
 | **DeviceTree (`DT`, `v0.2.0`)** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` (`MIT` build tools) | Pure-text Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `dt-bindings/xring/`, KMI `.symvers`, and custom kernel stack across HyperOS 2/3/4. |
@@ -92,13 +92,13 @@ In parallel with the [`UniOHOS`](https://github.com/UniOHOS) / [`UniOHOS-Devices
 ::: code-group
 
 ```bash [Validate Manifest & BYOF Plan]
-# Inside UniOHOS/devices + UniOHOS/builder
-uniohos-builder validate-device devices/xiaomi/dijun/device.yaml
-uniohos-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
+# Inside PaeoniaOS/devices + PaeoniaOS/builder
+paeonia-builder validate-device devices/xiaomi/dijun/device.yaml
+paeonia-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
 ```
 
 ```bash [BSP Host Verification]
-git clone https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp.git
+git clone https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp.git
 cd xiaomi-xring-o1-bsp
 
 # Portable toolchain env vars used for target builds:
@@ -107,10 +107,10 @@ make check
 ```
 
 ```bash [Build & Verify XRING O1 Kernel Overlays]
-git clone https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel.git
+git clone https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel.git
 cd xiaomi-xring-o1-kernel
 git clone https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree.git .devicetree
-git clone https://github.com/UniOHOS/gki-sdk.git .gki-sdk
+git clone https://github.com/PaeoniaOS/gki-sdk.git .gki-sdk
 
 make overlays
 make dtboimg-hmos
@@ -122,7 +122,7 @@ make verify
 ```
 
 ```bash [Optional Dynamic HDR Plugin (cb1-hdr)]
-git clone https://github.com/UniOHOS/plugin.git
+git clone https://github.com/PaeoniaOS/plugin.git
 cd plugin/plugins/cb1-hdr
 make SINK=xring-o1 all test test-sanitizers
 ```

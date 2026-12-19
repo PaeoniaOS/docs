@@ -5,28 +5,29 @@ const siteBase = process.env.VITEPRESS_BASE || '/docs/'
 
 export default defineConfig({
   base: siteBase,
-  title: 'UniOHOS',
-  description: 'OpenHarmony Ecosystem Porting & Multi-Platform Hardware Adaptation Community',
+  title: 'PaeoniaOS',
+  description: 'Porting HarmonyOS & OpenHarmony to non-native hardware',
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
-    hostname: 'https://uniohos.github.io/docs/'
+    hostname: 'https://paeoniaos.github.io/docs/'
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${siteBase}logo.svg` }],
-    ['meta', { name: 'theme-color', content: '#0A59F7' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '64x64', href: `${siteBase}favicon.png` }],
+    ['meta', { name: 'theme-color', content: '#D62846' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: 'UniOHOS Documentation' }],
-    ['meta', { property: 'og:title', content: 'UniOHOS Documentation Portal' }],
-    ['meta', { property: 'og:description', content: 'OpenHarmony Ecosystem Porting & Multi-Platform Hardware Adaptation Community (28 Bilingual Topics, 14 Organization Repos + 6 Companion Repos, Zero Proprietary Binaries)' }],
-    ['meta', { property: 'og:url', content: 'https://uniohos.github.io/docs/' }],
-    ['meta', { property: 'og:image', content: 'https://uniohos.github.io/docs/og-card.png' }],
+    ['meta', { property: 'og:site_name', content: 'PaeoniaOS Documentation' }],
+    ['meta', { property: 'og:title', content: 'PaeoniaOS Documentation Portal' }],
+    ['meta', { property: 'og:description', content: 'Porting HarmonyOS & OpenHarmony to non-native hardware (28 Bilingual Topics, 14 Organization Repos + 6 Companion Repos, Zero Proprietary Binaries)' }],
+    ['meta', { property: 'og:url', content: 'https://paeoniaos.github.io/docs/' }],
+    ['meta', { property: 'og:image', content: 'https://paeoniaos.github.io/docs/og-card.png' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'UniOHOS Documentation Portal' }],
+    ['meta', { name: 'twitter:title', content: 'PaeoniaOS Documentation Portal' }],
     ['meta', { name: 'twitter:description', content: 'OpenHarmony Porting, GKI 6.x Verification, Graphical Recovery, UnioDeck & Open Silicon K/U/F Tracks' }],
-    ['meta', { name: 'twitter:image', content: 'https://uniohos.github.io/docs/og-card.png' }]
+    ['meta', { name: 'twitter:image', content: 'https://paeoniaos.github.io/docs/og-card.png' }]
   ],
 
   markdown: {
@@ -38,7 +39,7 @@ export default defineConfig({
         md.renderer.rules.table_close ||
         ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options))
       md.renderer.rules.table_open = (tokens, idx, options, env, self) =>
-        `<div class="uniohos-table-wrap">${origTableOpen(tokens, idx, options, env, self)}`
+        `<div class="paeonia-table-wrap">${origTableOpen(tokens, idx, options, env, self)}`
       md.renderer.rules.table_close = (tokens, idx, options, env, self) =>
         `${origTableClose(tokens, idx, options, env, self)}</div>`
     }
@@ -48,8 +49,8 @@ export default defineConfig({
     root: {
       label: 'English',
       lang: 'en-US',
-      title: 'UniOHOS',
-      description: 'OpenHarmony Ecosystem Porting & Multi-Platform Hardware Adaptation Community',
+      title: 'PaeoniaOS',
+      description: 'Porting HarmonyOS & OpenHarmony to non-native hardware',
       themeConfig: {
         nav: [
           { text: 'Guide', link: '/guide/getting-started', activeMatch: '^/guide/' },
@@ -61,21 +62,20 @@ export default defineConfig({
             activeMatch: '^/(legal|community)/',
             items: [
               { text: 'Compliance & BYOF Policy', link: '/legal/compliance' },
-              { text: 'Changelog (v0.1.0 -> v0.2.0)', link: '/community/changelog' },
+              { text: 'Changelog (v0.2.0 / 2026-12)', link: '/community/changelog' },
               { text: 'Engineering Roadmap', link: '/community/roadmap' },
               { text: 'Contributing & DCO', link: '/community/contributing' },
               { text: 'Troubleshooting & FAQ', link: '/community/faq' },
               { text: 'Community & Acknowledgements', link: '/community/acknowledgements' },
-              { text: 'UniOHOS-Devices Org', link: 'https://github.com/UniOHOS-Devices' }
+              { text: 'PaeoniaOS-Devices Org', link: 'https://github.com/PaeoniaOS-Devices' }
             ]
           },
           {
-            text: 'v0.2.0',
+            text: 'v0.2.0 / 2026-12',
             items: [
-              { text: 'Changelog (v0.1.0 -> v0.2.0)', link: '/community/changelog' },
+              { text: 'Changelog (v0.2.0 / 2026-12)', link: '/community/changelog' },
               { text: 'Engineering Roadmap', link: '/community/roadmap' },
-              { text: 'Core Releases', link: 'https://github.com/UniOHOS/core/releases' },
-              { text: 'UnioDeck v2.0.0 Release', link: 'https://github.com/UniOHOS/uniodeck/releases/tag/v2.0.0' }
+              { text: 'Core Releases', link: 'https://github.com/PaeoniaOS/core/releases' }
             ]
           }
         ],
@@ -84,7 +84,7 @@ export default defineConfig({
           label: 'On this page'
         },
         editLink: {
-          pattern: 'https://github.com/UniOHOS/docs/edit/main/docs/:path',
+          pattern: 'https://github.com/PaeoniaOS/docs/edit/main/docs/:path',
           text: 'Edit this page on GitHub'
         },
         sidebar: [
@@ -125,12 +125,12 @@ export default defineConfig({
             text: 'Tools, SDK & Recovery',
             collapsed: false,
             items: [
-              { text: 'Core Runtime (UniOHOS/core)', link: '/tools/core' },
-              { text: 'UniOHOS Builder CLI & fs-tools', link: '/tools/builder' },
+              { text: 'Core Runtime (PaeoniaOS/core)', link: '/tools/core' },
+              { text: 'PaeoniaOS Builder CLI & fs-tools', link: '/tools/builder' },
               { text: 'GKI 6.x Verification SDK', link: '/tools/gki-sdk' },
-              { text: 'UniOHOS Graphical Recovery', link: '/tools/recovery' },
+              { text: 'PaeoniaOS Graphical Recovery', link: '/tools/recovery' },
               { text: 'UnioDeck Device Platform', link: '/tools/uniodeck' },
-              { text: 'Optional Plugins (UniOHOS/plugin)', link: '/tools/plugins' }
+              { text: 'Optional Plugins (PaeoniaOS/plugin)', link: '/tools/plugins' }
             ]
           },
           {
@@ -138,7 +138,7 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: 'Compliance & BYOF Policy', link: '/legal/compliance' },
-              { text: 'Changelog (v0.1.0 -> v0.2.0)', link: '/community/changelog' },
+              { text: 'Changelog (v0.2.0 / 2026-12)', link: '/community/changelog' },
               { text: 'Engineering Roadmap', link: '/community/roadmap' },
               { text: 'Contributing, DCO & Governance', link: '/community/contributing' },
               { text: 'Troubleshooting & FAQ', link: '/community/faq' },
@@ -148,7 +148,7 @@ export default defineConfig({
         ],
         footer: {
           message: 'Independent Open-Source Community (CC-BY-4.0). Not affiliated with Huawei, HiSilicon, OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, or Arm.',
-          copyright: 'Copyright (c) 2026 UniOHOS Contributors'
+          copyright: 'Copyright (c) 2026 PaeoniaOS Contributors'
         }
       }
     },
@@ -156,8 +156,8 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       link: '/zh/',
-      title: 'UniOHOS',
-      description: '面向开源鸿蒙生态的跨平台移植与多硬件适配社区',
+      title: 'PaeoniaOS',
+      description: '面向非原生硬件的 HarmonyOS 与 OpenHarmony 移植',
       themeConfig: {
         nav: [
           { text: '入门与移植', link: '/zh/guide/getting-started', activeMatch: '^/zh/guide/' },
@@ -174,16 +174,15 @@ export default defineConfig({
               { text: '参与贡献与 DCO 治理', link: '/zh/community/contributing' },
               { text: '常见问题与排障参考', link: '/zh/community/faq' },
               { text: '社区渠道与开源致谢', link: '/zh/community/acknowledgements' },
-              { text: '设备移植组织', link: 'https://github.com/UniOHOS-Devices' }
+              { text: '设备移植组织', link: 'https://github.com/PaeoniaOS-Devices' }
             ]
           },
           {
-            text: 'v0.2.0',
+            text: 'v0.2.0 / 2026-12',
             items: [
-              { text: '版本演进 (v0.1.0 -> v0.2.0)', link: '/zh/community/changelog' },
+              { text: '版本演进 (2026-12 / v0.2.0)', link: '/zh/community/changelog' },
               { text: '公开工程路线图', link: '/zh/community/roadmap' },
-              { text: 'Core Releases 发布页', link: 'https://github.com/UniOHOS/core/releases' },
-              { text: 'UnioDeck v2.0.0 发布页', link: 'https://github.com/UniOHOS/uniodeck/releases/tag/v2.0.0' }
+              { text: 'Core Releases 发布页', link: 'https://github.com/PaeoniaOS/core/releases' }
             ]
           }
         ],
@@ -205,7 +204,7 @@ export default defineConfig({
         darkModeSwitchTitle: '切换至深色模式',
         langMenuLabel: '切换语言',
         editLink: {
-          pattern: 'https://github.com/UniOHOS/docs/edit/main/docs/:path',
+          pattern: 'https://github.com/PaeoniaOS/docs/edit/main/docs/:path',
           text: '在 GitHub 上编辑此页'
         },
         sidebar: [
@@ -246,12 +245,12 @@ export default defineConfig({
             text: '工具链、SDK 与恢复环境',
             collapsed: false,
             items: [
-              { text: '核心运行态（UniOHOS/core）', link: '/zh/tools/core' },
-              { text: 'UniOHOS Builder 与 fs-tools', link: '/zh/tools/builder' },
+              { text: '核心运行态（PaeoniaOS/core）', link: '/zh/tools/core' },
+              { text: 'PaeoniaOS Builder 与 fs-tools', link: '/zh/tools/builder' },
               { text: 'GKI 6.x 内核验证工具包', link: '/zh/tools/gki-sdk' },
-              { text: 'UniOHOS 跨芯片图形恢复', link: '/zh/tools/recovery' },
+              { text: 'PaeoniaOS 跨芯片图形恢复', link: '/zh/tools/recovery' },
               { text: 'UnioDeck 真机测试平台', link: '/zh/tools/uniodeck' },
-              { text: '可选扩展插件（UniOHOS/plugin）', link: '/zh/tools/plugins' }
+              { text: '可选扩展插件（PaeoniaOS/plugin）', link: '/zh/tools/plugins' }
             ]
           },
           {
@@ -269,7 +268,7 @@ export default defineConfig({
         ],
         footer: {
           message: '独立非营利开源技术社区（CC-BY-4.0），与华为、海思、开放原子开源基金会、小米、高通、联发科及 Arm 无隶属或背书关系。',
-          copyright: 'Copyright (c) 2026 UniOHOS Contributors'
+          copyright: 'Copyright (c) 2026 PaeoniaOS Contributors'
         }
       }
     }
@@ -314,8 +313,7 @@ export default defineConfig({
       }
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/UniOHOS' },
-      { icon: 'telegram', link: 'https://t.me/UniOHOS' }
+      { icon: 'github', link: 'https://github.com/PaeoniaOS' }
     ]
   }
 })
