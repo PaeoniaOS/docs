@@ -1,6 +1,6 @@
 # Device Porting Guide (Stage 0 to Stage 4)
 
-This guide defines the end-to-end engineering workflow for porting **OpenHarmony / HarmonyOS** onto modern ARM64 A/B Dynamic-Partition (`super`) devices (as well as non-A/B laptops and SBCs), aligned with [`DEVICE-GUIDELINES.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md).
+This guide defines the end-to-end engineering workflow for porting **HarmonyOS & OpenHarmony** onto ARM64 A/B Dynamic-Partition (`super`) devices (as well as non-A/B laptops and SBCs), aligned with [`DEVICE-GUIDELINES.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md).
 
 ::: info Prerequisites & Recommendations
 - **Prerequisite (Partition Storage Plan)**: Plan your `super` logical partitions and physical boot partitions first; see [Storage Layout & `super` Orchestration](/guide/storage-and-partitions).
@@ -15,7 +15,7 @@ This guide defines the end-to-end engineering workflow for porting **OpenHarmony
 
 <StageBadge type="stage-0" />
 
-Modern consumer phones rarely expose UART test pads without hardware modification. Stage 0 establishes reliable early observability and instant rollback before attempting full userland boot.
+Retail phones rarely expose UART test pads without hardware modification. Stage 0 establishes reliable early observability and instant rollback before attempting full userland boot.
 
 1. **Archive Stock Boot Partitions**: Back up active-slot `boot`, `init_boot`, `vendor_boot`, `dtbo`, and `vbmeta` images offline outside Git.
 2. **Instrument `init_boot` with `PaeoniaOS/core/early-bringup`**:
@@ -38,7 +38,7 @@ Modern consumer phones rarely expose UART test pads without hardware modificatio
 <StageBadge type="stage-1" />
 
 1. **Lock Down GKI 6.x Kernel & Vendor `.ko` Compatibility (`PaeoniaOS/gki-sdk`)**:
-   - Modern Linux 6.6 / 6.18 GKI kernels enforce `EXTENDED_MODVERSIONS` symbol CRCs, `KCFI`, and strict ARM64 module relocations (exact `.gnu.linkonce.this_module` size and zero GOT `311/312` relocations).
+   - Linux 6.6 / 6.18 GKI kernels enforce `EXTENDED_MODVERSIONS` symbol CRCs, `KCFI`, and strict ARM64 module relocations (exact `.gnu.linkonce.this_module` size and zero GOT `311/312` relocations).
    - Run offline verification gates on your host before every kernel or out-of-tree `.ko` flash (see full flag documentation in [GKI 6.x Verification SDK](/tools/gki-sdk)):
      ```bash
      # Verify zero symbol CRC drift across vendor_boot / vendor_dlkm .ko trees
@@ -115,6 +115,6 @@ Modern consumer phones rarely expose UART test pads without hardware modificatio
    - Collect and resolve AVC denials during Stage 3 (`Permissive (Enforcing=0)` with full audit visibility), verify `/data` security contexts, and switch to Day-0 `Enforcing=1` (`t=0.0s`, as verified on Xiaomi 15S Pro `dijun` with zero actionable runtime AVC).
 2. **Low-Power Standby, Storage Optimization & UnioDeck Regression**:
    - Replace polling loops in custom daemons with event-driven `epoll` / `netlink` / `uevent` listeners and freeze idle background containers (`cgroup.freeze`), targeting `< 1% CPU` combined daemon load in deep sleep (`mem` or `s2idle`).
-   - Align hot read-only libraries listed in `tier0-preload.txt` on `64KB` boundaries (`PTE_CONT`) via `PaeoniaOS/builder/fs-tools` and verify repeated cold boots plus multi-subsystem regression in [`PaeoniaOS/uniodeck`](/tools/uniodeck).
+   - Keep hot code segments `>= 64 KiB` uncompressed (no hole padding) under the unified 16-worker EROFS profile via `PaeoniaOS/builder/fs-tools`, and verify repeated cold boots plus multi-subsystem regression in [`PaeoniaOS/uniodeck`](/tools/uniodeck).
 
 **Stage 4 Exit Criterion**: `getenforce == Enforcing`, `neverallow == 0`, deep sleep power budget verified, and repeated cold-boot regressions green.

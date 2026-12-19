@@ -1,6 +1,6 @@
-# Boot Chain, Dynamic Partitions & Tiered Storage
+# Boot Chain, Dynamic Partitions, Read-Only EROFS & F2FS Storage
 
-Running OpenHarmony cleanly on modern Android GKI 6.x A/B hardware requires bridging the device's stock bootloader and `super` dynamic partition layout into OpenHarmony's two-stage `switch_root` initialization chain without touching low-level boot firmware.
+Running HarmonyOS & OpenHarmony on Android GKI 6.x A/B hardware requires bridging the device's stock bootloader and `super` dynamic partition layout into OpenHarmony's two-stage `switch_root` initialization chain without touching low-level boot firmware.
 
 ## 1. Two-Stage `init_boot` to `switch_root` Pipeline
 
@@ -12,12 +12,12 @@ Running OpenHarmony cleanly on modern Android GKI 6.x A/B hardware requires brid
 
 1. **Early Pseudo-Filesystems & Permissions**: Mounts `/proc`, `/sys`, and `/dev`, explicitly setting `chmod 0755 /dev` (and socket directories) so non-root OpenHarmony services never hit `EACCES` on Unix domain sockets.
 2. **Solderless Early Diagnostics & Mode Routing**:
-   - Initializes a persistent ring buffer at a reserved offset in `misc` (e.g., `misc+0x1000`, leaving standard BCB untouched) to capture `/dev/kmsg` and PID1 checkpoints across panics or watchdog resets, and routes cleanly between normal `switch_root`, graphical recovery (`PaeoniaOS/recovery`), and off-mode charging (`rec_charger`).
+   - Initializes a persistent ring buffer at a reserved offset in `misc` (e.g., `misc+0x1000`, leaving standard BCB untouched) to capture `/dev/kmsg` and PID1 checkpoints across panics or watchdog resets, and routes between normal `switch_root`, graphical recovery (`PaeoniaOS/recovery`), and off-mode charging (`rec_charger`).
    - Starts `usb-udc-guard` to bring up ConfigFS `USB ACM` (`/dev/ttyACM0`) and `hdc` early without physical UART soldering; [`PaeoniaOS/uniodeck`](/tools/uniodeck) consumes early-boot, recovery, and running-OS channels under a single host daemon.
 3. **Dynamic Partition Mapping (`super` / `liblp` / `dm-linear`)**:
-   - Reads AOSP LP metadata headers from the physical `super` block device and creates `/dev/block/mapper/*` `dm-linear` targets for the active target slot (`system_b`, `vendor_b`, `sys_prod_b`, `chip_prod_b`, `odm_b`, `*_dlkm_b`). When updating via `fastboot`, always flash small physical partitions first, run `fastboot reboot-bootloader` to honor the UEFI boundary, verify `getvar product`, and flash `super` only afterward.
+   - Reads AOSP LP metadata headers from the physical `super` block device and creates `/dev/block/mapper/*` `dm-linear` targets for the active target slot (`system_b`, `vendor_b`, `sys_prod_b`, `chip_prod_b`, `odm_b`, `*_dlkm_b`). When updating via `fastboot`, verify `getvar product` twice (`dijun`), flash small physical partitions first, stream `super` last, then immediately force `fastboot reboot-bootloader` to flush UFS writes and re-verify `getvar product` twice before `set_active` and `reboot`.
 4. **Early Kernel Module Closure**:
-   - Loads required early `.ko` modules from `vendor_boot` in topological dependency order, treating `EEXIST` (already loaded) as non-fatal so watchdog and storage drivers always initialize cleanly.
+   - Loads required early `.ko` modules from `vendor_boot` in topological dependency order, treating `EEXIST` (already loaded) as non-fatal so watchdog and storage drivers always initialize.
 5. **Staging Mount & `switch_root`**:
    - Mounts the OpenHarmony root filesystem onto `/usr` (OpenHarmony's standard staging mountpoint), applies `fstab.required`, verifies critical modem/calibration partitions remain `ro,norecovery`, and executes:
      ```text

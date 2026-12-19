@@ -1,4 +1,4 @@
-# 单文件热挂载高效调试（`hotbind_test_harness.sh`）
+# 单文件热挂载调试（`MS_BIND` / `hotbind_test_harness.sh`）
 
 在硬件适配阶段，每修改一行 VDI 或守护进程代码就重打并刷写数 GB 的 `super` 镜像不仅耗时，也会加速闪存磨损。[`PaeoniaOS/builder/harness/hotbind_test_harness.sh`](https://github.com/PaeoniaOS/builder/blob/main/harness/hotbind_test_harness.sh) 通过在设备 `PID1` 挂载命名空间内执行单文件 `MS_BIND` 热挂载并仅重启目标服务，实现秒级内环验证。
 

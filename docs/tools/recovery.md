@@ -12,7 +12,7 @@
 
 ## 1. Key Capabilities
 
-- **Modern High-Refresh Touch UI (34 WCAG 2.1 AA Screens)**: Borderless LVGL v9.2 interface (reference layout tuned for `1440x3200@120fps`, adaptable per display backend), **34 screens refactored in Crimson `#D62846` / Blush `#F38FA3` / Pine Jade `#23644C` / Obsidian (`WCAG 2.1 AA >= 4.5:1`)**, live English/Chinese switching, 16x analytical SDF icons, edge-back gestures, idle blanking, and slide-to-unlock.
+- **High-Refresh Touch UI (34 WCAG 2.1 AA Refactored Screens)**: Borderless LVGL v9.2 interface (reference layout tuned for `1440x3200@120fps`, adaptable per display backend), **34 WCAG 2.1 AA refactored screens** (`#D62846` / `#F38FA3` / `#23644C` / obsidian dark theme, `>= 4.5:1`), live English/Chinese switching, 16x analytical SDF icons, edge-back gestures, idle blanking, and slide-to-unlock.
 - **Deterministic Multi-Threaded Intro Renderer (`rec_intro_anim` + `paeonia_vec_raster.c`)**: R-B1 Option-C 120fps flat peony bloom intro with dynamic row-chunk worker pool (bit-exact 1-thread vs N-thread output) and SIL OFL 1.1 `Noto Sans Medium` precomputed Euclidean SDF wordmark data.
 - **Multi-Protocol Dynamic A/B Boot Control & Flashing (`rec_boot_ctrl`)**: Standard `BCB` / `BCAB` plus extensible platform one-shot `DJBC` (zero physical GPT writes), OpenHarmony **`HDC Sideload`**, streaming Sparse/ZIP64 userspace **`Fastbootd`**, and `liblp` logical partition tooling.
 - **Off-Mode Charging State Machine & Forensic Guardrails (`rec_charger`)**: Split-layer charger UI & thermal/battery FSM paired with kernel/SoC charging telemetry and redacted forensic log export (`rec_log_export`).

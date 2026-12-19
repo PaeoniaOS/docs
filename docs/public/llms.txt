@@ -11,8 +11,8 @@
 ## Home & Getting Started
 
 - [Home](https://paeoniaos.github.io/docs/): Landing overview of PaeoniaOS dual-org architecture, Approach A/B workflows, active targets, and community links.
-- [Quickstart & Repository Map](https://paeoniaos.github.io/docs/guide/getting-started): 20-repository ecosystem diagram, PR routing table, workstation setup, and 5-minute offline verification commands.
-- [Storage & super Partitions](https://paeoniaos.github.io/docs/guide/storage-and-partitions): Physical A/B boot partitions, dynamic super LP geometry, tiered EROFS, and read-only calibration partition guards.
+- [Quickstart & Repository Map](https://paeoniaos.github.io/docs/guide/getting-started): 20-repository map, PR routing table, workstation setup, and offline verification commands.
+- [Storage & super Partitions](https://paeoniaos.github.io/docs/guide/storage-and-partitions): Physical A/B boot partitions, dynamic super LP geometry, unified 16-worker EROFS, and read-only calibration partition guards.
 - [Device Porting Guide (Stage 0-4)](https://paeoniaos.github.io/docs/guide/porting-guide): End-to-end engineering playbook from solderless Stage 0 logging and GKI ABI alignment to SELinux Enforcing=1 and deep sleep.
 - [Approach A vs Approach B (BYOF)](https://paeoniaos.github.io/docs/guide/byof-workflow): Side-by-side comparison and CLI workflows for pure open-source builds vs local user-owned firmware synthesis.
 - [Inner-Loop Hotbind Testing](https://paeoniaos.github.io/docs/guide/hotbind-iteration): Single-file MS_BIND testing inside PID1 mount namespaces without repacking multi-gigabyte super images.
@@ -24,7 +24,7 @@
 - [Graphics Bridge & Sidecar](https://paeoniaos.github.io/docs/architecture/graphics-and-sidecar): ARM64 TPIDR_EL0 static bti c GPU trampolines, Mesa PanVK/Turnip fallback, isolated Bionic Sidecar IPC, and Android Container integration.
 - [Security, SELinux & Standby](https://paeoniaos.github.io/docs/architecture/security-and-power): General Stage 0-3 Permissive vs Stage 4 Enforcing rules, dijun verified Day-0 Enforcing=1, Fail-Closed biometrics/keystore, and cgroup.freeze standby.
 - [Recovery & Plugin Isolation](https://paeoniaos.github.io/docs/architecture/recovery-and-plugins): Decoupled 20-module C11 recovery core vs per-silicon recovery-platform and GPLv2 Section 2 plugin mere aggregation boundaries.
-- [Open-Silicon K/U/F Tracks](https://paeoniaos.github.io/docs/architecture/open-silicon-tracks): Deep dive into Kernel (K), Userspace (U), and Firmware (F-1/F-2/F-3) open-source replacement repositories and boundaries.
+- [Open-Silicon K/U/F Tracks](https://paeoniaos.github.io/docs/architecture/open-silicon-tracks): Architecture of Kernel (K), Userspace (U), and Firmware (F-1/F-2/F-3) open-source replacement repositories and boundaries.
 
 ## Supported Devices & Manifest Schema
 
@@ -64,7 +64,7 @@
 - [Graphics Bridge & Sidecar (ZH)](https://paeoniaos.github.io/docs/zh/architecture/graphics-and-sidecar): Simplified Chinese TPIDR_EL0 GPU bridge, Mesa fallback, and Bionic Sidecar guide.
 - [Security, SELinux & Standby (ZH)](https://paeoniaos.github.io/docs/zh/architecture/security-and-power): Simplified Chinese SELinux enforcement phases, Fail-Closed security, and deep sleep guide.
 - [Recovery & Plugin Isolation (ZH)](https://paeoniaos.github.io/docs/zh/architecture/recovery-and-plugins): Simplified Chinese 20-module recovery split and plugin aggregation architecture.
-- [Open-Silicon K/U/F Tracks (ZH)](https://paeoniaos.github.io/docs/zh/architecture/open-silicon-tracks): Simplified Chinese open-silicon K/U/F replacement tracks deep dive.
+- [Open-Silicon K/U/F Tracks (ZH)](https://paeoniaos.github.io/docs/zh/architecture/open-silicon-tracks): Simplified Chinese open-silicon K/U/F replacement tracks architecture.
 - [Device Support Matrix (ZH)](https://paeoniaos.github.io/docs/zh/devices/): Simplified Chinese supported devices Stage 0-4 matrix.
 - [Xiaomi 15S Pro (dijun) (ZH)](https://paeoniaos.github.io/docs/zh/devices/xiaomi-dijun): Simplified Chinese Xiaomi 15S Pro hardware matrix and build commands.
 - [Huawei Qingyun L420x (ZH)](https://paeoniaos.github.io/docs/zh/devices/huawei-qingyun-l420x): Simplified Chinese Huawei Qingyun L420x Stage 1 bootstrap datasheet.

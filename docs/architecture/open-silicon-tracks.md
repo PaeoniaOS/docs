@@ -2,7 +2,7 @@
 
 While **Approach B (BYOF)** enables full hardware bring-up using read-only firmware partitions already owned on a user's unlocked device, PaeoniaOS's long-term silicon engineering effort replaces closed-source kernel modules, userspace HALs, and plaintext firmware tooling with clean-interface, OS-neutral open-source implementations organized into three distinct tracks: **K (Kernel)**, **U (Userspace)**, and **F (Firmware)**.
 
-Using **Xiaomi XRING O1 (`dijun` / `violin`)** as the flagship reference silicon, `@Hi-Jiajun` publishes these tracks across dedicated public `v0.1.0` / `v0.2.0` repositories with zero proprietary vendor binaries and strict license isolation.
+Using **Xiaomi XRING O1 (`dijun` / `violin`)** as the primary reference silicon, `@Hi-Jiajun` publishes these tracks across dedicated public `v0.1.0` / `v0.2.0` repositories with zero proprietary vendor binaries and strict license isolation.
 
 ## 1. Three-Track Replacement Architecture & Layer Boundaries
 

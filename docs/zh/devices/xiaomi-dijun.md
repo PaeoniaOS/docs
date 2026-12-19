@@ -5,7 +5,7 @@ description: 小米 15S Pro（dijun / 玄戒 XRING O1）硬件与驱动状态矩
 
 # 小米 15S Pro（`dijun`）
 
-PaeoniaOS 当前 **Stage 3（`Alpha 1`，硬件适配与 Day-0 `Enforcing=1` 已验证）** 参考设备，搭载 **小米玄戒 XRING O1**。基于 **Linux 6.18.67-4k LTS**（`KMI_GENERATION=6`、`O1_Xhee2KVM`、纯内存 `rust_binder.ko`、`CONFIG_SND_VERBOSE_PROCFS`，兼容原厂 `6.18.32`），已验证 `1440x3200` LTPO `1-120Hz` 屏幕与 **硬件 `1Hz` GRAM AOD**（`DP-1` 暂列 **`Partial`**，修复补丁已合入待下轮联测复核）、`Immortalis-G925` / Mesa `PanVK` 双引擎图形、`VC9000D/E` 视频硬编解码、`USB 3.2 Gen 2 (10Gbps)`、5G NR 通信与 90W 快充，并在实机达成 **Day-0 `SELinux Enforcing=1`**（`t=0.0s` 强控、`neverallow == 0`、`REQUIRE_HW_TEE=1`、`SOFTWARE_FALLBACK=0`），同步配套 4 座开源 `K/U/F` 芯片驱动与设备树伴生仓。
+PaeoniaOS 当前 **Stage 3（`Alpha 1`）** 参考设备，搭载 **小米玄戒 XRING O1** 与 **Linux 6.18.67-4k LTS**（`KMI_GENERATION=6`、`O1_Xhee2KVM`、纯内存 `rust_binder.ko`、`CONFIG_SND_VERBOSE_PROCFS`，兼容原厂 `6.18.32`）。已验证 `1440x3200` LTPO `1-120Hz` 与硬件 **`1Hz` GRAM AOD**、`Immortalis-G925` / Mesa `PanVK`、`VC9000D/E`、`USB 3.2 Gen 2（10Gbps）`、5G NR 与 90W 快充；`DP-1` 暂列部分正常待联测复核。实机已验证 **Day-0 `SELinux Enforcing=1`**（`t=0.0s`，`neverallow == 0`），详见 [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power)。
 
 <DeviceHeader
   model="小米 15S Pro"
@@ -18,9 +18,9 @@ PaeoniaOS 当前 **Stage 3（`Alpha 1`，硬件适配与 Day-0 `Enforcing=1` 已
   :specs="[
     { label: '设备型号', value: '25042PN24C' },
     { label: '内核基线', value: 'Linux 6.18.67-4k LTS' },
-    { label: '屏幕与外接视频', value: '1440x3200 LTPO 1-120Hz、1Hz AOD（DP-1 Partial）' },
+    { label: '屏幕与外接视频', value: '1440x3200 LTPO 1-120Hz、1Hz AOD（DP-1 部分正常）' },
     { label: '图形引擎', value: 'Immortalis-G925 MC16 + Mesa PanVK' },
-    { label: '视频与接口', value: 'VC9000D/E + USB 3.2 Gen 2 (10Gbps)' },
+    { label: '视频与接口', value: 'VC9000D/E + USB 3.2 Gen 2（10Gbps）' },
     { label: 'SELinux 状态', value: 'Day-0 Enforcing=1 已验证' }
   ]"
   :links="[
@@ -37,33 +37,33 @@ PaeoniaOS 当前 **Stage 3（`Alpha 1`，硬件适配与 Day-0 `Enforcing=1` 已
 
 | 子系统 | 硬件模块 | 设备树节点 / Compatible | 驱动状态 | 现状说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| **SoC 与核心** | CPU / L3 / DDR 调频 | `XiaoMi,Xring_o1-o2s-phone`, `xring,xr-cpufreq`, `xring,l3_devfreq`, `xring,ddr_devfreq` | <StageBadge type="working" /> | Linux `6.18.67-4k` LTS（`KMI_GENERATION=6`、`O1_Xhee2KVM`、纯内存 `rust_binder.ko`、`CONFIG_SND_VERBOSE_PROCFS`，兼容原厂 `6.18.32`）稳定启动，全丛集调频可用 |
-| **SoC 与核心** | UFS 存储控制器 | `xring,ufs` | <StageBadge type="working" /> | `super` 动态分区可用，`8/8` 基带与校准分区严格 `ro,norecovery` |
-| **SoC 与核心** | PMIC、电源键与 RTC | `xring,pmic-regulator`, `xring,pmic-pwrkey`, `xring,pmic-rtc` | <StageBadge type="working" /> | 电源轨管理、电源键与实时时钟正常 |
-| **SoC 与核心** | 看门狗、总线与引脚复用 | `snps,dw-wdt`, `xring,adsp-wdt`, `xring,dw-apb-uart`, `xring,dw-apb-ssi`, `xring,pinctrl` | <StageBadge type="working" /> | 看门狗闭包、UART/SPI/I2C 与 GPIO pinctrl 正常 |
-| **显示与视频** | 显示处理器（DPU KMS） | `xring,dpu-kms`, `xring,dpu-cmdlist`, `xring,dpu-wb` | <StageBadge type="working" /> | 基于 DRM/KMS Atomic 支持 8 个硬件平面合成 |
-| **显示与视频** | 主屏（MIPI DSI LTPO） | `xring,dsi-ctrl`, `xring,dsi-phy`, `xring,dsi-display`, `wp,wp_panel` | <StageBadge type="working" /> | `1440x3200` LTPO `1-120Hz` 自适应与硬件 `1Hz` GRAM AOD 已点亮验证 |
-| **显示与视频** | 外接视频（DP Alt-Mode） | `xring,dp-display` | <StageBadge type="partial" /> | `Linux 6.18.67-4k` 存在 `drm_dp_dpcd_read_link_status` 回归；补丁已合入 `Hi-Jiajun/xiaomi-xring-o1-kernel-modules`，待下轮联测复核 |
-| **GPU、媒体与 NPU** | GPU（`Immortalis-G925 MC16`） | `arm,mali-midgard`, `xring,gpufreq` | <StageBadge type="working" /> | `TPIDR_EL0` 进程内 EGL/GLES/Vulkan 桥接 + 开源 Mesa `PanVK` 回退 |
-| **GPU、媒体与 NPU** | 视频硬编解码（`VC9000D/E`） | `xring,vpu-dec`, `xring,vpu-enc` | <StageBadge type="working" /> | 硬件 AVC/HEVC/VP9/AV1 解码与 10-bit `P010` 4K60 编码（零拷贝 `DMA-BUF`） |
-| **GPU、媒体与 NPU** | 6 核 NPU | `xring,npu_freq`, `xring,npu_dym`, `xring,hpc` | <StageBadge type="working" /> | 跨命名空间 NPU RPC 桥接可用 |
-| **相机 ISP** | 多摄 ISP 与闪光灯 | `xring,cam-device-manager`, `xring,csi-phy`, `xring,cam-sensor`, `xring,cam-i2c-flash`, `xring,cam-remote-proc` | <StageBadge type="working" /> | 多焦段拍照与 10-bit `P010` 4K60 录像可用 |
-| **相机 ISP** | 激光对焦 ToF | `xring,stmvl53l8` | <StageBadge type="working" /> | ToF 测距可用 |
-| **音频与触觉** | 音频 DSP 与声卡 | `xring,xr-asoc-snd`, `xring,xr-pcm-dsp`, `xring,xr-voip-dsp` | <StageBadge type="working" /> | 扬声器、听筒、蓝牙音频与 USB 音频路由可用 |
-| **音频与触觉** | 双扬声器功放 | `cirrus,cs35l43`, `cirrus,cs35l45` | <StageBadge type="working" /> | 立体声双扬输出，保留硬件 DSP 保护 |
-| **音频与触觉** | USB 音频卸载 | `xring,xr-audio-usb` | <StageBadge type="working" /> | USB-C DAC 与数字耳机可用 |
-| **音频与触觉** | 线性触觉马达 | `cirrus,cs40l26a`, `xring,xr-haptic` | <StageBadge type="working" /> | 系统触觉反馈正常 |
-| **无线连接与定位** | Wi-Fi 与蓝牙（`MT6639`） | `xring,f1-connv3`, `xring,f1-wifi` | <StageBadge type="working" /> | Wi-Fi 6GHz `320MHz`、SoftAP 热点与高清蓝牙音频可用 |
-| **无线连接与定位** | 5G 蜂窝基带（`T800` PCIe） | `xring,dw-pcie0`, `xring,dw-pcie1`, `xr,pcie-rawchan` | <StageBadge type="working" /> | 5G NR 数据、VoLTE 通话与短信/彩信可用 |
-| **无线连接与定位** | GNSS 卫星定位 | `xring,f1-connv3`（GNSS 子通道） | <StageBadge type="partial" /> | 原生定位桥接与星历通道在线，冷启定位设置白名单同步收尾中 |
-| **触控、生物与传感** | 触摸屏与触控提频 | `xiaomi-touch-dijun`, `xring,touch_boost` | <StageBadge type="working" /> | 多点触控与触控提频可用 |
-| **触控、生物与传感** | 超声波指纹与 TEE | `xring,xrse`, `xsee`（汇顶超声波传感器） | <StageBadge type="working" /> | 指纹录入与锁屏解锁已验证（严格 `Fail-Closed`） |
-| **触控、生物与传感** | 传感器中枢（SensorHub） | `synaptics,sensorhub`（`sensorhub,als`, `amg`, `bar`, `mag`, `flicker`, `sar`） | <StageBadge type="partial" /> | 基础环境光与方向回退在线，完整 SCP 子传感器目录恢复中 |
-| **触控、生物与传感** | NFC 与嵌入式安全芯片 | `nxp,sn-nci` | <StageBadge type="working" /> | NFC 读写通道可用（`Fail-Closed` 硬件安全路径） |
-| **触控、生物与传感** | 超宽带（UWB） | `nxp,sr200` | <StageBadge type="working" /> | 内核节点与用户态服务就绪 |
-| **触控、生物与传感** | 红外遥控（IR） | `ir-spi` | <StageBadge type="partial" /> | 内核 SPI 红外节点就绪，冷启服务自启收敛中 |
-| **USB Type-C 与电源** | USB 3.2 控制器与 Type-C PHY | `xring,o1,usb`, `xring,snps,dwc3`, `xring,o1,usb-combophy`, `usb-c-connector`, `usb-repeater,PTN3222` | <StageBadge type="working" /> | USB 3.2 Gen 2（10Gbps）、`hdc` 与 OTG 可用（DP Alt-Mode 当前在 6.18.67-4k 为部分正常，详见显示行） |
-| **USB Type-C 与电源** | 有线/无线快充与电量计 | `mca,buckchg_jeita`, `mca,protocol_pd`, `mca,quick_wireless`, `mca,wireless_revchg`, `ti,bq27z561_master` | <StageBadge type="working" /> | 90W `PD_PPS`、50W 无线快充、10W 反向无线充与 `80%` 温控旁路可用 |
+| **SoC 与基础平台** | CPU / L3 / DDR 调频 | `XiaoMi,Xring_o1-o2s-phone`, `xring,xr-cpufreq`, `xring,l3_devfreq`, `xring,ddr_devfreq` | <StageBadge type="working" /> | Linux `6.18.67-4k` LTS（`KMI_GENERATION=6`、`O1_Xhee2KVM`、纯内存 `rust_binder.ko`、`CONFIG_SND_VERBOSE_PROCFS`，兼容原厂 `6.18.32`）稳定启动，全核簇 DVFS 调频正常 |
+| **SoC 与基础平台** | UFS 存储控制器 | `xring,ufs` | <StageBadge type="working" /> | `super` 动态分区可用，`8/8` 基带与校准分区严格 `ro,norecovery` |
+| **SoC 与基础平台** | PMIC、电源键与 RTC | `xring,pmic-regulator`, `xring,pmic-pwrkey`, `xring,pmic-rtc` | <StageBadge type="working" /> | 电源轨管理、电源键与实时时钟正常 |
+| **SoC 与基础平台** | 看门狗、总线与引脚复用 | `snps,dw-wdt`, `xring,adsp-wdt`, `xring,dw-apb-uart`, `xring,dw-apb-ssi`, `xring,pinctrl` | <StageBadge type="working" /> | 看门狗闭包、UART/SPI/I2C 与 GPIO pinctrl 正常 |
+| **显示与视频输出** | 显示处理器（DPU KMS） | `xring,dpu-kms`, `xring,dpu-cmdlist`, `xring,dpu-wb` | <StageBadge type="working" /> | 基于 DRM/KMS Atomic 支持 8 个硬件平面合成 |
+| **显示与视频输出** | 主屏（MIPI DSI LTPO） | `xring,dsi-ctrl`, `xring,dsi-phy`, `xring,dsi-display`, `wp,wp_panel` | <StageBadge type="working" /> | `1440x3200` LTPO `1-120Hz` 自适应与硬件 `1Hz` GRAM AOD 已点亮验证 |
+| **显示与视频输出** | 外接视频输出（DP Alt-Mode） | `xring,dp-display` | <StageBadge type="partial" /> | `Linux 6.18.67-4k` 存在 `drm_dp_dpcd_read_link_status` 回归；补丁已合入 `Hi-Jiajun/xiaomi-xring-o1-kernel-modules`，待下轮联测复核 |
+| **GPU、多媒体与 NPU** | GPU（`Immortalis-G925 MC16`） | `arm,mali-midgard`, `xring,gpufreq` | <StageBadge type="working" /> | `TPIDR_EL0` 进程内 EGL/GLES/Vulkan 桥接 + 开源 Mesa `PanVK` 回退 |
+| **GPU、多媒体与 NPU** | 视频硬编解码（`VC9000D/E`） | `xring,vpu-dec`, `xring,vpu-enc` | <StageBadge type="working" /> | 硬件 AVC/HEVC/VP9/AV1 解码与 10-bit `P010` 4K60 编码（零拷贝 `DMA-BUF`） |
+| **GPU、多媒体与 NPU** | 6 核 NPU 推理单元 | `xring,npu_freq`, `xring,npu_dym`, `xring,hpc` | <StageBadge type="working" /> | 跨命名空间 NPU RPC 桥接可用 |
+| **影像与相机 ISP** | 多摄 ISP 与闪光灯 | `xring,cam-device-manager`, `xring,csi-phy`, `xring,cam-sensor`, `xring,cam-i2c-flash`, `xring,cam-remote-proc` | <StageBadge type="working" /> | 多焦段拍照与 10-bit `P010` 4K60 录像可用 |
+| **影像与相机 ISP** | 激光对焦 ToF | `xring,stmvl53l8` | <StageBadge type="working" /> | ToF 测距可用 |
+| **音频与马达** | 音频 DSP 与声卡 | `xring,xr-asoc-snd`, `xring,xr-pcm-dsp`, `xring,xr-voip-dsp` | <StageBadge type="working" /> | 扬声器、听筒、蓝牙音频与 USB 音频路由可用 |
+| **音频与马达** | 双扬声器功放 | `cirrus,cs35l43`, `cirrus,cs35l45` | <StageBadge type="working" /> | 立体声双扬输出，保留硬件 DSP 保护 |
+| **音频与马达** | USB 音频直通 | `xring,xr-audio-usb` | <StageBadge type="working" /> | Type-C 耳机与外接 USB DAC 正常 |
+| **音频与马达** | 线性马达 | `cirrus,cs40l26a`, `xring,xr-haptic` | <StageBadge type="working" /> | 系统振感反馈正常 |
+| **无线通信与定位** | Wi-Fi 与蓝牙（`MT6639`） | `xring,f1-connv3`, `xring,f1-wifi` | <StageBadge type="working" /> | Wi-Fi 6GHz `320MHz`、AP 热点与高清蓝牙音频可用 |
+| **无线通信与定位** | 5G 蜂窝基带（PCIe `T800`） | `xring,dw-pcie0`, `xring,dw-pcie1`, `xr,pcie-rawchan` | <StageBadge type="working" /> | 5G NR 数据、VoLTE 通话与短信/彩信可用 |
+| **无线通信与定位** | GNSS 卫星定位 | `xring,f1-connv3`（GNSS 子通道） | <StageBadge type="partial" /> | 原生定位桥接与星历通道在线，冷启定位设置白名单同步收尾中 |
+| **触控、生物识别与外设** | 触摸屏与触控提频 | `xiaomi-touch-dijun`, `xring,touch_boost` | <StageBadge type="working" /> | 多点触控与触控提频可用 |
+| **触控、生物识别与外设** | 汇顶（Goodix）超声波指纹 | `xring,xrse`, `xsee` | <StageBadge type="working" /> | 指纹录入与锁屏解锁已验证，严格遵守 `Fail-Closed` |
+| **触控、生物识别与外设** | 传感器中枢（光线/陀螺仪/气压/地磁/SAR） | `synaptics,sensorhub`（`sensorhub,als`、`amg`、`bar`、`mag`、`flicker`、`sar`） | <StageBadge type="partial" /> | 基础环境光与方向回退在线，完整 SCP 子传感器目录恢复中 |
+| **触控、生物识别与外设** | NFC 与安全芯片（eSE） | `nxp,sn-nci` | <StageBadge type="working" /> | NFC 读写通道可用（`Fail-Closed` 硬件安全路径） |
+| **触控、生物识别与外设** | 超宽带（UWB） | `nxp,sr200` | <StageBadge type="working" /> | 内核节点与用户态服务就绪 |
+| **触控、生物识别与外设** | 红外发射（IR） | `ir-spi` | <StageBadge type="partial" /> | 内核 SPI 红外节点就绪，冷启服务自启收敛中 |
+| **USB Type-C 与充电** | USB 3.2 控制器与 Type-C PHY | `xring,o1,usb`, `xring,snps,dwc3`, `xring,o1,usb-combophy`, `usb-c-connector`, `usb-repeater,PTN3222` | <StageBadge type="working" /> | USB 3.2 Gen 2（10Gbps）、`hdc` 与 OTG 可用（DP Alt-Mode 当前在 6.18.67-4k 为部分正常，详见显示行） |
+| **USB Type-C 与充电** | 有线/无线快充与电量计 | `mca,buckchg_jeita`, `mca,protocol_pd`, `mca,quick_wireless`, `mca,wireless_revchg`, `ti,bq27z561_master` | <StageBadge type="working" /> | 90W `PD_PPS`、50W 无线快充、10W 反向无线充与 `80%` 温控旁路可用 |
 | **安全与虚拟化** | SELinux 强制访问控制 | Linux Security Module（`SELinux`） | <StageBadge type="working" /> | 已实机验证 **Day-0 `Enforcing=1`**（`t=0.0s`、`neverallow == 0`、`REQUIRE_HW_TEE=1`、`SOFTWARE_FALLBACK=0`、`Alpha 1`） |
 | **安全与虚拟化** | 硬件虚拟化（KVM） | `xring,xhee-xrvm` | <StageBadge type="unsupported" /> | 原厂 EL2 虚拟化层（`xhee`）独占 EL2，`/dev/kvm` 不可用 |
 
@@ -73,7 +73,7 @@ PaeoniaOS 当前 **Stage 3（`Alpha 1`，硬件适配与 Day-0 `Enforcing=1` 已
 
 - **关键只读保护分区（`ro,norecovery`）**：`persist`、`modem_a`、`modem_b`、`nvram`、`nvdata`、`nvcfg`、`protect1`、`protect2`。
 - **严禁触碰的底层引导链（保留原厂）**：`xloader_{a,b}`、`bl2_{a,b}`、`uefi_{a,b}`、`tee_{a,b}` 与物理 `gpt` 分区表。严禁对开源移植槽执行回锁操作（禁止运行 `flash_all_lock`），确保线刷 Fastboot 救砖口始终可用。
-- **双槽安全刷写与 UEFI 屏障**：必须先刷入体积较小的目标槽物理启动分区（`boot_b`、`init_boot_b`、`vendor_boot_b`、`dtbo_b`、`recovery_b`、`vbmeta`），紧接着执行 `fastboot reboot-bootloader` 并校验 `fastboot getvar product` 返回 `dijun`，确认无误后再刷入大体积 Sparse 格式 `super` 镜像；严禁跨双槽盲刷或魔改 `boot_logo_{a,b}`。
+- **双槽安全刷写与 UEFI 屏障**：必须先连续两次校验 `fastboot getvar product` 返回 `dijun`，再先刷入体积较小的目标槽物理启动分区（`boot_b`、`init_boot_b`、`vendor_boot_b`、`dtbo_b`、`recovery_b`、`vbmeta`），最后刷入大体积 Sparse 格式 `super` 镜像，刷完 `super` 后立刻强制执行 `fastboot reboot-bootloader` 冲刷 UFS 写缓存同步落盘，并再次连续两次复验 `getvar product` 返回 `dijun` 后再执行 `set_active` 与 `reboot`；严禁跨双槽盲刷或魔改 `boot_logo_{a,b}`。
 - **本地自有固件输入（方式 B，仅存个人电脑本地）**：`vendor_a`、`odm_a`、`vendor_boot_a`、`dtbo_a`。
 
 ## 3. 玄戒 `XRING O1` 开源配套 `K/U/F` 伴生轨
@@ -101,8 +101,8 @@ paeonia-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
 git clone https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp.git
 cd xiaomi-xring-o1-bsp
 
-# 目标机编译支持标准可移植环境变量：
-# UNIOHOS_LLVM_ROOT, UNIOHOS_MUSL_INC, UNIOHOS_SYSROOT, UNIOHOS_WORK_DIR
+# 当前构建脚本读取 UNIOHOS_LLVM_ROOT / UNIOHOS_LLVM_BIN、UNIOHOS_MUSL_INC / OHOS_SYSROOT；
+# 工作区路径主变量 PAEONIA_WORKSPACE（兼容 UNIOHOS_WORKSPACE），核心仓路径 PAEONIA_CORE_DIR（兼容 UNIOHOS_CORE_DIR）
 make check
 ```
 

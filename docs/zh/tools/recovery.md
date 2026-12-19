@@ -1,6 +1,6 @@
 # PaeoniaOS 跨芯片图形恢复环境（`PaeoniaOS/recovery`）
 
-[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)（`Apache-2.0` 核心 + 原样 `MIT` LVGL v9.2.2 子集）是面向 OpenHarmony / HarmonyOS 移植打造的跨芯片图形恢复引擎。
+[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)（`Apache-2.0` 核心 + 原样 `MIT` LVGL v9.2.2 子集）是面向 OpenHarmony / HarmonyOS 移植编写的跨芯片图形恢复环境。
 
 <div class="paeonia-diagram-wrap">
 
@@ -12,7 +12,7 @@
 
 ## 1. 核心特性
 
-- **高刷触控图形界面（34 屏 WCAG 2.1 AA 重构）**：无边框 LVGL v9.2 界面（参考布局针对 `1440x3200@120fps` 调优，可按不同显示后端自适应），**34 屏采用国色朱绯 `#D62846` / 柔绯 `#F38FA3` / 苍柏绿 `#23644C` / 曜石黑配色重构并达到 `WCAG 2.1 AA >= 4.5:1`**、中英文实时切换、16 套解析式 SDF 图标、全屏边缘返回手势、空闲息屏与滑动解锁。
+- **高刷触控图形界面（34 屏界面重构，通过 WCAG 2.1 AA 对比度校验）**：无边框 LVGL v9.2 界面（参考布局针对 `1440x3200@120fps` 调优，可按不同显示后端自适应），采用 `#D62846` / `#F38FA3` / `#23644C` / 深色曜石界面配色（`>= 4.5:1`），支持中英文实时切换、16 套解析式 SDF 图标、全屏边缘返回手势、空闲息屏与滑动解锁。
 - **确定性多线程开屏渲染器（`rec_intro_anim` + `paeonia_vec_raster.c`）**：R-B1 120fps 纯平牡丹入场动画，动态行块线程池实现单线程与多线程逐比特一致输出，默认字标由 SIL OFL 1.1 `Noto Sans Medium` 离线预计算欧氏 SDF 生成。
 - **多协议动态 A/B 启动控制与刷写（`rec_boot_ctrl`）**：兼容标准 `BCB` / `BCAB` 及可扩展单次控制协议 `DJBC`（零物理 GPT 写入），内置 OpenHarmony **`HDC Sideload`**、流式 Sparse/ZIP64 用户态 **`Fastbootd`** 与 `liblp` 逻辑分区管理。
 - **关机充电状态机与取证日志保护（`rec_charger`）**：独立分层关机充电动画与温控/电量安全状态机，搭配脱敏取证导出模块（`rec_log_export`）。
@@ -20,7 +20,7 @@
 
 ## 2. 主机端三模式编译与验证
 
-`core/` 下的全部 **20** 项纯 C11 核心源文件（包含 `v0.2.0` 已完整拆出的 19 个 `rec_*` 模块——独立关机充电状态机 `rec_charger`、动态 A/B 控制 `rec_boot_ctrl` 与脱敏日志包导出 `rec_log_export` 等——以及 R-B1 方案 C 新增的牡丹矢量光栅器 `paeonia_vec_raster.c`）均可直接在 Linux x86_64 主机编译并跑通三套独立测试套件（`test_recovery_core.c`、`test_rec_log_export.c` 与 `test_charger_mode.c`），完整覆盖 **Normal**、**ASan+UBSan+LSan** 与 **TSan**（同步启用 Ubuntu 24.04 默认 `-D_FORTIFY_SOURCE=3` 强化）：
+`core/` 下的全部 **20** 项纯 C11 核心源文件（含 `v0.2.0` 拆出的 19 个 `rec_*` 模块，如 `rec_charger`、`rec_boot_ctrl` 与 `rec_log_export`，以及 R-B1 方案 C 新增的牡丹矢量光栅器 `paeonia_vec_raster.c`）均可直接在 Linux x86_64 主机编译，并在 `-D_FORTIFY_SOURCE=3` 下跑通三套测试套件（`test_recovery_core.c`、`test_rec_log_export.c`、`test_charger_mode.c`）的 **Normal**、**ASan+UBSan+LSan** 与 **TSan** 模式：
 
 ```bash
 git clone https://github.com/PaeoniaOS/recovery.git

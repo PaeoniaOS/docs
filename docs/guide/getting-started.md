@@ -1,10 +1,10 @@
 # Quickstart & Repository Map
 
-This page gives you a practical map of the **PaeoniaOS** dual-organization layout, local workstation prerequisites, and a 5-minute offline verification run you can execute without touching any device.
+This page gives you a practical map of the **PaeoniaOS** dual-organization layout, local workstation prerequisites, and an offline verification run you can execute without touching any device.
 
 ## 1. What PaeoniaOS Provides
 
-**PaeoniaOS** builds open-source adaptation layers, kernel ABI verification tools, graphical recovery software, and declarative build manifests for running **OpenHarmony** across ARM64 and x86_64 hardware (phones, tablets, laptops/PCs, and SBCs).
+**PaeoniaOS** builds open-source adaptation layers, kernel ABI verification tools, graphical recovery software, and declarative build manifests for running **HarmonyOS & OpenHarmony** across ARM64 and x86_64 hardware (phones, tablets, laptops/PCs, and SBCs).
 
 To stay strictly open-source while supporting real consumer devices, the project separates two build directions:
 
@@ -19,7 +19,7 @@ PaeoniaOS splits repositories across two GitHub organizations so cross-silicon p
 
 <div class="paeonia-diagram-wrap">
 
-![PaeoniaOS 20-Repository Ecosystem Panorama](/diagrams/ecosystem-map.svg)
+![PaeoniaOS 20-Repository Architecture](/diagrams/ecosystem-map.svg)
 
 </div>
 
@@ -55,7 +55,7 @@ Devices sharing the same silicon family do not fork separate Git branches. They 
 | **Develop OS-neutral XRING O1 U-track userspace drivers (VPU/NPU/Batt/RIL)** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT` (`modem-gpl2/` `GPL-2.0-only`) | `open-batterysecret/`, `vpu-stateless/`, `npu-nnrt/`, `npu-timvx-aot/`, `camera-cdi/`, `modem-gpl2/` |
 | **Develop zero-blob F-track firmware safety tools (`F-1`/`F-2`/`F-3`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp/`, `vdsp-xrp/`, `isp-overlay/` (0 vendor binaries) |
 | **Edit `dijun` base DeviceTree (`base.dts` + `8` DTBOs) or KMI symvers** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | 5 branches (`main`, `hyperos-2-6.6-oss`, `hyperos-3-6.6`, `hyperos-4-6.18`, `custom-6.18`) |
-| **Work on native kernel policy gate & 4D runtime privilege broker (`OmniSU`)** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | `kmod/` (GPL-2.0-only) separated from `userspace/` / `manager-app/` (Apache-2.0) |
+| **Work on native kernel policy gate & 4D runtime privilege broker (`OmniSU`)** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0-only` + `Apache-2.0` | `kmod/` (GPL-2.0-only) separated from `userspace/` / `manager-app/` (Apache-2.0) |
 | **Research MT6639 Wi-Fi 7 / 6GHz EHT / LE Audio on `dijun`/`violin`/`jinghu`** | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `GPL-3.0` | Wireless research modules, patches, and host verification guides |
 
 ## 3. Workstation Prerequisites
@@ -77,7 +77,7 @@ git config --global user.name "YourGitHubHandle"
 git config --global user.email "<ID>+YourGitHubHandle@users.noreply.github.com"
 ```
 
-## 4. Five-Minute Offline Verification
+## 4. Offline Verification
 
 Run the declarative device validator, BYOF planner, and pure-Python GKI SDK test suites locally with zero device risk:
 
@@ -151,6 +151,6 @@ cargo test --workspace
 ## 5. Where to Go Next
 
 - **Bringing up a new device**: Start with [Storage Layout & `super` Orchestration](/guide/storage-and-partitions), then follow the [Device Porting Guide (Stage 0-4)](/guide/porting-guide).
-- **Understanding internals**: Read the [Architecture Overview](/architecture/overview) and the dedicated deep dives on [Boot & Storage](/architecture/boot-and-storage) and [Graphics & Sidecar](/architecture/graphics-and-sidecar).
+- **Understanding internals**: Read the [Architecture Overview](/architecture/overview) and the subsystem guides on [Boot & Storage](/architecture/boot-and-storage) and [Graphics & Sidecar](/architecture/graphics-and-sidecar).
 - **Checking hardware support**: Browse the [Device Support Matrix](/devices/), [Xiaomi 15S Pro (`dijun`)](/devices/xiaomi-dijun), and [Huawei Qingyun L420x](/devices/huawei-qingyun-l420x).
 - **Reviewing rules & licenses**: Read [Compliance & BYOF Policy](/legal/compliance) and [Contributing, DCO & Governance](/community/contributing).

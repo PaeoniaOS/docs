@@ -37,7 +37,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <rect x="468" y="132" width="126" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
       <text x="531" y="148" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">android-container</text>
       <text x="44" y="178" fill="var(--paeonia-svg-muted)" font-size="11.5">
-        {{ isZh ? 'device-parts (control-center, bootanimation) | 跨平台运行态共享底座' : 'device-parts (control-center, bootanimation) | Cross-silicon shared runtime' }}
+        {{ isZh ? 'device-parts (control-center, bootanimation) | 跨平台运行态组件' : 'device-parts (control-center, bootanimation) | Cross-silicon shared runtime' }}
       </text>
 
       <!-- Side boxes: Recovery & Plugin -->
@@ -48,7 +48,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <rect x="632" y="147" width="304" height="45" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" stroke-dasharray="5 3" />
       <text x="648" y="167" fill="var(--paeonia-svg-text)" font-size="12.5" font-weight="700">PaeoniaOS/plugin (Multi-license)</text>
       <text x="648" y="183" fill="var(--paeonia-svg-muted)" font-size="11">
-        {{ isZh ? '可选插件单纯聚合 (cb1-hdr GPL-2.0+)' : 'Mere aggregation (cb1-hdr GPL-2.0+)' }}
+        {{ isZh ? '可选插件单纯聚合（cb1-hdr GPL-2.0-or-later）' : 'Mere aggregation (cb1-hdr GPL-2.0-or-later)' }}
       </text>
 
       <!-- Layer 3: PaeoniaOS-Devices BSP (all 12 subsystems accurately listed) -->
@@ -63,13 +63,13 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
         audio-bt-dac, power-typec, peripherals, security-fingerprint, perf-standby, recovery-platform
       </text>
       <text x="44" y="294" fill="var(--paeonia-svg-border-brand)" font-size="11.5" font-weight="600">
-        {{ isZh ? 'profiles/<厂商>/<代号>/: 单芯片多机型板级配置与 HARDWARE.md 矩阵（共享 main，不切分叉分支）' : 'profiles/<vendor>/<codename>/: Per-board configs & HARDWARE.md matrix on shared main branch' }}
+        {{ isZh ? 'profiles/<厂商>/<代号>/：单芯片多机型板级配置与 HARDWARE.md 矩阵（共享 main，不切分叉分支）' : 'profiles/<vendor>/<codename>/: Per-board configs & HARDWARE.md matrix on shared main branch' }}
       </text>
 
       <!-- UAPI Boundary -->
       <rect x="24" y="320" width="912" height="32" rx="8" fill="var(--paeonia-svg-card-uapi)" stroke="var(--paeonia-svg-border)" stroke-width="1.2" stroke-dasharray="6 4" />
       <text x="480" y="341" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="12" font-weight="700">
-        {{ isZh ? 'Linux 内核 UAPI 边界 (Linux-syscall-note: ioctl / DRM-KMS / DMA-BUF / sysfs / procfs)' : 'Linux Kernel UAPI Boundary (Linux-syscall-note: ioctl / DRM-KMS / DMA-BUF / sysfs / procfs)' }}
+        {{ isZh ? 'Linux 内核 UAPI 边界（Linux-syscall-note: ioctl / DRM-KMS / DMA-BUF / sysfs / procfs）' : 'Linux Kernel UAPI Boundary (Linux-syscall-note: ioctl / DRM-KMS / DMA-BUF / sysfs / procfs)' }}
       </text>
 
       <!-- Layer 4: Kernel -->
@@ -78,7 +78,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
         PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-kernel (GPL-2.0-only)
       </text>
       <text x="44" y="413" fill="var(--paeonia-svg-muted)" font-size="12">
-        {{ isZh ? '纯文本 DTS/ACPI 叠加层 | Linux 6.x GKI 补丁栈 (OHOS IPC + F2FS HMFS ioctl) | 开源树外 .ko 源码' : 'Pure-text DTS/ACPI Overlays | Linux 6.x GKI Patch Stack (OHOS IPC + F2FS HMFS ioctl) | Out-of-tree .ko Sources' }}
+        {{ isZh ? '纯文本 DTS/ACPI 叠加层 | Linux 6.x GKI 补丁栈（OHOS IPC + F2FS HMFS ioctl） | 开源树外 .ko 源码' : 'Pure-text DTS/ACPI Overlays | Linux 6.x GKI Patch Stack (OHOS IPC + F2FS HMFS ioctl) | Out-of-tree .ko Sources' }}
       </text>
     </svg>
 
@@ -135,7 +135,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <text x="776" y="182" fill="var(--paeonia-svg-text)" font-size="11" font-weight="600">RenderService + ArkUI</text>
 
       <text x="480" y="252" text-anchor="middle" fill="var(--paeonia-svg-muted)" font-size="11.5">
-        {{ isZh ? '故障快速回退: 保留 _a 槽原厂逻辑分区不动，fastboot set_active a 即可切回原系统' : 'Safe Rollback: Keep stock _a logical partitions untouched; fastboot set_active a restores stock OS' }}
+        {{ isZh ? '故障快速回退：保留 _a 槽原厂逻辑分区不动，fastboot set_active a 即可切回原系统' : 'Safe Rollback: Keep stock _a logical partitions untouched; fastboot set_active a restores stock OS' }}
       </text>
     </svg>
 
@@ -170,7 +170,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <path d="M 472 112 L 496 112 L 496 68 L 516 68" fill="none" stroke="var(--paeonia-svg-border-teal)" stroke-width="2" marker-end="url(#arr-g-teal)" />
       <rect x="520" y="20" width="424" height="96" rx="10" fill="var(--paeonia-svg-card-teal)" stroke="var(--paeonia-svg-border-teal)" stroke-width="1.5" />
       <text x="538" y="48" fill="var(--paeonia-svg-border-teal)" font-size="13.5" font-weight="700">
-        {{ isZh ? '路径 A / 回退: 开源 Mesa 3D 驱动' : 'Path A / Fallback: Open-Source Mesa 3D' }}
+        {{ isZh ? '路径 A / 回退：开源 Mesa 3D 驱动' : 'Path A / Fallback: Open-Source Mesa 3D' }}
       </text>
       <text x="538" y="72" fill="var(--paeonia-svg-text)" font-size="12">PanVK / Panfrost (Mali) | Turnip / Zink (Adreno)</text>
       <text x="538" y="94" fill="var(--paeonia-svg-muted)" font-size="11.5">
@@ -181,10 +181,10 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <path d="M 472 178 L 496 178 L 496 206 L 516 206" fill="none" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-g)" />
       <rect x="520" y="136" width="424" height="138" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
       <text x="538" y="164" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">
-        {{ isZh ? '路径 B: ARM64 静态 bti c 双 TLS 跳板' : 'Path B: Static ARM64 bti c Dual-TLS Trampoline' }}
+        {{ isZh ? '路径 B：ARM64 静态 bti c 双 TLS 跳板' : 'Path B: Static ARM64 bti c Dual-TLS Trampoline' }}
       </text>
       <text x="538" y="188" fill="var(--paeonia-svg-muted)" font-size="11.5">1. {{ isZh ? '保存 Musl TPIDR_EL0，切换至配对 Bionic TCB' : 'Save Musl TPIDR_EL0 and switch to paired Bionic TCB' }}</text>
-      <text x="538" y="209" fill="var(--paeonia-svg-muted)" font-size="11.5">2. {{ isZh ? '进程内调用本地驱动 (零拷贝 DMA-BUF + sync_file)' : 'Call local vendor GPU (0-copy DMA-BUF + sync_file)' }}</text>
+      <text x="538" y="209" fill="var(--paeonia-svg-muted)" font-size="11.5">2. {{ isZh ? '进程内调用本地驱动（零拷贝 DMA-BUF + sync_file）' : 'Call local vendor GPU (0-copy DMA-BUF + sync_file)' }}</text>
       <text x="538" y="230" fill="var(--paeonia-svg-muted)" font-size="11.5">3. {{ isZh ? '原子恢复 Musl TPIDR_EL0 并返回调用线程' : 'Restore Musl TPIDR_EL0 and return to caller thread' }}</text>
       <text x="538" y="256" fill="var(--paeonia-svg-border-brand)" font-size="11.5" font-weight="600">.text + .data.rel.ro | Zero TEXTREL | ARMv9 PAC/BTI safe</text>
     </svg>
@@ -237,7 +237,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <text x="796" y="106" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">/vendor &amp; /odm (MS_RDONLY)</text>
       <rect x="668" y="124" width="256" height="28" rx="6" fill="var(--paeonia-svg-card-teal)" stroke="var(--paeonia-svg-border-teal)" />
       <text x="796" y="142" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">modem / persist (ro,norecovery)</text>
-      <text x="668" y="176" fill="var(--paeonia-svg-muted)" font-size="11.5">{{ isZh ? '承载本地只读硬件服务:' : 'Hosts local read-only HALs:' }}</text>
+      <text x="668" y="176" fill="var(--paeonia-svg-muted)" font-size="11.5">{{ isZh ? '承载本地只读硬件服务：' : 'Hosts local read-only HALs:' }}</text>
       <text x="668" y="198" fill="var(--paeonia-svg-text)" font-size="11.5">VPU / NPU / Multi-Camera ISP</text>
       <text x="668" y="218" fill="var(--paeonia-svg-text)" font-size="11.5">Audio DSP / Cellular RIL</text>
     </svg>
@@ -250,7 +250,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
         PaeoniaOS/recovery (core/ Apache-2.0 + third_party/lvgl MIT)
       </text>
       <text x="44" y="65" fill="var(--paeonia-svg-text)" font-size="12">
-        {{ isZh ? '纯 C11 核心: LVGL v9.2 120fps | 关机充电状态机 (rec_charger) | 动态 A/B BCB/BCAB/DJBC' : 'Pure C11 Core: LVGL v9.2 120fps | Off-mode Charger FSM | Dynamic A/B rec_boot_ctrl' }}
+        {{ isZh ? '纯 C11 核心：LVGL v9.2 120fps | 关机充电状态机（rec_charger） | 动态 A/B BCB/BCAB/DJBC' : 'Pure C11 Core: LVGL v9.2 120fps | Off-mode Charger FSM | Dynamic A/B rec_boot_ctrl' }}
       </text>
       <text x="44" y="87" fill="var(--paeonia-svg-muted)" font-size="11.5">
         HDC Sideload | Streaming Sparse/ZIP64 Fastbootd | liblp | Backup/Restore
@@ -259,13 +259,13 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
         {{ isZh ? '文件管理器 | 触屏终端 | 按需 Wi-Fi | 6 位 PBKDF2 PIN 锁' : 'File Manager | Touch Terminal | On-Demand Wi-Fi | 6-Digit PBKDF2 PIN' }}
       </text>
       <text x="44" y="126" fill="var(--paeonia-svg-muted)" font-size="11">
-        {{ isZh ? '字标: SIL OFL 1.1 Noto Sans Medium 预计算欧氏 SDF (零闭源字体)' : 'Wordmark: Precomputed Euclidean SDF from SIL OFL 1.1 Noto Sans Medium' }}
+        {{ isZh ? '字标：SIL OFL 1.1 Noto Sans Medium 预计算欧氏 SDF（零闭源字体）' : 'Wordmark: Precomputed Euclidean SDF from SIL OFL 1.1 Noto Sans Medium' }}
       </text>
 
       <!-- Right: External GPL fetch -->
       <rect x="652" y="16" width="284" height="122" rx="12" fill="var(--paeonia-svg-card-kernel)" stroke="var(--paeonia-svg-border-kernel)" stroke-width="1.5" stroke-dasharray="5 3" />
       <text x="670" y="42" fill="var(--paeonia-svg-border-kernel)" font-size="13.5" font-weight="700">
-        {{ isZh ? '构建期外部拉取 (不入 Git)' : 'Build-Time External Fetch' }}
+        {{ isZh ? '构建期外部拉取（不入 Git）' : 'Build-Time External Fetch' }}
       </text>
       <text x="670" y="68" fill="var(--paeonia-svg-text)" font-size="12">f2fs-tools 1.17.0 (GPL-2.0-only)</text>
       <text x="670" y="92" fill="var(--paeonia-svg-muted)" font-size="11.5">scripts/fetch_f2fs_tools.sh</text>
@@ -277,10 +277,10 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
         PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-bsp/common/recovery-platform/ (Apache-2.0)
       </text>
       <text x="44" y="208" fill="var(--paeonia-svg-text)" font-size="12">
-        {{ isZh ? '芯片硬件适配: DRM/KMS 原子送显 | 触控与线性马达反馈 | USB ConfigFS FunctionFS (ACM + HDC + Fastbootd)' : 'Silicon Adaptation: DRM/KMS Atomic Modeset | Touch &amp; Haptics | USB ConfigFS FunctionFS (ACM + HDC + Fastbootd)' }}
+        {{ isZh ? '芯片硬件适配：DRM/KMS 原子送显 | 触控与线性马达反馈 | USB ConfigFS FunctionFS（ACM + HDC + Fastbootd）' : 'Silicon Adaptation: DRM/KMS Atomic Modeset | Touch &amp; Haptics | USB ConfigFS FunctionFS (ACM + HDC + Fastbootd)' }}
       </text>
       <text x="44" y="230" fill="var(--paeonia-svg-muted)" font-size="11.5">
-        {{ isZh ? '参考实现: xiaomi-xring-o1-bsp (1440x3200@120Hz DRM, CS40L26A 触觉, Stage-1 路由)' : 'Reference: xiaomi-xring-o1-bsp (1440x3200@120Hz DRM, CS40L26A haptics, Stage-1 router)' }}
+        {{ isZh ? '参考实现：xiaomi-xring-o1-bsp（1440x3200@120Hz DRM、CS40L26A 触觉、Stage-1 路由）' : 'Reference: xiaomi-xring-o1-bsp (1440x3200@120Hz DRM, CS40L26A haptics, Stage-1 router)' }}
       </text>
     </svg>
   </div>

@@ -6,12 +6,12 @@ Two subsystems require extra architectural care to keep `PaeoniaOS/core` and per
 
 <ArchitectureDiagram diagram="recovery-layers" />
 
-`PaeoniaOS/recovery` cleanly separates silicon-independent recovery logic from SoC hardware drivers:
+`PaeoniaOS/recovery` separates silicon-independent recovery logic from SoC hardware drivers:
 
 - **Core Layer (`PaeoniaOS/recovery/core/`, `Apache-2.0`)**:
   - Pure-C11 implementation (`20` core source modules: `19` `rec_*` modules from `v0.2.0` plus `paeonia_vec_raster.c` for the R-B1 120fps flat peony bloom renderer across 34 WCAG 2.1 AA screens) compiling on any Linux x86_64 host or ARM64 target with zero SoC headers.
   - **UI & Rendering**: Borderless LVGL v9.2 touch interface (`third_party/lvgl/` verbatim `MIT` subset), OLED pure-black default and soft light themes, live English/Chinese switching, 16x analytical SDF icons, full-screen edge-back gestures, and a multi-threaded `120fps` intro renderer (`rec_intro_anim`) with deterministic 1-thread vs N-thread bit-exact output.
-  - **Off-Mode Charging State Machine & Dynamic A/B Slot Control (`rec_charger` / `rec_boot_ctrl`)**: Separates off-mode charger FSM UI and battery/thermal protection cleanly from SoC power drivers, and coordinates dynamic A/B slot switching (`BCB` / `BCAB` / extensible one-shot `DJBC`) without writing physical GPT partition tables.
+  - **Off-Mode Charging State Machine & Dynamic A/B Slot Control (`rec_charger` / `rec_boot_ctrl`)**: Separates off-mode charger FSM UI and battery/thermal protection from SoC power drivers, and coordinates dynamic A/B slot switching (`BCB` / `BCAB` / extensible one-shot `DJBC`) without writing physical GPT partition tables.
   - **Protocols & Maintenance**: OpenHarmony `HDC Sideload`, streaming Sparse/ZIP64 userspace `Fastbootd`, `liblp` logical partition tools, partition backup/restore, file manager, touch terminal, lazy on-demand Wi-Fi, and a 6-digit PBKDF2-HMAC-SHA256 PIN gate.
   - **Font & Tooling License Hygiene**: Ships precomputed Euclidean SDF wordmark data generated reproducibly from **SIL OFL 1.1 `Noto Sans Medium`** (zero proprietary fonts). Upstream **`f2fs-tools 1.17.0` (`GPL-2.0-only`)** is never committed to Git and is fetched externally at image-build time via `scripts/fetch_f2fs_tools.sh`.
 - **Silicon Adaptation Layer (`PaeoniaOS-Devices/<vendor>-<soc>-bsp/common/recovery-platform/`, `Apache-2.0`)**:

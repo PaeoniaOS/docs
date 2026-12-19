@@ -11,7 +11,7 @@ PaeoniaOS keeps all public repositories 100% free of proprietary vendor binaries
 | **Graphics Stack** | Open-source Mesa (`PanVK` / `Turnip` / `RADV` / `ANV` / `llvmpipe`) | Dual-engine router: local GPU via `hybris-bridge` with automatic Mesa fallback |
 | **Non-GPU Hardware** | Open-source kernel & native VDI drivers | Isolated `Bionic Sidecar` mounting local `/vendor` read-only, incrementally replaceable by open drivers |
 | **Primary Use Case** | Stage 0-2 bring-up, kernel/ABI testing, open driver & firmware development | Stage 3-4 full hardware enablement (`OpenHarmony / HarmonyOS`) on user-owned unlocked devices |
-| **Current Builder Support (`Release v0.2.0` / Python pkg `0.1.0` / Schema `v1.0`)** | `paeonia-builder open-base-info` (compat alias `uniohos-builder`; spec CLI) | `paeonia-builder validate-device` + `byof-plan --dry-run` + `fs-tools` |
+| **Current Builder Support (`Release v0.2.0` / Python pkg `0.2.0` / Schema `v1.0`)** | `paeonia-builder open-base-info` (compat alias `uniohos-builder`; spec CLI) | `paeonia-builder validate-device` + `byof-plan --dry-run` + `fs-tools` |
 
 ## 2. Approach A: Inspecting the Pure Open-Source Base Spec
 
@@ -56,7 +56,7 @@ paeonia-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run --
 1. **`verify_local_byof_inputs`**: Confirm required local read-only partitions are present and list untouched low-level bootchain partitions.
 2. **`verify_gki_kernel_and_dtbo`**: Validate `<vendor>-<soc>-kernel` branch/tag, `dtbo_target`, zero GKI ABI CRC drift, and custom out-of-tree `.ko` modules via `PaeoniaOS/gki-sdk`.
 3. **`compile_core_and_bsp`**: Build `PaeoniaOS/core` and `<vendor>-<soc>-bsp` (`bsp_profile` or `device_overlay_repo`), primary GPU engine plus fallback Mesa driver, and declared Sidecar services.
-4. **`pack_tiered_erofs_and_selinux`**: Pack local read-only EROFS images using the unified 16-worker single profile (`mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`, no `-Ededupe`, `system_b <= 4.0 GiB`, `super` headroom `>= 2200 MiB`) and incremental SELinux `.cil` policy (`neverallow == 0`), enforcing `ro,norecovery` guards on critical partitions.
+4. **`pack_erofs_and_selinux`**: Pack local read-only EROFS images using the unified 16-worker single profile (`mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`, no `-Ededupe`, `system_b <= 4.0 GiB`, `super` headroom `>= 2200 MiB`) and incremental SELinux `.cil` policy (`neverallow == 0`), enforcing `ro,norecovery` guards on critical partitions.
 5. **`emit_non_destructive_slot_plan`**: Produce the target slot deployment plan (e.g., `slot _b`, keeping `slot _a` untouched for rollback).
 
 ::: warning Compliance Boundary

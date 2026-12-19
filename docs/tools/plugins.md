@@ -42,4 +42,4 @@ make -C plugins/cb1-hdr SINK=generic all test
 
 1. Create `plugins/<plugin-id>/` containing `plugin.json`, `LICENSE`, `NOTICE`, `README.md`, `README.zh-CN.md`, `Makefile`, and host-runnable `tests/`.
 2. Register the entry in [`registry/plugins.json`](https://github.com/PaeoniaOS/plugin/blob/main/registry/plugins.json) (external plugin repositories are also supported via `external_repo`).
-3. Verify `make hygiene && make all && make test` passes cleanly and sign off commits with `git commit -s` (DCO 1.1).
+3. Verify `make hygiene && make all && make test` passes and sign off commits with `git commit -s` (DCO 1.1).

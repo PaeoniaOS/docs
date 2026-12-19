@@ -1,10 +1,10 @@
 # 快速开始与仓库总览
 
-本页帮助你快速理清 **PaeoniaOS** 的双组织仓库分工、本地 Linux 开发机环境要求，并在不触碰真机的前提下，5 分钟内跑通离线配方校验与单元测试。
+本页介绍 **PaeoniaOS** 的双组织仓库分工、本地 Linux 开发机环境要求，以及在不触碰真机前提下即可执行的离线配方校验与单元测试。
 
 ## 1. PaeoniaOS 提供什么
 
-**PaeoniaOS** 围绕 **OpenHarmony** 跨硬件适配，提供独立的开源硬件适配层、GKI 内核验证工具包、跨芯片图形恢复环境与声明式构建清单，覆盖手机、平板、笔记本电脑（PC）与单板机等 ARM64 / x86_64 硬件。
+**PaeoniaOS** 围绕 **HarmonyOS 与 OpenHarmony** 跨硬件适配，提供独立的开源硬件适配层、GKI 内核验证工具包、跨芯片图形恢复环境与声明式构建清单，覆盖手机、平板、笔记本电脑（PC）与单板机等 ARM64 / x86_64 硬件。
 
 为了同时守住纯开源合规边界与消费级设备的真实硬件可用性，社区明确区分两种系统构建方向：
 
@@ -13,13 +13,13 @@
 
 详细对比见 [方式 A 与方式 B（BYOF）工作流](/zh/guide/byof-workflow)。
 
-## 2. 双组织与全生态 20 仓库全景拓扑
+## 2. 双组织与 20 仓拓扑结构
 
-PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在具体机型仓中重复拷贝，`Apache-2.0` 用户态代码与 `GPL-2.0-only` 内核补丁树严格分仓隔离；加上 `@Hi-Jiajun` 维护的 6 座操作系统中立芯片开源 K/U/F 与生态伴生公开仓，共组成 **20 座公开仓全景架构**：
+PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在具体机型仓中重复拷贝，`Apache-2.0` 用户态代码与 `GPL-2.0-only` 内核补丁树严格分仓隔离；加上 `@Hi-Jiajun` 维护的 6 座操作系统中立芯片开源 K/U/F 与生态伴生公开仓，共组成 **20 座公开仓**：
 
 <div class="paeonia-diagram-wrap">
 
-![PaeoniaOS 全生态 20 仓库全景架构图](/diagrams/ecosystem-map.svg)
+![PaeoniaOS 20 仓拓扑图](/diagrams/ecosystem-map.svg)
 
 </div>
 
@@ -55,7 +55,7 @@ PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在�
 | **开发跨 OS 中立 XRING O1 U 轨用户态驱动（VPU/NPU/充电/RIL）** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | `open-batterysecret/`、`vpu-stateless/`、`npu-nnrt/`、`npu-timvx-aot/`、`camera-cdi/`、`modem-gpl2/` |
 | **开发零原厂固件 F 轨安全校验器与覆盖工具（`F-1`/`F-2`/`F-3`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp/`、`vdsp-xrp/`、`isp-overlay/`（零原厂二进制） |
 | **修改 `dijun` 基础设备树（`base.dts` + `8` 份 `dtbo`）或 KMI symvers** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | 5 条版本分支（`main`、`hyperos-2-6.6-oss`、`hyperos-3-6.6`、`hyperos-4-6.18`、`custom-6.18`） |
-| **改进原生内核策略门禁与四维运行时权限代理（`OmniSU`）** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | `kmod/`（GPL-2.0-only）与 `userspace/` / `manager-app/`（Apache-2.0）严格物理隔离 |
+| **改进原生内核策略门禁与四维运行时权限代理（`OmniSU`）** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0-only` + `Apache-2.0` | `kmod/`（GPL-2.0-only）与 `userspace/` / `manager-app/`（Apache-2.0）严格物理隔离 |
 | **研究 MT6639 Wi-Fi 7 / 6GHz EHT / LE Audio 跨同芯适配** | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `GPL-3.0` | `dijun`/`violin`/`jinghu` 无线驱动研究、补丁与验证说明 |
 
 ## 3. 本地开发机准备
@@ -77,7 +77,7 @@ git config --global user.name "YourGitHubHandle"
 git config --global user.email "<ID>+YourGitHubHandle@users.noreply.github.com"
 ```
 
-## 4. 五分钟纯离线验证
+## 4. 离线验证
 
 无需连接手机或电脑目标板，即可在本地跑通设备配方校验、离线规划器、纯 Python GKI SDK 与恢复核心宿主机测试：
 

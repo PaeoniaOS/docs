@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" width="1120" height="700" role="img" aria-label="PaeoniaOS 20-Repository Ecosystem Panorama">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" width="1120" height="700" role="img" aria-label="PaeoniaOS 20-Repository Architecture">
   <defs>
     <linearGradient id="ecoBg" x1="0" y1="0" x2="1120" y2="700" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0D0F13"/>
@@ -24,14 +24,14 @@
     <path d="M 520.27 342.07 C 531.63 346.27 542.77 350.2 553.05 356.75 C 595.35 383.67 620.18 429.84 616.53 480.28 C 614.79 504.18 605.54 524.85 596.78 546.53 C 645 518.53 680.65 458.19 667.33 401.48 C 655.68 351.94 607.72 325.8 559.01 330.17 C 548.24 331.14 531.14 332.46 522.29 339.38 C 521.41 340.07 521.19 341.44 520.27 342.07 Z" fill="#F38FA3"/>
     <path d="M 210.22 713.06 C 223.05 724.57 236.39 735.63 249.07 747.4 C 270.15 766.95 290.71 786.77 315.33 801.93 C 360.74 829.88 414.97 838.8 467.25 829.12 C 485.96 825.66 505.27 820.54 521.66 811.23 C 460.52 744.1 372.39 701.68 280.98 703.14 C 257.28 703.52 232.71 705.85 210.22 713.06 Z" fill="#23644C"/>
   </g>
-  <text x="86" y="40" fill="#F8FAFC" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">PaeoniaOS 20-Repository Open Ecosystem Panorama</text>
+  <text x="86" y="40" fill="#F8FAFC" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">PaeoniaOS 20-Repository Architecture</text>
   <text x="86" y="60" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12.5">Dual-Org Platform (14 Repos) + Open-Silicon K/U/F &amp; Companion Track (6 Repos) | Zero Proprietary Binaries</text>
   <rect x="862" y="24" width="234" height="36" rx="8" fill="#181A20" stroke="#5C1826" stroke-width="1.2"/>
   <text x="979" y="46" text-anchor="middle" fill="#F38FA3" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700">Apache-2.0 / MIT vs GPL-2.0-only</text>
 
   <!-- Layer 1: PaeoniaOS Core Organization (9 Repos) -->
   <rect x="24" y="84" width="1072" height="206" rx="14" fill="#151216" stroke="#D62846" stroke-width="1.6"/>
-  <text x="42" y="110" fill="#F38FA3" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700">Layer 1: PaeoniaOS Organization (Cross-Silicon Core Platform - 9 Repositories)</text>
+  <text x="42" y="110" fill="#F38FA3" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700">Layer 1: PaeoniaOS Organization (Cross-Silicon Core Platform | 9 Repositories)</text>
   <text x="1076" y="110" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11">v0.2.0 + 2026-12 Alignment (UnioDeck v2.0.0)</text>
 
   <!-- Row 1 (5 cards x 200w) -->
@@ -106,7 +106,7 @@
 
   <!-- Layer 2: PaeoniaOS-Devices Organization (5 Public Repos) -->
   <rect x="24" y="332" width="1072" height="162" rx="14" fill="#101916" stroke="#10B981" stroke-width="1.5"/>
-  <text x="42" y="358" fill="#34D399" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="13.5" font-weight="700">Layer 2: PaeoniaOS-Devices (Silicon &amp; Device Ports - 5 Public Repos)</text>
+  <text x="42" y="358" fill="#34D399" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="13.5" font-weight="700">Layer 2: PaeoniaOS-Devices (Silicon &amp; Device Ports | 5 Public Repos)</text>
   <text x="1076" y="358" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5">Single main branch per SoC | profiles/&lt;vendor&gt;/&lt;codename&gt;/</text>
 
   <rect x="40" y="372" width="188" height="108" rx="9" fill="#12211C" stroke="#10B981" stroke-width="1.2"/>
@@ -158,55 +158,56 @@
   <text x="896" y="472" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">Ethernet serial + HDC</text>
 
   <!-- Layer 3: Hi-Jiajun Open-Silicon K/U/F & Companion Public Repos (6 Repos) -->
-  <rect x="24" y="510" width="1072" height="170" rx="14" fill="#16141F" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="24" y="510" width="1072" height="176" rx="14" fill="#16141F" stroke="#F59E0B" stroke-width="1.5"/>
   <text x="42" y="536" fill="#FBBF24" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="13.5" font-weight="700">Layer 3: Hi-Jiajun Open-Silicon K/U/F &amp; Companion (6 Public Repos)</text>
   <text x="1076" y="536" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5">OS-neutral drivers, DT &amp; policy -&gt; PaeoniaOS-Devices</text>
 
   <!-- 6 companion cards (165w each, gap 10) -->
-  <rect x="40" y="550" width="165" height="114" rx="9" fill="#1E1B16" stroke="#D97706" stroke-width="1.2"/>
+  <rect x="40" y="550" width="165" height="120" rx="9" fill="#1E1B16" stroke="#D97706" stroke-width="1.2"/>
   <text x="50" y="570" fill="#FBBF24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">K-Track (v0.1.0)</text>
   <text x="50" y="587" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">xiaomi-xring-o1-</text>
   <text x="50" y="601" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">kernel-modules</text>
   <text x="50" y="621" fill="#FCD34D" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5">GPL-2.0-only</text>
-  <text x="50" y="638" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">6.18 modules, KUnit,</text>
-  <text x="50" y="653" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">L1-L3 &amp; KABI stacks</text>
+  <text x="50" y="641" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">6.18 modules, KUnit,</text>
+  <text x="50" y="657" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">L1-L3 &amp; KABI stacks</text>
 
-  <rect x="215" y="550" width="165" height="114" rx="9" fill="#1B191E" stroke="#AD1D38" stroke-width="1.2"/>
+  <rect x="215" y="550" width="165" height="120" rx="9" fill="#1B191E" stroke="#AD1D38" stroke-width="1.2"/>
   <text x="225" y="570" fill="#F38FA3" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">U-Track (v0.1.0)</text>
-  <text x="225" y="587" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">xiaomi-xring-o1-</text>
-  <text x="225" y="601" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">user-drivers</text>
-  <text x="225" y="621" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9">Apache-2.0/MIT + GPL2 IPC</text>
-  <text x="225" y="638" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">VPU, NPU, BattSecret,</text>
-  <text x="225" y="653" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">CDI &amp; modem-gpl2</text>
+  <text x="225" y="586" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">xiaomi-xring-o1-</text>
+  <text x="225" y="599" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">user-drivers</text>
+  <text x="225" y="616" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5">Apache-2.0 / MIT</text>
+  <text x="225" y="628" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5">+ GPL-2.0-only IPC</text>
+  <text x="225" y="646" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">VPU, NPU, BattSecret,</text>
+  <text x="225" y="661" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">CDI &amp; modem-gpl2</text>
 
-  <rect x="390" y="550" width="165" height="114" rx="9" fill="#121E1A" stroke="#10B981" stroke-width="1.2"/>
+  <rect x="390" y="550" width="165" height="120" rx="9" fill="#121E1A" stroke="#10B981" stroke-width="1.2"/>
   <text x="400" y="570" fill="#34D399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">F-Track (v0.1.0)</text>
   <text x="400" y="587" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">xiaomi-xring-o1-</text>
   <text x="400" y="601" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">firmware</text>
   <text x="400" y="621" fill="#6EE7B7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5">Apache-2.0 OR MIT</text>
-  <text x="400" y="638" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">F-1/F-2/F-3 safety</text>
-  <text x="400" y="653" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">validators, 0 blobs</text>
+  <text x="400" y="641" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">F-1/F-2/F-3 safety</text>
+  <text x="400" y="657" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">validators, 0 blobs</text>
 
-  <rect x="565" y="550" width="165" height="114" rx="9" fill="#1E1B16" stroke="#D97706" stroke-width="1.2"/>
+  <rect x="565" y="550" width="165" height="120" rx="9" fill="#1E1B16" stroke="#D97706" stroke-width="1.2"/>
   <text x="575" y="570" fill="#FBBF24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">DeviceTree (v0.2.0)</text>
   <text x="575" y="587" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">xiaomi-dijun-</text>
   <text x="575" y="601" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">devicetree</text>
   <text x="575" y="621" fill="#FCD34D" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5">GPL-2.0-only + MIT</text>
-  <text x="575" y="638" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">5 branches, base.dts,</text>
-  <text x="575" y="653" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">8 dtbo &amp; KMI symvers</text>
+  <text x="575" y="641" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">5 branches, base.dts,</text>
+  <text x="575" y="657" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">8 dtbo &amp; KMI symvers</text>
 
-  <rect x="740" y="550" width="165" height="114" rx="9" fill="#1A1628" stroke="#8B5CF6" stroke-width="1.2"/>
-  <text x="750" y="570" fill="#C4B5FD" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">OmniSU (unisu)</text>
+  <rect x="740" y="550" width="165" height="120" rx="9" fill="#1A1628" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="750" y="570" fill="#C4B5FD" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">OmniSU (v0.2.0)</text>
   <text x="750" y="587" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">unisu</text>
-  <text x="750" y="621" fill="#DDD6FE" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5">GPL-2.0 + Apache-2.0</text>
-  <text x="750" y="638" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">Native kernel policy</text>
-  <text x="750" y="653" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">gate &amp; 4D priv broker</text>
+  <text x="750" y="621" fill="#DDD6FE" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5">GPL-2.0-only + Apache-2.0</text>
+  <text x="750" y="641" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">Native kernel policy</text>
+  <text x="750" y="657" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">gate &amp; 4D priv broker</text>
 
-  <rect x="915" y="550" width="165" height="114" rx="9" fill="#1E1B16" stroke="#D97706" stroke-width="1.2"/>
+  <rect x="915" y="550" width="165" height="120" rx="9" fill="#1E1B16" stroke="#D97706" stroke-width="1.2"/>
   <text x="925" y="570" fill="#FBBF24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">Wi-Fi 7 (v0.3.1-pre)</text>
   <text x="925" y="587" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">mt6639-wifi7-</text>
   <text x="925" y="601" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">dijun</text>
   <text x="925" y="621" fill="#FCD34D" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5">GPL-3.0</text>
-  <text x="925" y="638" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">MT6639 6GHz EHT,</text>
-  <text x="925" y="653" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">SoftAP &amp; LE Audio</text>
+  <text x="925" y="641" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">MT6639 6GHz EHT,</text>
+  <text x="925" y="657" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">SoftAP &amp; LE Audio</text>
 </svg>

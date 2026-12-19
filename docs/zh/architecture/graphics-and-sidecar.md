@@ -1,6 +1,6 @@
 # 双引擎图形桥接与隔离态 Bionic Sidecar
 
-在现代 ARM64 移动硬件上，OpenHarmony 用户态链接 **Musl libc**，而来自原厂 BSP 的 GPU 驱动与其他硬件 HAL 动态库依赖 **Bionic libc**。PaeoniaOS 针对这两类负载采用清晰的差异化方案：对延迟敏感的图形调用走**进程内双 TLS 零拷贝桥接**，对非 GPU 硬件子系统走**独立命名空间 Bionic Sidecar**。
+在 ARM64 移动硬件上，HarmonyOS 与 OpenHarmony 用户态链接 **Musl libc**，而来自原厂 BSP 的 GPU 驱动与其他硬件 HAL 动态库依赖 **Bionic libc**。PaeoniaOS 针对这两类负载采用清晰的差异化方案：对延迟敏感的图形调用走**进程内双 TLS 零拷贝桥接**，对非 GPU 硬件子系统走**独立命名空间 Bionic Sidecar**。
 
 ## 1. 双引擎图形路由与进程内 `TPIDR_EL0` GPU 桥接
 
@@ -18,7 +18,7 @@ ARM64 Bionic GPU 驱动（EGL / GLES / Vulkan）会在热点代码中大量内�
 2. **静态 ARM64 `bti c` 汇编跳板（零 `TEXTREL`）**：
    - 跳板入口代码全部位于只读 `.text` 段并附带 ARMv9 `bti c` 着陆指令，目标函数指针表存放于 `.data.rel.ro`，确保**零 `TEXTREL`** 且完整兼容 ARMv9 **PAC / BTI** 硬件防护。
    - 每次跨越 ABI 边界时，跳板保存当前线程的 Musl `TPIDR_EL0`，切换至按需惰性初始化的配对 Bionic TCB，进程内执行底层 GPU 符号，返回前再原子恢复 Musl `TPIDR_EL0`。
-3. **全链路零拷贝显示合成（`composer_vdi` 与 `buffer_vdi`）**：
+3. **零拷贝显示合成（`composer_vdi` 与 `buffer_vdi`）**：
    - 无论走开源 Mesa 还是双 TLS 桥接，渲染缓冲区均以原生 Linux **`DMA-BUF`** 句柄与 **`sync_file`** 同步栅栏直接交给 DRM/KMS 原子送显层 `composer_vdi`，全程无帧缓冲内存拷贝。
 
 ## 2. 隔离态 `Bionic Sidecar` 与类型化跨命名空间 IPC

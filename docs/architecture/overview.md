@@ -1,6 +1,6 @@
 # Architecture Overview
 
-**PaeoniaOS** uses a modular, cross-platform architecture to run OpenHarmony userland on ARM64 and x86_64 devices while preserving strict license boundaries, avoiding proprietary binary hosting, and supporting both open-source drivers (Approach A) and local read-only firmware reuse (Approach B).
+**PaeoniaOS** uses a modular, cross-platform architecture to run HarmonyOS & OpenHarmony userland on ARM64 and x86_64 devices while preserving strict license boundaries, avoiding proprietary binary hosting, and supporting both open-source drivers (Approach A) and local read-only firmware reuse (Approach B).
 
 ## 1. Layered System & Dual-Organization Boundary
 
@@ -21,13 +21,11 @@
 5. **Optional Multi-License Plugins (`PaeoniaOS/plugin`)**:
    - Independent feature plugins with copyleft or mixed upstream licenses (such as `cb1-hdr` under `GPL-2.0-or-later`) live under `plugins/<id>/` via repository-level mere aggregation (`GPLv2 Section 2`), without statically linking into `PaeoniaOS/core` or `*-bsp`.
 
-## 2. Architecture Deep Dives
-
-Explore each subsystem in detail:
+## 2. Subsystem Architecture
 
 | Topic | Key Components Covered | Page |
 | :--- | :--- | :--- |
-| **Boot Chain & Storage** | Stage-1 3-way router (`early-bringup` / recovery / off-mode charger), `misc+0x1000`, `usb-udc-guard`, dual-slot flash barrier, `super`/`dm-linear`, `switch_root`, `64KB PTE_CONT` EROFS, F2FS `HMFS ioctl` | [Boot Chain & Storage](/architecture/boot-and-storage) |
+| **Boot Chain & Storage** | Stage-1 3-way router (`early-bringup` / recovery / off-mode charger), `misc+0x1000`, `usb-udc-guard`, dual-slot flash barrier, `super`/`dm-linear`, `switch_root`, unified 16-worker EROFS, F2FS `HMFS ioctl` | [Boot Chain & Storage](/architecture/boot-and-storage) |
 | **Graphics & Sidecar** | ARM64 `TPIDR_EL0` static `bti c` GPU bridge, Mesa `PanVK`/`Turnip` fallback, `composer_vdi`/`buffer_vdi`, isolated `Bionic Sidecar` IPC, `Android Container` native integration, silicon `K/U/F` OSS replacement path | [Graphics Bridge & Sidecar](/architecture/graphics-and-sidecar) |
 | **Security & Standby Power** | Verified Day-0 `SELinux Enforcing=1` (`dijun`), `neverallow == 0`, hardware `Fail-Closed`, `epoll`/`netlink` daemons, `cgroup.freeze`, deep sleep | [Security, SELinux & Standby](/architecture/security-and-power) |
 | **Recovery & Plugins** | Split cross-silicon `PaeoniaOS/recovery` (20 pure-C11 modules: LVGL v9.2, `rec_charger`, `rec_boot_ctrl`, `rec_log_export`, `paeonia_vec_raster`) vs `recovery-platform`, external `f2fs-tools`, `PaeoniaOS/plugin` license boundaries | [Recovery & Plugin Isolation](/architecture/recovery-and-plugins) |

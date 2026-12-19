@@ -44,7 +44,7 @@ paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run --jso
 | 子命令 | 必填参数 | 可选参数 |
 | :--- | :--- | :--- |
 | `validate-device` | `<device_yaml>` | `--schema <路径>`、`--json` |
-| `open-base-info` | *(无)* | `--arch arm64\|x86_64`（默认 `arm64`）、`--json` |
+| `open-base-info` | *（无）* | `--arch arm64\|x86_64`（默认 `arm64`）、`--json` |
 | `byof-plan` | `--device <device_yaml>` | `--schema <路径>`、`--dry-run`（默认开启）、`--json` |
 
 ## 3. 存储工具（`fs-tools/`）与热挂载工装（`harness/`）
@@ -52,7 +52,7 @@ paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run --jso
 - **`fs-tools/tools/`（2026-12-19 统一 16 核单档 EROFS）**：统一采用单档参数 `mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`（禁启 `-Ededupe`，`system_b <= 4.0 GiB`，`MIN_SUPER_HEADROOM_MIB = 2200.0`），配合双遍可复现校验（`R1 == R2`）与全量 `fsck.erofs` 验证。
 - **`fs-tools/tools/hmfs_ioctl_compat.h`**：与内核原生 F2FS 兼容层配套的用户态 `HMFS` `ioctl` 头文件。
 - **`fs-tools/configs/`**：通用 `erofs_tier_rules_super_v21.json` 与 `erofs_compress_hints_super_v21.txt` 规则模板。
-- **`harness/hotbind_test_harness.sh`**：单文件 `MS_BIND` 内环调试工装，详见 [单文件热挂载高效调试](/zh/guide/hotbind-iteration)。
+- **`harness/hotbind_test_harness.sh`**：单文件 `MS_BIND` 内环调试工装，详见 [单文件热挂载调试（MS_BIND）](/zh/guide/hotbind-iteration)。
 
 ## 4. 运行自测与卫生门禁
 

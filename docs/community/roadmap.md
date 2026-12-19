@@ -8,7 +8,7 @@ PaeoniaOS tracks engineering work strictly by **priority tier** and **explicit t
 | :---: | :--- | :--- | :--- |
 | **P0** | Parameterize remaining `dijun_*` reference defaults in `PaeoniaOS/core` (default UDC paths in `usb-udc-guard`, Mali path probing in `hybris-bridge`, `capabilities.json`-driven `smart_chg` sysfs bindings in `control-center`). | None (ready for incremental PRs) | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) + [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) (`make -C device-parts/bootanimation/native-player test-cpu`, `check_hygiene.py`) |
 | **P1** | Implement end-to-end **Approach A** (`uniohos-open-base-<arch>.erofs`) automated build recipes and CI artifact verification on top of `open-base-info`. | Core P0 parameterization for target arch (`arm64` / `x86_64`) | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) (`unittest` + `fsck.erofs` SHA-256 roundtrip) |
-| **P1** | Extend **Approach B** `byof-plan` from deterministic offline planning (`--dry-run`) to reproducible local EROFS/super synthesis runners with strict `ro,norecovery` assertions. | `fs-tools` `64KB PTE_CONT` packer + `gki-sdk` gates | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) (`R1 == R2` deterministic pack verification) |
+| **P1** | Extend **Approach B** `byof-plan` from deterministic offline planning (`--dry-run`) to reproducible local EROFS/super synthesis runners with strict `ro,norecovery` assertions. | Unified 16-worker EROFS packer (`fs-tools`) + `gki-sdk` gates | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) (`R1 == R2` deterministic pack verification) |
 
 ## Stream 2: Multi-Silicon & Multi-Form-Factor Expansion (`PaeoniaOS-Devices`)
 
@@ -23,11 +23,11 @@ PaeoniaOS tracks engineering work strictly by **priority tier** and **explicit t
 
 1. **Mesa Fallback & DRM/KMS Parity (`P0 -> P1`)**: Harden zero-copy `PanVK` / `Turnip` / `RADV` / `ANV` paths in `PaeoniaOS/core/hybris-bridge` so Stage 2 boots identically with zero proprietary GPU libraries.
 2. **K/U/F Driver Replacement Integration (`P1 -> P2`)**: Expand `PaeoniaOS-Devices/xiaomi-xring-o1-bsp` consumption of OS-neutral U-track (`vpu-stateless`, `npu-nnrt`, `npu-timvx-aot`, `open-batterysecret`) and F-track (`cirrus-csdsp`, `vdsp-xrp`, `isp-overlay`) libraries behind clean `Sidecar` / `VDI` boundaries.
-3. **Linux 7.x `K7` Kernel Readiness (`P2`)**: Maintain zero-KMI-drift `6.18.32-4k` stacks while auditing `K7` symbol and struct transitions offline via `audit_k7_readiness.py` and `gki-btf-diff`.
+3. **Linux 7.x `K7` Kernel Readiness (`P2`)**: Maintain zero-KMI-drift `6.18.32-4k / 6.18.67-4k LTS` stacks while auditing `K7` symbol and struct transitions offline via `audit_k7_readiness.py` and `gki-btf-diff`.
 
 ## Stream 4: Good First Contributions (Zero Rare Hardware Required)
 
-External contributors can land high-impact PRs on a standard Linux `x86_64` or `arm64` host without owning specialized target phones:
+External contributors can submit PRs on a standard Linux `x86_64` or `arm64` host without owning specialized target phones:
 
 | Area | Good First Contribution Scope | Target Repo | Local Verification Command |
 | :--- | :--- | :--- | :--- |

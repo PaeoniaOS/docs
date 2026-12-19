@@ -32,7 +32,7 @@ const defaultLabels: Record<string, { en: string; zh: string }> = {
   'stage-3': { en: 'Stage 3: Hardware Adaptation', zh: 'Stage 3 硬件适配中' },
   'stage-4': { en: 'Stage 4: Daily-Driver Ready', zh: 'Stage 4 日常可用' },
   working: { en: 'Working', zh: '已验证可用' },
-  partial: { en: 'Partial', zh: '部分完成' },
+  partial: { en: 'Partial', zh: '部分正常' },
   planned: { en: 'Planned', zh: '规划中' },
   unsupported: { en: 'Unsupported', zh: '硬件受限' },
   apache: { en: 'Apache-2.0', zh: 'Apache-2.0' },

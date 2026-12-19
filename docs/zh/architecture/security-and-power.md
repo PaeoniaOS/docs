@@ -1,6 +1,6 @@
 # 安全模型、SELinux 与低功耗待机架构
 
-PaeoniaOS 将内核安全基线、强制访问控制与休眠功耗控制视为核心架构属性，而非后期补丁。
+PaeoniaOS 在移植早期即把内核安全基线、强制访问控制与休眠功耗控制作为硬约束纳入设计与测试。
 
 ## 1. 内核内存防护与零 Root / 隐藏补丁原则
 
@@ -15,7 +15,7 @@ PaeoniaOS 将内核安全基线、强制访问控制与休眠功耗控制视为�
 | 阶段 | 策略状态 | 核心工程目标 |
 | :--- | :--- | :--- |
 | **Phase 1（通用 Stage 0 至 Stage 3 移植规则）** | `Permissive（Enforcing=0）` + 全量 AVC 采集 | 每次增量 `.cil` 策略修改保持 `neverallow == 0`；消除 `dontaudit` 盲区，采集并收敛所有子系统的内核 AVC 与 `hilog` 审计账本。 |
-| **Phase 2（Stage 4 必达要求 — 已在 `dijun` 提前实机验证）** | **Day-0 `Enforcing=1`**（冷启 `t=0.0s` 起强控） | 从冷启极早期（`t=0.0s`）启用 `Enforcing=1`，核验 `/data` 扩展属性上下文（`el1`/`bundle`），达成 `neverallow == 0` 且冷启运行态可行动 AVC 归零（已在小米 15S Pro `dijun` 多轮实机冷启通过，并可通过 [`PaeoniaOS/uniodeck`](/zh/tools/uniodeck) 做跨版本审计与脱敏取证）。 |
+| **Phase 2（Stage 4 必达要求：已在 `dijun` 提前实机验证）** | **Day-0 `Enforcing=1`**（冷启 `t=0.0s` 起强控） | 从冷启极早期（`t=0.0s`）启用 `Enforcing=1`，核验 `/data` 扩展属性上下文（`el1`/`bundle`），达成 `neverallow == 0` 且冷启运行态可行动 AVC 归零（已在小米 15S Pro `dijun` 多轮实机冷启通过，并可通过 [`PaeoniaOS/uniodeck`](/zh/tools/uniodeck) 做跨版本审计与脱敏取证）。 |
 
 ::: info 通用工程阶段规则与小米 15S Pro（`dijun`）实机现状的区别
 按 PaeoniaOS 通用移植阶段定义（见 [设备移植指南](/zh/guide/porting-guide)），新机型在 Stage 0 至 Stage 3 适配期允许暂以 **`Permissive`** 采集收敛 AVC，直到 **Stage 4** 才强制要求 **`SELinux Enforcing=1`**。而参考机型 **小米 15S Pro（`dijun`）** 因部分非安全类外设收尾项（如完整 SCP 子传感器目录恢复）尚未收口，整机客观阶段仍标注为 **`Stage 3`**，但其 SELinux 安全基线**已在真机提前完成 Phase 2 验收（冷启 `t=0.0s` 即为 Day-0 `Enforcing=1`、`neverallow == 0` 且运行态可行动 AVC 为 0）**。

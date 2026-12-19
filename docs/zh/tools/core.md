@@ -27,7 +27,7 @@ make -C device-parts/bootanimation/native-player test-cpu
 
 ## 3. 跨平台通用度与参考默认值说明
 
-当前全栈实机验证主要在 **小米 15S Pro（`dijun` / 小米玄戒 `XRING O1`）** 上完成：
+当前实机验证主要在 **小米 15S Pro（`dijun` / 小米玄戒 `XRING O1`）** 上完成：
 
 - **可直接面向新芯片测试的通用模块**：`device-parts/bootanimation/`、`hap-signer/`、`hybris-bridge/` 中的 ARM64 `TPIDR_EL0` 跳板与 Bionic 加载核心、`sidecar-runtime/` 的命名空间与 IPC 骨架，以及安卓方案（安卓容器方案）宿主视口框架。
 - **尚未完全参数化的参考默认值**：少量文件仍保留 `dijun_*` 符号前缀或参考路径默认值（例如 `usb-udc-guard` 中的默认 UDC 名称、`hybris-bridge` 中的 Arm Mali/G925 路径以及 `control-center` 中的 `smart_chg` sysfs 节点）。板级安卓方案（安卓容器方案）`.prop` 与 OEM TEE DRM 后端已剥离至 `PaeoniaOS-Devices/xiaomi-xring-o1-bsp`，其余默认值将在新芯片接入过程中通过 PR 逐步参数化。

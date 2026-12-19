@@ -1,16 +1,16 @@
 # Security Model, SELinux & Standby Power Architecture
 
-PaeoniaOS treats platform security and standby power efficiency as core architectural constraints rather than afterthoughts.
+PaeoniaOS enforces platform security and standby power budgets from early bring-up.
 
 ## 1. Kernel Hardening & Zero Root / Stealth Policy
 
 - **Hardware & Kernel Protections Preserved**: Official PaeoniaOS branches retain ARM64 `KCFI`, `PAC/BTI`, and `PAN` memory protections. Every out-of-tree kernel module is checked offline by `gki-kcfi-ko-gate` to enforce zero GOT (`311/312`) relocations and matching `.gnu.linkonce.this_module` sizing.
 - **No Root or Anti-Detection Frameworks**: Public `PaeoniaOS` and `PaeoniaOS-Devices` repositories do not include kernel root frameworks, mount-hiding patches, or attestation-spoofing mechanisms.
-- **EL2 Hypervisor Boundaries**: On retail devices where an OEM EL2 hypervisor occupies EL2 (for example `xhee` on Xiaomi `XRING O1`), `/dev/kvm` hardware virtualization is honestly documented as `Unsupported` rather than bypassed.
+- **EL2 Hypervisor Boundaries**: On retail devices where an OEM EL2 hypervisor occupies EL2 (for example `xhee` on Xiaomi `XRING O1`), `/dev/kvm` hardware virtualization is documented as `Unsupported` rather than bypassed.
 
 ## 2. Two-Phase `SELinux` Enforcement Roadmap
 
-Transitioning a complex multi-subsystem port to `SELinux Enforcing=1` without silent policy blind spots follows a disciplined two-phase flow:
+Transitioning a multi-subsystem port to `SELinux Enforcing=1` without silent policy blind spots uses a two-phase transition:
 
 | Phase | Enforcement State | Engineering Goal |
 | :--- | :--- | :--- |
@@ -25,7 +25,7 @@ Under PaeoniaOS's general engineering scale ([Device Porting Guide](/guide/porti
 
 Security-sensitive hardware interfaces enforce strict **`Fail-Closed`** semantics:
 
-- **Biometrics (`UserAuth` / Ultrasonic Fingerprint)**: If the hardware sensor or TEE verification channel is unavailable, authentication fails cleanly. No software fallback or synthetic pass token is ever returned.
+- **Biometrics (`UserAuth` / Ultrasonic Fingerprint)**: If the hardware sensor or TEE verification channel is unavailable, authentication fails closed. No software fallback or synthetic pass token is ever returned.
 - **Keystore (`HUKS`) & NFC/eSE**: Hardware-backed key operations and secure element transactions propagate errors explicitly when the underlying TEE or eSE path cannot be verified.
 
 ## 4. Event-Driven Power Management & Deep Sleep

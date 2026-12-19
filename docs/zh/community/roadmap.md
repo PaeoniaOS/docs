@@ -8,7 +8,7 @@ PaeoniaOS 的工程演进严格遵循 **优先级队列** 与 **前后置技术�
 | :---: | :--- | :--- | :--- |
 | **P0** | 清除 `PaeoniaOS/core` 剩余板级参考默认值（`usb-udc-guard` 默认 UDC 路径参数化、`hybris-bridge` 图形库探测通用化、`control-center` 中 `smart_chg` 等节点完全由 `capabilities.json` 驱动）。 | 无（可按模块拆小 PR 并行推进） | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) + [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)（`test-cpu`、`check_hygiene.py`） |
 | **P1** | 在 `open-base-info` 规格基础上落地 **方式 A**（`uniohos-open-base-<arch>.erofs`）纯开源基座自动构建配方与 CI 验证流水线。 | 目标架构（`arm64` / `x86_64`）Core P0 参数化完成 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)（`unittest` + `fsck.erofs` SHA-256 校验） |
-| **P1** | 将 **方式 B** `byof-plan` 从离线规划（`--dry-run`）演进至本地可复现 EROFS/super 自动拼装流程，内建关键分区 `ro,norecovery` 强断言。 | `fs-tools` `64KB PTE_CONT` 打包器 + `gki-sdk` 离线门禁 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)（`R1 == R2` 双遍可复现校验） |
+| **P1** | 将 **方式 B** `byof-plan` 从离线规划（`--dry-run`）演进至本地可复现 EROFS/super 自动拼装流程，内建关键分区 `ro,norecovery` 强断言。 | 统一 16 核单档 EROFS 打包器（`fs-tools`）+ `gki-sdk` 离线门禁 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)（`R1 == R2` 双遍可复现校验） |
 
 ## 队列二：新芯片接入与多设备形态扩展（`PaeoniaOS-Devices`）
 
@@ -23,11 +23,11 @@ PaeoniaOS 的工程演进严格遵循 **优先级队列** 与 **前后置技术�
 
 1. **开源 Mesa 与 DRM/KMS 对等路径（`P0 -> P1`）**：强化 `PaeoniaOS/core/hybris-bridge` 中的 `PanVK` / `Turnip` / `RADV` / `ANV` 零拷贝渲染链路，确保方式 A 在零闭源 GPU 库下同等稳定进桌面。
 2. **芯片 `K/U/F` 纯开源驱动渐进接入（`P1 -> P2`）**：在 `PaeoniaOS-Devices/xiaomi-xring-o1-bsp` 内逐步扩大中立 U 轨（`vpu-stateless`、`npu-nnrt`、`npu-timvx-aot`、`open-batterysecret`）与 F 轨（`cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`）对 Sidecar 闭源适配器的替换比例。
-3. **Linux 7.x `K7` 内核演进准备（`P2`）**：在守住 `6.18.32-4k` 零 KMI 漂移的同时，持续使用 `audit_k7_readiness.py` 与 `gki-btf-diff` 追踪上游符号与结构体迁移。
+3. **Linux 7.x `K7` 内核演进准备（`P2`）**：在守住 `6.18.32-4k / 6.18.67-4k LTS` 零 KMI 漂移的同时，持续使用 `audit_k7_readiness.py` 与 `gki-btf-diff` 追踪上游符号与结构体迁移。
 
 ## 队列四：适合外部社区贡献者的 `Good First Contributions`
 
-外部开发者无需拥有稀缺的特定品牌样机，即可在普通 Linux `x86_64` 或 `arm64` 开发机上离线开发、测试并提交高质量 PR：
+外部开发者无需拥有稀缺的特定品牌样机，即可在普通 Linux `x86_64` 或 `arm64` 开发机上直接开发、测试并提交 PR：
 
 | 方向领域 | 适合上手的贡献切入点 | 目标仓库 | 本地一键自测命令 |
 | :--- | :--- | :--- | :--- |

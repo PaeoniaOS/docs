@@ -26,7 +26,7 @@
 | 隔离层面 | 技术与协议机制 | 合规边界含义 |
 | :--- | :--- | :--- |
 | **仓库与存储层** | **单纯聚合（Mere Aggregation，`GPLv2 Section 2`）**：顶层 `Makefile`、`scripts/` 与 `registry/plugins.json` 采用 `Apache-2.0`；每个插件独立位于 `plugins/<id>/` 并自带 `LICENSE`、`NOTICE` 与 `plugin.json`，绝不静态链接进 `PaeoniaOS/core` 或 `*-bsp`。 | 仓库中存放 `cb1-hdr` 等可选插件不会改变 `PaeoniaOS/core` 或 `*-bsp` 源码态的 `Apache-2.0` 许可。 |
-| **运行态（进程内 `dlopen` 载入）** | 将 `GPL-2.0-or-later` 动态库（如 `libuniohos_cb1_hdr.so`）动态加载进 `Apache-2.0` 宿主进程。 | 组合后的运行态整体按 **`GPL-3.0-or-later`** 兼容条款运行（依赖 "or later" 条款，`Apache-2.0` 与 `GPL-3.0` 兼容）。 |
+| **运行态（进程内 `dlopen` 载入）** | 将 `GPL-2.0-or-later` 动态库（如 `libuniohos_cb1_hdr.so`）动态加载进 `Apache-2.0` 宿主进程。 | 组合后的运行态整体按 **`GPL-3.0-or-later`** 兼容条款运行（依赖 `or later` 条款，`Apache-2.0` 与 `GPL-3.0` 兼容）。 |
 | **运行态（独立进程 CLI / IPC）** | 以独立子进程形式通过命令行或 IPC 调用插件，或在构建时直接省略该可选插件。 | 可保持宿主进程在运行态依然严格维持纯 **`Apache-2.0`**。 |
 
 详见 [可选扩展插件（`PaeoniaOS/plugin`）](/zh/tools/plugins) 中的 `cb1-hdr` 编译模式与新插件贡献流程。

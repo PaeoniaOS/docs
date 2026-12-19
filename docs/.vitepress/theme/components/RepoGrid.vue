@@ -33,7 +33,7 @@ const coreRepos: RepoItem[] = [
     name: 'docs',
     licenseType: 'cc',
     licenseText: 'CC-BY-4.0',
-    enDesc: 'Bilingual VitePress documentation portal, architecture deep dives, and published device JSON Schema.',
+    enDesc: 'Bilingual VitePress documentation portal, architecture guides, and published device JSON Schema.',
     zhDesc: '中英双语 VitePress 文档站、系统架构详解与公开设备 JSON Schema。'
   },
   {
@@ -150,7 +150,7 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
           PaeoniaOS
         </a>
         <span class="repo-group-meta">
-          {{ isZh ? '核心平台组织 (9 个跨平台仓库)' : 'Core Platform Organization (9 Cross-Platform Repositories)' }}
+          {{ isZh ? '核心平台组织（9 个跨平台仓库）' : 'Core Platform Organization (9 Cross-Platform Repositories)' }}
         </span>
       </div>
       <div class="paeonia-grid-3">
@@ -177,7 +177,7 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
           PaeoniaOS-Devices
         </a>
         <span class="repo-group-meta">
-          {{ isZh ? '芯片与设备移植分组织 (治理仓库 + 按芯片族成对维护 bsp 与 kernel)' : 'Silicon & Device Porting Organization (Governance + Paired per-SoC bsp & kernel)' }}
+          {{ isZh ? '芯片与设备移植分组织（治理仓库 + 按芯片族成对维护 bsp 与 kernel）' : 'Silicon & Device Porting Organization (Governance + Paired per-SoC bsp & kernel)' }}
         </span>
       </div>
 

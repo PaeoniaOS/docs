@@ -10,7 +10,7 @@
    - 顶层脚手架（`Makefile`、`scripts/`、`registry/plugins.json`）采用 `Apache-2.0`。
    - 各插件独立存放在 `plugins/<id>/` 下，自带独立 `LICENSE`、`NOTICE`、`plugin.json` 与测试套件，不静态链接进 `PaeoniaOS/core` 或 `*-bsp`。
 2. **运行态组合**：
-   - **进程内动态加载（`dlopen`）**：若将 `GPL-2.0-or-later` 动态库载入 `Apache-2.0` 宿主进程，组合后的运行态整体按 **`GPL-3.0-or-later`** 兼容条款运行（依赖 "or later" 条款，`Apache-2.0` 与 `GPL-3.0` 兼容）。
+   - **进程内动态加载（`dlopen`）**：若将 `GPL-2.0-or-later` 动态库载入 `Apache-2.0` 宿主进程，组合后的运行态整体按 **`GPL-3.0-or-later`** 兼容条款运行（依赖 `or later` 条款，`Apache-2.0` 与 `GPL-3.0` 兼容）。
    - **独立进程调用（CLI / IPC）**：若宿主进程必须保持纯 `Apache-2.0`，须通过独立命令行/IPC 进程调用插件，或直接不启用该可选插件。
 
 ## 2. 现有插件：`cb1-hdr`（`GPL-2.0-or-later`）

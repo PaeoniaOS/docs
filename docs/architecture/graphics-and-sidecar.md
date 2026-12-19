@@ -1,6 +1,6 @@
 # Dual-Engine Graphics Bridge & Isolated Bionic Sidecar
 
-On modern ARM64 hardware, OpenHarmony userland links against **Musl libc**, whereas vendor GPU and hardware HAL libraries from Android BSPs link against **Bionic libc**. PaeoniaOS solves these two cases with separate, cleanly isolated mechanisms: **in-process dual-TLS bridging** for latency-critical graphics, and an **isolated mount/linker namespace Sidecar** for non-GPU hardware services.
+On ARM64 hardware, HarmonyOS & OpenHarmony userland links against **Musl libc**, whereas vendor GPU and hardware HAL libraries from Android BSPs link against **Bionic libc**. PaeoniaOS solves these two cases with separate, isolated mechanisms: **in-process dual-TLS bridging** for latency-critical graphics, and an **isolated mount/linker namespace Sidecar** for non-GPU hardware services.
 
 ## 1. Dual-Engine Graphics & In-Process `TPIDR_EL0` GPU Bridge
 

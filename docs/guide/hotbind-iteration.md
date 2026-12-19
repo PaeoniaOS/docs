@@ -6,7 +6,7 @@ Rebuilding and flashing a multi-gigabyte `super` image for every single VDI or d
 
 - **Offline `--dry-run` by Default**: Invoking the script without a mode flag (or with `FORCE_DRY_RUN=1`) runs purely offline static validation and argument checks without touching any connected device.
 - **Strict Target Path Validation**: Rejects relative paths, shell metacharacters, `..` traversal, and top-level system mountpoints (`/`, `/dev`, `/proc`, `/sys`, `/data`, `/etc`, `/system`, `/vendor`, `/sys_prod`, `/chip_prod`).
-- **Namespace-Scoped `MS_BIND` & SHA-256 Check**: Applies `mount -o bind` cleanly inside `nsenter -t 1 -m` (or `chipset`/`system` sandbox mode), checks for duplicate mounts, verifies end-to-end SHA-256 parity, and restarts only the requested service (`param set ohos.ctl.stop/start`).
+- **Namespace-Scoped `MS_BIND` & SHA-256 Check**: Applies `mount -o bind` inside `nsenter -t 1 -m` (or `chipset`/`system` sandbox mode), checks for duplicate mounts, verifies end-to-end SHA-256 parity, and restarts only the requested service (`param set ohos.ctl.stop/start`).
 - **Optional OLED Screen-Off Protection**: By default during automated tests, ensures `BRI=0` after operations and on abnormal exit traps; pass `--keep-screen` when interactively inspecting UI on screen.
 
 ## 2. Host Environment Prerequisites

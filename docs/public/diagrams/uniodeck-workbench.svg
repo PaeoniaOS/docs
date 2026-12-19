@@ -9,7 +9,7 @@
 
   <!-- Header -->
   <text x="32" y="42" fill="#F8FAFC" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">UnioDeck Six-Layer Unidirectional Architecture &amp; Dual-Mode Control Plane</text>
-  <text x="32" y="63" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12.5">PaeoniaOS/uniodeck (v2.0.0, Apache-2.0) | Bound strictly to 127.0.0.1 with 256-bit auth token</text>
+  <text x="32" y="63" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12.5">PaeoniaOS/uniodeck (v2.0.0, Apache-2.0) | 127.0.0.1 loopback with dual 256-bit human/agent tokens</text>
 
   <!-- Left: 6 Unidirectional Layers -->
   <rect x="28" y="84" width="584" height="450" rx="14" fill="#111318" stroke="#D62846" stroke-width="1.5"/>
@@ -26,7 +26,7 @@
   <!-- L5 -->
   <rect x="46" y="194" width="548" height="56" rx="9" fill="#1D181E" stroke="#AD1D38" stroke-width="1.2"/>
   <text x="62" y="216" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">L5: integrations/ (antigravity-plugin &amp; python-sdk)</text>
-  <text x="62" y="236" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.2">13 MCP tools, 13 CLI commands, 33 golden vectors &amp; YAML runner</text>
+  <text x="62" y="236" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.2">13 non-eager MCP tools, uniodeck skill &amp; Python/YAML regression SDK</text>
 
   <line x1="320" y1="250" x2="320" y2="262" stroke="#F38FA3" stroke-width="1.8"/>
   <polygon points="315,258 325,258 320,264" fill="#F38FA3"/>
@@ -34,15 +34,15 @@
   <!-- L4 -->
   <rect x="46" y="264" width="548" height="56" rx="9" fill="#1D181E" stroke="#AD1D38" stroke-width="1.2"/>
   <text x="62" y="286" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700">L4: adapters/ &amp; crates/uniodeck-hil/ (adapter &amp; HIL traits)</text>
-  <text x="62" y="306" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.2">Pluggable generic-ohos adapters cleanly separated from crates/uniodeck-hil/ traits</text>
+  <text x="62" y="306" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.2">Pluggable generic-ohos adapters separated from crates/uniodeck-hil/ traits</text>
 
   <line x1="320" y1="320" x2="320" y2="332" stroke="#F38FA3" stroke-width="1.8"/>
   <polygon points="315,328 325,328 320,334" fill="#F38FA3"/>
 
   <!-- L3 -->
   <rect x="46" y="334" width="548" height="56" rx="9" fill="#29161D" stroke="#D62846" stroke-width="1.6"/>
-  <text x="62" y="356" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">L3: crates/ (uniodeckd Rust single-owner core)</text>
-  <text x="62" y="376" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.2">13-variant lifecycle FSM (+Unknown) | 60s GOP + MP4 remux | SQLite WAL diff</text>
+  <text x="62" y="356" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">L3: crates/ (uniodeckd, uniodeck-mcp &amp; 13-cmd uniodeck CLI)</text>
+  <text x="62" y="376" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.2">13-variant lifecycle FSM (+Unknown) | 60s GOP + 65k logs | SQLite WAL diff</text>
 
   <line x1="320" y1="390" x2="320" y2="402" stroke="#F38FA3" stroke-width="1.8"/>
   <polygon points="315,398 325,398 320,404" fill="#F38FA3"/>
@@ -58,7 +58,7 @@
   <!-- L1 -->
   <rect x="46" y="474" width="548" height="48" rx="9" fill="#1A1A28" stroke="#64748B" stroke-width="1.2"/>
   <text x="62" y="495" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">L1: protocol/ (16-Byte Mux Header + Protobuf nanopb/prost)</text>
-  <text x="62" y="512" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">Ch0 control + Ch1..Ch6 zero-copy 120Hz media, input &amp; log streams</text>
+  <text x="62" y="512" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">Ch0 control, Ch1..Ch6 binary media/input/log streams &amp; 33 golden vectors</text>
 
   <!-- Right: Dual-Mode Control Plane -->
   <rect x="630" y="84" width="422" height="450" rx="14" fill="#111318" stroke="#3A3E4A" stroke-width="1.5"/>
