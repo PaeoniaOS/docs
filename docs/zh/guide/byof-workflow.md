@@ -11,7 +11,7 @@ PaeoniaOS 在所有公开仓库中严格保持零闭源二进制托管，同时�
 | **图形渲染栈** | 开源 Mesa（`PanVK` / `Turnip` / `RADV` / `ANV` / `llvmpipe`） | 双引擎路由：本地存在 GPU 库时走 `hybris-bridge`，否则自动回退开源 Mesa |
 | **非 GPU 硬件子系统** | 纯开源内核驱动与原生 VDI | 隔离态 `Bionic Sidecar` 只读挂载本地 `/vendor`，支持按子系统逐步替换为开源驱动 |
 | **适用阶段与场景** | Stage 0-2 早期启动、内核 ABI 验证、纯开源驱动与固件研发 | Stage 3-4 消费级硬件全能力适配（`OpenHarmony / HarmonyOS`） |
-| **当前 Builder 支持（Release `v0.2.0` / Python 包 `0.1.0` / Schema `v1.0`）** | `paeonia-builder open-base-info`（兼容别名 `uniohos-builder`；规格查询 CLI） | `paeonia-builder validate-device` + `byof-plan --dry-run` + `fs-tools` |
+| **当前 Builder 支持（Release `v0.2.0` / Python 包 `0.2.0` / Schema `v1.0`）** | `paeonia-builder open-base-info`（兼容别名 `uniohos-builder`；规格查询 CLI） | `paeonia-builder validate-device` + `byof-plan --dry-run` + `fs-tools` |
 
 ## 2. 方式 A：查看纯开源基座目标规格
 
@@ -56,7 +56,7 @@ paeonia-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run --
 1. **`verify_local_byof_inputs`**：核对所需本地只读分区备份齐备，并列出保持原样不动的底层引导链分区清单。
 2. **`verify_gki_kernel_and_dtbo`**：对照 `<厂商>-<芯片>-kernel` 分支/标签与 `dtbo_target`，经 `PaeoniaOS/gki-sdk` 验证零 GKI ABI 符号漂移与树外 `.ko` 模块约束。
 3. **`compile_core_and_bsp`**：编译 `PaeoniaOS/core` 与 `<厂商>-<芯片>-bsp`（指定 `bsp_profile` 或 `device_overlay_repo`），装配主图形引擎、开源 Mesa 回退以及声明的 Sidecar 服务。
-4. **`pack_tiered_erofs_and_selinux`**：按 2026-12-19 统一 16 核单档 EROFS 参数打包（`mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`，不启 `-Ededupe`，`system_b <= 4.0 GiB`，`super` 余量 `>= 2200 MiB`），生成 `neverallow == 0` 增量 SELinux `.cil` 策略并校验关键分区的 `ro,norecovery` 保护。
+4. **`pack_erofs_and_selinux`**：按 2026-12-19 统一 16 核单档 EROFS 参数打包（`mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`，不启 `-Ededupe`，`system_b <= 4.0 GiB`，`super` 余量 `>= 2200 MiB`），生成 `neverallow == 0` 增量 SELinux `.cil` 策略并校验关键分区的 `ro,norecovery` 保护。
 5. **`emit_non_destructive_slot_plan`**：生成针对目标槽位（例如 `_b` 槽，保留 `_a` 槽原厂回退）的本地测试清单。
 
 ::: warning 开源合规红线

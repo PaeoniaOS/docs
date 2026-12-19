@@ -9,8 +9,8 @@
 ## 1. Git 源码仓与 GitHub Releases 分发边界
 
 - **Git 源码仓库**：`PaeoniaOS` 与 `PaeoniaOS-Devices` 仅收录纯 UTF-8 源码、声明式 YAML/JSON 配方、文档、矢量 `.svg`、位于 `docs/`/`brand/`/`assets/` 内的文档配图以及有效相对软链。严禁向 Git 历史提交任何编译产物、闭源固件、商业包或非 OFL 字体/字形轮廓（`.so`、`.ko`、`.img`、`.erofs`、`.hap`、`.apk`、`.ta`、`.bin`、`.fw`、`.dtb`、`.dtbo`、`.aml`、`.o`、`.a`、`.pyc`、`.ttf`、`.otf`、`.sdf`）。
-- **经批准的单仓白名单例外（`PaeoniaOS/uniodeck`）**：[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) 获组织正式批准仅限保留 **`33` 个可由仓内脚本确定性重建的协议黄金测试向量**（`protocol/vectors/*.bin`，由 `protocol/vectors/generate_vectors.py` 生成、在 `protocol/vectors/golden_frames.json` 中记录可重建的预期十六进制字节清单，并由 `crates/uniodeck-proto/tests/golden_vectors.rs` 逐字节校验）以及 **`4` 个应用 PNG 图标**（`desktop-tauri/src-tauri/icons/128x128.png`、`desktop-tauri/src-tauri/icons/32x32.png`、`desktop-tauri/src-tauri/icons/icon.png` 与 `ui-web/src/assets/uniodeck-icon.png`）。其余所有仓库严禁提交 `.bin` 或非文档图片，所有仓库均严禁提交任何专有固件或编译二进制。
-- **GitHub Releases**：**零专有厂商闭源固件托管**；仅允许托管由公开源码经透明构建、附带校验和与源码溯源的开源产物（按各仓库对应 OSI 协议发布，含 `Apache-2.0`、`MIT` 以及 `GPL-2.0` 内核/插件产物）。
+- **经批准的单仓白名单例外（`PaeoniaOS/uniodeck`）**：[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) 获组织批准保留 `33` 个可重建协议黄金向量（`protocol/vectors/*.bin`）与 `4` 个应用 PNG 图标；精确路径与重建校验命令见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+- **GitHub Releases**：**零专有厂商闭源固件托管**；仅允许托管由公开源码经透明构建、附带校验和与源码溯源的开源产物（按各仓库对应 OSI 协议发布，含 `Apache-2.0`、`MIT` 以及 `GPL-2.0-only / GPL-2.0-or-later` 内核与插件产物）。
 
 ## 2. 全组织许可证物理隔离矩阵
 
@@ -37,7 +37,7 @@
 - **合法解锁与 `Fail-Closed` 保障**：仅面向用户合法持有并自行解锁的设备；禁止绕过云端激活锁、伪造商业认证或提取 DRM 私钥；生物识别与硬件密钥库严格执行 `Fail-Closed`。
 - **零 Root 与零隐藏反检测补丁**：官方分支不包含内核 Root 框架或挂载隐藏补丁。
 - **第三方商标中性化**：源码、脚本、文件名与公开文档不混入未经授权的第三方商业商标，统一使用中性技术表述。
-- **全仓强制 DCO 1.1 与自动化门禁**：双组织所有非合并提交必须通过 `git commit -s` 附带 `Signed-off-by: Name <user@domain.tld>` 签名并通过自动化卫生与 DCO 1.1 校验——双组织 14 座公开仓中 13 座调用共享 `reusable-hygiene-gate.yml`，[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) 经正式登记采用等效的仓内独立卫生与 DCO 1.1 工作流（`.github/workflows/ci.yml`）；两套门禁执行完全一致的提交范围与正则校验规则：PR 检查 `base..head`（回落 `origin/<base>..HEAD`）内全部非合并提交，`push` 检查有效 `before..HEAD` 内全部非合并提交，无有效 `push` 基准或手动触发（`workflow_dispatch`）时统一回落检查最近一条非合并提交（`git rev-list --no-merges -n 1 HEAD`，自动跳过合并提交），且均严格要求邮箱域名含点号的 `Signed-off-by: Name <user@domain.tld>` 格式。
+- **全仓强制 DCO 1.1 与自动化门禁**：双组织所有非合并提交须携带含点号域名的 `Signed-off-by: Name <user@domain.tld>` 签署行（`git commit -s`）。双组织 14 座公开仓中 13 座调用 `reusable-hygiene-gate.yml`，[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) 运行经登记的等效仓内工作流（`.github/workflows/ci.yml`）；完整提交校验范围规则见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ## 5. 知识产权反馈与停更机型归档
 

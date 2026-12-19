@@ -100,7 +100,7 @@ export default defineConfig({
             ]
           },
           {
-            text: 'Architecture Deep Dive',
+            text: 'Architecture',
             collapsed: false,
             items: [
               { text: 'Architecture Overview', link: '/architecture/overview' },
@@ -180,7 +180,7 @@ export default defineConfig({
           {
             text: 'v0.2.0 / 2026-12',
             items: [
-              { text: '版本演进 (2026-12 / v0.2.0)', link: '/zh/community/changelog' },
+              { text: '版本演进（2026-12 / v0.2.0）', link: '/zh/community/changelog' },
               { text: '公开工程路线图', link: '/zh/community/roadmap' },
               { text: 'Core Releases 发布页', link: 'https://github.com/PaeoniaOS/core/releases' }
             ]
@@ -216,7 +216,7 @@ export default defineConfig({
               { text: '存储布局与 super 分区编排', link: '/zh/guide/storage-and-partitions' },
               { text: '设备移植指南（Stage 0-4）', link: '/zh/guide/porting-guide' },
               { text: '方式 A 与方式 B（BYOF）工作流', link: '/zh/guide/byof-workflow' },
-              { text: '单文件热挂载高效调试', link: '/zh/guide/hotbind-iteration' }
+              { text: '单文件热挂载调试（MS_BIND）', link: '/zh/guide/hotbind-iteration' }
             ]
           },
           {

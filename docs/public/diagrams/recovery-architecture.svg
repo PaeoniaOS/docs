@@ -38,7 +38,7 @@
 
   <!-- External Fetch Strip -->
   <rect x="46" y="416" width="560" height="44" rx="8" fill="#1E1B16" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <text x="60" y="436" fill="#FBBF24" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.5" font-weight="700">External Build Fetch (Zero Git GPL): fetch_f2fs_tools.sh -> f2fs-tools 1.17.0 (GPL-2.0)</text>
+  <text x="60" y="436" fill="#FBBF24" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11.5" font-weight="700">External Build Fetch (Zero Git GPL): fetch_f2fs_tools.sh -> f2fs-tools 1.17.0 (GPL-2.0-only)</text>
   <text x="60" y="452" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">Host 3-mode verification (Normal, ASan+UBSan+LSan, TSan) across 3 standalone C test suites</text>
 
   <!-- Silicon Platform Layer -->
@@ -102,9 +102,9 @@
 
   <rect x="660" y="422" width="374" height="134" rx="9" fill="#1A171C" stroke="#3A3E4A" stroke-width="1.2"/>
   <text x="676" y="444" fill="#F8FAFC" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12" font-weight="700">Mandatory Flashing &amp; Safety Sequence</text>
-  <text x="676" y="464" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">1. Zero physical GPT writes; protect xloader/bl2/uefi/tee</text>
-  <text x="676" y="483" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">2. Flash small target partitions (boot_b, init_boot_b, dtbo_b)</text>
-  <text x="676" y="502" fill="#F7B8C5" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.8">3. Re-enter bootloader and verify product ID</text>
-  <text x="676" y="521" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">4. Only after barrier: stream super sparse logical image</text>
-  <text x="676" y="540" fill="#6EE7B7" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.8">Fallback: set_active a targets stock slot if intact (excl. user data)</text>
+  <text x="676" y="464" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.8">1. Zero GPT writes; 2x getvar product == target ID</text>
+  <text x="676" y="483" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.8">2. Flash small partitions (boot/init_boot/vendor_boot)</text>
+  <text x="676" y="502" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.8">3. Stream super sparse image last (no async drops)</text>
+  <text x="676" y="521" fill="#F7B8C5" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.6">4. Force reboot-bootloader &amp; 2x getvar product sync</text>
+  <text x="676" y="540" fill="#6EE7B7" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="9.8">Fallback: set_active a targets stock slot if intact</text>
 </svg>

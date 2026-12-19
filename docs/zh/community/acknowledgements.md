@@ -13,7 +13,7 @@
 
 ## 2. 开源致谢清单
 
-PaeoniaOS 的架构演进与工具链建设得益于以下开源项目与社区先驱的宝贵成果，在此逐条致谢：
+PaeoniaOS 基于或参考了以下开源项目与社区实践：
 
 - **OpenHarmony 项目**（`Apache-2.0`）：核心操作系统架构、HDF/HDI/VDI 接口规范、Musl 用户态与系统服务契约。
 - **Linux 内核与 Android 开源项目（AOSP）**（`GPL-2.0-only` / `Apache-2.0`）：内核子系统、DRM/KMS、`DMA-BUF`、ConfigFS、`liblp` 以及 `Linux-syscall-note` UAPI 契约。
@@ -22,7 +22,7 @@ PaeoniaOS 的架构演进与工具链建设得益于以下开源项目与社区�
 - **LVGL（`v9.2.2`）**（`MIT`）：驱动 `PaeoniaOS/recovery` 跨芯片图形界面的开源嵌入式图形库。
 - **`CroqueMr/libreelec-CB1`**（`GPL-2.0-or-later`）：为 `PaeoniaOS/plugin` 中可选 `cb1-hdr` 动态 HDR 插件提供上游算法与 RPU 解析基础。
 - **Noto Sans（`SIL OFL 1.1`）**：用于以可复现方式离线生成 `PaeoniaOS/recovery` 预计算欧氏 SDF 开屏字标数据的开源字体。
-- **`AnyHarmonyOS` 与 `AnyHarmonyOSNext`**：早期社区在非侵入式多阶段引导与兼容层方向上的先锋探索。
+- **`AnyHarmonyOS` 与 `AnyHarmonyOSNext`**：早期非侵入式多阶段启动与兼容层实践。
 
 ::: info 非官方关联说明
 **PaeoniaOS** 是独立非营利开源技术社区，与华为、海思、开放原子开源基金会、小米、高通、联发科、Arm 及任何终端厂商均无隶属、合作、授权或官方背书关系。

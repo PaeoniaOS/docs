@@ -119,7 +119,7 @@ function docUrl(path: string): string {
           <p class="device-snap-note">
             {{
               isZh
-                ? '玄戒 O1 参考适配机型：显示、1Hz GRAM AOD、GPU 双引擎、硬编解码、5G 基带、多摄 ISP、Wi-Fi 6GHz 与 90W 快充已适配（Type-C DP-1 暂列 Partial 待回归复核），Day-0 SELinux Enforcing=1 零可行动 AVC 已验证，并配套 4 座开源 K/U/F 伴生仓。'
+                ? '玄戒 O1 参考适配机型：显示、1Hz GRAM AOD、GPU 双引擎、硬编解码、5G 基带、多摄 ISP、Wi-Fi 6GHz 与 90W 快充已适配（Type-C DP-1 暂列部分正常待回归复核），Day-0 SELinux Enforcing=1 零可行动 AVC 已验证，并配套 4 座开源 K/U/F 伴生仓。'
                 : 'Reference XRING O1 target: display, 1Hz GRAM AOD, dual-engine GPU, VC9000D/E video, 5G RIL, multi-camera ISP, Wi-Fi 6GHz, and 90W charging active (Type-C DP-1 Partial pending retest); Day-0 SELinux Enforcing=1 verified alongside 4 open K/U/F companion repos.'
             }}
           </p>
@@ -158,7 +158,7 @@ function docUrl(path: string): string {
       <div class="paeonia-section-head">
         <div>
           <h2 class="paeonia-section-title">
-            {{ isZh ? '双组织 14 仓库生态版图' : 'Dual-Org 14-Repo Topology' }}
+            {{ isZh ? '双组织 14 仓结构图' : 'Dual-Org 14-Repo Topology' }}
           </h2>
           <p class="paeonia-section-sub">
             {{
@@ -217,8 +217,8 @@ function docUrl(path: string): string {
           <p class="entry-desc">
             {{
               isZh
-                ? '核对零闭源托管边界、Apache-2.0 / GPL-2.0 / 多协议插件隔离规则、DCO 1.1 签名与芯片团队入驻流程。'
-                : 'Review zero-blob boundaries, Apache-2.0 / GPL-2.0 / multi-license plugin rules, DCO 1.1 sign-off, and silicon team onboarding.'
+                ? '核对零闭源托管边界、Apache-2.0 / GPL-2.0-only / 多协议插件隔离规则、DCO 1.1 签名与芯片团队入驻流程。'
+                : 'Review zero-blob boundaries, Apache-2.0 / GPL-2.0-only / multi-license plugin rules, DCO 1.1 sign-off, and silicon team onboarding.'
             }}
           </p>
         </a>

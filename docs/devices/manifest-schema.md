@@ -11,7 +11,7 @@ Every device officially registered in [`PaeoniaOS/devices`](https://github.com/P
 devices/<vendor>/<codename>/
 ├── device.yaml          # Declarative device manifest validated against device.schema.json
 ├── capabilities.json    # Feature flags consumed by PaeoniaOS/core/device-parts/control-center
-├── tier0-preload.txt    # Hot shared libraries eligible for 64KB PTE_CONT EROFS alignment
+├── tier0-preload.txt    # Hot shared libraries kept uncompressed (>= 64 KiB hot code) in unified 16-worker EROFS
 ├── README.md            # English device summary & validation commands
 └── README.zh-CN.md      # Simplified Chinese companion summary
 ```
@@ -60,8 +60,8 @@ soc:
   kernel_repo: "PaeoniaOS-Devices/xiaomi-xring-o1-kernel"
 
 compatibility:
-  core_min_version: "0.1.0"
-  builder_min_version: "0.1.0"
+  core_min_version: "0.2.0"
+  builder_min_version: "0.2.0"
 
 engineering_stage: "stage-3"
 
@@ -72,7 +72,7 @@ bootloader:
 kernel:
   version: "6.18.67-4k"
   branch: "main"
-  tag: "v0.1.0"
+  tag: "v0.2.0"
   dtbo_target: "6.18.21-os4.0.5.0/dtbo/entry05_id090f0000_rev0.dts"
   lz4p_ultra: true
   custom_kmods:
@@ -161,7 +161,11 @@ byof_inputs:
       "supported": true,
       "styles": ["natural", "vivid", "mono_natural", "mono_high_contrast", "identity_bypass"]
     },
-    "android_container": true
+    "android_container": true,
+    "dual_slot_flasher": true,
+    "npu_oss_adapter": true,
+    "wifi_hal_mt6639": true,
+    "euicc_lpa": true
   }
 }
 ```
@@ -177,10 +181,7 @@ byof_inputs:
 
 :::
 
-::: info General Porting Stage Rule vs `dijun` Example Values
-- **General Stage Rule**: New device ports in `Stage 0` through `Stage 3` may set `selinux.target_mode: "permissive"` (`enforcement_model: "two-stage"` or `"permissive"`) while gathering full AVC logs without `dontaudit` blind spots; `Stage 4` requires `target_mode: "enforcing"` (`zero_neverallow: true` applies to every stage).
-- **`dijun` Reference Case**: Even though `Xiaomi 15S Pro (dijun)` stays conservatively listed at `engineering_stage: "stage-3"` pending minor non-security peripheral closures, its SELinux policy already passed `Enforcing=1` verification from `t=0.0s` on real hardware (`target_mode: "enforcing"`, `enforcement_model: "day-0"`, `zero_neverallow: true`).
-:::
+> Note: `dijun` stays at `stage-3` while keeping `enforcement_model: "day-0"` verified on hardware; see [Security, SELinux & Standby](/architecture/security-and-power) for the general Stage 0-3 vs Stage 4 policy rule.
 
 ## 4. Validating Locally
 

@@ -2,7 +2,7 @@
 
 虽然 **方式 B（本地 BYOF）** 允许设备持有人在本地只读复用自有已解锁设备的固件分区快速跑通硬件，但 PaeoniaOS 的长期芯片工程体系同步推进「**将内核模块、用户态驱动与底层明文固件工具逐层替换为界面清晰、跨操作系统中立的纯开源实现**」，按职责与开源协议严格拆分为 **K 轨（内核）**、**U 轨（用户态驱动）** 与 **F 轨（固件工具与安全校验）**。
 
-以 **小米玄戒 `XRING O1`（`dijun` / `violin`）** 为旗舰参考平台，维护者 `@Hi-Jiajun` 通过独立公开的 `v0.1.0` / `v0.2.0` 伴生仓库交付完整三轨基础设施，仓内绝对零原厂闭源二进制并守住严格的许可证物理边界。
+以 **小米玄戒 `XRING O1`（`dijun` / `violin`）** 为参考硬件平台，维护者 `@Hi-Jiajun` 通过独立公开的 `v0.1.0` / `v0.2.0` 伴生仓库交付完整三轨基础设施，仓内绝对零原厂闭源二进制并守住严格的许可证物理边界。
 
 ## 1. 三轨替代架构与五仓分层边界
 
@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- |
 | **K 轨（内核模块）** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 跨操作系统中立的 Linux 6.18 纯源码驱动骨架、15 份附完整 SHA-256 溯源的同源分支找回模块（已剔除超大原厂 UFS 固件数组）、零 KMI 漂移 `6.18.32-4k` 与 `6.18.67-4k` LTS 补丁栈与四层离线门禁（四模内存安全，含 `dp_link_status_618`、`r8r8_lane_e`、`wave_h1b_hw_native` 三组宿主测试，原生 KUnit、`_Static_assert` ABI 断言与 4 核 SMP QEMU）。 |
 | **U 轨（用户态驱动）** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | 跨 OS 中立用户态驱动与守护进程（`open-batterysecret`、`vpu-stateless`、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi`）及严格仅通过 IPC/Socket 交互的独立进程目录 `modem-gpl2/`（`OpenMIPC`、`OpenThinMD`、`OpenSpeechCCCI`、`xring-wfc-xcap-ctl`）；仓内零原厂 `.so` 且原厂 HMAC/种子密钥为 0 字节。 |
-| **F 轨（开源固件工具）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | 纯源码底层固件安全校验器、线缆格式解析器与协处理器覆盖框架（`F-1` `cirrus-csdsp`、`F-2` `vdsp-xrp`、`F-3` `isp-overlay`）。**绝对零原厂固件二进制**、零 DSP 指令转储，并对 Tier 4-5 带签名/加密固件执行零算力物理隔离。 |
+| **F 轨（开源固件工具）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | 纯源码底层固件安全校验器、二进制格式解析器与协处理器覆盖框架（`F-1` `cirrus-csdsp`、`F-2` `vdsp-xrp`、`F-3` `isp-overlay`）。**绝对零原厂固件二进制**、零 DSP 指令转储，并对 Tier 4-5 带签名/加密固件执行零算力物理隔离。 |
 | **基础设备树（`DT`）** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only`（工具 `MIT`） | 纯文本 Linux 设备树（`base.dts` + 8 份 `dtbo/*.dts`）、`dt-bindings/xring/`、KMI `.symvers` 与 5 条版本分支的唯一归口仓库（K 轨仓库绝不重复拷贝设备树）。 |
 | **PaeoniaOS 芯片消费端** | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) 与 [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | `Apache-2.0`（`bsp`）/ `GPL-2.0-only`（`kernel`） | 经由 OpenHarmony VDI/HDI 与 Sidecar IPC 契约消费中立的 `K/U/F` 成果（如 `common/npu-bridge/`、`common/vpu-bridge/`、`common/audio-bt-dac/`、`common/camera-daemon/`，开源 NPU 后端对应 U 轨 [`npu-nnrt/`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers/tree/main/npu-nnrt) 与 [`npu-timvx-aot/`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers/tree/main/npu-timvx-aot)），并承担鸿蒙专属内核叠加层与配置。 |
 
@@ -23,7 +23,7 @@
 `Hi-Jiajun/xiaomi-xring-o1-kernel-modules` 将纯源码芯片内核驱动与特定操作系统用户态及设备树清晰拆离：
 
 - **零设备树重复**：设备树统一留在 `Hi-Jiajun/xiaomi-dijun-devicetree`；K 轨专注 `xring-modules/`、`xiaomi-modules/`、`graphics/dpu_hw/`、`platform/O1/`、`xring-uapi/` C 源码驱动与 15 份 SHA-256 核验同源找回模块。
-- **零 KMI 漂移 `6.18.32-4k` 与 `6.18.67-4k` LTS 补丁栈**：涵盖 BBML2/BBML3 硅片勘误白名单、`rodata=noalias` 块映射、容器 KABI 兼容栈、`O1_Xhee2KVM`、纯内存 `rust_binder.ko`、`CONFIG_SND_VERBOSE_PROCFS` 与 `mt6639-r2/` 网络命名空间与卸载补丁。
+- **零 KMI 漂移 `6.18.32-4k` 与 `6.18.67-4k` LTS 补丁栈**：涵盖 BBML2/BBML3 硅片勘误白名单、`rodata=noalias` 块映射、容器 KABI 兼容栈、`O1_Xhee2KVM`、纯内存 `rust_binder.ko`、`CONFIG_SND_VERBOSE_PROCFS` 与 `mt6639-r2/` 共存、网络命名空间与卸载补丁。
 - **四层纯离线验证（`L1-L3` + KUnit）**：
   - **L1 宿主机并发与内存安全**：覆盖 Normal、`ASan+UBSan+LSan`、`TSan` 与 `-D_FORTIFY_SOURCE=3`，并附原生 Linux KUnit 测试套件（`tests/kunit/xring_o1_kunit_suite.c`）。
   - **L2 编译期 ABI 断言**：`_Static_assert` 结构体布局检查，搭配 `PaeoniaOS/gki-sdk`（`gki-abi-gate`、`gki-kcfi-ko-gate`）联合拦截内核接口漂移。
@@ -46,15 +46,15 @@
 
 ## 4. F 轨：绝对零原厂二进制的开源固件工具链（`F-1` / `F-2` / `F-3`）
 
-`Hi-Jiajun/xiaomi-xring-o1-firmware`（`Apache-2.0 OR MIT`）执行全生态最严苛的 **零原厂固件二进制铁律**：即便不带签名的 Tier 1/3 明文固件、DSP 指令数组或商业调音/LUT 数组也严禁入仓。量产主力机完整只读保留原厂底座，F 轨以纯源码校验器与安全覆盖层配合三级验证协议体系演进：
+`Hi-Jiajun/xiaomi-xring-o1-firmware`（`Apache-2.0 OR MIT`）执行全生态最严苛的 **零原厂固件二进制铁律**：即便不带签名的 Tier 1/3 明文固件、DSP 指令数组或商业调音/LUT 数组也严禁入仓。量产主力机只读保留原厂固件，F 轨以纯源码校验器与安全覆盖层配合三级验证协议体系演进：
 
-1. **`F-1`（`cirrus-csdsp/` — 音频功放与触觉马达安全护栏）**：
+1. **`F-1`（`cirrus-csdsp/`：音频功放与触觉马达安全护栏）**：
    - 纯 C11 零 `libm` 库 `libxring_csdsp` 与 `xring-csdsp-ctl`，支持 `WMFW` v1/v2/v3 与 `WMDR` v1/v2 逐字节校验解析。
    - 硬编码 Fail-Closed 安全阈值：**`VBST <= 64%`**（`<= 7040 mV`）升压天花板、`<= 0.0 dB` 增益上限、扬声器热保护/RMS/直流阻抗窗口，以及 `CS40L26A` LRA 振幅、占空比、F0 谐振频窗与零直流偏移门禁。
-2. **`F-2`（`vdsp-xrp/` — 视觉 DSP 与 NPU RPMSG 协议栈）**：
+2. **`F-2`（`vdsp-xrp/`：视觉 DSP 与 NPU RPMSG 协议栈）**：
    - 提供 `libxring_vdsp_xrp`、`xring-vdsp-ctl` 与独立插件模板（`op_id >= 0x80000000` 避免与原厂命名空间冲突），覆盖 8x8 Tile `64x64x64` Square 3D LUT / `.cube` 互转。
    - 强制 Fail-Closed ELF32/ELF64 `W^X`/MMIO/IOVA 禁区拦截（封锁 `0xE9000000..0xE9FFFFFF` 及原厂 SRAM/SROM/COMM/MDR/DTS 保留区）、`"XVDP"` CRC-32 清单、严格 `[0.0, 1.0]` 有限值 3D LUT 校验，以及 16 字节 VirtIO-RPMSG 与 `"XRPM"` 64 槽滑动窗口防重放封装。
-3. **`F-3`（`isp-overlay/` — 用户态影像叠加与隔离 Cortex-R82 研究层）**：
+3. **`F-3`（`isp-overlay/`：用户态影像叠加与隔离 Cortex-R82 研究层）**：
    - 提供 `libxring_isp_ovl` 与 `xring-isp-ovl-ctl`，支持 CRC-32 + SHA-256 双完整性 `"XISO"` v1（`384 B`）叠加包生成与 `V1_7::SetColorCube` `786,432 B` RGB24 导出。
    - 强制有限光学参数边界、3x3 CCM 行和 `[0.25, 2.00]` 与行列式 `[0.10, 4.00]`、单调 `[0, 1]` 1D 色调曲线、RFC 3629 UTF-8 水印防注入（拦截 C0/C1/BiDi 字符），并配备隔离双核 Cortex-R82 `ELFCLASS64` / `248 B` `.resource_table` 静态安全审计器（严格 `< 0x85C00000` `rproc-boot-da`、`W^X`、拦截 `XRING_CONT`）。
 4. **Tier 4-5 物理死墙（零投入红线）**：

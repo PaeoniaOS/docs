@@ -5,7 +5,7 @@ description: Hardware and driver status matrix, protected partitions, and local 
 
 # Xiaomi 15S Pro (`dijun`)
 
-Reference **Stage 3 (`Alpha 1`, Hardware Adaptation + Day-0 `Enforcing=1` Verified)** target for PaeoniaOS powered by **Xiaomi XRING O1**. Boots **Linux 6.18.67-4k LTS** (`KMI_GENERATION=6`, `O1_Xhee2KVM`, pure-memory `rust_binder.ko`, `CONFIG_SND_VERBOSE_PROCFS`; stock `6.18.32` compatible) with `1440x3200` LTPO `1-120Hz` display + **`1Hz` GRAM AOD**, `DP-1` (`Partial`, fix merged pending retest), dual-engine `Immortalis-G925` / Mesa `PanVK` graphics, `VC9000D/E` video codec, `USB 3.2 Gen 2 (10Gbps)`, 5G NR RIL, 90W charging, and verified **Day-0 `SELinux Enforcing=1`** (`t=0.0s`, `neverallow == 0`, `REQUIRE_HW_TEE=1`, `SOFTWARE_FALLBACK=0`), alongside open-source `K/U/F` silicon companion repositories.
+Reference **Stage 3 (`Alpha 1`)** target powered by **Xiaomi XRING O1**, running **Linux 6.18.67-4k LTS** (`KMI_GENERATION=6`, `O1_Xhee2KVM`, pure-memory `rust_binder.ko`, `CONFIG_SND_VERBOSE_PROCFS`; stock `6.18.32` compatible). Core working capabilities include `1440x3200` LTPO `1-120Hz` display with **`1Hz` GRAM AOD**, dual-engine `Immortalis-G925` / Mesa `PanVK` graphics, `VC9000D/E` video codec, `USB 3.2 Gen 2 (10Gbps)`, 5G NR RIL, and 90W charging; `DP-1` is `Partial` pending retest. On `dijun`, **Day-0 `SELinux Enforcing=1`** (`t=0.0s`, `neverallow == 0`) is already verified on hardware; see [Security, SELinux & Standby](/architecture/security-and-power).
 
 <DeviceHeader
   model="Xiaomi 15S Pro"
@@ -37,7 +37,7 @@ Synchronized with [`profiles/xiaomi/dijun/HARDWARE.md`](https://github.com/Paeon
 
 | Subsystem | Hardware Component | DeviceTree Compatible / Node | Status | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **SoC & Core** | CPU / L3 / DDR DVFS | `XiaoMi,Xring_o1-o2s-phone`, `xring,xr-cpufreq`, `xring,l3_devfreq`, `xring,ddr_devfreq` | <StageBadge type="working" /> | Linux `6.18.67-4k` LTS (`KMI_GENERATION=6`, `O1_Xhee2KVM`, `rust_binder.ko`, `CONFIG_SND_VERBOSE_PROCFS`; stock `6.18.32` compatible) boots cleanly with full cluster DVFS |
+| **SoC & Core** | CPU / L3 / DDR DVFS | `XiaoMi,Xring_o1-o2s-phone`, `xring,xr-cpufreq`, `xring,l3_devfreq`, `xring,ddr_devfreq` | <StageBadge type="working" /> | Linux `6.18.67-4k` LTS (`KMI_GENERATION=6`, `O1_Xhee2KVM`, `rust_binder.ko`, `CONFIG_SND_VERBOSE_PROCFS`; stock `6.18.32` compatible) boots with full cluster DVFS |
 | **SoC & Core** | UFS Storage Controller | `xring,ufs` | <StageBadge type="working" /> | Dynamic `super` + `8/8` modem/calibration partitions mounted `ro,norecovery` |
 | **SoC & Core** | PMIC, Power Key & RTC | `xring,pmic-regulator`, `xring,pmic-pwrkey`, `xring,pmic-rtc` | <StageBadge type="working" /> | Regulators, power key, and RTC operational |
 | **SoC & Core** | Watchdog, Buses & Pinctrl | `snps,dw-wdt`, `xring,adsp-wdt`, `xring,dw-apb-uart`, `xring,dw-apb-ssi`, `xring,pinctrl` | <StageBadge type="working" /> | Watchdog closure, UART/SPI/I2C, and GPIO pinctrl working |
@@ -63,7 +63,7 @@ Synchronized with [`profiles/xiaomi/dijun/HARDWARE.md`](https://github.com/Paeon
 | **Touch, Bio & Sensors** | Ultra-Wideband (UWB) | `nxp,sr200` | <StageBadge type="working" /> | Kernel node and userland service ready |
 | **Touch, Bio & Sensors** | Infrared Blaster (IR) | `ir-spi` | <StageBadge type="partial" /> | Kernel SPI IR driver node ready; cold-boot service autostart in progress |
 | **USB Type-C & Power** | USB 3.2 Controller & Type-C PHY | `xring,o1,usb`, `xring,snps,dwc3`, `xring,o1,usb-combophy`, `usb-c-connector`, `usb-repeater,PTN3222` | <StageBadge type="working" /> | USB 3.2 Gen 2 (10Gbps), `hdc`, and OTG working (DP Alt-Mode currently Partial on 6.18.67-4k; see Display row) |
-| **USB Type-C & Power** | Charging & Fuel Gauge | `mca,buckchg_jeita`, `mca,protocol_pd`, `mca,quick_wireless`, `mca,wireless_revchg`, `ti,bq27z561_master` | <StageBadge type="working" /> | 90W `PD_PPS`, 50W wireless, 10W reverse wireless, and `80%` thermal bypass working |
+| **USB Type-C & Power** | Wired/Wireless Charging & Fuel Gauge | `mca,buckchg_jeita`, `mca,protocol_pd`, `mca,quick_wireless`, `mca,wireless_revchg`, `ti,bq27z561_master` | <StageBadge type="working" /> | 90W `PD_PPS`, 50W wireless, 10W reverse wireless, and `80%` thermal bypass working |
 | **Security & Virt** | SELinux Access Control | Linux Security Module (`SELinux`) | <StageBadge type="working" /> | Verified **Day-0 `Enforcing=1`** (`t=0.0s`, `neverallow == 0`, `REQUIRE_HW_TEE=1`, `SOFTWARE_FALLBACK=0`, `Alpha 1`) |
 | **Security & Virt** | Hardware Virtualization (KVM) | `xring,xhee-xrvm` | <StageBadge type="unsupported" /> | OEM EL2 hypervisor (`xhee`) occupies EL2; `/dev/kvm` unavailable |
 
@@ -73,12 +73,12 @@ Declared in [`devices/xiaomi/dijun/device.yaml`](https://github.com/PaeoniaOS/de
 
 - **Critical Read-Only (`ro,norecovery`) Partitions**: `persist`, `modem_a`, `modem_b`, `nvram`, `nvdata`, `nvcfg`, `protect1`, `protect2`.
 - **Untouched Low-Level Bootchain (Never Modify / Keep Stock)**: `xloader_{a,b}`, `bl2_{a,b}`, `uefi_{a,b}`, `tee_{a,b}`, and physical `gpt`. Do not re-lock an active open-source bootloader slot (`flash_all_lock` stays forbidden) so fastboot rollback remains intact.
-- **Dual-Slot Safe Flashing & UEFI Barrier**: Always flash small physical target-slot boot partitions first (`boot_b`, `init_boot_b`, `vendor_boot_b`, `dtbo_b`, `recovery_b`, `vbmeta`), run `fastboot reboot-bootloader`, verify `fastboot getvar product` reports `dijun`, and only then stream the large `super` sparse image onto the target slot. Never modify `boot_logo_{a,b}` blindly across both slots.
+- **Dual-Slot Safe Flashing & UEFI Barrier**: First verify `fastboot getvar product` twice (`dijun`), flash small physical target-slot boot partitions first (`boot_b`, `init_boot_b`, `vendor_boot_b`, `dtbo_b`, `recovery_b`, `vbmeta`), stream the large `super` sparse image last, then immediately force `fastboot reboot-bootloader` to flush UFS writes and re-verify `getvar product` twice before `set_active` and `reboot`. Never modify `boot_logo_{a,b}` blindly across both slots.
 - **Local User-Owned BYOF Inputs (Approach B)**: `vendor_a`, `odm_a`, `vendor_boot_a`, `dtbo_a` (extracted locally on the device owner's computer; never uploaded to Git).
 
 ## 3. XRING O1 Open-Source K/U/F Companion Track
 
-In parallel with the [`PaeoniaOS`](https://github.com/PaeoniaOS) / [`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) repositories, `@Hi-Jiajun` publishes an independent open-source silicon stack with zero proprietary OEM binaries and OS-neutral interfaces — the three K/U/F repositories are currently at `v0.1.0`, while the independent DeviceTree repository is currently at `v0.2.0` (see the architectural deep dive in [Open-Silicon K/U/F Replacement Tracks](/architecture/open-silicon-tracks)):
+In parallel with the [`PaeoniaOS`](https://github.com/PaeoniaOS) / [`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) repositories, `@Hi-Jiajun` publishes an independent open-source silicon stack with zero proprietary OEM binaries and OS-neutral interfaces (the three K/U/F repositories are at `v0.1.0`, and the independent DeviceTree repository is at `v0.2.0`; see [Open-Silicon K/U/F Replacement Tracks](/architecture/open-silicon-tracks)):
 
 | Track | Repository | License | Scope & Objective Status |
 | :--- | :--- | :--- | :--- |
@@ -101,8 +101,8 @@ paeonia-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
 git clone https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp.git
 cd xiaomi-xring-o1-bsp
 
-# Portable toolchain env vars used for target builds:
-# UNIOHOS_LLVM_ROOT, UNIOHOS_MUSL_INC, UNIOHOS_SYSROOT, UNIOHOS_WORK_DIR
+# Build scripts read UNIOHOS_LLVM_ROOT / UNIOHOS_LLVM_BIN, UNIOHOS_MUSL_INC / OHOS_SYSROOT;
+# workspace path reads PAEONIA_WORKSPACE (UNIOHOS_WORKSPACE fallback) and PAEONIA_CORE_DIR (UNIOHOS_CORE_DIR fallback)
 make check
 ```
 

@@ -11,7 +11,7 @@
 devices/<厂商>/<代号>/
 ├── device.yaml          # 对照 device.schema.json 校验的声明式机型清单
 ├── capabilities.json    # 供 PaeoniaOS/core/device-parts/control-center 读取的硬件能力开关
-├── tier0-preload.txt    # 参与 EROFS 64KB PTE_CONT 对齐的高频共享库清单
+├── tier0-preload.txt    # 统一 16 核单档 EROFS 中建议保持免压的热高频共享库清单（>= 64 KiB 热代码）
 ├── README.md            # 英文机型简介与本地校验命令
 └── README.zh-CN.md      # 简体中文伴生说明
 ```
@@ -34,7 +34,7 @@ devices/<厂商>/<代号>/
 | `sidecar` | `enabled`, `services` | 布尔开关、Sidecar 服务标识数组以及可选 `bionic_api_level`。 |
 | `selinux` | `target_mode`, `zero_neverallow` | `target_mode`（`enforcing` / `permissive`），**`zero_neverallow` 必须为 `true`**；可选 `enforcement_model`（`day-0` / `two-stage` / `permissive`）与 `two_stage_boot_done`。 |
 | `power` | `standby_cpu_budget_pct` | 休眠守护 CPU 预算上限不超过 `5.0`%；可选 `charge_bypass_percent`（`50` 至 `100`）。 |
-| `safety` | *(object)* | 可选 `oled_bri_zero_guard`、`untouched_bootchain_partitions` 与 `ufs_readonly_partitions`。 |
+| `safety` | *（对象）* | 可选 `oled_bri_zero_guard`、`untouched_bootchain_partitions` 与 `ufs_readonly_partitions`。 |
 | `byof_inputs` | `zero_remote_blobs`, `local_partitions` | **`zero_remote_blobs` 必须为 `true`**；`local_partitions` 列出本地需提供的只读分区名（方式 A 纯开源可为空数组 `[]`）。 |
 
 ## 3. 参考清单示例（小米 15S Pro / `dijun`）
@@ -60,8 +60,8 @@ soc:
   kernel_repo: "PaeoniaOS-Devices/xiaomi-xring-o1-kernel"
 
 compatibility:
-  core_min_version: "0.1.0"
-  builder_min_version: "0.1.0"
+  core_min_version: "0.2.0"
+  builder_min_version: "0.2.0"
 
 engineering_stage: "stage-3"
 
@@ -72,7 +72,7 @@ bootloader:
 kernel:
   version: "6.18.67-4k"
   branch: "main"
-  tag: "v0.1.0"
+  tag: "v0.2.0"
   dtbo_target: "6.18.21-os4.0.5.0/dtbo/entry05_id090f0000_rev0.dts"
   lz4p_ultra: true
   custom_kmods:
@@ -161,7 +161,11 @@ byof_inputs:
       "supported": true,
       "styles": ["natural", "vivid", "mono_natural", "mono_high_contrast", "identity_bypass"]
     },
-    "android_container": true
+    "android_container": true,
+    "dual_slot_flasher": true,
+    "npu_oss_adapter": true,
+    "wifi_hal_mt6639": true,
+    "euicc_lpa": true
   }
 }
 ```
@@ -177,10 +181,7 @@ byof_inputs:
 
 :::
 
-::: info 通用移植阶段规则与 `dijun` 参考示例的对应关系
-- **通用移植阶段规则**：新设备在 `Stage 0` 至 `Stage 3` 适配期内允许设置 `selinux.target_mode: "permissive"`（`enforcement_model: "two-stage"` 或 `"permissive"`）以完整收集 AVC 日志；进入 `Stage 4` 必须启用 `target_mode: "enforcing"`（全阶段均强制 `zero_neverallow: true`）。
-- **`dijun` 参考设备情况**：小米 15S Pro（`dijun`）因少量非安全外设收尾项尚未全部收敛，清单中仍客观标示 `engineering_stage: "stage-3"`，但其 SELinux 策略已提前在实机验证通过冷启 `t=0.0s` 强控（`target_mode: "enforcing"`、`enforcement_model: "day-0"`、`zero_neverallow: true`）。
-:::
+> 注：`dijun` 维持 `stage-3` 并已在实机验证 `enforcement_model: "day-0"`，通用 Stage 0-3 与 Stage 4 阶段规则详见 [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power)。
 
 ## 4. 本地校验命令
 

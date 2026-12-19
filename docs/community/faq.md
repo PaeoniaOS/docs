@@ -13,7 +13,7 @@ When loading the vendor `.ko` dependency closure in Stage-1 PID1, encountering `
 :::
 
 ::: details Why does first-stage init crash with EBUSY on /dev, /proc, or /sys?
-Do not leave stock AOSP `first_stage_init` `CHECKCALL(mount(...))` calls running on mountpoints already initialized by your custom PID1 wrapper. Check mount state cleanly or hand off cleanly into OpenHarmony's `switch_root /usr /bin/init --second-stage`.
+Do not leave stock AOSP `first_stage_init` `CHECKCALL(mount(...))` calls running on mountpoints already initialized by your custom PID1 wrapper. Check mount state first or hand off directly into OpenHarmony's `switch_root /usr /bin/init --second-stage`.
 :::
 
 ## Kernel ABI & Hardware Capabilities
@@ -27,11 +27,11 @@ ARM64 Android GPU drivers inline `mrs xN, tpidr_el0` assuming Bionic TCB slot of
 :::
 
 ::: details Why does Xiaomi 15S Pro (dijun) enforce Day-0 SELinux Enforcing=1 while the general guide allows Permissive during Stage 3?
-Under the general [Device Porting Guide](/guide/porting-guide) and [Security, SELinux & Standby](/architecture/security-and-power) scale, new device ports may run in **`Permissive (Enforcing=0)`** throughout Stage 0-3 while harvesting complete AVC traces, and lock **`SELinux Enforcing=1`** at Stage 4. On `dijun`, SELinux Day-0 `Enforcing=1` (`t=0.0s`, `neverallow == 0`, zero actionable runtime AVC) has already been verified on real hardware, while the device's overall maturity stage remains honestly labeled **`Stage 3`** until the remaining non-security peripheral items (such as full SCP sub-sensor recovery) are finished.
+`dijun` remains `Stage 3` pending non-security peripheral items while already passing hardware **Day-0 `Enforcing=1`** (`t=0.0s`, `neverallow == 0`). See [Security, SELinux & Standby](/architecture/security-and-power) for the general Stage 0-3 vs Stage 4 rule.
 :::
 
 ::: details Why is /dev/kvm unavailable on Xiaomi 15S Pro (dijun)?
-On retail Xiaomi `XRING O1` hardware, the OEM EL2 hypervisor (`xhee`) occupies EL2, so Linux boots at EL1 without KVM access. This is an architectural hardware boundary documented honestly as `Unsupported` in the device matrix.
+On retail Xiaomi `XRING O1` hardware, the OEM EL2 hypervisor (`xhee`) occupies EL2, so Linux boots at EL1 without KVM access. This hardware boundary is documented as `Unsupported` in the device matrix.
 :::
 
 ## Licensing, BYOF & Community
