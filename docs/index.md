@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: "PaeoniaOS"
-  text: "OpenHarmony Porting & Multi-Platform Hardware Adaptation"
+  text: "Porting HarmonyOS & OpenHarmony to non-native hardware"
   tagline: "Modular userland bridges, GKI 6.x kernel verification, graphical recovery, and local BYOF synthesis across ARM64 and x86_64 hardware. Zero proprietary binary hosting."
   image:
     src: /logo.svg

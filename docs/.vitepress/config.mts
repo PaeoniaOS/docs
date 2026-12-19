@@ -26,7 +26,7 @@ export default defineConfig({
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:title', content: 'PaeoniaOS Documentation Portal' }],
-    ['meta', { name: 'twitter:description', content: 'OpenHarmony Porting, GKI 6.x Verification, Graphical Recovery, UnioDeck & Open Silicon K/U/F Tracks' }],
+    ['meta', { name: 'twitter:description', content: 'Porting HarmonyOS & OpenHarmony to non-native hardware: GKI 6.x Verification, Graphical Recovery, UnioDeck & Open Silicon K/U/F Tracks' }],
     ['meta', { name: 'twitter:image', content: 'https://paeoniaos.github.io/docs/og-card.png' }]
   ],
 

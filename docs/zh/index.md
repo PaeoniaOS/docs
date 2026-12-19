@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: "PaeoniaOS"
-  text: "面向开源鸿蒙的跨平台移植与多硬件适配社区"
+  text: "面向非原生硬件的 HarmonyOS 与 OpenHarmony 移植"
   tagline: "覆盖模块化用户态桥接、GKI 6.x 内核离线验证、跨芯片图形恢复与本地 BYOF 合成方案，支持 ARM64 与 x86_64 硬件，社区零闭源固件托管。"
   image:
     src: /logo.svg
