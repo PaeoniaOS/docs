@@ -25,7 +25,7 @@ Eleven repositories publish verified `v0.2.0` source-only releases, alongside `P
 | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `v0.1.0` | `Apache-2.0 OR MIT` | Initial public **F-Track** release: absolute zero-blob `F-1` (`cirrus-csdsp`), `F-2` (`vdsp-xrp`), and `F-3` (`isp-overlay`) safety validators and protocol specs. |
 | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `v0.3.1-pre` | `GPL-3.0` | Cross-device `MT6639` Wi-Fi 7 / 6GHz EHT hotspot and LE Audio research (`dijun`, `violin`, `jinghu`) with full bilingual README split. |
 | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) & [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `v0.1.0` *(pre-release)* | `MIT` | Dual-org governance constitution, 20-repo repository map, reusable hygiene/PR-assistant/stale workflows, and standardized 4-badge bilingual READMEs across 18 published repositories. |
-| `hisilicon-kirin9000c-{bsp,kernel}` | Bootstrap | `Apache-2.0` / `GPL-2.0-only` | Stage 1 laptop bootstrap on **Huawei Qingyun L420x** (`qingyun-l420x`): Ethernet serial + `HDC` verified, DRM/KMS & `ION` `.ko` PRs in review. |
+| `hisilicon-charlotte-{bsp,kernel}` | Bootstrap | `Apache-2.0` / `GPL-2.0-only` | Stage 1 laptop bootstrap on **Huawei Qingyun L420x** (`qingyun-l420x`): Ethernet serial + `HDC` verified, DRM/KMS & `ION` `.ko` PRs in review. |
 
 ## 2. Major Engineering Milestones (`v0.1.0 -> v0.2.0`)
 

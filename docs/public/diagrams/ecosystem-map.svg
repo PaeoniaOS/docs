@@ -138,7 +138,7 @@
   <text x="466" y="472" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">HMFS ioctl compat stack</text>
 
   <rect x="678" y="372" width="196" height="108" rx="9" fill="#12211C" stroke="#AD1D38" stroke-width="1.2"/>
-  <text x="690" y="394" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">hisilicon-kirin9000c-bsp</text>
+  <text x="690" y="394" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">hisilicon-charlotte-bsp</text>
   <rect x="690" y="403" width="84" height="18" rx="5" fill="#5C1826"/>
   <text x="732" y="416" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">Apache-2.0</text>
   <rect x="782" y="403" width="70" height="18" rx="5" fill="#2B2E38"/>
@@ -148,7 +148,7 @@
   <text x="690" y="472" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">DRM/KMS bootstrap active</text>
 
   <rect x="884" y="372" width="196" height="108" rx="9" fill="#1A1811" stroke="#D97706" stroke-width="1.2"/>
-  <text x="896" y="394" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">hisilicon-kirin9000c-kernel</text>
+  <text x="896" y="394" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">hisilicon-charlotte-kernel</text>
   <rect x="896" y="403" width="94" height="18" rx="5" fill="#78350F"/>
   <text x="943" y="416" text-anchor="middle" fill="#FCD34D" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">GPL-2.0-only</text>
   <rect x="998" y="403" width="66" height="18" rx="5" fill="#2B2E38"/>

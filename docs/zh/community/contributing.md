@@ -39,7 +39,7 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
    | **含 `scripts/check_hygiene.py` 仓库（`13` 座）** | `PaeoniaOS/{docs,core,builder,gki-sdk,devices,plugin,recovery}`、`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`、`Hi-Jiajun/{xiaomi-dijun-devicetree,unisu,xiaomi-xring-o1-kernel-modules,xiaomi-xring-o1-user-drivers,xiaomi-xring-o1-firmware}` | `python3 scripts/check_hygiene.py`（其中 3 座 `xiaomi-xring-o1-*` 芯片仓另须运行 `python3 scripts/check_repo_hygiene.py --root . --check-dco`，并按各仓 README 运行 `make` / `unittest` 套件） |
    | **组织治理仓库（`2` 座）** | `PaeoniaOS/.github`、`PaeoniaOS-Devices/.github` | 由 `.github/workflows/hygiene-selfcheck.yml` 校验（YAML 语法、`CODEOWNERS`、零检出 PR 助手规则） |
    | **UnioDeck 真机测试平台（`1` 座）** | `PaeoniaOS/uniodeck` | 由 `.github/workflows/ci.yml` 仓内独立卫生与 DCO 作业校验，并运行 `cargo test --workspace`、`make -C device-agent host` 与 `pnpm --filter @uniodeck/ui test` |
-   | **XRING O1 内核与麒麟初始仓（`3` 座）** | `PaeoniaOS-Devices/xiaomi-xring-o1-kernel`、`PaeoniaOS-Devices/hisilicon-kirin9000c-{bsp,kernel}` | `make verify`（`xiaomi-xring-o1-kernel`）及各自 `.github/workflows/ci.yml` + 共享 `reusable-hygiene-gate.yml` |
+   | **XRING O1 内核与麒麟初始仓（`3` 座）** | `PaeoniaOS-Devices/xiaomi-xring-o1-kernel`、`PaeoniaOS-Devices/hisilicon-charlotte-{bsp,kernel}` | `make verify`（`xiaomi-xring-o1-kernel`）及各自 `.github/workflows/ci.yml` + 共享 `reusable-hygiene-gate.yml` |
    | **MT6639 无线研究仓（`1` 座）** | `Hi-Jiajun/mt6639-wifi7-dijun` | `find modules tools tests -type f -name '*.sh' -print0 \| xargs -0 -n 1 sh -n` 与 `python3 -m unittest discover -s tests -v` |
 
    - **贡献者统一合规要求（全部 `20` 仓）**：无论各仓 CI 自动化覆盖颗粒度如何，面向全部 20 座公开仓的提交均须遵守零闭源二进制（遵循已登记的单仓白名单例外）、零 NUL 字节、零私钥、零个人开发机路径（`/home/<用户>/`）以及合法的 DCO 1.1 `Signed-off-by: Name <email>` 签署规范（`git commit -s`）。

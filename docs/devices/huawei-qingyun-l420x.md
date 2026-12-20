@@ -25,19 +25,19 @@ First laptop/PC HarmonyOS / OpenHarmony bring-up target in `PaeoniaOS-Devices`, 
     { label: 'Registry Status', value: 'Bootstrap (Manifest Pending)' }
   ]"
   :links="[
-    { label: 'hisilicon-kirin9000c-bsp', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp' },
-    { label: 'hisilicon-kirin9000c-kernel', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-kernel' },
-    { label: 'Upstream HARDWARE.md', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md' }
+    { label: 'hisilicon-charlotte-bsp', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp' },
+    { label: 'hisilicon-charlotte-kernel', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel' },
+    { label: 'Upstream HARDWARE.md', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md' }
   ]"
 />
 
 ::: info Initial Bootstrap Status
-The repository layout for `hisilicon-kirin9000c-bsp` (`Apache-2.0`) and `hisilicon-kirin9000c-kernel` (`GPL-2.0-only`) is live under `PaeoniaOS-Devices`, while Stage 1 bring-up patches, DeviceTree/ACPI sources, and the `PaeoniaOS/devices` manifest (`devices/huawei/qingyun-l420x/`) are currently being organized.
+The repository layout for `hisilicon-charlotte-bsp` (`Apache-2.0`) and `hisilicon-charlotte-kernel` (`GPL-2.0-only`) is live under `PaeoniaOS-Devices`, while Stage 1 bring-up patches, DeviceTree/ACPI sources, and the `PaeoniaOS/devices` manifest (`devices/huawei/qingyun-l420x/`) are currently being organized.
 :::
 
 ## 1. Hardware & Subsystem Status Matrix
 
-Synchronized with [`profiles/huawei/qingyun-l420x/HARDWARE.md`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md):
+Synchronized with [`profiles/huawei/qingyun-l420x/HARDWARE.md`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md):
 
 | Subsystem | Hardware / Target | Status | Notes |
 | :--- | :--- | :--- | :--- |
@@ -62,7 +62,7 @@ Porting OpenHarmony onto an ARM64 laptop differs from Android A/B smartphones in
 
 ## 3. Repository Layout & Contributing
 
-- **`hisilicon-kirin9000c-bsp`** (`Apache-2.0`): `common/` shared Kirin 9000C userspace modules + `profiles/huawei/qingyun-l420x/` board profile.
-- **`hisilicon-kirin9000c-kernel`** (`GPL-2.0-only`): `patches/` ordered kernel patch series, `dts/huawei/qingyun-l420x/` pure-text DeviceTree/ACPI sources, and `modules/` out-of-tree `.ko` sources.
+- **`hisilicon-charlotte-bsp`** (`Apache-2.0`): `common/` shared Kirin 9000C userspace modules + `profiles/huawei/qingyun-l420x/` board profile.
+- **`hisilicon-charlotte-kernel`** (`GPL-2.0-only`): `patches/` ordered kernel patch series, `dts/huawei/qingyun-l420x/` pure-text DeviceTree/ACPI sources, and `modules/` out-of-tree `.ko` sources.
 
 Contributors with Qingyun L420x or sibling Kirin 9000C hardware can coordinate via [`PaeoniaOS/.github/discussions`](https://github.com/PaeoniaOS/.github/discussions) and open DCO-signed PRs following [Contributing, DCO & Governance](/community/contributing).

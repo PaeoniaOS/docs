@@ -122,7 +122,7 @@ const siliconRepos: RepoItem[] = [
   },
   {
     org: 'PaeoniaOS-Devices',
-    name: 'hisilicon-kirin9000c-bsp',
+    name: 'hisilicon-charlotte-bsp',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
     enDesc: 'HiSilicon Kirin 9000C userspace BSP and Huawei Qingyun L420x (PC) Stage 1 bootstrap profile.',
@@ -130,7 +130,7 @@ const siliconRepos: RepoItem[] = [
   },
   {
     org: 'PaeoniaOS-Devices',
-    name: 'hisilicon-kirin9000c-kernel',
+    name: 'hisilicon-charlotte-kernel',
     licenseType: 'gpl',
     licenseText: 'GPL-2.0-only',
     enDesc: 'Pure-source kernel patch series, DeviceTree/ACPI layout, and module skeleton for Kirin 9000C.',
