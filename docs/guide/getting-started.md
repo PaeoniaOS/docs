@@ -4,9 +4,9 @@ This page gives you a practical map of the **PaeoniaOS** dual-organization layou
 
 ## 1. What PaeoniaOS Provides
 
-**PaeoniaOS** builds open-source adaptation layers, kernel ABI verification tools, graphical recovery software, and declarative build manifests for running **HarmonyOS & OpenHarmony** across ARM64 and x86_64 hardware (phones, tablets, laptops/PCs, and SBCs).
+**PaeoniaOS** is not a standalone operating system or distribution. It is an open-source porting project providing hardware adaptation layers (BSP), kernel verification tools, graphical recovery, and testing tooling for running **HarmonyOS & OpenHarmony** on non-native hardware (ARM64 and x86_64 phones, tablets, laptops/PCs, and SBCs).
 
-To stay strictly open-source while supporting real consumer devices, the project separates two build directions:
+To stay strictly open-source while supporting real consumer devices, the project separates two porting approaches:
 
 - **Approach A (Pure Open-Source OpenHarmony Base)**: Builds directly on upstream open-source `OpenHarmony` (`Apache-2.0`) with zero proprietary blobs. Suitable for early bring-up, kernel validation, DRM/KMS bring-up, open-source Mesa graphics, and open driver development.
 - **Approach B (Local BYOF Synthesis)**: Enables `OpenHarmony / HarmonyOS` ports on your own unlocked device by combining your device's local read-only partitions (**BYOF**, Bring Your Own Firmware) with PaeoniaOS open-source adaptation layers on your own computer. PaeoniaOS never hosts or redistributes commercial images or firmware blobs.

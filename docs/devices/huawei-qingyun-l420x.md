@@ -5,7 +5,7 @@ description: Stage 1 bootstrap status, subsystem matrix, and repository layout f
 
 # Huawei Qingyun L420x (`qingyun-l420x`)
 
-First laptop/PC bring-up target in `PaeoniaOS-Devices`, powered by **HiSilicon Kirin 9000C**. Currently at **Stage 1 (Minimal Boot)**: the Linux kernel boots into early userspace with Ethernet serial debugging and `HDC` shell verified, while the initial Kirin 9000C repository layout is online and Stage 1 sources are being organized.
+First laptop/PC HarmonyOS / OpenHarmony bring-up target in `PaeoniaOS-Devices`, powered by **HiSilicon Kirin 9000C**. Currently at **Stage 1 (Minimal Boot)**: the Linux kernel boots into early userspace with Ethernet serial debugging and `HDC` shell verified, while the initial Kirin 9000C repository layout is online and Stage 1 sources are being organized.
 
 <DeviceHeader
   model="Huawei Qingyun L420x"

@@ -1,6 +1,6 @@
 # 系统架构总览
 
-**PaeoniaOS** 采用模块化、跨平台的四层架构，使 HarmonyOS 与 OpenHarmony 用户态能够稳定运行在 ARM64 与 x86_64 硬件之上，同时保持严格的许可证物理边界、零闭源二进制托管，并兼容纯开源驱动（方式 A）与本地只读固件复用（方式 B）两条路线。
+**PaeoniaOS** 并非独立操作系统或新发行版；它采用模块化、跨平台的四层移植架构，使 HarmonyOS 与 OpenHarmony 用户态能够稳定运行在 ARM64 与 x86_64 硬件之上，同时保持严格的许可证物理边界、零闭源二进制托管，并兼容纯开源驱动（方式 A）与本地只读固件复用（方式 B）两条路线。
 
 ## 1. 整体分层与双组织边界
 
@@ -8,7 +8,7 @@
 
 ### 为什么拆分双组织与四层架构
 
-1. **跨芯片核心平台（`PaeoniaOS/core`、`recovery`、`builder`、`gki-sdk`、`uniodeck`、`devices`）**：
+1. **跨芯片核心适配与工具链（`PaeoniaOS/core`、`recovery`、`builder`、`gki-sdk`、`uniodeck`、`devices`）**：
    - 统一承载与具体芯片无关的 C/C++/ArkTS 运行态、图形恢复核心、声明式 Schema、GKI 离线验证工具以及主机侧设备测试取证平台（`PaeoniaOS/uniodeck`）。
    - 各设备仓库绝不拷贝 `PaeoniaOS/*` 中的公共模块，仅在 `device.yaml` 中通过 `compatibility` 声明最低兼容版本。
 2. **芯片专属硬件适配层（`PaeoniaOS-Devices/<厂商>-<芯片>-bsp`，`Apache-2.0`）**：

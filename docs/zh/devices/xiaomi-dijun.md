@@ -5,7 +5,7 @@ description: 小米 15S Pro（dijun / 玄戒 XRING O1）硬件与驱动状态矩
 
 # 小米 15S Pro（`dijun`）
 
-PaeoniaOS 当前 **Stage 3（`Alpha 1`）** 参考设备，搭载 **小米玄戒 XRING O1** 与 **Linux 6.18.67-4k LTS**（`KMI_GENERATION=6`、`O1_Xhee2KVM`、纯内存 `rust_binder.ko`、`CONFIG_SND_VERBOSE_PROCFS`，兼容原厂 `6.18.32`）。已验证 `1440x3200` LTPO `1-120Hz` 与硬件 **`1Hz` GRAM AOD**、`Immortalis-G925` / Mesa `PanVK`、`VC9000D/E`、`USB 3.2 Gen 2（10Gbps）`、5G NR 与 90W 快充；`DP-1` 暂列部分正常待联测复核。实机已验证 **Day-0 `SELinux Enforcing=1`**（`t=0.0s`，`neverallow == 0`），详见 [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power)。
+PaeoniaOS 移植项目当前 **Stage 3（`Alpha 1`）** HarmonyOS / OpenHarmony 适配参考设备，搭载 **小米玄戒 XRING O1** 与 **Linux 6.18.67-4k LTS**（`KMI_GENERATION=6`、`O1_Xhee2KVM`、纯内存 `rust_binder.ko`、`CONFIG_SND_VERBOSE_PROCFS`，兼容原厂 `6.18.32`）。已验证 `1440x3200` LTPO `1-120Hz` 与硬件 **`1Hz` GRAM AOD**、`Immortalis-G925` / Mesa `PanVK`、`VC9000D/E`、`USB 3.2 Gen 2（10Gbps）`、5G NR 与 90W 快充；`DP-1` 暂列部分正常待联测复核。实机已验证 **Day-0 `SELinux Enforcing=1`**（`t=0.0s`，`neverallow == 0`），详见 [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power)。
 
 <DeviceHeader
   model="小米 15S Pro"

@@ -2,7 +2,7 @@
 
 > **Legal & Trademark Notice**
 >
-> **PaeoniaOS** is an independent, non-profit open-source community porting HarmonyOS & OpenHarmony to non-native hardware.
+> **PaeoniaOS** is not a standalone operating system or distribution. It is an open-source porting project providing hardware adaptation layers (BSP), kernel verification tools, graphical recovery, and testing tooling for running HarmonyOS & OpenHarmony on non-native hardware.
 > 1. **Non-Affiliation**: PaeoniaOS is **not** affiliated with, endorsed by, sponsored by, or authorized by Huawei Technologies Co., Ltd., HiSilicon, the OpenAtom Foundation, Xiaomi Corporation, Qualcomm Incorporated, MediaTek Inc., Arm Limited, or any device manufacturer. Names such as `OpenHarmony`, `HarmonyOS`, `HiSilicon`, `Kirin`, `Qingyun`, `Xiaomi`, `HyperOS`, `XRING`, `Snapdragon`, `Dimensity`, and `Arm` are trademarks of their respective owners and are used solely for hardware compatibility identification.
 > 2. **Zero Proprietary Binary Hosting**: PaeoniaOS and PaeoniaOS-Devices Git repositories contain only open-source code, build recipes, and documentation. No proprietary system images, closed-source libraries, firmware blobs, trusted applications, or commercial packages are stored or redistributed.
 

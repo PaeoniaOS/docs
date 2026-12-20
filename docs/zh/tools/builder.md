@@ -1,6 +1,6 @@
-# PaeoniaOS Builder 工具链与存储打包（`PaeoniaOS/builder`）
+# Builder 移植配方工具链与存储打包（`PaeoniaOS/builder`）
 
-[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)（`Apache-2.0`，包名 `paeonia-builder`，兼容别名 `uniohos-builder`）提供声明式 `device.yaml` 校验器、方式 A 规格查询 CLI、方式 B 五步本地合成规划器、统一 16 核单档 EROFS 存储工具（`fs-tools/`）以及单文件热挂载工装（`harness/`）。
+[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)（`Apache-2.0`，包名 `paeonia-builder`，兼容别名 `uniohos-builder`）面向 HarmonyOS / OpenHarmony 移植（并非独立操作系统），提供声明式 `device.yaml` 校验器、方式 A OpenHarmony 规格查询 CLI、方式 B 五步本地合成规划器、统一 16 核单档 EROFS 存储工具（`fs-tools/`）以及单文件热挂载工装（`harness/`）。
 
 ## 1. 安装方式
 

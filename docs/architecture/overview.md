@@ -1,6 +1,6 @@
 # Architecture Overview
 
-**PaeoniaOS** uses a modular, cross-platform architecture to run HarmonyOS & OpenHarmony userland on ARM64 and x86_64 devices while preserving strict license boundaries, avoiding proprietary binary hosting, and supporting both open-source drivers (Approach A) and local read-only firmware reuse (Approach B).
+**PaeoniaOS** is not a standalone operating system or distribution. It uses a modular, cross-platform porting architecture to run HarmonyOS & OpenHarmony userland on ARM64 and x86_64 devices while preserving strict license boundaries, avoiding proprietary binary hosting, and supporting both open-source drivers (Approach A) and local read-only firmware reuse (Approach B).
 
 ## 1. Layered System & Dual-Organization Boundary
 

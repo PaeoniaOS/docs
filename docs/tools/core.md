@@ -1,6 +1,6 @@
 # Core Runtime Framework (`PaeoniaOS/core`)
 
-[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) (`Apache-2.0`) hosts the five cross-silicon OpenHarmony runtime subsystems shared across device ports so IPC headers, trampoline pools, and early-bringup primitives stay synchronized in one place (including **`paeonia-bootanim`**: Option-C flat peony + SIL OFL 1.1 `Noto Sans Medium` SDF rebake, `10-bit Display-P3` negotiation, optional 1:1 `UOB1` container, and single-target `bootanimation` launcher).
+[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) (`Apache-2.0`) hosts the five cross-silicon runtime adaptation subsystems for HarmonyOS & OpenHarmony porting (PaeoniaOS is not a standalone OS) so IPC headers, trampoline pools, and early-bringup primitives stay synchronized in one place (including **`paeonia-bootanim`**: Option-C flat peony + SIL OFL 1.1 `Noto Sans Medium` SDF rebake, `10-bit Display-P3` negotiation, optional 1:1 `UOB1` container, and single-target `bootanimation` launcher).
 
 ## 1. Core Subsystems
 

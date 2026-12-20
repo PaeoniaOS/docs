@@ -40,17 +40,18 @@
     <path d="M 210.22 713.06 C 223.05 724.57 236.39 735.63 249.07 747.4 C 270.15 766.95 290.71 786.77 315.33 801.93 C 360.74 829.88 414.97 838.8 467.25 829.12 C 485.96 825.66 505.27 820.54 521.66 811.23 C 460.52 744.1 372.39 701.68 280.98 703.14 C 257.28 703.52 232.71 705.85 210.22 713.06 Z" fill="#23644C"/>
   </g>
 
-  <text x="600" y="330" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1">PaeoniaOS</text>
-  <text x="600" y="376" text-anchor="middle" fill="#E2E8F0" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="23" font-weight="500">Porting HarmonyOS &amp; OpenHarmony to Non-Native Hardware</text>
+  <text x="600" y="324" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1">PaeoniaOS</text>
+  <text x="600" y="366" text-anchor="middle" fill="#E2E8F0" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="22" font-weight="500">Porting HarmonyOS &amp; OpenHarmony to Non-Native Hardware</text>
+  <text x="600" y="396" text-anchor="middle" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="15.5" font-weight="500">Not a standalone OS or distro | Open-source BSP, verification, recovery &amp; tooling</text>
 
-  <rect x="70" y="418" width="340" height="44" rx="22" fill="#241419" stroke="#D62846" stroke-width="1.5"/>
-  <text x="240" y="445" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700">14 Organization Repos + 6 Companion Repos</text>
+  <rect x="70" y="426" width="340" height="44" rx="22" fill="#241419" stroke="#D62846" stroke-width="1.5"/>
+  <text x="240" y="453" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700">14 Organization Repos + 6 Companion Repos</text>
 
-  <rect x="430" y="418" width="340" height="44" rx="22" fill="#12211C" stroke="#23644C" stroke-width="1.5"/>
-  <text x="600" y="445" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700">Zero Proprietary Binaries</text>
+  <rect x="430" y="426" width="340" height="44" rx="22" fill="#12211C" stroke="#23644C" stroke-width="1.5"/>
+  <text x="600" y="453" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700">Zero Proprietary Binaries</text>
 
-  <rect x="790" y="418" width="340" height="44" rx="22" fill="#181A22" stroke="#F38FA3" stroke-width="1.5"/>
-  <text x="960" y="445" text-anchor="middle" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700">ARM64 &amp; x86_64 | Linux 6.18 LTS</text>
+  <rect x="790" y="426" width="340" height="44" rx="22" fill="#181A22" stroke="#F38FA3" stroke-width="1.5"/>
+  <text x="960" y="453" text-anchor="middle" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700">ARM64 &amp; x86_64 | Linux 6.18 LTS</text>
 
   <text x="64" y="568" fill="#F38FA3" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700">https://paeoniaos.github.io/docs/</text>
   <text x="1136" y="568" text-anchor="end" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="15">28 Bilingual Topics | CC-BY-4.0 / Apache-2.0 / MIT / GPL-2.0-only</text>
