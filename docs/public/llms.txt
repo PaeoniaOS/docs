@@ -7,7 +7,7 @@
 ## Ecosystem Topology (20 Public Repositories)
 
 - **PaeoniaOS (Porting Core & Tooling, 9 Repos)**: `.github` (MIT), `docs` (CC-BY-4.0), `core` (Apache-2.0), `builder` (Apache-2.0), `gki-sdk` (MIT), `devices` (Apache-2.0), `recovery` (Apache-2.0 + MIT LVGL), `uniodeck` (Apache-2.0), `plugin` (Multi-license mere aggregation).
-- **PaeoniaOS-Devices (Silicon Porting, 5 Public Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp` (Apache-2.0), `xiaomi-xring-o1-kernel` (GPL-2.0-only), `hisilicon-kirin9000c-bsp` (Apache-2.0, Stage 1 bootstrap), `hisilicon-kirin9000c-kernel` (GPL-2.0-only, Stage 1 bootstrap).
+- **PaeoniaOS-Devices (Silicon Porting, 5 Public Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp` (Apache-2.0), `xiaomi-xring-o1-kernel` (GPL-2.0-only), `hisilicon-charlotte-bsp` (Apache-2.0, Stage 1 bootstrap), `hisilicon-charlotte-kernel` (GPL-2.0-only, Stage 1 bootstrap).
 - **Hi-Jiajun (Open-Silicon K/U/F & Companion Track, 6 Public Repos)**: `xiaomi-xring-o1-kernel-modules` (K-Track, GPL-2.0-only), `xiaomi-xring-o1-user-drivers` (U-Track, Apache-2.0 core / Apache-2.0 OR MIT subdirs + IPC-isolated GPL-2.0-only modem-gpl2/), `xiaomi-xring-o1-firmware` (F-Track, Apache-2.0 OR MIT, zero OEM blobs), `xiaomi-dijun-devicetree` (GPL-2.0-only, MIT tools), `unisu` (OmniSU, GPL-2.0-only kmod + Apache-2.0 userspace), `mt6639-wifi7-dijun` (GPL-3.0).
 
 ## Home & Getting Started

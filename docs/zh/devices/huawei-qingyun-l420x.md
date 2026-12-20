@@ -25,19 +25,19 @@ description: 华为擎云 L420x（海思麒麟 Kirin 9000C 笔记本）Stage 1 �
     { label: '注册表状态', value: '初始建仓（清单待合入）' }
   ]"
   :links="[
-    { label: 'hisilicon-kirin9000c-bsp', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp' },
-    { label: 'hisilicon-kirin9000c-kernel', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-kernel' },
-    { label: '上游 HARDWARE.zh-CN.md', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md' }
+    { label: 'hisilicon-charlotte-bsp', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp' },
+    { label: 'hisilicon-charlotte-kernel', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel' },
+    { label: '上游 HARDWARE.zh-CN.md', href: 'https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md' }
   ]"
 />
 
 ::: info 初始建仓阶段说明
-`hisilicon-kirin9000c-bsp`（`Apache-2.0`）与 `hisilicon-kirin9000c-kernel`（`GPL-2.0-only`）的初始目录布局已在 `PaeoniaOS-Devices` 上线；Stage 1 内核补丁、设备树/ACPI 源码与 `PaeoniaOS/devices` 机型清单（`devices/huawei/qingyun-l420x/`）正在持续整理与提交。
+`hisilicon-charlotte-bsp`（`Apache-2.0`）与 `hisilicon-charlotte-kernel`（`GPL-2.0-only`）的初始目录布局已在 `PaeoniaOS-Devices` 上线；Stage 1 内核补丁、设备树/ACPI 源码与 `PaeoniaOS/devices` 机型清单（`devices/huawei/qingyun-l420x/`）正在持续整理与提交。
 :::
 
 ## 1. 硬件与子系统状态矩阵
 
-与 [`profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md) 保持同步：
+与 [`profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md) 保持同步：
 
 | 子系统 | 硬件模块 / 目标 | 当前状态 | 现状说明 |
 | :--- | :--- | :--- | :--- |
@@ -62,7 +62,7 @@ description: 华为擎云 L420x（海思麒麟 Kirin 9000C 笔记本）Stage 1 �
 
 ## 3. 仓库结构与参与共建
 
-- **`hisilicon-kirin9000c-bsp`**（`Apache-2.0`）：`common/` 共享麒麟 9000C 用户态模块 + `profiles/huawei/qingyun-l420x/` 板级档案。
-- **`hisilicon-kirin9000c-kernel`**（`GPL-2.0-only`）：`patches/` 有序内核补丁序列、`dts/huawei/qingyun-l420x/` 纯文本设备树/ACPI 源码与 `modules/` 树外 `.ko` 源码目录。
+- **`hisilicon-charlotte-bsp`**（`Apache-2.0`）：`common/` 共享麒麟 9000C 用户态模块 + `profiles/huawei/qingyun-l420x/` 板级档案。
+- **`hisilicon-charlotte-kernel`**（`GPL-2.0-only`）：`patches/` 有序内核补丁序列、`dts/huawei/qingyun-l420x/` 纯文本设备树/ACPI 源码与 `modules/` 树外 `.ko` 源码目录。
 
 持有擎云 L420x 或同系列麒麟 9000C 设备的开发者欢迎在 [`PaeoniaOS/.github/discussions`](https://github.com/PaeoniaOS/.github/discussions) 交流协作，并遵循 [参与贡献、DCO 与治理](/zh/community/contributing) 提交 PR。

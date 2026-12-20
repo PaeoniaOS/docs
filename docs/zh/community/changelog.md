@@ -25,7 +25,7 @@
 | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `v0.1.0` | `Apache-2.0 OR MIT` | 芯片开源 **F 轨**首次公开建仓：落地绝对零原厂二进制的 `F-1`（`cirrus-csdsp`）、`F-2`（`vdsp-xrp`）与 `F-3`（`isp-overlay`）硬件安全校验器与协议文档。 |
 | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `v0.3.1-pre` | `GPL-3.0` | `MT6639` Wi-Fi 7 / 6GHz EHT 热点与 LE Audio 研究（覆盖 `dijun`、`violin`、`jinghu`），并完成中英双语根 README 拆分规范化。 |
 | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) 与 [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `v0.1.0` *（预发布）* | `MIT` | 双组织治理规范、20 仓拓扑图、可复用卫生/PR 协助/Stale 工作流，以及 18 座已发布仓的 4 徽章双语根 README 规范化升级。 |
-| `hisilicon-kirin9000c-{bsp,kernel}` | Bootstrap | `Apache-2.0` / `GPL-2.0-only` | 笔记本形态 **华为擎云 L420x（`qingyun-l420x`）** 完成 Stage 1 初始建仓，以太网串口与 `HDC` 已验证，DRM/KMS 与 `ION` PR 推进中。 |
+| `hisilicon-charlotte-{bsp,kernel}` | Bootstrap | `Apache-2.0` / `GPL-2.0-only` | 笔记本形态 **华为擎云 L420x（`qingyun-l420x`）** 完成 Stage 1 初始建仓，以太网串口与 `HDC` 已验证，DRM/KMS 与 `ION` PR 推进中。 |
 
 ## 2. 重点工程突破（`v0.1.0 -> v0.2.0`）
 
