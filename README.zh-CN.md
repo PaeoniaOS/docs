@@ -37,7 +37,6 @@
 npm install
 npm run docs:dev                  # 启动本地双语预览服务
 npm run docs:build                # 全量构建站点、生成 sitemap.xml 并校验零死链
-python3 scripts/check_hygiene.py  # 校验零私钥/隐私、零禁止二进制与 DCO 1.1
 ```
 
 ---
@@ -53,5 +52,5 @@ python3 scripts/check_hygiene.py  # 校验零私钥/隐私、零禁止二进制�
 ## 5. 开源许可证与合规
 
 - 文档正文遵循 [`CC-BY-4.0`](LICENSE) 开源许可；`scripts/check_hygiene.py` 与 VitePress 主题脚本/组件遵循 [`Apache-2.0`](LICENSE-APACHE)。
-- **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
+- **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），提交 PR 前可运行 `python3 scripts/check_hygiene.py` 自检，详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
 - **项目定位与非官方声明**：PaeoniaOS 并非独立操作系统，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的独立开源项目，与各芯片及终端厂商无隶属或背书关系，文中品牌名称仅用于硬件兼容说明。

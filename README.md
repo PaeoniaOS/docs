@@ -37,7 +37,6 @@ Bilingual (**English + Simplified Chinese**) VitePress documentation portal for 
 npm install
 npm run docs:dev                  # Start local bilingual preview server
 npm run docs:build                # Build static site, sitemap.xml, and verify zero dead links
-python3 scripts/check_hygiene.py  # Verify zero secrets, zero forbidden blobs, and DCO 1.1
 ```
 
 ---
@@ -53,5 +52,5 @@ python3 scripts/check_hygiene.py  # Verify zero secrets, zero forbidden blobs, a
 ## 5. License & Compliance
 
 - Documentation prose is licensed under [`CC-BY-4.0`](LICENSE); `scripts/check_hygiene.py` and VitePress theme scripts/components are licensed under [`Apache-2.0`](LICENSE-APACHE).
-- **Compliance & Contributing**: Source and configuration only (zero proprietary binaries); commits require DCO 1.1 sign-off (`git commit -s`). See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) and [`CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md).
+- **Compliance & Contributing**: Source and configuration only (zero proprietary binaries); commits require DCO 1.1 sign-off (`git commit -s`); run `python3 scripts/check_hygiene.py` before opening a PR. See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) and [`CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md).
 - **Non-Affiliation**: PaeoniaOS is not a standalone operating system; it is an independent open-source project porting HarmonyOS & OpenHarmony to non-native hardware, not affiliated with any silicon or device vendor; brand names are used solely for hardware compatibility identification.
