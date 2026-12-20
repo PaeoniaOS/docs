@@ -5,7 +5,7 @@ description: Hardware and driver status matrix, protected partitions, and local 
 
 # Xiaomi 15S Pro (`dijun`)
 
-Reference **Stage 3 (`Alpha 1`)** target powered by **Xiaomi XRING O1**, running **Linux 6.18.67-4k LTS** (`KMI_GENERATION=6`, `O1_Xhee2KVM`, pure-memory `rust_binder.ko`, `CONFIG_SND_VERBOSE_PROCFS`; stock `6.18.32` compatible). Core working capabilities include `1440x3200` LTPO `1-120Hz` display with **`1Hz` GRAM AOD**, dual-engine `Immortalis-G925` / Mesa `PanVK` graphics, `VC9000D/E` video codec, `USB 3.2 Gen 2 (10Gbps)`, 5G NR RIL, and 90W charging; `DP-1` is `Partial` pending retest. On `dijun`, **Day-0 `SELinux Enforcing=1`** (`t=0.0s`, `neverallow == 0`) is already verified on hardware; see [Security, SELinux & Standby](/architecture/security-and-power).
+Reference **Stage 3 (`Alpha 1`)** HarmonyOS / OpenHarmony porting target powered by **Xiaomi XRING O1**, running **Linux 6.18.67-4k LTS** (`KMI_GENERATION=6`, `O1_Xhee2KVM`, pure-memory `rust_binder.ko`, `CONFIG_SND_VERBOSE_PROCFS`; stock `6.18.32` compatible). Core working capabilities include `1440x3200` LTPO `1-120Hz` display with **`1Hz` GRAM AOD**, dual-engine `Immortalis-G925` / Mesa `PanVK` graphics, `VC9000D/E` video codec, `USB 3.2 Gen 2 (10Gbps)`, 5G NR RIL, and 90W charging; `DP-1` is `Partial` pending retest. On `dijun`, **Day-0 `SELinux Enforcing=1`** (`t=0.0s`, `neverallow == 0`) is already verified on hardware; see [Security, SELinux & Standby](/architecture/security-and-power).
 
 <DeviceHeader
   model="Xiaomi 15S Pro"

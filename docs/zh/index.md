@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "PaeoniaOS"
   text: "面向非原生硬件的 HarmonyOS 与 OpenHarmony 移植"
-  tagline: "覆盖模块化用户态桥接、GKI 6.x 内核离线验证、跨芯片图形恢复与本地 BYOF 合成方案，支持 ARM64 与 x86_64 硬件，社区零闭源固件托管。"
+  tagline: "并非独立操作系统或新发行版：提供硬件适配层（BSP）、GKI 6.x 内核校验、跨芯片图形恢复与测试工具链，支持 ARM64 与 x86_64 硬件，社区零闭源固件托管。"
   image:
     src: /logo.svg
     alt: PaeoniaOS 标志
@@ -26,7 +26,7 @@ features:
   - icon:
       src: /icons/layers.svg
     title: "双组织模块化拓扑"
-    details: "PaeoniaOS 主组织维护 9 个跨平台核心、恢复、真机测试、工具链与插件仓库；PaeoniaOS-Devices 分组织按芯片族隔离 Apache-2.0 用户态 BSP 与 GPL-2.0-only 内核团队。"
+    details: "PaeoniaOS 主组织维护 9 个跨平台核心适配、恢复、真机测试、工具链与插件仓库；PaeoniaOS-Devices 分组织按芯片族隔离 Apache-2.0 用户态 BSP 与 GPL-2.0-only 内核团队。"
   - icon:
       src: /icons/split-branch.svg
     title: "方式 A 与方式 B（本地 BYOF）"

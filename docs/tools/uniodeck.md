@@ -1,6 +1,6 @@
 # UnioDeck Device Testing & Forensics Workbench (`PaeoniaOS/uniodeck`)
 
-[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) (`Apache-2.0` core platform; vendored `third_party/monocypher` under `CC0-1.0 / BSD-2-Clause` and `third_party/nanopb` under `zlib`) is PaeoniaOS's cross-platform host workbench for real-device testing, live screen mirroring and input, multi-source log redaction and forensics, and lease-gated automation across Fastboot, Stage-1 serial, Recovery, and running HarmonyOS / OpenHarmony targets.
+[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) (`Apache-2.0` core platform; vendored `third_party/monocypher` under `CC0-1.0 / BSD-2-Clause` and `third_party/nanopb` under `zlib`) is the cross-platform host workbench under PaeoniaOS for real-device testing, live screen mirroring and input, multi-source log redaction and forensics, and lease-gated automation across Fastboot, Stage-1 serial, Recovery, and running HarmonyOS / OpenHarmony porting targets.
 
 ## 1. Six-Layer Unidirectional Architecture
 

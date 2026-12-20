@@ -1,12 +1,12 @@
 # Approach A vs Approach B (Local BYOF Workflow)
 
-PaeoniaOS keeps all public repositories 100% free of proprietary vendor binaries while supporting both pure open-source system builds and full hardware bring-up on consumer devices.
+PaeoniaOS keeps all public repositories 100% free of proprietary vendor binaries while supporting both pure open-source OpenHarmony base builds and local hardware bring-up on consumer devices.
 
 ## 1. Side-by-Side Comparison
 
 | Dimension | Approach A: Pure Open-Source OpenHarmony Base | Approach B: Local BYOF Firmware Synthesis |
 | :--- | :--- | :--- |
-| **System Rootfs Source** | Upstream open-source `OpenHarmony` (`Apache-2.0`) | Locally synthesized on the user's computer from user-owned partitions (**BYOF**, Bring Your Own Firmware) + PaeoniaOS open-source adaptation layers |
+| **Target OS Rootfs Source** | Upstream open-source `OpenHarmony` (`Apache-2.0`) | Locally synthesized on the user's computer from user-owned partitions (**BYOF**, Bring Your Own Firmware) + PaeoniaOS open-source adaptation layers |
 | **Proprietary Blobs Hosted by PaeoniaOS** | `0` bytes | `0` bytes (only open-source code, schemas, and `device.yaml` recipes are published) |
 | **Graphics Stack** | Open-source Mesa (`PanVK` / `Turnip` / `RADV` / `ANV` / `llvmpipe`) | Dual-engine router: local GPU via `hybris-bridge` with automatic Mesa fallback |
 | **Non-GPU Hardware** | Open-source kernel & native VDI drivers | Isolated `Bionic Sidecar` mounting local `/vendor` read-only, incrementally replaceable by open drivers |

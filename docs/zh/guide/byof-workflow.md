@@ -2,11 +2,11 @@
 
 PaeoniaOS 在所有公开仓库中严格保持零闭源二进制托管，同时为开发者提供「纯开源基座」与「本地自有固件合成」两条清晰工作流。
 
-## 1. 两种构建方向对照
+## 1. 两种移植路线对照
 
 | 对比维度 | 方式 A：纯开源 OpenHarmony 基座 | 方式 B：本地自有固件合成（BYOF） |
 | :--- | :--- | :--- |
-| **系统根文件系统来源** | 直接基于上游开源 `OpenHarmony`（`Apache-2.0`）构建 | 由设备持有人在本人电脑上结合自有已解锁设备的本地只读分区（**BYOF**，Bring Your Own Firmware）与 PaeoniaOS 开源适配层本地合成 |
+| **目标系统（OpenHarmony / HarmonyOS）根文件系统来源** | 直接基于上游开源 `OpenHarmony`（`Apache-2.0`）构建 | 由设备持有人在本人电脑上结合自有已解锁设备的本地只读分区（**BYOF**，Bring Your Own Firmware）与 PaeoniaOS 开源适配层本地合成 |
 | **社区远端闭源托管量** | `0` 字节 | `0` 字节（社区仅公开开源源码、Schema 与 `device.yaml` 清单） |
 | **图形渲染栈** | 开源 Mesa（`PanVK` / `Turnip` / `RADV` / `ANV` / `llvmpipe`） | 双引擎路由：本地存在 GPU 库时走 `hybris-bridge`，否则自动回退开源 Mesa |
 | **非 GPU 硬件子系统** | 纯开源内核驱动与原生 VDI | 隔离态 `Bionic Sidecar` 只读挂载本地 `/vendor`，支持按子系统逐步替换为开源驱动 |

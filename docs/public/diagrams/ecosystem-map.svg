@@ -24,14 +24,14 @@
     <path d="M 520.27 342.07 C 531.63 346.27 542.77 350.2 553.05 356.75 C 595.35 383.67 620.18 429.84 616.53 480.28 C 614.79 504.18 605.54 524.85 596.78 546.53 C 645 518.53 680.65 458.19 667.33 401.48 C 655.68 351.94 607.72 325.8 559.01 330.17 C 548.24 331.14 531.14 332.46 522.29 339.38 C 521.41 340.07 521.19 341.44 520.27 342.07 Z" fill="#F38FA3"/>
     <path d="M 210.22 713.06 C 223.05 724.57 236.39 735.63 249.07 747.4 C 270.15 766.95 290.71 786.77 315.33 801.93 C 360.74 829.88 414.97 838.8 467.25 829.12 C 485.96 825.66 505.27 820.54 521.66 811.23 C 460.52 744.1 372.39 701.68 280.98 703.14 C 257.28 703.52 232.71 705.85 210.22 713.06 Z" fill="#23644C"/>
   </g>
-  <text x="86" y="40" fill="#F8FAFC" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">PaeoniaOS 20-Repository Architecture</text>
-  <text x="86" y="60" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12.5">Dual-Org Platform (14 Repos) + Open-Silicon K/U/F &amp; Companion Track (6 Repos) | Zero Proprietary Binaries</text>
+  <text x="86" y="40" fill="#F8FAFC" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">PaeoniaOS 20-Repository Porting Topology</text>
+  <text x="86" y="60" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12">HarmonyOS &amp; OpenHarmony Porting (Not a Standalone OS) | 14 Org + 6 Companion Repos | Zero Proprietary Binaries</text>
   <rect x="862" y="24" width="234" height="36" rx="8" fill="#181A20" stroke="#5C1826" stroke-width="1.2"/>
   <text x="979" y="46" text-anchor="middle" fill="#F38FA3" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700">Apache-2.0 / MIT vs GPL-2.0-only</text>
 
   <!-- Layer 1: PaeoniaOS Core Organization (9 Repos) -->
   <rect x="24" y="84" width="1072" height="206" rx="14" fill="#151216" stroke="#D62846" stroke-width="1.6"/>
-  <text x="42" y="110" fill="#F38FA3" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700">Layer 1: PaeoniaOS Organization (Cross-Silicon Core Platform | 9 Repositories)</text>
+  <text x="42" y="110" fill="#F38FA3" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="14" font-weight="700">Layer 1: PaeoniaOS Organization (Porting Core &amp; Tooling | 9 Repositories)</text>
   <text x="1076" y="110" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11">v0.2.0 + 2026-12 Alignment (UnioDeck v2.0.0)</text>
 
   <!-- Row 1 (5 cards x 200w) -->

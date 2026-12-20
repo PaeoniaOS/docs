@@ -2,6 +2,12 @@
 
 汇总 ARM64 早期启动、GKI 内核 ABI 对齐、图形桥接与开源合规实践中最高频的问题与排查判据。
 
+## 项目定位与命名
+
+::: details PaeoniaOS 是一个新的操作系统吗？为什么组织名带有 OS？
+不是。PaeoniaOS 不开发新操作系统，也不发布独立 OS 发行版，只专注于提供内核补丁、BSP 硬件适配层、图形恢复模式与调试工具，帮助 HarmonyOS 与 OpenHarmony 在非原生硬件上运行。项目与品牌名本身为 **Paeonia**（取自牡丹属拉丁学名）；GitHub 组织名写作 `PaeoniaOS`，一是标明工作聚焦于操作系统底层移植领域（内核、驱动、引导与系统集成），二是在 GitHub 上与通用词汇 `Paeonia` 区分，并与设备仓组织 `PaeoniaOS-Devices` 保持对称命名。
+:::
+
 ## 启动链与早期调试
 
 ::: details 自定义第一阶段 PID1 启动后，为什么非 root 的 OpenHarmony 服务连不上 Unix Socket？

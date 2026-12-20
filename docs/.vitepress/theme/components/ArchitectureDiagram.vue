@@ -17,7 +17,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <!-- Layer 1: OpenHarmony Userland -->
       <rect x="24" y="16" width="912" height="62" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" />
       <text x="44" y="42" fill="var(--paeonia-svg-text)" font-size="14" font-weight="700">
-        {{ isZh ? 'OpenHarmony / PaeoniaOS 用户态环境' : 'OpenHarmony / PaeoniaOS Userland' }}
+        {{ isZh ? 'HarmonyOS / OpenHarmony 用户态（由 PaeoniaOS 适配层承接）' : 'HarmonyOS / OpenHarmony Userland (PaeoniaOS adaptation layers)' }}
       </text>
       <text x="44" y="64" fill="var(--paeonia-svg-muted)" font-size="12">
         {{ isZh ? 'Musl libc | ArkUI | RenderService | samgr | hilogd | HDF / HDI 接口层' : 'Musl libc | ArkUI | RenderService | samgr | hilogd | HDF / HDI Contracts' }}

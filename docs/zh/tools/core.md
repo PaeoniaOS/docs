@@ -1,6 +1,6 @@
 # 核心运行态框架（`PaeoniaOS/core`）
 
-[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)（`Apache-2.0`）集中承载 5 个跨芯片 OpenHarmony 核心运行态子系统，确保共享 IPC 协议头、跳板池与早期引导基础设施在单一仓库内同步演进，不在具体设备仓库中重复拷贝（含 **`paeonia-bootanim`**：方案 C 纯几何牡丹 + SIL OFL 1.1 `Noto Sans Medium` SDF 重烘焙、`10-bit Display-P3` 协商、可选无损 1:1 `UOB1` 容器与单目标 `bootanimation` 启动器）。
+[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)（`Apache-2.0`）集中承载 5 个面向 HarmonyOS / OpenHarmony 移植的跨芯片运行态适配子系统（PaeoniaOS 并非独立操作系统），确保共享 IPC 协议头、跳板池与早期引导基础设施在单一仓库内同步演进，不在具体设备仓库中重复拷贝（含 **`paeonia-bootanim`**：方案 C 纯几何牡丹 + SIL OFL 1.1 `Noto Sans Medium` SDF 重烘焙、`10-bit Display-P3` 协商、可选无损 1:1 `UOB1` 容器与单目标 `bootanimation` 启动器）。
 
 ## 1. 五大核心子系统
 

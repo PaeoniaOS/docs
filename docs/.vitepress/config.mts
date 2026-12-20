@@ -6,7 +6,7 @@ const siteBase = process.env.VITEPRESS_BASE || '/docs/'
 export default defineConfig({
   base: siteBase,
   title: 'PaeoniaOS',
-  description: 'Porting HarmonyOS & OpenHarmony to non-native hardware',
+  description: 'Porting HarmonyOS & OpenHarmony to non-native hardware (not a standalone OS)',
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
@@ -19,14 +19,14 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'PaeoniaOS Documentation' }],
     ['meta', { property: 'og:title', content: 'PaeoniaOS Documentation Portal' }],
-    ['meta', { property: 'og:description', content: 'Porting HarmonyOS & OpenHarmony to non-native hardware (28 Bilingual Topics, 14 Organization Repos + 6 Companion Repos, Zero Proprietary Binaries)' }],
+    ['meta', { property: 'og:description', content: 'Porting HarmonyOS & OpenHarmony to non-native hardware (not a standalone operating system; open-source BSP, verification, recovery & tooling across 20 public repos, zero proprietary binaries)' }],
     ['meta', { property: 'og:url', content: 'https://paeoniaos.github.io/docs/' }],
     ['meta', { property: 'og:image', content: 'https://paeoniaos.github.io/docs/og-card.png' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:title', content: 'PaeoniaOS Documentation Portal' }],
-    ['meta', { name: 'twitter:description', content: 'Porting HarmonyOS & OpenHarmony to non-native hardware: GKI 6.x Verification, Graphical Recovery, UnioDeck & Open Silicon K/U/F Tracks' }],
+    ['meta', { name: 'twitter:description', content: 'Porting HarmonyOS & OpenHarmony to non-native hardware (not a standalone OS: open-source BSP, GKI 6.x verification, graphical recovery & tooling)' }],
     ['meta', { name: 'twitter:image', content: 'https://paeoniaos.github.io/docs/og-card.png' }]
   ],
 
@@ -50,7 +50,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       title: 'PaeoniaOS',
-      description: 'Porting HarmonyOS & OpenHarmony to non-native hardware',
+      description: 'Porting HarmonyOS & OpenHarmony to non-native hardware (not a standalone OS)',
       themeConfig: {
         nav: [
           { text: 'Guide', link: '/guide/getting-started', activeMatch: '^/guide/' },
@@ -126,7 +126,7 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: 'Core Runtime (PaeoniaOS/core)', link: '/tools/core' },
-              { text: 'PaeoniaOS Builder CLI & fs-tools', link: '/tools/builder' },
+              { text: 'Builder CLI & fs-tools (paeonia-builder)', link: '/tools/builder' },
               { text: 'GKI 6.x Verification SDK', link: '/tools/gki-sdk' },
               { text: 'PaeoniaOS Graphical Recovery', link: '/tools/recovery' },
               { text: 'UnioDeck Device Platform', link: '/tools/uniodeck' },
@@ -147,7 +147,7 @@ export default defineConfig({
           }
         ],
         footer: {
-          message: 'Independent Open-Source Community (CC-BY-4.0). Not affiliated with Huawei, HiSilicon, OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, or Arm.',
+          message: 'Not a standalone operating system. Independent open-source project porting HarmonyOS & OpenHarmony to non-native hardware (CC-BY-4.0). Not affiliated with Huawei, HiSilicon, OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, or Arm.',
           copyright: 'Copyright (c) 2026 PaeoniaOS Contributors'
         }
       }
@@ -157,7 +157,7 @@ export default defineConfig({
       lang: 'zh-CN',
       link: '/zh/',
       title: 'PaeoniaOS',
-      description: '面向非原生硬件的 HarmonyOS 与 OpenHarmony 移植',
+      description: '并非独立操作系统：将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目',
       themeConfig: {
         nav: [
           { text: '入门与移植', link: '/zh/guide/getting-started', activeMatch: '^/zh/guide/' },
@@ -246,7 +246,7 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: '核心运行态（PaeoniaOS/core）', link: '/zh/tools/core' },
-              { text: 'PaeoniaOS Builder 与 fs-tools', link: '/zh/tools/builder' },
+              { text: 'Builder 工具链与 fs-tools', link: '/zh/tools/builder' },
               { text: 'GKI 6.x 内核验证工具包', link: '/zh/tools/gki-sdk' },
               { text: 'PaeoniaOS 跨芯片图形恢复', link: '/zh/tools/recovery' },
               { text: 'UnioDeck 真机测试平台', link: '/zh/tools/uniodeck' },
@@ -267,7 +267,7 @@ export default defineConfig({
           }
         ],
         footer: {
-          message: '独立非营利开源技术社区（CC-BY-4.0），与华为、海思、开放原子开源基金会、小米、高通、联发科及 Arm 无隶属或背书关系。',
+          message: '并非独立操作系统，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的独立开源项目（CC-BY-4.0），与华为、海思、开放原子开源基金会、小米、高通、联发科及 Arm 无隶属或背书关系。',
           copyright: 'Copyright (c) 2026 PaeoniaOS Contributors'
         }
       }

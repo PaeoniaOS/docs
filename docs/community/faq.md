@@ -2,6 +2,12 @@
 
 Answers to recurring technical pitfalls encountered during ARM64 bring-up, kernel ABI alignment, graphics bridging, and compliance reviews.
 
+## Project Positioning & Naming
+
+::: details Is PaeoniaOS a new operating system? Why does the organization name end in OS?
+No. PaeoniaOS is neither a new operating system nor an independent OS distribution. It focuses strictly on open-source kernel patches, hardware adaptation layers (BSP), graphical recovery, and tooling to run HarmonyOS and OpenHarmony on non-native hardware. The project brand itself is **Paeonia** (the botanical genus of peony). The GitHub organization name `PaeoniaOS` indicates its focus on OS-level porting engineering (kernels, drivers, boot, and system integration), distinguishes the organization from the generic word `Paeonia` on GitHub, and pairs cleanly with `PaeoniaOS-Devices`.
+:::
+
 ## Boot & Early Bring-up
 
 ::: details Why do non-root OpenHarmony services fail to connect to Unix domain sockets after custom PID1 boot?

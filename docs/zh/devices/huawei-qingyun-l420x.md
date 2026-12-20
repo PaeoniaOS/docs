@@ -5,7 +5,7 @@ description: 华为擎云 L420x（海思麒麟 Kirin 9000C 笔记本）Stage 1 �
 
 # 华为擎云 L420x（`qingyun-l420x`）
 
-`PaeoniaOS-Devices` 首个笔记本电脑（PC）形态移植目标，搭载 **海思麒麟 Kirin 9000C**。当前处于 **Stage 1（基础启动）**：Linux 内核已可启动至早期用户态，以太网串口调试与 `HDC` Shell 通道已验证；芯片双仓初始目录布局已上线，Stage 1 源码正在整理归档。
+`PaeoniaOS-Devices` 首个笔记本电脑（PC）形态 HarmonyOS / OpenHarmony 移植目标，搭载 **海思麒麟 Kirin 9000C**。当前处于 **Stage 1（基础启动）**：Linux 内核已可启动至早期用户态，以太网串口调试与 `HDC` Shell 通道已验证；芯片双仓初始目录布局已上线，Stage 1 源码正在整理归档。
 
 <DeviceHeader
   model="华为擎云 L420x"

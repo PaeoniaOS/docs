@@ -24,6 +24,6 @@ PaeoniaOS uses and acknowledges the following open-source projects and community
 - **Noto Sans (`SIL OFL 1.1`)** — open-source typeface used to reproducibly generate the precomputed Euclidean SDF wordmark data in `PaeoniaOS/recovery`.
 - **`AnyHarmonyOS` & `AnyHarmonyOSNext`** — early community porting explorations in non-invasive multi-stage boot and compatibility layers.
 
-::: info Non-Affiliation Reminder
-**PaeoniaOS** is an independent, non-profit open-source community and is not affiliated with, endorsed by, or sponsored by Huawei, HiSilicon, the OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, Arm, or any device manufacturer.
+::: info Positioning & Non-Affiliation Reminder
+**PaeoniaOS** is not a standalone operating system or distribution; it is an independent, non-profit open-source porting project providing adaptation layers and tooling for running HarmonyOS & OpenHarmony on non-native hardware. It is not affiliated with, endorsed by, or sponsored by Huawei, HiSilicon, the OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, Arm, or any device manufacturer.
 :::

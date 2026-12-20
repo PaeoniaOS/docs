@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "PaeoniaOS"
   text: "Porting HarmonyOS & OpenHarmony to non-native hardware"
-  tagline: "Modular userland bridges, GKI 6.x kernel verification, graphical recovery, and local BYOF synthesis across ARM64 and x86_64 hardware. Zero proprietary binary hosting."
+  tagline: "Not a standalone operating system or distribution: open-source BSP adaptation layers, GKI 6.x verification, graphical recovery, and testing tooling across ARM64 and x86_64 hardware. Zero proprietary binary hosting."
   image:
     src: /logo.svg
     alt: PaeoniaOS Emblem
@@ -26,7 +26,7 @@ features:
   - icon:
       src: /icons/layers.svg
     title: "Dual-Org Modular Topology"
-    details: "PaeoniaOS hosts 9 cross-platform core, recovery, testing, tooling, and plugin repositories while PaeoniaOS-Devices isolates per-silicon Apache-2.0 BSP and GPL-2.0-only kernel teams."
+    details: "PaeoniaOS hosts 9 cross-platform porting core, recovery, testing, tooling, and plugin repositories while PaeoniaOS-Devices isolates per-silicon Apache-2.0 BSP and GPL-2.0-only kernel teams."
   - icon:
       src: /icons/split-branch.svg
     title: "Approach A & Approach B (BYOF)"

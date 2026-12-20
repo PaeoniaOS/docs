@@ -1,6 +1,6 @@
-# PaeoniaOS Builder CLI & Storage Tooling (`PaeoniaOS/builder`)
+# Builder CLI & Storage Tooling (`PaeoniaOS/builder`)
 
-[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) (`Apache-2.0`, package `paeonia-builder`, compat alias `uniohos-builder`) provides the declarative device manifest validator, Approach A specification CLI, Approach B offline BYOF planner, unified 16-worker EROFS tooling (`fs-tools/`), and single-file hotbind harness (`harness/`).
+[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) (`Apache-2.0`, package `paeonia-builder`, compat alias `uniohos-builder`) provides the declarative device manifest validator, Approach A OpenHarmony specification CLI, Approach B offline BYOF planner for HarmonyOS / OpenHarmony porting (not a standalone OS), unified 16-worker EROFS tooling (`fs-tools/`), and single-file hotbind harness (`harness/`).
 
 ## 1. Installation
 

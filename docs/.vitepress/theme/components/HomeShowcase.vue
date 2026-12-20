@@ -15,18 +15,18 @@ function docUrl(path: string): string {
 
 <template>
   <div class="home-showcase">
-    <!-- Section 1: Two System Build Directions -->
+    <!-- Section 1: Two Porting Approaches -->
     <section class="paeonia-section">
       <div class="paeonia-section-head">
         <div>
           <h2 class="paeonia-section-title">
-            {{ isZh ? '两种系统构建方向' : 'Two System Build Directions' }}
+            {{ isZh ? '两种移植路线' : 'Two Porting Approaches' }}
           </h2>
           <p class="paeonia-section-sub">
             {{
               isZh
-                ? '社区公开仓库严格零闭源固件托管，同时支持纯开源 OpenHarmony 基座与本地自有固件（BYOF）合成。'
-                : 'Zero proprietary binaries hosted remotely. Choose either a pure open-source OpenHarmony base or local BYOF synthesis.'
+                ? 'PaeoniaOS 并非独立操作系统，公开仓库严格零闭源固件托管；以下两条路线均服务于在非原生硬件上移植运行 HarmonyOS / OpenHarmony。'
+                : 'PaeoniaOS is not a standalone OS and hosts zero proprietary binaries. Both approaches focus on porting HarmonyOS & OpenHarmony to non-native hardware.'
             }}
           </p>
         </div>
@@ -163,8 +163,8 @@ function docUrl(path: string): string {
           <p class="paeonia-section-sub">
             {{
               isZh
-                ? '跨芯片核心平台与芯片移植分组织物理分离，并联合 6 座开源 K/U/F 及无线伴生仓构成全生态 20 仓拓扑。'
-                : 'Physical separation between cross-silicon core platform repositories and per-silicon BSP/kernel teams, joined by 6 open-silicon K/U/F companion repos (20 public repos total).'
+                ? '跨芯片核心适配与工具链组织同芯片移植分组织物理分离，并联合 6 座开源 K/U/F 及无线伴生仓构成全生态 20 仓拓扑。'
+                : 'Physical separation between cross-silicon porting core/tooling repositories and per-silicon BSP/kernel teams, joined by 6 open-silicon K/U/F companion repos (20 public repos total).'
             }}
           </p>
         </div>
@@ -233,8 +233,8 @@ function docUrl(path: string): string {
           <p class="status-text">
             {{
               isZh
-                ? 'PaeoniaOS 处于早期积极迭代阶段，接口与目录结构仍可能调整。所有公开 Git 仓库仅存放纯 UTF-8 源码、声明式配方、矢量资源与文档（零闭源固件与零商业二进制）。欢迎通过 GitHub Issues、Discussions 与附带 DCO 1.1 签名的 PR 参与共建。'
-                : 'PaeoniaOS is under active early development and interfaces may evolve. All public Git repositories hold UTF-8 source code, declarative recipes, vector assets, and documentation only (zero proprietary firmware or commercial binaries). Issues, Discussions, and DCO-signed PRs are welcome.'
+                ? 'PaeoniaOS 并非独立操作系统或新发行版，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目。目前处于早期积极迭代阶段，所有公开 Git 仓库仅存放纯 UTF-8 源码、声明式配方、矢量资源与文档（零闭源固件与零商业二进制）。欢迎通过 GitHub Issues、Discussions 与附带 DCO 1.1 签名的 PR 参与共建。'
+                : 'PaeoniaOS is not a standalone operating system or distribution. It is an open-source porting project for running HarmonyOS & OpenHarmony on non-native hardware, currently under active early development. All public Git repositories hold UTF-8 source code, declarative recipes, vector assets, and documentation only (zero proprietary firmware or commercial binaries). Issues, Discussions, and DCO-signed PRs are welcome.'
             }}
           </p>
           <div class="status-links">
@@ -266,8 +266,8 @@ function docUrl(path: string): string {
           <p class="non-affil-note">
             {{
               isZh
-                ? 'PaeoniaOS 为独立非营利开源技术社区，与华为、海思、开放原子开源基金会、小米、高通、联发科、Arm 及任何终端厂商均无隶属、合作或官方背书关系。'
-                : 'PaeoniaOS is an independent, non-profit open-source community with no affiliation with or endorsement from Huawei, HiSilicon, the OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, Arm, or any OEM.'
+                ? 'PaeoniaOS 并非独立操作系统或发行版，而是独立非营利开源移植项目，与华为、海思、开放原子开源基金会、小米、高通、联发科、Arm 及任何终端厂商均无隶属、合作或官方背书关系。'
+                : 'PaeoniaOS is not a standalone OS or distribution; it is an independent, non-profit open-source porting project with no affiliation with or endorsement from Huawei, HiSilicon, the OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, Arm, or any OEM.'
             }}
           </p>
         </div>

@@ -5,9 +5,9 @@
 [![CI](https://github.com/PaeoniaOS/docs/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/PaeoniaOS/docs/actions/workflows/deploy-pages.yml) [![Latest Release](https://img.shields.io/github/v/release/PaeoniaOS/docs?include_prereleases&label=Release)](https://github.com/PaeoniaOS/docs/releases) [![License: CC-BY-4.0](https://img.shields.io/badge/License-CC--BY--4.0-23644C)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.github.io/docs/)
 
 > **Official Documentation**: [PaeoniaOS Documentation Portal (`https://paeoniaos.github.io/docs/`)](https://paeoniaos.github.io/docs/)  
-> **Early Development & Compliance**: PaeoniaOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
+> **Project Scope & Compliance**: PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
-Bilingual (**English + Simplified Chinese**) VitePress documentation portal for **PaeoniaOS**, delivering **28 paired bilingual topic pages**, 4 Crimson / Pine Jade / Obsidian vector & OG social visual assets (`og-card.png`), native `sitemap.xml`, `v0.2.0` version & updates navigation menu, machine-readable `docs/public/llms.txt`, and `docs/public/schemas/device.schema.json`.
+Bilingual (**English + Simplified Chinese**) VitePress documentation portal for **PaeoniaOS** (an open-source project porting HarmonyOS & OpenHarmony to non-native hardware, not a standalone operating system), delivering **28 paired bilingual topic pages**, 4 Crimson / Pine Jade / Obsidian vector & OG social visual assets (`og-card.png`), native `sitemap.xml`, `v0.2.0` version & updates navigation menu, machine-readable `docs/public/llms.txt`, and `docs/public/schemas/device.schema.json`.
 
 ---
 
@@ -54,4 +54,4 @@ python3 scripts/check_hygiene.py  # Verify zero secrets, zero forbidden blobs, a
 
 - Documentation prose is licensed under [`CC-BY-4.0`](LICENSE); `scripts/check_hygiene.py` and VitePress theme scripts/components are licensed under [`Apache-2.0`](LICENSE-APACHE).
 - **Compliance & Contributing**: Source and configuration only (zero proprietary binaries); commits require DCO 1.1 sign-off (`git commit -s`). See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) and [`CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md).
-- **Non-Affiliation**: Independent open-source community, not affiliated with any silicon or device vendor; brand names are used solely for hardware compatibility identification.
+- **Non-Affiliation**: PaeoniaOS is not a standalone operating system; it is an independent open-source project porting HarmonyOS & OpenHarmony to non-native hardware, not affiliated with any silicon or device vendor; brand names are used solely for hardware compatibility identification.
