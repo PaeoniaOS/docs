@@ -263,18 +263,18 @@ html[lang="zh-CN"] body {
   text-align: center;
 }
 
-/* Prevent 768px tablet navbar overflow */
-@media (min-width: 768px) and (max-width: 959px) {
+/* Prevent tablet/compact-laptop navbar overflow with 7 top-level items */
+@media (min-width: 768px) and (max-width: 1120px) {
   .VPNavBar .wrapper {
     padding: 0 16px !important;
   }
   .VPNavBarMenuLink,
   .VPNavBarMenuGroup .button {
-    padding: 0 8px !important;
+    padding: 0 7px !important;
     font-size: 13px !important;
   }
   .VPNavBarSearch {
-    padding-left: 12px !important;
+    padding-left: 10px !important;
   }
 }
 

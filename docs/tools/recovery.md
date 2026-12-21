@@ -8,7 +8,7 @@
 
 </div>
 
-<p class="paeonia-diagram-caption"><a href="/docs/diagrams/recovery-architecture.svg" target="_blank" rel="noopener">View full-size SVG diagram</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/recovery-architecture.svg" target="_blank" rel="noopener">View full-size SVG diagram</a></p>
 
 ## 1. Key Capabilities
 

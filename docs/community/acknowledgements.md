@@ -1,6 +1,6 @@
 # Community & Acknowledgements
 
-## 1. Community Channels
+## 1. Community Channels {#community-channels}
 
 Connect with maintainers, share bring-up logs, or propose a new device port:
 
@@ -11,7 +11,14 @@ Connect with maintainers, share bring-up logs, or propose a new device port:
 | **QQ Group** | `913205784` | Chinese-speaking developer exchange and hardware bring-up troubleshooting |
 | **Security & IP Notices** | [`PaeoniaOS/.github/security/advisories/new`](https://github.com/PaeoniaOS/.github/security/advisories/new) | Private vulnerability reports and rightsholder inquiries |
 
-## 2. Open-Source Acknowledgements
+## 2. Voluntary Open-Source Sponsorship {#sponsorship}
+
+PaeoniaOS is maintained as an independent, non-profit open-source project. If these documentation guides, verification tools, or porting frameworks help your work, you may optionally support ongoing open-source research and testing infrastructure via the maintainer's public profile ([`github.com/Hi-Jiajun`](https://github.com/Hi-Jiajun)).
+
+- **Strictly Voluntary & Non-Transactional**: Sponsorship supports open-source R&D, CI maintenance, and hardware test infrastructure only. It is **never** a commercial transaction and grants zero entitlement to closed-source firmware, commercial images, or restricted packages.
+- **Equal Public Access**: All public source code, documentation, and verification tooling remain freely available under their respective OSI licenses regardless of sponsorship.
+
+## 3. Open-Source Acknowledgements
 
 PaeoniaOS uses and acknowledges the following open-source projects and community efforts:
 

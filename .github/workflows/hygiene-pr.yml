@@ -28,3 +28,4 @@ jobs:
         run: |
           npm install
           npm run docs:build
+          python3 -c "import os, stat, sys; p = 'docs/.vitepress/dist/CNAME'; st = os.lstat(p); ok = (not os.path.islink(p)) and os.path.isfile(p) and stat.S_ISREG(st.st_mode) and open(p, 'rb').read() == b'paeoniaos.com\n'; sys.exit(0 if ok else 1)"

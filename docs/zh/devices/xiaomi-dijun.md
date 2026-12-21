@@ -67,7 +67,13 @@ PaeoniaOS 移植项目当前 **Stage 3（`Alpha 1`）** HarmonyOS / OpenHarmony 
 | **安全与虚拟化** | SELinux 强制访问控制 | Linux Security Module（`SELinux`） | <StageBadge type="working" /> | 已实机验证 **Day-0 `Enforcing=1`**（`t=0.0s`、`neverallow == 0`、`REQUIRE_HW_TEE=1`、`SOFTWARE_FALLBACK=0`、`Alpha 1`） |
 | **安全与虚拟化** | 硬件虚拟化（KVM） | `xring,xhee-xrvm` | <StageBadge type="unsupported" /> | 原厂 EL2 虚拟化层（`xhee`）独占 EL2，`/dev/kvm` 不可用 |
 
-## 2. 受保护分区、双槽安全刷写屏障与本地 BYOF 输入
+## 2. 公开已知限制摘要与排障入口
+
+- **外设收尾项（`部分正常`）**：Type-C `DP-1` 外接显示（`drm_dp_dpcd_read_link_status` 补丁已合入，待 `6.18.67-4k` 联测复核）、GNSS 冷启定位设置白名单同步、完整 SCP 子传感器目录恢复以及 `ir-spi` 红外服务冷启自启。
+- **硬件固有边界（`硬件受限`）**：量产机原厂 EL2 虚拟化层（`xhee`）独占 EL2，`/dev/kvm` 不可用。
+- **安全刷机与排障参考**：请遵循 [通用刷机与防砖排障](/zh/ops/) 的先小分区后 `super` 与 `reboot bootloader` 流程，按 [应用侧载与诊断日志采集](/zh/ops/sideload-and-logs) 抓取脱敏日志，并在 [公开版已知问题与 FAQ](/zh/ops/known-issues) 查看里程碑边界。
+
+## 3. 受保护分区、双槽安全刷写屏障与本地 BYOF 输入
 
 在 [`devices/xiaomi/dijun/device.yaml`](https://github.com/PaeoniaOS/devices/blob/main/devices/xiaomi/dijun/device.yaml) 中显式声明：
 
@@ -76,7 +82,7 @@ PaeoniaOS 移植项目当前 **Stage 3（`Alpha 1`）** HarmonyOS / OpenHarmony 
 - **双槽安全刷写与 UEFI 屏障**：必须先连续两次校验 `fastboot getvar product` 返回 `dijun`，再先刷入体积较小的目标槽物理启动分区（`boot_b`、`init_boot_b`、`vendor_boot_b`、`dtbo_b`、`recovery_b`、`vbmeta`），最后刷入大体积 Sparse 格式 `super` 镜像，刷完 `super` 后立刻强制执行 `fastboot reboot-bootloader` 冲刷 UFS 写缓存同步落盘，并再次连续两次复验 `getvar product` 返回 `dijun` 后再执行 `set_active` 与 `reboot`；严禁跨双槽盲刷或魔改 `boot_logo_{a,b}`。
 - **本地自有固件输入（方式 B，仅存个人电脑本地）**：`vendor_a`、`odm_a`、`vendor_boot_a`、`dtbo_a`。
 
-## 3. 玄戒 `XRING O1` 开源配套 `K/U/F` 伴生轨
+## 4. 玄戒 `XRING O1` 开源配套 `K/U/F` 伴生轨
 
 与 [`PaeoniaOS`](https://github.com/PaeoniaOS) / [`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) 双组织仓库并行，维护者 `@Hi-Jiajun` 发布了零厂商闭源二进制、跨操作系统中立的独立开源芯片伴生仓库（K/U/F 三座芯片仓当前为 `v0.1.0`，独立设备树仓当前为 `v0.2.0`，详细分层与安全校验体系见 [芯片级纯开源 K/U/F 替代轨](/zh/architecture/open-silicon-tracks)）：
 
@@ -87,7 +93,7 @@ PaeoniaOS 移植项目当前 **Stage 3（`Alpha 1`）** HarmonyOS / OpenHarmony 
 | **固件工具（`F`，`v0.1.0`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | 零闭源固件工具链、安全校验器与协处理器脚本（`cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`）。 |
 | **设备树（`DT`，`v0.2.0`）** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only`（工具脚本 `MIT`） | 纯文本 Linux 设备树（`base.dts` 与 8 份 `dtbo/*.dts`）、`dt-bindings/xring/`、KMI `.symvers` 与 HyperOS 2/3/4 兼容内核栈。 |
 
-## 4. 本地清单校验与内核叠加层构建
+## 5. 本地清单校验与内核叠加层构建
 
 ::: code-group
 

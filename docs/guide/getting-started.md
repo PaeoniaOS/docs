@@ -23,7 +23,17 @@ PaeoniaOS splits repositories across two GitHub organizations so cross-silicon p
 
 </div>
 
-<p class="paeonia-diagram-caption"><a href="/docs/diagrams/ecosystem-map.svg" target="_blank" rel="noopener">View full-size SVG diagram</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/ecosystem-map.svg" target="_blank" rel="noopener">View full-size SVG diagram</a></p>
+
+::: warning Do NOT `git clone` the Organization Homepage
+`https://github.com/PaeoniaOS` and `https://github.com/PaeoniaOS-Devices` are **GitHub organization pages**, not Git repositories. Running `git clone https://github.com/PaeoniaOS` will fail. Always clone a specific repository:
+```bash
+git clone https://github.com/PaeoniaOS/docs.git       # Documentation site
+git clone https://github.com/PaeoniaOS/core.git       # Cross-silicon runtime
+git clone https://github.com/PaeoniaOS/builder.git    # Manifest validator & BYOF planner
+git clone https://github.com/PaeoniaOS/recovery.git   # Graphical recovery
+```
+:::
 
 Dual-organization repository cards (`13` public repositories across `PaeoniaOS` and `PaeoniaOS-Devices`; all `19` repositories including the `6` companion tracks are indexed in the table below):
 
@@ -142,5 +152,7 @@ make hygiene && make all && make test
 
 - **Bringing up a new device**: Start with [Storage Layout & `super` Orchestration](/guide/storage-and-partitions), then follow the [Device Porting Guide (Stage 0-4)](/guide/porting-guide).
 - **Understanding internals**: Read the [Architecture Overview](/architecture/overview) and the subsystem guides on [Boot & Storage](/architecture/boot-and-storage) and [Graphics & Sidecar](/architecture/graphics-and-sidecar).
-- **Checking hardware support**: Browse the [Device Support Matrix](/devices/), [Xiaomi 15S Pro (`dijun`)](/devices/xiaomi-dijun), and [Huawei Qingyun L420x](/devices/huawei-qingyun-l420x).
+- **CI & local builds**: Read [CI Builds & Local Compilation](/guide/ci-and-building) to understand GitHub Actions builds vs local BYOF synthesis.
+- **Flashing & troubleshooting**: Jump to [Ops & Support](/ops/) for flashing safety, `hdc` sideloading, diagnostic logs, and known issues.
+- **Checking hardware support**: Browse the [Device Support Matrix](/devices/), [Xiaomi 15S Pro (`dijun`)](/devices/xiaomi-dijun), [HUAWEI MatePad Air 2024 (`BKY-W20N`)](/devices/huawei-bky-w20n), and [Huawei Qingyun L420x](/devices/huawei-qingyun-l420x).
 - **Reviewing rules & licenses**: Read [Compliance & BYOF Policy](/legal/compliance) and [Contributing, DCO & Governance](/community/contributing).

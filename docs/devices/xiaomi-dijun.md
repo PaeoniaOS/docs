@@ -67,7 +67,13 @@ Synchronized with [`profiles/xiaomi/dijun/HARDWARE.md`](https://github.com/Paeon
 | **Security & Virt** | SELinux Access Control | Linux Security Module (`SELinux`) | <StageBadge type="working" /> | Verified **Day-0 `Enforcing=1`** (`t=0.0s`, `neverallow == 0`, `REQUIRE_HW_TEE=1`, `SOFTWARE_FALLBACK=0`, `Alpha 1`) |
 | **Security & Virt** | Hardware Virtualization (KVM) | `xring,xhee-xrvm` | <StageBadge type="unsupported" /> | OEM EL2 hypervisor (`xhee`) occupies EL2; `/dev/kvm` unavailable |
 
-## 2. Protected Partitions, Dual-Slot Flash Barrier & Local BYOF Inputs
+## 2. Public Known Limitations Summary & Troubleshooting
+
+- **Peripheral tail items (`Partial`)**: Type-C `DP-1` Alt-Mode (`drm_dp_dpcd_read_link_status` fix merged, pending joint retest on `6.18.67-4k`), GNSS cold-boot location whitelist sync, full SCP SensorHub sub-sensor catalog, and `ir-spi` service autostart.
+- **Hardware boundary (`Unsupported`)**: Retail `xhee` occupies EL2, so `/dev/kvm` is unavailable.
+- **Safe flashing & diagnostics**: Follow the small-partitions-first order and `reboot bootloader` barrier in [Flashing & Anti-Brick Guide](/ops/), capture redacted logs via [Sideload & Diagnostic Logs](/ops/sideload-and-logs), and check milestone caveats in [Public Known Issues & FAQ](/ops/known-issues).
+
+## 3. Protected Partitions, Dual-Slot Flash Barrier & Local BYOF Inputs
 
 Declared in [`devices/xiaomi/dijun/device.yaml`](https://github.com/PaeoniaOS/devices/blob/main/devices/xiaomi/dijun/device.yaml):
 
@@ -76,7 +82,7 @@ Declared in [`devices/xiaomi/dijun/device.yaml`](https://github.com/PaeoniaOS/de
 - **Dual-Slot Safe Flashing & UEFI Barrier**: First verify `fastboot getvar product` twice (`dijun`), flash small physical target-slot boot partitions first (`boot_b`, `init_boot_b`, `vendor_boot_b`, `dtbo_b`, `recovery_b`, `vbmeta`), stream the large `super` sparse image last, then immediately force `fastboot reboot-bootloader` to flush UFS writes and re-verify `getvar product` twice before `set_active` and `reboot`. Never modify `boot_logo_{a,b}` blindly across both slots.
 - **Local User-Owned BYOF Inputs (Approach B)**: `vendor_a`, `odm_a`, `vendor_boot_a`, `dtbo_a` (extracted locally on the device owner's computer; never uploaded to Git).
 
-## 3. XRING O1 Open-Source K/U/F Companion Track
+## 4. XRING O1 Open-Source K/U/F Companion Track
 
 In parallel with the [`PaeoniaOS`](https://github.com/PaeoniaOS) / [`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) repositories, `@Hi-Jiajun` publishes an independent open-source silicon stack with zero proprietary OEM binaries and OS-neutral interfaces (the three K/U/F repositories are at `v0.1.0`, and the independent DeviceTree repository is at `v0.2.0`; see [Open-Silicon K/U/F Replacement Tracks](/architecture/open-silicon-tracks)):
 
@@ -87,7 +93,7 @@ In parallel with the [`PaeoniaOS`](https://github.com/PaeoniaOS) / [`PaeoniaOS-D
 | **Firmware (`F`, `v0.1.0`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | Open-source firmware tooling, safety validators, and coprocessor scripts (`cirrus-csdsp`, `vdsp-xrp`, `isp-overlay`; zero vendor binaries). |
 | **DeviceTree (`DT`, `v0.2.0`)** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` (`MIT` build tools) | Pure-text Linux DeviceTree (`base.dts` + 8 `dtbo/*.dts`), `dt-bindings/xring/`, KMI `.symvers`, and custom kernel stack across HyperOS 2/3/4. |
 
-## 4. Local Validation & Kernel Overlay Build
+## 5. Local Validation & Kernel Overlay Build
 
 ::: code-group
 

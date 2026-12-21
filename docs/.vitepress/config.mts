@@ -2,7 +2,7 @@
 import { defineConfig } from 'vitepress'
 import { tokenizeBilingual } from './searchTokenizer'
 
-const siteBase = process.env.VITEPRESS_BASE || '/docs/'
+const siteBase = process.env.VITEPRESS_BASE || '/'
 
 export default defineConfig({
   base: siteBase,
@@ -11,7 +11,20 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
-    hostname: 'https://paeoniaos.github.io/docs/'
+    hostname: 'https://paeoniaos.com/'
+  },
+  transformHead({ pageData }) {
+    if (pageData.relativePath === '404.md') return []
+    const rel = pageData.relativePath.replace(/\\/g, '/')
+    let route = rel
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '')
+    if (route && !route.startsWith('/')) route = '/' + route
+    const canonicalUrl = `https://paeoniaos.com${route || '/'}`
+    return [
+      ['link', { rel: 'canonical', href: canonicalUrl }],
+      ['meta', { property: 'og:url', content: canonicalUrl }]
+    ]
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${siteBase}logo.svg` }],
@@ -21,14 +34,13 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: 'PaeoniaOS Documentation' }],
     ['meta', { property: 'og:title', content: 'PaeoniaOS Documentation Portal' }],
     ['meta', { property: 'og:description', content: 'Bringing HarmonyOS to more devices — not a standalone operating system; open-source BSP, verification, recovery & tooling for HarmonyOS & OpenHarmony across 19 public repos, zero proprietary binaries' }],
-    ['meta', { property: 'og:url', content: 'https://paeoniaos.github.io/docs/' }],
-    ['meta', { property: 'og:image', content: 'https://paeoniaos.github.io/docs/og-card.png' }],
+    ['meta', { property: 'og:image', content: 'https://paeoniaos.com/og-card.png' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:title', content: 'PaeoniaOS Documentation Portal' }],
     ['meta', { name: 'twitter:description', content: 'Bringing HarmonyOS to more devices — not a standalone OS: open-source BSP, GKI 6.x verification, graphical recovery & tooling for HarmonyOS & OpenHarmony' }],
-    ['meta', { name: 'twitter:image', content: 'https://paeoniaos.github.io/docs/og-card.png' }]
+    ['meta', { name: 'twitter:image', content: 'https://paeoniaos.com/og-card.png' }]
   ],
 
   markdown: {
@@ -55,8 +67,9 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: 'Guide', link: '/guide/getting-started', activeMatch: '^/guide/' },
-          { text: 'Architecture', link: '/architecture/overview', activeMatch: '^/architecture/' },
           { text: 'Devices', link: '/devices/', activeMatch: '^/devices/' },
+          { text: 'Ops & Support', link: '/ops/', activeMatch: '^/ops/' },
+          { text: 'Architecture', link: '/architecture/overview', activeMatch: '^/architecture/' },
           { text: 'Tools', link: '/tools/core', activeMatch: '^/tools/' },
           {
             text: 'Community',
@@ -90,14 +103,24 @@ export default defineConfig({
         },
         sidebar: [
           {
-            text: 'Getting Started & Porting',
+            text: 'Getting Started & Building',
             collapsed: false,
             items: [
               { text: 'Quickstart & Repo Map', link: '/guide/getting-started' },
+              { text: 'CI Builds & Local Compilation', link: '/guide/ci-and-building' },
               { text: 'Storage & super Partitions', link: '/guide/storage-and-partitions' },
               { text: 'Device Porting Guide (Stage 0-4)', link: '/guide/porting-guide' },
               { text: 'Approach A vs Approach B (BYOF)', link: '/guide/byof-workflow' },
               { text: 'Inner-Loop Hotbind Testing', link: '/guide/hotbind-iteration' }
+            ]
+          },
+          {
+            text: 'Ops & Support',
+            collapsed: false,
+            items: [
+              { text: 'Flashing & Anti-Brick Guide', link: '/ops/' },
+              { text: 'Sideload & Diagnostic Logs', link: '/ops/sideload-and-logs' },
+              { text: 'Known Issues & FAQ', link: '/ops/known-issues' }
             ]
           },
           {
@@ -118,6 +141,7 @@ export default defineConfig({
             items: [
               { text: 'Device Support Matrix', link: '/devices/' },
               { text: 'Xiaomi 15S Pro (dijun)', link: '/devices/xiaomi-dijun' },
+              { text: 'HUAWEI MatePad Air 2024 (BKY-W20N)', link: '/devices/huawei-bky-w20n' },
               { text: 'Huawei Qingyun L420x', link: '/devices/huawei-qingyun-l420x' },
               { text: 'Device Manifest Schema', link: '/devices/manifest-schema' }
             ]
@@ -160,10 +184,11 @@ export default defineConfig({
       description: '把鸿蒙带到更多设备（并非独立操作系统：面向 HarmonyOS 与 OpenHarmony 的开源移植项目）',
       themeConfig: {
         nav: [
-          { text: '入门与移植', link: '/zh/guide/getting-started', activeMatch: '^/zh/guide/' },
-          { text: '系统架构', link: '/zh/architecture/overview', activeMatch: '^/zh/architecture/' },
+          { text: '入门与构建', link: '/zh/guide/getting-started', activeMatch: '^/zh/guide/' },
           { text: '设备矩阵', link: '/zh/devices/', activeMatch: '^/zh/devices/' },
-          { text: '工具与恢复', link: '/zh/tools/core', activeMatch: '^/zh/tools/' },
+          { text: '排障与实操', link: '/zh/ops/', activeMatch: '^/zh/ops/' },
+          { text: '系统架构', link: '/zh/architecture/overview', activeMatch: '^/zh/architecture/' },
+          { text: '工具链', link: '/zh/tools/core', activeMatch: '^/zh/tools/' },
           {
             text: '社区与合规',
             activeMatch: '^/zh/(legal|community)/',
@@ -209,14 +234,24 @@ export default defineConfig({
         },
         sidebar: [
           {
-            text: '入门与移植指南',
+            text: '入门与构建',
             collapsed: false,
             items: [
               { text: '快速开始与仓库总览', link: '/zh/guide/getting-started' },
+              { text: 'CI 自编译与本地构建', link: '/zh/guide/ci-and-building' },
               { text: '存储布局与 super 分区编排', link: '/zh/guide/storage-and-partitions' },
               { text: '设备移植指南（Stage 0-4）', link: '/zh/guide/porting-guide' },
               { text: '方式 A 与方式 B（BYOF）工作流', link: '/zh/guide/byof-workflow' },
               { text: '单文件热挂载调试（MS_BIND）', link: '/zh/guide/hotbind-iteration' }
+            ]
+          },
+          {
+            text: '排障与实操',
+            collapsed: false,
+            items: [
+              { text: '通用刷机与防砖排障', link: '/zh/ops/' },
+              { text: '应用侧载与诊断日志采集', link: '/zh/ops/sideload-and-logs' },
+              { text: '公开版已知问题与 FAQ', link: '/zh/ops/known-issues' }
             ]
           },
           {
@@ -237,6 +272,7 @@ export default defineConfig({
             items: [
               { text: '活跃设备支持矩阵', link: '/zh/devices/' },
               { text: '小米 15S Pro（dijun）', link: '/zh/devices/xiaomi-dijun' },
+              { text: '华为 MatePad Air 2024（BKY-W20N）', link: '/zh/devices/huawei-bky-w20n' },
               { text: '华为擎云 L420x（PC）', link: '/zh/devices/huawei-qingyun-l420x' },
               { text: '设备清单规范（device.yaml）', link: '/zh/devices/manifest-schema' }
             ]

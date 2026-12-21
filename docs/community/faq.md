@@ -2,6 +2,10 @@
 
 Answers to recurring technical pitfalls encountered during ARM64 bring-up, kernel ABI alignment, graphics bridging, and compliance reviews.
 
+::: tip Looking for Flashing, Sideloading, or Known Device Issues?
+See the dedicated **Ops & Support** section: [Flashing & Anti-Brick Guide](/ops/), [App Sideloading & Diagnostic Logs](/ops/sideload-and-logs), and [Public Known Issues & FAQ](/ops/known-issues).
+:::
+
 ## Project Positioning & Naming
 
 ::: details Is PaeoniaOS a new operating system? Why does the organization name end in OS?

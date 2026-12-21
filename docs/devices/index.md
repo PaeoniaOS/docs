@@ -4,10 +4,13 @@ Devices indexed in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) a
 
 ## 1. Active Devices
 
-| Device | Platform & Form | Stage | Detail Page | Upstream Repositories |
-| :--- | :--- | :--- | :--- | :--- |
-| **Xiaomi 15S Pro**<br>`dijun` | Xiaomi `XRING O1`<br>`phone` / `arm64` | <StageBadge type="stage-3" /><br><small>Day-0 Enforcing=1 Verified</small> | [Device Profile](/devices/xiaomi-dijun) | [`devices/xiaomi/dijun`](https://github.com/PaeoniaOS/devices/tree/main/devices/xiaomi/dijun)<br>[`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)<br>[Open K/U/F Track](/architecture/open-silicon-tracks) |
-| **Huawei Qingyun L420x**<br>`qingyun-l420x` | HiSilicon `Kirin 9000C`<br>`laptop` / `arm64` | <StageBadge type="stage-1" text="Stage 1: Bootstrap" /> | [Device Profile](/devices/huawei-qingyun-l420x) | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp)<br>[`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) |
+> Maintainer-held physical validation hardware currently covers **`Xiaomi 15S Pro (dijun)`** and **`HUAWEI MatePad Air 2024 (BKY-W20N)`** only. Community contributions for other devices (including laptops, tablets, and SBCs) are welcome via the [Device Porting Guide](/guide/porting-guide).
+
+| Device | Platform & Form | Stage | Maintainer HW | Detail Page | Upstream Repositories |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| **Xiaomi 15S Pro**<br>`dijun` | Xiaomi `XRING O1`<br>`phone` / `arm64` | <StageBadge type="stage-3" /><br><small>Day-0 Enforcing=1 Verified</small> | Yes | [Device Profile](/devices/xiaomi-dijun) | [`devices/xiaomi/dijun`](https://github.com/PaeoniaOS/devices/tree/main/devices/xiaomi/dijun)<br>[`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)<br>[`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)<br>[Open K/U/F Track](/architecture/open-silicon-tracks) |
+| **HUAWEI MatePad Air 2024**<br>`BKY-W20N` | `hisilicon,charlotte`<br>`tablet` / `arm64` | <StageBadge type="stage-0" text="Prep Topic" /> | Yes | [Prep Topic](/devices/huawei-bky-w20n) | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp)<br>[`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) |
+| **Huawei Qingyun L420x**<br>`qingyun-l420x` | HiSilicon `Kirin 9000C`<br>`laptop` / `arm64` | <StageBadge type="stage-1" text="Stage 1: Bootstrap" /> | Community / Bootstrap | [Device Profile](/devices/huawei-qingyun-l420x) | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp)<br>[`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) |
 
 > On `dijun`, **Day-0 `SELinux Enforcing=1`** (`t=0.0s`, `neverallow == 0`, zero actionable runtime AVC) is verified on real hardware alongside the dual-slot safe flashing boundary and the `Hi-Jiajun/xiaomi-*` open-source companion repositories (K/U/F tracks currently at `v0.1.0`, independent DeviceTree repository currently at `v0.2.0`). Remaining Stage 3 peripheral and interactive tail items continue to be tracked transparently.
 
