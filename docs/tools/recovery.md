@@ -1,6 +1,6 @@
 # PaeoniaOS Graphical Recovery (`PaeoniaOS/recovery`)
 
-[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) (`Apache-2.0` core + verbatim `MIT` LVGL v9.2.2 subset) is a chipset-agnostic graphical recovery engine built for OpenHarmony / HarmonyOS porting workflows.
+[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) (`Apache-2.0` core + upstream `MIT` LVGL v9.2.2 subset, with unused `lv_font_simsun_{14,16}_cjk.c` pruned) is a chipset-agnostic graphical recovery engine built for OpenHarmony / HarmonyOS porting workflows.
 
 <div class="paeonia-diagram-wrap">
 
@@ -49,4 +49,4 @@ Never fork `PaeoniaOS/recovery` per device. Implement your silicon hardware bind
 PaeoniaOS-Devices/<vendor>-<soc>-bsp/common/recovery-platform/
 ```
 
-See the reference implementation in [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp/common/recovery-platform`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/tree/main/common/recovery-platform), pair host regression verification with [`PaeoniaOS/uniodeck`](/tools/uniodeck), and review the architectural overview in [Recovery & Plugin Isolation](/architecture/recovery-and-plugins).
+See the reference implementation in [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp/common/recovery-platform`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/tree/main/common/recovery-platform), and review the architectural overview in [Recovery & Plugin Isolation](/architecture/recovery-and-plugins).

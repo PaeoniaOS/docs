@@ -13,7 +13,7 @@
 1. **伪文件系统初始化与目录权限修正**：挂载 `/proc`、`/sys` 与 `/dev`，显式执行 `chmod 0755 /dev`（及 Unix Socket 目录），避免非 root 服务在后续阶段遭遇 `EACCES`。
 2. **无串口早期观测通道与三路启动路由**：
    - 在 `misc` 分区保留偏移（例如 `misc+0x1000`，不动标准 BCB 区域）初始化持久化环形日志区，即使遇到内核 panic 或看门狗硬复位也能完整保留启动检查点，并明确路由正常 OpenHarmony（`switch_root`）、图形恢复（`PaeoniaOS/recovery`）与关机充电（`rec_charger`）。
-   - 提前拉起 `usb-udc-guard` 暴露 ConfigFS `USB ACM`（`/dev/ttyACM0`）与 `hdc`，无需拆机飞线即可实时抓取串口日志；[`PaeoniaOS/uniodeck`](/zh/tools/uniodeck) 可通过单一宿主机守护进程贯通早期启动、恢复模式与运行态观测通道。
+   - 提前拉起 `usb-udc-guard` 暴露 ConfigFS `USB ACM`（`/dev/ttyACM0`）与 `hdc`，无需拆机飞线即可在早期启动、恢复模式与运行态阶段实时抓取串口日志。
 3. **解析 `super` 动态分区（`liblp` / `dm-linear`）**：
    - 解析物理 `super` 分区上的 AOSP LP 元数据头，为目标槽位动态建立 `/dev/block/mapper/*` 块设备（`system_b`、`vendor_b`、`sys_prod_b`、`chip_prod_b`、`odm_b`、`*_dlkm_b`）。通过 `fastboot` 刷新双槽镜像时，须先连续两次校验 `getvar product == dijun`，先刷较小物理分区，最后刷入大体积 `super` 镜像，刷完后立刻强制执行 `fastboot reboot-bootloader` 冲刷 UFS 写缓存同步落盘，并再次双哨兵复验 `getvar product` 后再执行 `set_active` 与 `reboot`。
 4. **加载早期内核模块闭包**：

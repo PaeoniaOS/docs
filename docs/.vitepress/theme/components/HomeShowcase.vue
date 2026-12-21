@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
@@ -158,13 +159,13 @@ function docUrl(path: string): string {
       <div class="paeonia-section-head">
         <div>
           <h2 class="paeonia-section-title">
-            {{ isZh ? '双组织 14 仓结构图' : 'Dual-Org 14-Repo Topology' }}
+            {{ isZh ? '双组织 13 仓结构图' : 'Dual-Org 13-Repo Topology' }}
           </h2>
           <p class="paeonia-section-sub">
             {{
               isZh
-                ? '跨芯片核心适配与工具链组织同芯片移植分组织物理分离，并联合 6 座开源 K/U/F 及无线伴生仓构成全生态 20 仓拓扑。'
-                : 'Physical separation between cross-silicon porting core/tooling repositories and per-silicon BSP/kernel teams, joined by 6 open-silicon K/U/F companion repos (20 public repos total).'
+                ? '跨芯片核心适配与工具链组织同芯片移植分组织物理分离，并联合 6 座开源 K/U/F 及无线伴生仓构成全生态 19 仓拓扑。'
+                : 'Physical separation between cross-silicon porting core/tooling repositories and per-silicon BSP/kernel teams, joined by 6 open-silicon K/U/F companion repos (19 public repos total).'
             }}
           </p>
         </div>
@@ -201,12 +202,12 @@ function docUrl(path: string): string {
 
         <a :href="docUrl('/tools/core')" class="paeonia-card paeonia-card-link entry-card">
           <div class="entry-kicker">02</div>
-          <h3 class="entry-title">{{ isZh ? '核心运行态、工具与测试台' : 'Core, Builder, Recovery & UnioDeck' }}</h3>
+          <h3 class="entry-title">{{ isZh ? '核心运行态、构建工具与恢复环境' : 'Core, Builder, SDK & Recovery' }}</h3>
           <p class="entry-desc">
             {{
               isZh
-                ? '查阅 PaeoniaOS/core 模块结构、builder 校验命令、9 个纯 Python GKI 工具、图形恢复架构与 UnioDeck 真机测试平台。'
-                : 'Inspect PaeoniaOS/core modules, builder CLI flags, 9 GKI gates, PaeoniaOS Recovery, and the UnioDeck device workbench.'
+                ? '查阅 PaeoniaOS/core 模块结构、builder 校验命令、9 个纯 Python GKI 工具与跨芯片图形恢复架构。'
+                : 'Inspect PaeoniaOS/core modules, builder CLI flags, 9 GKI gates, and PaeoniaOS Recovery.'
             }}
           </p>
         </a>

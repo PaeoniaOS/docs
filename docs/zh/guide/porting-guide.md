@@ -113,8 +113,8 @@
 1. **`SELinux Enforcing=1` 落地流程**：
    - 所有增量 `.cil` 策略迭代始终保持 `neverallow == 0`。
    - 在 Stage 3 阶段以 `Permissive（Enforcing=0）` 完整采集并收敛全量 AVC 拒绝项、核验 `/data` 目录安全上下文，随后切入 Day-0 `Enforcing=1`（`t=0.0s` 起即强控；已在小米 15S Pro `dijun` 实机验证冷启运行态可行动 AVC 为 0）。
-2. **低功耗深睡、存储优化与 UnioDeck 自动化回归**：
+2. **低功耗深睡与存储优化回归**：
    - 将自定义守护进程的轮询改为 `epoll` / `netlink` / `uevent` 事件驱动，息屏态对后台容器执行 `cgroup.freeze`，将深睡（`mem` 或 `s2idle`）后台守护 CPU 占比压低至 `< 1%`。
-   - 在统一 16 核单档 EROFS 配置下经 `PaeoniaOS/builder/fs-tools` 保留 `>= 64 KiB` 热代码免压（无空洞对齐），并在 [`PaeoniaOS/uniodeck`](/zh/tools/uniodeck) 上完成多轮冷启与基线回归验收。
+   - 在统一 16 核单档 EROFS 配置下经 `PaeoniaOS/builder/fs-tools` 保留 `>= 64 KiB` 热代码免压（无空洞对齐），并完成多轮冷启与基线回归验收。
 
 **Stage 4 验收判据**：`getenforce == Enforcing`、`neverallow == 0`、深睡待机功耗达标且连续冷启回归全绿。

@@ -57,7 +57,7 @@ lpdump super.img   # 查看 super 总容量、对齐块大小以及 slot_a / slo
 | `vendor_boot_{a,b}` | **需要调整（基于原厂底包重打）** | 以目标设备原厂 `vendor_boot` 为基底：保留原机早期必需 `.ko` 驱动与固件、按需加入自定义树外 `.ko` 扩展模块（过 `gki-kcfi-ko-gate`）、修改第一阶段 `fstab` / `fstab.required` 以匹配新编排的 `super` 分区（并锁定基带/校准分区为 `ro,norecovery`），按需调整 `bootconfig` / 内核命令行。 |
 | `recovery_{a,b}`（可选） | **按需调整** | 独立恢复模式分区。可按需部署 [`PaeoniaOS/recovery`](/zh/tools/recovery)（搭配芯片侧 `recovery-platform/`），支持 `HDC Sideload` 与 `Fastbootd`，并确认不含误清空 `system`/`userdata` 的 OEM 脚本。 |
 | `dtbo_{a,b}` | **按需调整** | 需要修改屏幕时序、外接 DP、触控、USB 外设角色、电池/快充节点或保留内存时，从纯文本 `.dts` 重编叠加层；若原厂节点已满足要求，初期可直接沿用原厂 `dtbo`。 |
-| `vbmeta*` | **需要调整校验标志** | 目标槽位改动了启动与系统分区后，在已解锁 Bootloader 下须刷入关闭校验标志（`--disable-verity --disable-verification`）的 `vbmeta`（或使用自签 AVB 密钥重签）。 |
+| `vbmeta*` | **需要调整校验标志** | 目标槽位改动了启动与系统分区后，在已解锁 Bootloader 下须刷入关闭校验标志（`--disable-verity --disable-verification`）的 `vbmeta`（或使用自签 AVB 密钥重签）。仅限用户合法持有且已解锁的自有设备，禁止用于绕过锁定或未经授权的设备修改。 |
 | `userdata`（`/data`） | **按需备份与初始化** | 保持原生 **F2FS**。首次切换至 OpenHarmony 用户态前务必先完整备份个人数据，按需初始化，或做好目录隔离与 SELinux 扩展属性修复。 |
 | `misc` | **仅保留偏移复用** | 保留标准 BCB 区域不动；Stage 0 排障期可将极早期日志写入保留偏移（如 `misc+0x1000`）实现无串口取证。 |
 | `persist`、`modem_*`、`nvram`、`nvdata`、`nvcfg`、`protect1`、`protect2` | **前提条件：严格只读保护** | 关键基带、EFS 与硬件校准分区，严禁刷写或格式化；在 `fstab` 与 Sidecar 中均须严格设为 `ro,norecovery` 只读挂载。 |

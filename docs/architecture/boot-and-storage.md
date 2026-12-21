@@ -13,7 +13,7 @@ Running HarmonyOS & OpenHarmony on Android GKI 6.x A/B hardware requires bridgin
 1. **Early Pseudo-Filesystems & Permissions**: Mounts `/proc`, `/sys`, and `/dev`, explicitly setting `chmod 0755 /dev` (and socket directories) so non-root OpenHarmony services never hit `EACCES` on Unix domain sockets.
 2. **Solderless Early Diagnostics & Mode Routing**:
    - Initializes a persistent ring buffer at a reserved offset in `misc` (e.g., `misc+0x1000`, leaving standard BCB untouched) to capture `/dev/kmsg` and PID1 checkpoints across panics or watchdog resets, and routes between normal `switch_root`, graphical recovery (`PaeoniaOS/recovery`), and off-mode charging (`rec_charger`).
-   - Starts `usb-udc-guard` to bring up ConfigFS `USB ACM` (`/dev/ttyACM0`) and `hdc` early without physical UART soldering; [`PaeoniaOS/uniodeck`](/tools/uniodeck) consumes early-boot, recovery, and running-OS channels under a single host daemon.
+   - Starts `usb-udc-guard` to bring up ConfigFS `USB ACM` (`/dev/ttyACM0`) and `hdc` early without physical UART soldering for live diagnostics across early boot, recovery, and running-OS stages.
 3. **Dynamic Partition Mapping (`super` / `liblp` / `dm-linear`)**:
    - Reads AOSP LP metadata headers from the physical `super` block device and creates `/dev/block/mapper/*` `dm-linear` targets for the active target slot (`system_b`, `vendor_b`, `sys_prod_b`, `chip_prod_b`, `odm_b`, `*_dlkm_b`). When updating via `fastboot`, verify `getvar product` twice (`dijun`), flash small physical partitions first, stream `super` last, then immediately force `fastboot reboot-bootloader` to flush UFS writes and re-verify `getvar product` twice before `set_active` and `reboot`.
 4. **Early Kernel Module Closure**:

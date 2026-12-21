@@ -113,8 +113,8 @@ Retail phones rarely expose UART test pads without hardware modification. Stage 
 1. **`SELinux Enforcing=1` Transition**:
    - Maintain `neverallow == 0` across all incremental `.cil` policy deltas.
    - Collect and resolve AVC denials during Stage 3 (`Permissive (Enforcing=0)` with full audit visibility), verify `/data` security contexts, and switch to Day-0 `Enforcing=1` (`t=0.0s`, as verified on Xiaomi 15S Pro `dijun` with zero actionable runtime AVC).
-2. **Low-Power Standby, Storage Optimization & UnioDeck Regression**:
+2. **Low-Power Standby & Storage Optimization**:
    - Replace polling loops in custom daemons with event-driven `epoll` / `netlink` / `uevent` listeners and freeze idle background containers (`cgroup.freeze`), targeting `< 1% CPU` combined daemon load in deep sleep (`mem` or `s2idle`).
-   - Keep hot code segments `>= 64 KiB` uncompressed (no hole padding) under the unified 16-worker EROFS profile via `PaeoniaOS/builder/fs-tools`, and verify repeated cold boots plus multi-subsystem regression in [`PaeoniaOS/uniodeck`](/tools/uniodeck).
+   - Keep hot code segments `>= 64 KiB` uncompressed (no hole padding) under the unified 16-worker EROFS profile via `PaeoniaOS/builder/fs-tools`, and verify repeated cold boots plus multi-subsystem regressions.
 
 **Stage 4 Exit Criterion**: `getenforce == Enforcing`, `neverallow == 0`, deep sleep power budget verified, and repeated cold-boot regressions green.

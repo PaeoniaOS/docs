@@ -4,17 +4,16 @@
 
 ## 1. 全生态仓库发布基线总览（`v0.2.0` 与 `v0.1.0`）
 
-当前已有 11 座仓库发布 `v0.2.0` 纯源码 Release，`PaeoniaOS/uniodeck` 已发布 `v2.0.0`；另包含 3 座芯片开源 `K/U/F` 仓库（`v0.1.0`）、双组织治理仓（`v0.1.0`）、麒麟 9000C Stage 1 初始仓与 `MT6639` 仓库（`v0.3.1-pre`）。
+当前已有 11 座仓库发布 `v0.2.0` 纯源码 Release，另包含 3 座芯片开源 `K/U/F` 仓库（`v0.1.0`）、双组织治理仓（`v0.1.0`）、麒麟 9000C Stage 1 初始仓与 `MT6639` 仓库（`v0.3.1-pre`）。原主机工作台仓（`uniodeck`）已转为私有维护，不再列为公开仓库。
 
 | 公开仓库 | 发布版本 | 许可证 | `v0.1.0 -> v0.2.0` 核心演进内容 |
 | :--- | :---: | :--- | :--- |
-| [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `v0.2.0`（含发布后 `main` 增补） | `CC-BY-4.0` + `Apache-2.0` | `v0.2.0` 标签发布 25 组中英双语专题；**`v0.2.0` 发布后 `main` 文档增补**扩充至 28 组专题、4 套品牌矢量与分享卡片资产（`og-card.png`）、`sitemap.xml`、`llms.txt`、`LICENSE-APACHE` 与顶栏 `v0.2.0` 版本与更新导航菜单。 |
+| [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `v0.2.0`（含发布后 `main` 增补） | `CC-BY-4.0` + `Apache-2.0` | `v0.2.0` 标签发布 25 组中英双语专题；**`v0.2.0` 发布后 `main` 文档更新**维护 27 组现役专题（已下线原公开 `uniodeck` 页面）、4 套品牌矢量与分享卡片资产（`og-card.png`）、`sitemap.xml`、`llms.txt`、`LICENSE-APACHE` 与顶栏 `v0.2.0` 版本与更新导航菜单。 |
 | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `v0.2.0`（含 `2026-12` `main`） | `Apache-2.0` | 包含 5 个跨芯片子系统（`early-bringup`、`sidecar-runtime`、`hybris-bridge`、`android-container`、`device-parts`），升级 **`paeonia-bootanim`**（方案 C 纯几何牡丹 + SIL OFL 1.1 `Noto Sans Medium` SDF 重烘焙、`10-bit Display-P3`、可选 1:1 `UOB1`、单目标 `bootanimation`）。 |
 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `v0.2.0`（含 `2026-12` `main`） | `Apache-2.0` | 包名升级 `paeonia-builder`（保留 `uniohos-builder` 兼容别名）：提供方式 A/B CLI、统一 16 核单档 EROFS 参数（`mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`，禁 `-Ededupe`）与 `hotbind_test_harness.sh`。 |
 | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `v0.2.0`（含 `2026-12` `main`） | `MIT` | 包名升级 `paeonia-gki-sdk`：纯 Python 零第三方依赖工具箱（`9` 个 CLI 命令 + `_elfmod.py`），覆盖 `EXTENDED_MODVERSIONS`、ARM64 GOT/KCFI 门禁、BTF 对比与 DTBO 工具。 |
 | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `v0.2.0` | `Apache-2.0` | 设备注册索引收录 `小米 15S Pro（dijun）`（`Alpha 1`、`Linux 6.18.67-4k LTS`、Day-0 `SELinux Enforcing=1`、`two_stage_boot_done: true`、`DP-1 部分正常`）。 |
 | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `v0.2.0` -> `main`（20 模块） | `Apache-2.0` + `MIT` | **`v0.2.0` 交付 19 个纯 C11 核心模块**，新增 `rec_charger` 与 `rec_log_export`；**当前 `main` 扩至 20 个模块**，新增 `paeonia_vec_raster.c`、R-B1 120fps 纯平牡丹入场与 **34 屏界面重构，通过 WCAG 2.1 AA 对比度校验**。 |
-| [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) | **`v2.0.0`** | `Apache-2.0` | **`UnioDeck v2.0.0`**：六层工作台、Tauri v2 独立桌面端、`offline-simulation-v2` / `live-dev-v2`、13 变体状态机、`LeaseGate`、120Hz 零拷贝投屏、60 秒 GOP 环形缓冲、SQLite WAL 对比、**13 个 MCP 工具、13 个 CLI 命令与 33 组黄金向量**。 |
 | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | `v0.2.0` | 多协议独立授权 | 单纯聚合扩展插件宿主仓，涵盖统一 `/vendor/lib64/libuniohos_cb1_hdr.so` 且同时支持 `SINK=generic` 与 `SINK=xring-o1` 的 `cb1-hdr`（`GPL-2.0-or-later`）。 |
 | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | `v0.2.0` | `Apache-2.0` | 玄戒 `XRING O1` 12 子系统共享 HAL 适配、`recovery-platform/`（10 个宿主联测硬件绑定源文件，目录共 25 文件，含 Stage-1 路由器）、双槽 UEFI 刷写屏障与 `dijun` Day-0 `Enforcing=1` 配置。 |
 | [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | `v0.2.0`（含 `2026-12` `main`） | `GPL-2.0-only` | **Linux `6.18.67-4k` LTS**（`KMI_GENERATION=6`、`O1_Xhee2KVM`、`xpm173` Step 2 生产信任根、纯内存 `rust_binder.ko`、`CONFIG_SND_VERBOSE_PROCFS`，兼容原厂 `6.18.32`）、USB/DP `dtbo` 叠加层、`HMFS ioctl` 兼容补丁及树外 `.ko` 源码。 |
@@ -24,13 +23,12 @@
 | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `v0.1.0` | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | 芯片开源 **U 轨**首次公开建仓：上线 `open-batterysecret`、`vpu-stateless`、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi` 与独立进程 IPC 隔离的 `modem-gpl2/`。 |
 | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `v0.1.0` | `Apache-2.0 OR MIT` | 芯片开源 **F 轨**首次公开建仓：落地绝对零原厂二进制的 `F-1`（`cirrus-csdsp`）、`F-2`（`vdsp-xrp`）与 `F-3`（`isp-overlay`）硬件安全校验器与协议文档。 |
 | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `v0.3.1-pre` | `GPL-3.0` | `MT6639` Wi-Fi 7 / 6GHz EHT 热点与 LE Audio 研究（覆盖 `dijun`、`violin`、`jinghu`），并完成中英双语根 README 拆分规范化。 |
-| [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) 与 [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `v0.1.0` *（预发布）* | `MIT` | 双组织治理规范、20 仓拓扑图、可复用卫生/PR 协助/Stale 工作流，以及 18 座已发布仓的 4 徽章双语根 README 规范化升级。 |
+| [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) 与 [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `v0.1.0` *（预发布）* | `MIT` | 双组织治理规范、19 仓公开拓扑图、可复用卫生/PR 协助/Stale 工作流，以及现役已发布仓的 4 徽章双语根 README 规范化升级。 |
 | `hisilicon-charlotte-{bsp,kernel}` | Bootstrap | `Apache-2.0` / `GPL-2.0-only` | 笔记本形态 **华为擎云 L420x（`qingyun-l420x`）** 完成 Stage 1 初始建仓，以太网串口与 `HDC` 已验证，DRM/KMS 与 `ION` PR 推进中。 |
 
 ## 2. 重点工程突破（`v0.1.0 -> v0.2.0`）
 
 - **小米 15S Pro（`dijun`）实机达成 Day-0 `SELinux Enforcing=1`**：已验证冷启 `t=0.0s` `Enforcing=1`（`neverallow == 0`），详见 [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power)。
-- **UnioDeck 控制面与 120Hz 零拷贝架构上线**：在单一宿主机架构内打通设备投屏操控、`/proc/locks` flock `LeaseGate` 建议锁与 60 秒 GOP 环形取证，覆盖 Fastboot、Stage-1、Recovery 与运行态系统。
 - **Recovery 拆分 20 模块演进**：完成跨芯片纯 C11 核心与硬件适配层彻底拆分，`v0.2.0` 包含 `19` 个模块（新增 `rec_charger` 与 `rec_log_export` 并演进 `rec_boot_ctrl`），**当前 `main` 扩至 `20` 模块**，新增 `paeonia_vec_raster.c`、R-B1 120fps 纯平牡丹入场与 **34 屏界面重构，通过 WCAG 2.1 AA 对比度校验**。
-- **PaeoniaOS 品牌迁移、`paeonia-bootanim`、`OmniSU`、统一 EROFS 单档与 `UnioDeck v2.0.0`**：完成双组织迁名、方案 C 纯平牡丹开机动画、`OmniSU`（原 `Hi-Jiajun/unisu`，现已迁至 [`Hi-Jiajun/OmniSU`](https://github.com/Hi-Jiajun/OmniSU) 并归档旧仓）、统一 16 核单档 EROFS（`--MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`）与 `UnioDeck v2.0.0`（13 MCP 工具 / 13 CLI 命令 / 33 组黄金向量 / Tauri v2）。
-- **双组织自动化治理基线落地（按仓实测覆盖）**：已向 **14** 座双组织仓部署 `.github/CODEOWNERS`，向 **12** 座非初始建仓双组织仓部署完整组织自动化（每周分组打包 `github-actions` Dependabot、Node 24 Action 主版本基线、零检出双语 `PR Assistant` 与 60 天/14 天 `Stale` 生命周期工作流），并向 **18** 座已发布仓完成 4 徽章双语根 README 升级（2 座未发布的麒麟 Stage 1 初始仓保持轻量基础 CI，6 座个人伴生仓维护独立工作流）。
+- **PaeoniaOS 品牌迁移、`paeonia-bootanim`、`OmniSU` 与统一 EROFS 单档**：完成双组织迁名、方案 C 纯平牡丹开机动画、`OmniSU`（原 `Hi-Jiajun/unisu`，现已迁至 [`Hi-Jiajun/OmniSU`](https://github.com/Hi-Jiajun/OmniSU) 并归档旧仓）与统一 16 核单档 EROFS（`--MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`）。原公开主机工作台仓 `uniodeck` 现已转为私有维护。
+- **双组织自动化治理基线落地（按现役公开仓统计）**：已向 **13** 座现役公开双组织仓（此前亦覆盖已转私有的 `uniodeck`）部署 `.github/CODEOWNERS`，向 **11** 座非初始建仓双组织仓部署完整组织自动化（每周分组打包 `github-actions` Dependabot、Node 24 Action 主版本基线、零检出双语 `PR Assistant` 与 60 天/14 天 `Stale` 生命周期工作流），并向 **17** 座现役已发布仓完成 4 徽章双语根 README 升级（2 座未发布的麒麟 Stage 1 初始仓保持轻量基础 CI，6 座个人伴生仓维护独立工作流）。
