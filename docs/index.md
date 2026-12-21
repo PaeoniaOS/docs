@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: "PaeoniaOS"
-  text: "Porting HarmonyOS & OpenHarmony to non-native hardware"
-  tagline: "Not a standalone operating system or distribution: open-source BSP adaptation layers, GKI 6.x verification, graphical recovery, and testing tooling across ARM64 and x86_64 hardware. Zero proprietary binary hosting."
+  text: "Bringing HarmonyOS to more devices"
+  tagline: "Not a standalone operating system or distribution: open-source BSP adaptation layers, GKI 6.x verification, graphical recovery, and testing tooling for HarmonyOS & OpenHarmony across ARM64 and x86_64 hardware. Zero proprietary binary hosting."
   image:
     src: /logo.svg
     alt: PaeoniaOS Emblem

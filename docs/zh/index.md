@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: "PaeoniaOS"
-  text: "面向非原生硬件的 HarmonyOS 与 OpenHarmony 移植"
-  tagline: "并非独立操作系统或新发行版：提供硬件适配层（BSP）、GKI 6.x 内核校验、跨芯片图形恢复与测试工具链，支持 ARM64 与 x86_64 硬件，社区零闭源固件托管。"
+  text: "把鸿蒙带到更多设备"
+  tagline: "并非独立操作系统或新发行版：面向 HarmonyOS 与 OpenHarmony 移植，提供硬件适配层（BSP）、GKI 6.x 内核校验、跨芯片图形恢复与测试工具链，支持 ARM64 与 x86_64 硬件，社区零闭源固件托管。"
   image:
     src: /logo.svg
     alt: PaeoniaOS 标志

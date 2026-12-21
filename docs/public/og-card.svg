@@ -41,8 +41,8 @@
   </g>
 
   <text x="600" y="324" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1">PaeoniaOS</text>
-  <text x="600" y="366" text-anchor="middle" fill="#E2E8F0" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="22" font-weight="500">Porting HarmonyOS &amp; OpenHarmony to Non-Native Hardware</text>
-  <text x="600" y="396" text-anchor="middle" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="15.5" font-weight="500">Not a standalone OS or distro | Open-source BSP, verification, recovery &amp; tooling</text>
+  <text x="600" y="366" text-anchor="middle" fill="#E2E8F0" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="22" font-weight="500">Bringing HarmonyOS to more devices</text>
+  <text x="600" y="396" text-anchor="middle" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="15.5" font-weight="500">Not a standalone OS | HarmonyOS &amp; OpenHarmony porting, BSP, recovery &amp; tooling</text>
 
   <rect x="70" y="426" width="340" height="44" rx="22" fill="#241419" stroke="#D62846" stroke-width="1.5"/>
   <text x="240" y="453" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700">13 Organization Repos + 6 Companion Repos</text>

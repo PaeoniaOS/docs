@@ -1,6 +1,6 @@
 # PaeoniaOS Documentation
 
-> PaeoniaOS is not a standalone operating system or distribution. It is an open-source porting project providing hardware adaptation layers (BSP), kernel verification tools, graphical recovery, and testing tooling for running HarmonyOS & OpenHarmony on non-native hardware. Zero proprietary binary hosting across all public Git repositories and GitHub Releases; supports pure open-source Approach A builds and local user-owned BYOF Approach B synthesis across ARM64 and x86_64 devices.
+> Bringing HarmonyOS to more devices. PaeoniaOS is not a standalone operating system or distribution. It is an open-source porting project providing hardware adaptation layers (BSP), kernel verification tools, graphical recovery, and testing tooling for running HarmonyOS & OpenHarmony on non-native hardware. Zero proprietary binary hosting across all public Git repositories and GitHub Releases; supports pure open-source Approach A builds and local user-owned BYOF Approach B synthesis across ARM64 and x86_64 devices.
 
 > Why "OS" in the organization name? The project brand itself is Paeonia (the botanical genus of peony). The GitHub organization name PaeoniaOS indicates its focus on OS-level porting engineering (kernels, drivers, boot, and system integration), distinguishes it from the generic word Paeonia on GitHub, and pairs cleanly with PaeoniaOS-Devices.
 

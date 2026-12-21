@@ -5,9 +5,9 @@
 [![CI 状态](https://github.com/PaeoniaOS/docs/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/PaeoniaOS/docs/actions/workflows/deploy-pages.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/docs?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS/docs/releases) [![开源许可证：CC-BY-4.0](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-CC--BY--4.0-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.github.io/docs/zh/)
 
 > **官方文档专题**：[PaeoniaOS 官方双语文档站（`https://paeoniaos.github.io/docs/zh/`）](https://paeoniaos.github.io/docs/zh/)  
-> **项目定位与合规说明**：PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+> **项目定位与合规说明**：**把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
-**PaeoniaOS**（将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目，并非独立操作系统）中英双语 VitePress 静态文档站源码仓库，包含 **27 组 1:1 对等双语专题页**、4 套国色朱绯 / 曜石黑品牌矢量与分享卡片资产（`og-card.png`）、原生 `sitemap.xml`、顶栏 `v0.2.0` 版本与更新导航菜单、AI 索引文件 `docs/public/llms.txt` 与 `docs/public/schemas/device.schema.json`。
+**把鸿蒙带到更多设备。** **PaeoniaOS**（将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目，并非独立操作系统）中英双语 VitePress 静态文档站源码仓库，包含 **27 组 1:1 对等双语专题页**、4 套国色朱绯 / 曜石黑品牌矢量与分享卡片资产（`og-card.png`）、原生 `sitemap.xml`、顶栏 `v0.2.0` 版本与更新导航菜单、AI 索引文件 `docs/public/llms.txt` 与 `docs/public/schemas/device.schema.json`。
 
 ---
 

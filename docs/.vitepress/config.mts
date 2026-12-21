@@ -7,7 +7,7 @@ const siteBase = process.env.VITEPRESS_BASE || '/docs/'
 export default defineConfig({
   base: siteBase,
   title: 'PaeoniaOS',
-  description: 'Porting HarmonyOS & OpenHarmony to non-native hardware (not a standalone OS)',
+  description: 'Bringing HarmonyOS to more devices (not a standalone OS: HarmonyOS & OpenHarmony porting)',
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
@@ -20,14 +20,14 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'PaeoniaOS Documentation' }],
     ['meta', { property: 'og:title', content: 'PaeoniaOS Documentation Portal' }],
-    ['meta', { property: 'og:description', content: 'Porting HarmonyOS & OpenHarmony to non-native hardware (not a standalone operating system; open-source BSP, verification, recovery & tooling across 19 public repos, zero proprietary binaries)' }],
+    ['meta', { property: 'og:description', content: 'Bringing HarmonyOS to more devices — not a standalone operating system; open-source BSP, verification, recovery & tooling for HarmonyOS & OpenHarmony across 19 public repos, zero proprietary binaries' }],
     ['meta', { property: 'og:url', content: 'https://paeoniaos.github.io/docs/' }],
     ['meta', { property: 'og:image', content: 'https://paeoniaos.github.io/docs/og-card.png' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:title', content: 'PaeoniaOS Documentation Portal' }],
-    ['meta', { name: 'twitter:description', content: 'Porting HarmonyOS & OpenHarmony to non-native hardware (not a standalone OS: open-source BSP, GKI 6.x verification, graphical recovery & tooling)' }],
+    ['meta', { name: 'twitter:description', content: 'Bringing HarmonyOS to more devices — not a standalone OS: open-source BSP, GKI 6.x verification, graphical recovery & tooling for HarmonyOS & OpenHarmony' }],
     ['meta', { name: 'twitter:image', content: 'https://paeoniaos.github.io/docs/og-card.png' }]
   ],
 
@@ -51,7 +51,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       title: 'PaeoniaOS',
-      description: 'Porting HarmonyOS & OpenHarmony to non-native hardware (not a standalone OS)',
+      description: 'Bringing HarmonyOS to more devices (not a standalone OS: HarmonyOS & OpenHarmony porting)',
       themeConfig: {
         nav: [
           { text: 'Guide', link: '/guide/getting-started', activeMatch: '^/guide/' },
@@ -157,7 +157,7 @@ export default defineConfig({
       lang: 'zh-CN',
       link: '/zh/',
       title: 'PaeoniaOS',
-      description: '并非独立操作系统：将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目',
+      description: '把鸿蒙带到更多设备（并非独立操作系统：面向 HarmonyOS 与 OpenHarmony 的开源移植项目）',
       themeConfig: {
         nav: [
           { text: '入门与移植', link: '/zh/guide/getting-started', activeMatch: '^/zh/guide/' },
