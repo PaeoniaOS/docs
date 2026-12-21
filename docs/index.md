@@ -10,17 +10,17 @@ hero:
     alt: PaeoniaOS Emblem
   actions:
     - theme: brand
-      text: "Get Started"
+      text: "Quickstart & Repo Map"
       link: /guide/getting-started
     - theme: alt
       text: "Device Matrix"
       link: /devices/
     - theme: alt
-      text: "Architecture"
-      link: /architecture/overview
+      text: "Ops & Log Capture"
+      link: /ops/
     - theme: alt
-      text: "Chinese (zh-CN)"
-      link: /zh/
+      text: "Join Community (913205784)"
+      link: /community/acknowledgements#community-channels
 
 features:
   - icon:

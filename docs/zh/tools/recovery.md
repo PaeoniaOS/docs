@@ -8,7 +8,7 @@
 
 </div>
 
-<p class="paeonia-diagram-caption"><a href="/docs/diagrams/recovery-architecture.svg" target="_blank" rel="noopener">查看原图 SVG</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/recovery-architecture.svg" target="_blank" rel="noopener">查看原图 SVG</a></p>
 
 ## 1. 核心特性
 

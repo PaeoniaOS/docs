@@ -53,6 +53,6 @@
   <rect x="790" y="426" width="340" height="44" rx="22" fill="#181A22" stroke="#F38FA3" stroke-width="1.5"/>
   <text x="960" y="453" text-anchor="middle" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700">ARM64 &amp; x86_64 | Linux 6.18 LTS</text>
 
-  <text x="64" y="568" fill="#F38FA3" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700">https://paeoniaos.github.io/docs/</text>
-  <text x="1136" y="568" text-anchor="end" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="15">27 Bilingual Topics | CC-BY-4.0 / Apache-2.0 / MIT / GPL-2.0-only</text>
+  <text x="64" y="568" fill="#F38FA3" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700">https://paeoniaos.com/</text>
+  <text x="1136" y="568" text-anchor="end" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="15">32 Bilingual Topics | CC-BY-4.0 / Apache-2.0 / MIT / GPL-2.0-only</text>
 </svg>

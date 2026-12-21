@@ -16,7 +16,109 @@ function docUrl(path: string): string {
 
 <template>
   <div class="home-showcase">
-    <!-- Section 1: Two Porting Approaches -->
+    <!-- Section 1: Compact Device Progress Snapshot Table -->
+    <section class="paeonia-section">
+      <div class="paeonia-section-head">
+        <div>
+          <h2 class="paeonia-section-title">
+            {{ isZh ? '当前设备进度速览' : 'Device Progress Snapshot' }}
+          </h2>
+          <p class="paeonia-section-sub">
+            {{
+              isZh
+                ? '当前维护者实机仅覆盖 dijun 与 BKY-W20N；其余机型欢迎按移植指南提交贡献。'
+                : 'Maintainer-held hardware currently covers dijun and BKY-W20N only; community ports are welcome via the porting guide.'
+            }}
+          </p>
+        </div>
+        <a :href="docUrl('/devices/')" class="showcase-more-link">
+          {{ isZh ? '完整设备矩阵' : 'Full Device Matrix' }} &rarr;
+        </a>
+      </div>
+
+      <div class="vp-doc snapshot-table-host">
+        <div class="paeonia-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{{ isZh ? '设备 / 代号' : 'Device / Codename' }}</th>
+                <th>{{ isZh ? '芯片平台' : 'Silicon Platform' }}</th>
+                <th>{{ isZh ? '当前阶段' : 'Stage' }}</th>
+                <th>{{ isZh ? '公开进展摘要' : 'Public Status Summary' }}</th>
+                <th>{{ isZh ? '详情与排障' : 'Docs' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>{{ isZh ? '小米 15S Pro' : 'Xiaomi 15S Pro' }}</strong><br><code>dijun</code></td>
+                <td><code>Xiaomi XRING O1</code><br><small>phone / arm64</small></td>
+                <td><StageBadge type="stage-3" /></td>
+                <td>{{ isZh ? 'Linux 6.18.67-4k LTS、Day-0 Enforcing=1 已验证；DP-1 暂列部分正常待复测' : 'Linux 6.18.67-4k LTS, Day-0 Enforcing=1 verified; DP-1 Partial pending retest' }}</td>
+                <td><a :href="docUrl('/devices/xiaomi-dijun')">{{ isZh ? '档案' : 'Profile' }}</a> / <a :href="docUrl('/ops/known-issues')">{{ isZh ? '已知问题' : 'Issues' }}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{{ isZh ? '华为 MatePad Air 2024' : 'HUAWEI MatePad Air 2024' }}</strong><br><code>BKY-W20N</code></td>
+                <td><code>hisilicon,charlotte</code><br><small>tablet / arm64</small></td>
+                <td><StageBadge type="stage-0" :text="isZh ? '筹备专题' : 'Prep Topic'" /></td>
+                <td>{{ isZh ? '公开安全架构定位与多仓收敛方向规划中（维护者实机）' : 'Public security positioning & multi-repo convergence roadmap (maintainer device)' }}</td>
+                <td><a :href="docUrl('/devices/huawei-bky-w20n')">{{ isZh ? '专题' : 'Topic' }}</a></td>
+              </tr>
+              <tr>
+                <td><strong>{{ isZh ? '华为擎云 L420x' : 'HUAWEI Qingyun L420x' }}</strong><br><code>qingyun-l420x</code></td>
+                <td><code>HiSilicon Kirin 9000C</code><br><small>laptop / arm64</small></td>
+                <td><StageBadge type="stage-1" :text="isZh ? 'Stage 1 初始' : 'Stage 1 Bootstrap'" /></td>
+                <td>{{ isZh ? '以太网串口与 HDC 已验证，DRM/KMS 与仓库源码整理中' : 'Ethernet serial + HDC verified; DRM/KMS & Stage 1 sources being organized' }}</td>
+                <td><a :href="docUrl('/devices/huawei-qingyun-l420x')">{{ isZh ? '档案' : 'Profile' }}</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Dual-Org Repository Quick Card (Anti-Mistake Clone Callout) -->
+    <section class="paeonia-section">
+      <div class="paeonia-section-head">
+        <div>
+          <h2 class="paeonia-section-title">
+            {{ isZh ? '双组织仓库速查卡' : 'Dual-Org Repository Quick Card' }}
+          </h2>
+          <p class="paeonia-section-sub">
+            {{
+              isZh
+                ? '跨芯片核心仓与分芯片移植仓物理分离，联合 6 座开源 K/U/F 及伴生仓构成全生态 19 仓拓扑。'
+                : 'Cross-silicon core/tooling repos and per-silicon BSP/kernel repos are physically separated alongside 6 companion repos (19 total).'
+            }}
+          </p>
+        </div>
+        <a :href="docUrl('/guide/getting-started')" class="showcase-more-link">
+          {{ isZh ? '完整 19 仓归仓表' : 'Full 19-Repo Map' }} &rarr;
+        </a>
+      </div>
+
+      <div class="clone-warn-card">
+        <div class="clone-warn-title">
+          {{ isZh ? '避坑提示：切勿直接 git clone 组织主页' : 'Tip: Do NOT git clone the Organization URL' }}
+        </div>
+        <p class="clone-warn-desc">
+          {{
+            isZh
+              ? 'https://github.com/PaeoniaOS 与 https://github.com/PaeoniaOS-Devices 是 GitHub 组织主页，不是单个 Git 仓库。请按需克隆具体子仓库：'
+              : 'https://github.com/PaeoniaOS and https://github.com/PaeoniaOS-Devices are GitHub organization pages, not Git repositories. Clone individual repositories:'
+          }}
+        </p>
+        <div class="clone-cmd-grid">
+          <div class="track-cmd"><code>git clone https://github.com/PaeoniaOS/docs.git</code></div>
+          <div class="track-cmd"><code>git clone https://github.com/PaeoniaOS/core.git</code></div>
+          <div class="track-cmd"><code>git clone https://github.com/PaeoniaOS/builder.git</code></div>
+          <div class="track-cmd"><code>git clone https://github.com/PaeoniaOS/recovery.git</code></div>
+        </div>
+      </div>
+
+      <RepoGrid scope="all" />
+    </section>
+
+    <!-- Section 3: Two Porting Approaches -->
     <section class="paeonia-section">
       <div class="paeonia-section-head">
         <div>
@@ -75,108 +177,6 @@ function docUrl(path: string): string {
       </div>
     </section>
 
-    <!-- Section 2: Active Devices Snapshot -->
-    <section class="paeonia-section">
-      <div class="paeonia-section-head">
-        <div>
-          <h2 class="paeonia-section-title">
-            {{ isZh ? '活跃适配设备进展' : 'Active Porting Targets' }}
-          </h2>
-          <p class="paeonia-section-sub">
-            {{
-              isZh
-                ? '依据客观工程阶段（Stage 0 至 Stage 4）如实披露硬件子系统状态与已知边界。'
-                : 'Objective engineering maturity from Stage 0 (Early Bring-up) to Stage 4 (Daily-Driver Ready).'
-            }}
-          </p>
-        </div>
-        <a :href="docUrl('/devices/')" class="showcase-more-link">
-          {{ isZh ? '完整设备矩阵' : 'Full Device Matrix' }} &rarr;
-        </a>
-      </div>
-
-      <div class="paeonia-grid-2">
-        <a :href="docUrl('/devices/xiaomi-dijun')" class="paeonia-card paeonia-card-link device-snap-card">
-          <div class="device-snap-top">
-            <div>
-              <div class="device-snap-name">{{ isZh ? '小米 15S Pro' : 'Xiaomi 15S Pro' }}</div>
-              <div class="device-snap-meta">
-                <code>dijun</code>
-                <span>Xiaomi XRING O1 (phone / arm64)</span>
-              </div>
-            </div>
-            <StageBadge type="stage-3" />
-          </div>
-          <div class="device-snap-tags">
-            <span class="spec-chip">Linux 6.18.67-4k LTS</span>
-            <span class="spec-chip">1440x3200 LTPO 1-120Hz</span>
-            <span class="spec-chip">1Hz GRAM AOD</span>
-            <span class="spec-chip">G925 + PanVK</span>
-            <span class="spec-chip">VC9000D/E</span>
-            <span class="spec-chip">USB 3.2 Gen 2 (10Gbps)</span>
-            <span class="spec-chip">Alpha 1</span>
-            <span class="spec-chip">{{ isZh ? 'Day-0 Enforcing=1 已验证' : 'Day-0 Enforcing=1 Verified' }}</span>
-          </div>
-          <p class="device-snap-note">
-            {{
-              isZh
-                ? '玄戒 O1 参考适配机型：显示、1Hz GRAM AOD、GPU 双引擎、硬编解码、5G 基带、多摄 ISP、Wi-Fi 6GHz 与 90W 快充已适配（Type-C DP-1 暂列部分正常待回归复核），Day-0 SELinux Enforcing=1 零可行动 AVC 已验证，并配套 4 座开源 K/U/F 伴生仓。'
-                : 'Reference XRING O1 target: display, 1Hz GRAM AOD, dual-engine GPU, VC9000D/E video, 5G RIL, multi-camera ISP, Wi-Fi 6GHz, and 90W charging active (Type-C DP-1 Partial pending retest); Day-0 SELinux Enforcing=1 verified alongside 4 open K/U/F companion repos.'
-            }}
-          </p>
-        </a>
-
-        <a :href="docUrl('/devices/huawei-qingyun-l420x')" class="paeonia-card paeonia-card-link device-snap-card">
-          <div class="device-snap-top">
-            <div>
-              <div class="device-snap-name">{{ isZh ? '华为擎云 L420x' : 'Huawei Qingyun L420x' }}</div>
-              <div class="device-snap-meta">
-                <code>qingyun-l420x</code>
-                <span>HiSilicon Kirin 9000C (laptop / arm64)</span>
-              </div>
-            </div>
-            <StageBadge type="stage-1" />
-          </div>
-          <div class="device-snap-tags">
-            <span class="spec-chip">{{ isZh ? 'PC 笔记本形态' : 'Laptop / PC' }}</span>
-            <span class="spec-chip">{{ isZh ? '以太网串口 + HDC' : 'Ethernet Serial + HDC' }}</span>
-            <span class="spec-chip">{{ isZh ? 'DRM/KMS 适配中' : 'DRM/KMS In Progress' }}</span>
-            <span class="spec-chip">{{ isZh ? '初始建仓阶段' : 'Initial Bootstrap' }}</span>
-          </div>
-          <p class="device-snap-note">
-            {{
-              isZh
-                ? 'PC 形态首批移植目标：内核早期用户态、以太网串口调试与 HDC 通道已打通，芯片仓库骨架已上线，Stage 1 源码正在整理归档。'
-                : 'First laptop/PC bring-up target: kernel early userspace, Ethernet serial debug, and HDC shell verified. Initial Kirin 9000C repository layout is online while Stage 1 sources are being organized.'
-            }}
-          </p>
-        </a>
-      </div>
-    </section>
-
-    <!-- Section 3: Dual-Org Ecosystem Map -->
-    <section class="paeonia-section">
-      <div class="paeonia-section-head">
-        <div>
-          <h2 class="paeonia-section-title">
-            {{ isZh ? '双组织 13 仓结构图' : 'Dual-Org 13-Repo Topology' }}
-          </h2>
-          <p class="paeonia-section-sub">
-            {{
-              isZh
-                ? '跨芯片核心适配与工具链组织同芯片移植分组织物理分离，并联合 6 座开源 K/U/F 及无线伴生仓构成全生态 19 仓拓扑。'
-                : 'Physical separation between cross-silicon porting core/tooling repositories and per-silicon BSP/kernel teams, joined by 6 open-silicon K/U/F companion repos (19 public repos total).'
-            }}
-          </p>
-        </div>
-        <a :href="docUrl('/guide/getting-started')" class="showcase-more-link">
-          {{ isZh ? '快速上手与环境准备' : 'Quickstart & Setup' }} &rarr;
-        </a>
-      </div>
-
-      <RepoGrid scope="all" />
-    </section>
-
     <!-- Section 4: Role-Based Reading Paths -->
     <section class="paeonia-section">
       <div class="paeonia-section-head">
@@ -188,26 +188,26 @@ function docUrl(path: string): string {
       </div>
 
       <div class="paeonia-grid-3">
-        <a :href="docUrl('/guide/porting-guide')" class="paeonia-card paeonia-card-link entry-card">
+        <a :href="docUrl('/guide/ci-and-building')" class="paeonia-card paeonia-card-link entry-card">
           <div class="entry-kicker">01</div>
-          <h3 class="entry-title">{{ isZh ? '我要移植一台新设备' : 'Porting a New Device' }}</h3>
+          <h3 class="entry-title">{{ isZh ? 'CI 自编译与新机移植' : 'CI Building & Porting' }}</h3>
           <p class="entry-desc">
             {{
               isZh
-                ? '从 super 动态分区编排、无串口 Stage 0 取证、GKI 6.x 内核对齐到图形 VDI 与 Sidecar 逐关推进。'
-                : 'Follow the Stage 0 to Stage 4 engineering playbook covering super partitioning, solderless logging, GKI ABI gates, VDI, and Sidecar.'
+                ? '了解开源仓库 GitHub Actions 自动构建、BYOF 本地合成边界，以及 Stage 0-4 移植指南。'
+                : 'Understand open-source GitHub Actions CI builds, local BYOF synthesis limits, and the Stage 0-4 porting playbook.'
             }}
           </p>
         </a>
 
-        <a :href="docUrl('/tools/core')" class="paeonia-card paeonia-card-link entry-card">
+        <a :href="docUrl('/ops/')" class="paeonia-card paeonia-card-link entry-card">
           <div class="entry-kicker">02</div>
-          <h3 class="entry-title">{{ isZh ? '核心运行态、构建工具与恢复环境' : 'Core, Builder, SDK & Recovery' }}</h3>
+          <h3 class="entry-title">{{ isZh ? '刷机防砖、侧载与抓日志' : 'Flashing, Sideload & Logs' }}</h3>
           <p class="entry-desc">
             {{
               isZh
-                ? '查阅 PaeoniaOS/core 模块结构、builder 校验命令、9 个纯 Python GKI 工具与跨芯片图形恢复架构。'
-                : 'Inspect PaeoniaOS/core modules, builder CLI flags, 9 GKI gates, and PaeoniaOS Recovery.'
+                ? '查阅先小分区后 super、切槽重启刷盘、HDC 侧载自签名、hilog/dmesg 采集与隐私脱敏清单。'
+                : 'Check small-partitions-first flashing, reboot-bootloader slot flushes, HDC sideloading, and log redaction checklists.'
             }}
           </p>
         </a>
@@ -234,16 +234,16 @@ function docUrl(path: string): string {
           <p class="status-text">
             {{
               isZh
-                ? 'PaeoniaOS 并非独立操作系统或新发行版，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目。目前处于早期积极迭代阶段，所有公开 Git 仓库仅存放纯 UTF-8 源码、声明式配方、矢量资源与文档（零闭源固件与零商业二进制）。欢迎通过 GitHub Issues、Discussions 与附带 DCO 1.1 签名的 PR 参与共建。'
-                : 'PaeoniaOS is not a standalone operating system or distribution. It is an open-source porting project for running HarmonyOS & OpenHarmony on non-native hardware, currently under active early development. All public Git repositories hold UTF-8 source code, declarative recipes, vector assets, and documentation only (zero proprietary firmware or commercial binaries). Issues, Discussions, and DCO-signed PRs are welcome.'
+                ? 'PaeoniaOS 并非独立操作系统或新发行版，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目。所有公开 Git 仓库仅存放纯 UTF-8 源码、声明式配方、矢量资源与文档（零闭源固件与零商业二进制）。欢迎通过 GitHub Issues、Discussions 与附带 DCO 1.1 签名的 PR 参与共建。'
+                : 'PaeoniaOS is not a standalone operating system or distribution. It is an open-source porting project for running HarmonyOS & OpenHarmony on non-native hardware. All public Git repositories hold UTF-8 source code, declarative recipes, vector assets, and documentation only (zero proprietary firmware or commercial binaries). Issues, Discussions, and DCO-signed PRs are welcome.'
             }}
           </p>
           <div class="status-links">
             <a :href="docUrl('/legal/compliance')" class="status-pill-link">
               {{ isZh ? '开源合规与 BYOF 政策' : 'Compliance & BYOF Policy' }}
             </a>
-            <a :href="docUrl('/community/acknowledgements')" class="status-pill-link">
-              {{ isZh ? '开源致谢清单' : 'Acknowledgements' }}
+            <a :href="docUrl('/community/acknowledgements#sponsorship')" class="status-pill-link">
+              {{ isZh ? '自愿赞赏与致谢' : 'Sponsorship & Credits' }}
             </a>
           </div>
         </div>
@@ -260,9 +260,9 @@ function docUrl(path: string): string {
             <a href="https://github.com/PaeoniaOS/.github/discussions" target="_blank" rel="noopener noreferrer" class="channel-chip">
               <span>Discussions</span><code>.github</code>
             </a>
-            <div class="channel-chip channel-static">
+            <a :href="docUrl('/community/acknowledgements#community-channels')" class="channel-chip">
               <span>{{ isZh ? 'QQ 交流群' : 'QQ Group' }}</span><code>913205784</code>
-            </div>
+            </a>
           </div>
           <p class="non-affil-note">
             {{
@@ -278,6 +278,45 @@ function docUrl(path: string): string {
 </template>
 
 <style scoped>
+.snapshot-table-host .paeonia-table-wrap {
+  margin: 0;
+}
+
+.clone-warn-card {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 119, 6, 0.34);
+  border-left: 4px solid #D97706;
+  background: var(--paeonia-surface-soft);
+}
+
+.clone-warn-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  margin-bottom: 6px;
+}
+
+.clone-warn-desc {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
+
+.clone-cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .clone-cmd-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .home-showcase {
   max-width: 1152px;
   margin: 0 auto;

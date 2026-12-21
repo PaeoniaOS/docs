@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import stat
 import subprocess
 import sys
 
@@ -75,6 +76,21 @@ def scan_repo(root: str, check_dco: bool = True, all_commits: bool = False) -> i
     checked_files = 0
     real_root = os.path.realpath(root)
     smap: dict[str, str] = {}
+
+    cname_path = os.path.join(root, "docs", "public", "CNAME")
+    if not os.path.lexists(cname_path):
+        failures.append("missing_docs_cname:docs/public/CNAME")
+    elif os.path.islink(cname_path) or not os.path.isfile(cname_path):
+        failures.append("bad_docs_cname_type:docs/public/CNAME")
+    else:
+        cname_st = os.lstat(cname_path)
+        if not stat.S_ISREG(cname_st.st_mode):
+            failures.append("bad_docs_cname_type:docs/public/CNAME")
+        else:
+            with open(cname_path, "rb") as _cname_fp:
+                _cname_raw = _cname_fp.read()
+            if _cname_raw != b"paeoniaos.com\n":
+                failures.append("bad_docs_cname_content:docs/public/CNAME")
 
     for dp, dn, fn in os.walk(root):
         dn[:] = [d for d in dn if d not in (".git", "node_modules", "dist", "build", "__pycache__")]
@@ -163,8 +179,12 @@ def scan_repo(root: str, check_dco: bool = True, all_commits: bool = False) -> i
                 head_lines = "\n".join(txt.splitlines()[:5])
                 if not re.search(r"SPDX-License-Identifier:\s*\S+", head_lines):
                     failures.append(f"missing_vue_spdx:{rel}")
-            if rel != "scripts/check_hygiene.py" and re.search(r"github\.com/PaeoniaOS/uniodeck|/tools/uniodeck", txt, re.I):
+            if rel not in ("scripts/check_hygiene.py", "scripts/check_repo_hygiene.py") and re.search(r"github\.com/PaeoniaOS/uniodeck|/tools/uniodeck", txt, re.I):
                 failures.append(f"dead_uniodeck_link:{rel}")
+            if rel not in ("scripts/check_hygiene.py", "scripts/check_repo_hygiene.py") and re.search(r"paeoniaos\.github" + r"\.io/docs(?![A-Za-z0-9_-])", txt, re.I):
+                failures.append(f"legacy_github_io_docs_url:{rel}")
+            if rel not in ("scripts/check_hygiene.py", "scripts/check_repo_hygiene.py") and re.search(r"dl\.ever" + r"beam\.cn|8620" + r"21495|" + "付费" + "买包|" + "付费" + "下载|" + "付费" + "获取|" + r"\b(?:paid\s+rom|paid\s+download|paid\s+firmware)\b", txt, re.I):
+                failures.append(f"private_domain_or_paid_rom_leak:{rel}")
             for label, rx in FORBIDDEN_PATTERNS:
                 if rx.search(txt):
                     failures.append(f"{label}:{rel}")

@@ -23,7 +23,17 @@ PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在�
 
 </div>
 
-<p class="paeonia-diagram-caption"><a href="/docs/diagrams/ecosystem-map.svg" target="_blank" rel="noopener">查看原图 SVG</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/ecosystem-map.svg" target="_blank" rel="noopener">查看原图 SVG</a></p>
+
+::: warning 避坑提示：切勿直接 `git clone` 组织主页
+`https://github.com/PaeoniaOS` 与 `https://github.com/PaeoniaOS-Devices` 是 **GitHub 组织主页**，不是单个 Git 仓库，直接 `git clone https://github.com/PaeoniaOS` 会报错。请按需克隆具体子仓库：
+```bash
+git clone https://github.com/PaeoniaOS/docs.git       # 双语文档站
+git clone https://github.com/PaeoniaOS/core.git       # 跨芯片核心运行态
+git clone https://github.com/PaeoniaOS/builder.git    # 清单校验与 BYOF 规划器
+git clone https://github.com/PaeoniaOS/recovery.git   # 跨芯片图形恢复
+```
+:::
 
 双组织仓库卡片（展示 `PaeoniaOS` 与 `PaeoniaOS-Devices` 共 `13` 座双组织公开仓；含 `6` 座伴生仓在内的完整 `19` 仓归仓路由见下方表格）：
 
@@ -142,5 +152,7 @@ make hygiene && make all && make test
 
 - **准备移植一台新设备**：先读 [存储布局与 `super` 分区编排](/zh/guide/storage-and-partitions)，再按 [设备移植指南（Stage 0-4）](/zh/guide/porting-guide) 逐阶段推进。
 - **深入理解底层原理**：查看 [系统架构总览](/zh/architecture/overview)，以及 [启动链与存储](/zh/architecture/boot-and-storage)、[双引擎图形桥接与 Sidecar](/zh/architecture/graphics-and-sidecar)。
-- **查看真机适配现状**：查阅 [设备支持矩阵](/zh/devices/)、[小米 15S Pro（dijun）](/zh/devices/xiaomi-dijun) 与 [华为擎云 L420x](/zh/devices/huawei-qingyun-l420x)。
+- **CI 自编译与本地构建**：阅读 [CI 自编译与本地构建](/zh/guide/ci-and-building)，了解开源仓自动构建与本地 BYOF 合成边界。
+- **刷机防砖与排障**：前往 [排障与实操](/zh/ops/) 查阅安全刷机、`hdc` 侧载、诊断日志采集与已知问题。
+- **查看真机适配现状**：查阅 [设备支持矩阵](/zh/devices/)、[小米 15S Pro（dijun）](/zh/devices/xiaomi-dijun)、[华为 MatePad Air 2024（BKY-W20N）](/zh/devices/huawei-bky-w20n) 与 [华为擎云 L420x](/zh/devices/huawei-qingyun-l420x)。
 - **核对开源协议与贡献规范**：阅读 [开源合规与 BYOF 政策](/zh/legal/compliance) 和 [参与贡献、DCO 与治理](/zh/community/contributing)。

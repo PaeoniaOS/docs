@@ -10,17 +10,17 @@ hero:
     alt: PaeoniaOS 标志
   actions:
     - theme: brand
-      text: "快速开始"
+      text: "快速开始与仓库地图"
       link: /zh/guide/getting-started
     - theme: alt
       text: "设备支持矩阵"
       link: /zh/devices/
     - theme: alt
-      text: "系统架构"
-      link: /zh/architecture/overview
+      text: "排障与日志采集"
+      link: /zh/ops/
     - theme: alt
-      text: "English"
-      link: /
+      text: "加入交流群 (913205784)"
+      link: /zh/community/acknowledgements#community-channels
 
 features:
   - icon:
