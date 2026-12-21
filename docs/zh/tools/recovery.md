@@ -1,6 +1,6 @@
 # PaeoniaOS 跨芯片图形恢复环境（`PaeoniaOS/recovery`）
 
-[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)（`Apache-2.0` 核心 + 原样 `MIT` LVGL v9.2.2 子集）是面向 OpenHarmony / HarmonyOS 移植编写的跨芯片图形恢复环境。
+[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)（`Apache-2.0` 核心 + 上游 LVGL v9.2.2 `MIT` 子集，已裁剪未启用的 `lv_font_simsun_{14,16}_cjk.c`）是面向 OpenHarmony / HarmonyOS 移植编写的跨芯片图形恢复环境。
 
 <div class="paeonia-diagram-wrap">
 
@@ -49,4 +49,4 @@ make CC=clang verify
 PaeoniaOS-Devices/<厂商>-<芯片>-bsp/common/recovery-platform/
 ```
 
-可参考 [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp/common/recovery-platform`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/tree/main/common/recovery-platform)，并可结合 [`PaeoniaOS/uniodeck`](/zh/tools/uniodeck) 在主机侧开展真机回溯测试；架构设计详见 [跨芯片恢复与插件隔离](/zh/architecture/recovery-and-plugins)。
+可参考 [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp/common/recovery-platform`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/tree/main/common/recovery-platform)；架构设计详见 [跨芯片恢复与插件隔离](/zh/architecture/recovery-and-plugins)。

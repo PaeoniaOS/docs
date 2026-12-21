@@ -26,7 +26,7 @@ features:
   - icon:
       src: /icons/layers.svg
     title: "双组织模块化拓扑"
-    details: "PaeoniaOS 主组织维护 9 个跨平台核心适配、恢复、真机测试、工具链与插件仓库；PaeoniaOS-Devices 分组织按芯片族隔离 Apache-2.0 用户态 BSP 与 GPL-2.0-only 内核团队。"
+    details: "PaeoniaOS 主组织维护 8 个跨平台核心适配、恢复、工具链与插件仓库；PaeoniaOS-Devices 分组织按芯片族隔离 Apache-2.0 用户态 BSP 与 GPL-2.0-only 内核团队。"
   - icon:
       src: /icons/split-branch.svg
     title: "方式 A 与方式 B（本地 BYOF）"

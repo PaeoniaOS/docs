@@ -13,19 +13,19 @@ To stay strictly open-source while supporting real consumer devices, the project
 
 See [Approach A vs Approach B (BYOF)](/guide/byof-workflow) for the detailed comparison.
 
-## 2. Dual-Organization & 20-Repository Ecosystem Map
+## 2. Dual-Organization & 19-Repository Ecosystem Map
 
-PaeoniaOS splits repositories across two GitHub organizations so cross-silicon platform code never gets duplicated inside board ports and `Apache-2.0` userland stays physically separated from `GPL-2.0-only` kernel trees. Paired with 6 OS-neutral open-silicon K/U/F and companion repositories under `@Hi-Jiajun`, the public ecosystem spans **20 repositories**:
+PaeoniaOS splits repositories across two GitHub organizations so cross-silicon platform code never gets duplicated inside board ports and `Apache-2.0` userland stays physically separated from `GPL-2.0-only` kernel trees. Paired with 6 OS-neutral open-silicon K/U/F and companion repositories under `@Hi-Jiajun`, the public ecosystem spans **19 repositories**:
 
 <div class="paeonia-diagram-wrap">
 
-![PaeoniaOS 20-Repository Architecture](/diagrams/ecosystem-map.svg)
+![PaeoniaOS 19-Repository Architecture](/diagrams/ecosystem-map.svg)
 
 </div>
 
 <p class="paeonia-diagram-caption"><a href="/docs/diagrams/ecosystem-map.svg" target="_blank" rel="noopener">View full-size SVG diagram</a></p>
 
-Dual-organization repository cards (`14` public repositories across `PaeoniaOS` and `PaeoniaOS-Devices`; all `20` repositories including the `6` companion tracks are indexed in the table below):
+Dual-organization repository cards (`13` public repositories across `PaeoniaOS` and `PaeoniaOS-Devices`; all `19` repositories including the `6` companion tracks are indexed in the table below):
 
 <RepoGrid scope="all" />
 
@@ -44,7 +44,6 @@ Devices sharing the same silicon family do not fork separate Git branches. They 
 | **Enhance GKI 6.x offline ABI/KMI/KCFI/BTF/DTBO checks** | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | `gki_porting_sdk/tools/` (9 CLI tools + `_elfmod.py`) |
 | **Register a new supported device manifest (`device.yaml`)** | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | `devices/<vendor>/<codename>/` (`device.yaml`, `capabilities.json`, `tier0-preload.txt`) |
 | **Improve chipset-agnostic graphical recovery (`20` C11 modules)** | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` | `core/` (`rec_ui`, `rec_charger`, `rec_boot_ctrl`, `rec_log_export`, `paeonia_vec_raster`, `Fastbootd`, `HDC`) |
-| **Contribute to host mirroring, 60s GOP forensics, `LeaseGate`, or MCP** | [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) | `Apache-2.0` | `protocol/`, `device-agent/`, `crates/`, `adapters/`, `integrations/`, `ui-web/`, `desktop-tauri/` |
 | **Add an optional copyleft / mixed-license feature plugin** | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | Multi-license | `plugins/<plugin-id>/` + `registry/plugins.json` (e.g., `cb1-hdr`) |
 | **Propose silicon org rules or per-SoC team governance** | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | `TEAM-GOVERNANCE*`, silicon team onboarding standards |
 | **Adapt XRING O1 HALs, `recovery-platform`, or `dijun` board profile** | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | `common/` (12 HALs + 10 host-tested recovery bindings / 25 files) + `profiles/xiaomi/dijun/` |
@@ -135,15 +134,6 @@ cd plugin
 
 # Run hygiene check, build generic + xring-o1 sinks, and run host tests
 make hygiene && make all && make test
-```
-
-```bash [PaeoniaOS/uniodeck]
-git clone https://github.com/PaeoniaOS/uniodeck.git
-cd uniodeck
-
-# Run Rust workspace compilation and host test suite (requires protobuf-compiler, clang, ffmpeg)
-cargo check --workspace
-cargo test --workspace
 ```
 
 :::

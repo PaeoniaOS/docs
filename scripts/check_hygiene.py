@@ -159,6 +159,12 @@ def scan_repo(root: str, check_dco: bool = True, all_commits: bool = False) -> i
                 failures.append(f"non_utf8_file:{rel}")
                 continue
             checked_files += 1
+            if low.endswith(".vue"):
+                head_lines = "\n".join(txt.splitlines()[:5])
+                if not re.search(r"SPDX-License-Identifier:\s*\S+", head_lines):
+                    failures.append(f"missing_vue_spdx:{rel}")
+            if rel != "scripts/check_hygiene.py" and re.search(r"github\.com/PaeoniaOS/uniodeck|/tools/uniodeck", txt, re.I):
+                failures.append(f"dead_uniodeck_link:{rel}")
             for label, rx in FORBIDDEN_PATTERNS:
                 if rx.search(txt):
                     failures.append(f"{label}:{rel}")

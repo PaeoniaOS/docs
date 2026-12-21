@@ -45,7 +45,7 @@
   <text x="600" y="396" text-anchor="middle" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="15.5" font-weight="500">Not a standalone OS or distro | Open-source BSP, verification, recovery &amp; tooling</text>
 
   <rect x="70" y="426" width="340" height="44" rx="22" fill="#241419" stroke="#D62846" stroke-width="1.5"/>
-  <text x="240" y="453" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700">14 Organization Repos + 6 Companion Repos</text>
+  <text x="240" y="453" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700">13 Organization Repos + 6 Companion Repos</text>
 
   <rect x="430" y="426" width="340" height="44" rx="22" fill="#12211C" stroke="#23644C" stroke-width="1.5"/>
   <text x="600" y="453" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700">Zero Proprietary Binaries</text>
@@ -54,5 +54,5 @@
   <text x="960" y="453" text-anchor="middle" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700">ARM64 &amp; x86_64 | Linux 6.18 LTS</text>
 
   <text x="64" y="568" fill="#F38FA3" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700">https://paeoniaos.github.io/docs/</text>
-  <text x="1136" y="568" text-anchor="end" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="15">28 Bilingual Topics | CC-BY-4.0 / Apache-2.0 / MIT / GPL-2.0-only</text>
+  <text x="1136" y="568" text-anchor="end" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="15">27 Bilingual Topics | CC-BY-4.0 / Apache-2.0 / MIT / GPL-2.0-only</text>
 </svg>

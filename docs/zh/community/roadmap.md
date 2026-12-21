@@ -15,7 +15,7 @@ PaeoniaOS 的工程演进严格遵循 **优先级队列** 与 **前后置技术�
 | 优先级 | 工程任务 | 前后置依赖链 | 归口仓库与验收门禁 |
 | :---: | :--- | :--- | :--- |
 | **P0** | 推动 **华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`）** 从 Stage 1（以太网串口 + `HDC`）迈向 **Stage 2**（DRM/KMS 笔记本屏幕送显、`ION` 兼容模块、SSD `fstab`、内置键盘与触控板输入及 `PaeoniaOS/devices` 清单登记）。 | 合入现有 Kirin 9000C Stage 1 BSP/Kernel PR -> Core P0 参数化 | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp)、[`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) |
-| **P1** | 收口 **小米 15S Pro（`dijun`）** 剩余 `Stage 3` 外设尾项（Type-C `DP-1` `6.18.67-4k` 链路状态复测、GNSS 定位白名单自启、完整 SCP 子传感器目录、SPI 红外自启）并完成低功耗深睡（`< 1% CPU`）回归以达成 **Stage 4**。 | 既有 Day-0 `SELinux Enforcing=1` 基线 + `PaeoniaOS/uniodeck` 自动化回归 | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)、[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) |
+| **P1** | 收口 **小米 15S Pro（`dijun`）** 剩余 `Stage 3` 外设尾项（Type-C `DP-1` `6.18.67-4k` 链路状态复测、GNSS 定位白名单自启、完整 SCP 子传感器目录、SPI 红外自启）并完成低功耗深睡（`< 1% CPU`）回归以达成 **Stage 4**。 | 既有 Day-0 `SELinux Enforcing=1` 基线 | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) |
 | **P2** | 在同芯片 `XRING O1` 平板设备上复用 `xiaomi-xring-o1-{bsp,kernel}`（通过 `profiles/xiaomi/<代号>/` 与独立 `dtbo_target` 隔离差异，零复制 `common/`）。 | Core P0 + `dijun` Stage 3 收口 | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) |
 | **P2** | 接纳新芯片族（**高通 Snapdragon**、**联发科 Dimensity**、**瑞芯微 Rockchip** 与 **`x86_64` PC**）贡献者通过 Intake Issue 申请 `PaeoniaOS-Devices/<厂商>-<芯片>-{bsp,kernel}` 双仓。 | Stage 0/1 实机启动日志 + 准入审核 | [`PaeoniaOS/.github/issues`](https://github.com/PaeoniaOS/.github/issues)、[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) |
 
@@ -34,6 +34,5 @@ PaeoniaOS 的工程演进严格遵循 **优先级队列** 与 **前后置技术�
 | **GKI 内核离线校验** | 补充 ELF64 边界用例，或扩充纯 Python BTF / DTBO 结构对比诊断输出。 | `PaeoniaOS/gki-sdk` | `python3 -m unittest discover -s tests -v` |
 | **设备清单与构建 CLI** | 增强 `paeonia-builder` 校验报错提示，或补充非 A/B 笔记本/单板机 Schema 测试夹具。 | `PaeoniaOS/builder` | `python3 -m unittest discover -s tests -v` |
 | **跨芯片图形恢复界面** | 完善 LVGL v9.2 排版与双语界面，或在 `tests/test_recovery_core.c` 增加边界单元测试。 | `PaeoniaOS/recovery` | `make CC=clang verify` |
-| **主机测试台与 MCP** | 扩充 `offline-simulation-v2` 仿真夹具，或优化 `@uniodeck/ui` 前端无障碍与调试视图。 | `PaeoniaOS/uniodeck` | `cargo test --workspace`（控制面）；`pnpm install --frozen-lockfile && pnpm --filter @uniodeck/ui typecheck && pnpm --filter @uniodeck/ui test`（前端 UI） |
 | **可选多协议扩展插件** | 为通用芯片输出后端（`SINK=generic`）补充宿主 Sanitizer 向量或新插件脚手架。 | `PaeoniaOS/plugin` | `make hygiene && make all && make test` |
 | **双语文档与架构图** | 润色英文/中文移植指南、补充排障 FAQ 条目或更新技术架构示意。 | `PaeoniaOS/docs` | `npm install && npm run docs:build && python3 scripts/check_hygiene.py`（首次克隆须先运行 `npm install`） |

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import { defineConfig } from 'vitepress'
 import { tokenizeBilingual } from './searchTokenizer'
 
@@ -19,7 +20,7 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'PaeoniaOS Documentation' }],
     ['meta', { property: 'og:title', content: 'PaeoniaOS Documentation Portal' }],
-    ['meta', { property: 'og:description', content: 'Porting HarmonyOS & OpenHarmony to non-native hardware (not a standalone operating system; open-source BSP, verification, recovery & tooling across 20 public repos, zero proprietary binaries)' }],
+    ['meta', { property: 'og:description', content: 'Porting HarmonyOS & OpenHarmony to non-native hardware (not a standalone operating system; open-source BSP, verification, recovery & tooling across 19 public repos, zero proprietary binaries)' }],
     ['meta', { property: 'og:url', content: 'https://paeoniaos.github.io/docs/' }],
     ['meta', { property: 'og:image', content: 'https://paeoniaos.github.io/docs/og-card.png' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
@@ -129,7 +130,6 @@ export default defineConfig({
               { text: 'Builder CLI & fs-tools (paeonia-builder)', link: '/tools/builder' },
               { text: 'GKI 6.x Verification SDK', link: '/tools/gki-sdk' },
               { text: 'PaeoniaOS Graphical Recovery', link: '/tools/recovery' },
-              { text: 'UnioDeck Device Platform', link: '/tools/uniodeck' },
               { text: 'Optional Plugins (PaeoniaOS/plugin)', link: '/tools/plugins' }
             ]
           },
@@ -249,7 +249,6 @@ export default defineConfig({
               { text: 'Builder 工具链与 fs-tools', link: '/zh/tools/builder' },
               { text: 'GKI 6.x 内核验证工具包', link: '/zh/tools/gki-sdk' },
               { text: 'PaeoniaOS 跨芯片图形恢复', link: '/zh/tools/recovery' },
-              { text: 'UnioDeck 真机测试平台', link: '/zh/tools/uniodeck' },
               { text: '可选扩展插件（PaeoniaOS/plugin）', link: '/zh/tools/plugins' }
             ]
           },

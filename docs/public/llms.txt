@@ -4,16 +4,16 @@
 
 > Why "OS" in the organization name? The project brand itself is Paeonia (the botanical genus of peony). The GitHub organization name PaeoniaOS indicates its focus on OS-level porting engineering (kernels, drivers, boot, and system integration), distinguishes it from the generic word Paeonia on GitHub, and pairs cleanly with PaeoniaOS-Devices.
 
-## Ecosystem Topology (20 Public Repositories)
+## Ecosystem Topology (19 Public Repositories)
 
-- **PaeoniaOS (Porting Core & Tooling, 9 Repos)**: `.github` (MIT), `docs` (CC-BY-4.0), `core` (Apache-2.0), `builder` (Apache-2.0), `gki-sdk` (MIT), `devices` (Apache-2.0), `recovery` (Apache-2.0 + MIT LVGL), `uniodeck` (Apache-2.0), `plugin` (Multi-license mere aggregation).
+- **PaeoniaOS (Porting Core & Tooling, 8 Repos)**: `.github` (MIT), `docs` (CC-BY-4.0), `core` (Apache-2.0), `builder` (Apache-2.0), `gki-sdk` (MIT), `devices` (Apache-2.0), `recovery` (Apache-2.0 + MIT LVGL), `plugin` (Multi-license mere aggregation).
 - **PaeoniaOS-Devices (Silicon Porting, 5 Public Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp` (Apache-2.0), `xiaomi-xring-o1-kernel` (GPL-2.0-only), `hisilicon-charlotte-bsp` (Apache-2.0, Stage 1 bootstrap), `hisilicon-charlotte-kernel` (GPL-2.0-only, Stage 1 bootstrap).
 - **Hi-Jiajun (Open-Silicon K/U/F & Companion Track, 6 Public Repos)**: `xiaomi-xring-o1-kernel-modules` (K-Track, GPL-2.0-only), `xiaomi-xring-o1-user-drivers` (U-Track, Apache-2.0 core / Apache-2.0 OR MIT subdirs + IPC-isolated GPL-2.0-only modem-gpl2/), `xiaomi-xring-o1-firmware` (F-Track, Apache-2.0 OR MIT, zero OEM blobs), `xiaomi-dijun-devicetree` (GPL-2.0-only, MIT tools), `unisu` (OmniSU, GPL-2.0-only kmod + Apache-2.0 userspace), `mt6639-wifi7-dijun` (GPL-3.0).
 
 ## Home & Getting Started
 
 - [Home](https://paeoniaos.github.io/docs/): Landing overview of PaeoniaOS dual-org architecture, Approach A/B workflows, active targets, and community links.
-- [Quickstart & Repository Map](https://paeoniaos.github.io/docs/guide/getting-started): 20-repository map, PR routing table, workstation setup, and offline verification commands.
+- [Quickstart & Repository Map](https://paeoniaos.github.io/docs/guide/getting-started): 19-repository map, PR routing table, workstation setup, and offline verification commands.
 - [Storage & super Partitions](https://paeoniaos.github.io/docs/guide/storage-and-partitions): Physical A/B boot partitions, dynamic super LP geometry, unified 16-worker EROFS, and read-only calibration partition guards.
 - [Device Porting Guide (Stage 0-4)](https://paeoniaos.github.io/docs/guide/porting-guide): End-to-end engineering playbook from solderless Stage 0 logging and GKI ABI alignment to SELinux Enforcing=1 and deep sleep.
 - [Approach A vs Approach B (BYOF)](https://paeoniaos.github.io/docs/guide/byof-workflow): Side-by-side comparison and CLI workflows for pure open-source builds vs local user-owned firmware synthesis.
@@ -41,22 +41,21 @@
 - [PaeoniaOS Builder & fs-tools](https://paeoniaos.github.io/docs/tools/builder): CLI reference for paeonia-builder (compat alias uniohos-builder), validate-device, open-base-info, byof-plan, unified 16-worker EROFS profile, and hotbind harness.
 - [GKI 6.x Verification SDK](https://paeoniaos.github.io/docs/tools/gki-sdk): Pure-Python catalog covering all 9 CLI verification commands (gki-abi-gate, gki-kcfi-ko-gate, gki-btf-diff, dtbo tools) and KoElf API.
 - [PaeoniaOS Graphical Recovery](https://paeoniaos.github.io/docs/tools/recovery): 20-module pure-C11 LVGL v9.2 recovery engine, R-B1 120fps flat peony intro, 34 WCAG 2.1 AA screens, rec_charger FSM, rec_boot_ctrl dynamic A/B control, and 3-mode sanitizer tests.
-- [UnioDeck Device Workbench](https://paeoniaos.github.io/docs/tools/uniodeck): UnioDeck v2.0.0 six-layer architecture, Tauri v2 desktop app, 13-variant lifecycle FSM, offline-simulation-v2 vs live-dev-v2 LeaseGate profiles, 13 MCP tools, 13 CLI commands, 33 golden vectors, 120Hz mirroring, and 60s GOP forensics.
 - [Optional Plugins (PaeoniaOS/plugin)](https://paeoniaos.github.io/docs/tools/plugins): Repository mere aggregation vs runtime GPL compatibility and cb1-hdr dynamic HDR plugin (generic vs xring-o1 sinks).
 
 ## Compliance & Community
 
 - [Compliance & BYOF Policy](https://paeoniaos.github.io/docs/legal/compliance): Zero-blob Git vs GitHub Releases rules, license domain separation matrix, Fail-Closed security, and non-affiliation notice.
-- [Changelog (v0.2.0 & 2026-12 Alignment)](https://paeoniaos.github.io/docs/community/changelog): Milestone summary of PaeoniaOS rebrand, Linux 6.18.67-4k LTS, paeonia-bootanim, 20-module 34-screen Recovery, OmniSU, unified 16-worker EROFS, and UnioDeck v2.0.0.
+- [Changelog (v0.2.0 & 2026-12 Alignment)](https://paeoniaos.github.io/docs/community/changelog): Milestone summary of PaeoniaOS rebrand, Linux 6.18.67-4k LTS, paeonia-bootanim, 20-module 34-screen Recovery, OmniSU, and unified 16-worker EROFS.
 - [Engineering Roadmap](https://paeoniaos.github.io/docs/community/roadmap): Priority and dependency-ordered engineering queues (zero calendar timelines), silicon expansion, open K/U/F tracks, and Good First Contributions.
-- [Contributing, DCO & Governance](https://paeoniaos.github.io/docs/community/contributing): DCO 1.1 sign-off workflow, 20-repo PR routing rules, Ubuntu 24.04 FORTIFY_SOURCE=3 checklist, and silicon team onboarding.
+- [Contributing, DCO & Governance](https://paeoniaos.github.io/docs/community/contributing): DCO 1.1 sign-off workflow, 19-repo PR routing rules, Ubuntu 24.04 FORTIFY_SOURCE=3 checklist, and silicon team onboarding.
 - [Troubleshooting & FAQ](https://paeoniaos.github.io/docs/community/faq): Practical answers for Stage-1 PID1 pitfalls, GKI ABI/KCFI mismatches, TPIDR_EL0 crashes, SELinux Stage 3 vs dijun Day-0 Enforcing=1, and licensing.
 - [Community & Acknowledgements](https://paeoniaos.github.io/docs/community/acknowledgements): GitHub Discussions, Intake Issues, QQ Group, security reporting, and upstream open-source acknowledgements.
 
-## Simplified Chinese Mirror (All 28 Direct Routes)
+## Simplified Chinese Mirror (All 27 Direct Routes)
 
 - [Home (ZH)](https://paeoniaos.github.io/docs/zh/): Simplified Chinese landing overview of PaeoniaOS.
-- [Quickstart & Repository Map (ZH)](https://paeoniaos.github.io/docs/zh/guide/getting-started): Simplified Chinese 20-repository map and offline verification commands.
+- [Quickstart & Repository Map (ZH)](https://paeoniaos.github.io/docs/zh/guide/getting-started): Simplified Chinese 19-repository map and offline verification commands.
 - [Storage & super Partitions (ZH)](https://paeoniaos.github.io/docs/zh/guide/storage-and-partitions): Simplified Chinese A/B boot partitions and dynamic super orchestration guide.
 - [Device Porting Guide (Stage 0-4) (ZH)](https://paeoniaos.github.io/docs/zh/guide/porting-guide): Simplified Chinese Stage 0 to Stage 4 porting guide.
 - [Approach A vs Approach B (BYOF) (ZH)](https://paeoniaos.github.io/docs/zh/guide/byof-workflow): Simplified Chinese Approach A vs Approach B workflow reference.
@@ -75,7 +74,6 @@
 - [PaeoniaOS Builder & fs-tools (ZH)](https://paeoniaos.github.io/docs/zh/tools/builder): Simplified Chinese paeonia-builder CLI and fs-tools reference.
 - [GKI 6.x Verification SDK (ZH)](https://paeoniaos.github.io/docs/zh/tools/gki-sdk): Simplified Chinese pure-Python GKI 6.x SDK command catalog.
 - [PaeoniaOS Graphical Recovery (ZH)](https://paeoniaos.github.io/docs/zh/tools/recovery): Simplified Chinese 20-module graphical recovery manual.
-- [UnioDeck Device Workbench (ZH)](https://paeoniaos.github.io/docs/zh/tools/uniodeck): Simplified Chinese UnioDeck architecture, profiles, and verification guide.
 - [Optional Plugins (PaeoniaOS/plugin) (ZH)](https://paeoniaos.github.io/docs/zh/tools/plugins): Simplified Chinese PaeoniaOS/plugin license boundaries and cb1-hdr guide.
 - [Compliance & BYOF Policy (ZH)](https://paeoniaos.github.io/docs/zh/legal/compliance): Simplified Chinese open-source compliance, exceptions, and license separation policy.
 - [Changelog (v0.2.0 & 2026-12 Alignment) (ZH)](https://paeoniaos.github.io/docs/zh/community/changelog): Simplified Chinese release changelog and 2026-12 alignment.

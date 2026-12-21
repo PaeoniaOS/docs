@@ -13,19 +13,19 @@
 
 详细对比见 [方式 A 与方式 B（BYOF）工作流](/zh/guide/byof-workflow)。
 
-## 2. 双组织与 20 仓拓扑结构
+## 2. 双组织与 19 仓拓扑结构
 
-PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在具体机型仓中重复拷贝，`Apache-2.0` 用户态代码与 `GPL-2.0-only` 内核补丁树严格分仓隔离；加上 `@Hi-Jiajun` 维护的 6 座操作系统中立芯片开源 K/U/F 与生态伴生公开仓，共组成 **20 座公开仓**：
+PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在具体机型仓中重复拷贝，`Apache-2.0` 用户态代码与 `GPL-2.0-only` 内核补丁树严格分仓隔离；加上 `@Hi-Jiajun` 维护的 6 座操作系统中立芯片开源 K/U/F 与生态伴生公开仓，共组成 **19 座公开仓**：
 
 <div class="paeonia-diagram-wrap">
 
-![PaeoniaOS 20 仓拓扑图](/diagrams/ecosystem-map.svg)
+![PaeoniaOS 19 仓拓扑图](/diagrams/ecosystem-map.svg)
 
 </div>
 
 <p class="paeonia-diagram-caption"><a href="/docs/diagrams/ecosystem-map.svg" target="_blank" rel="noopener">查看原图 SVG</a></p>
 
-双组织仓库卡片（展示 `PaeoniaOS` 与 `PaeoniaOS-Devices` 共 `14` 座双组织公开仓；含 `6` 座伴生仓在内的完整 `20` 仓归仓路由见下方表格）：
+双组织仓库卡片（展示 `PaeoniaOS` 与 `PaeoniaOS-Devices` 共 `13` 座双组织公开仓；含 `6` 座伴生仓在内的完整 `19` 仓归仓路由见下方表格）：
 
 <RepoGrid scope="all" />
 
@@ -33,7 +33,7 @@ PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在�
 使用同一颗 SoC 的不同设备共享 `PaeoniaOS-Devices/<厂商>-<芯片>-bsp/common/`，板级差异收敛在 `profiles/<厂商>/<代号>/` 中；每款机型分别在 `PaeoniaOS/devices/devices/<厂商>/<代号>/` 登记自己的声明式清单。
 :::
 
-### 你想做什么 -> 该提哪个仓库 PR（全生态 20 仓归仓决策表）
+### 你想做什么 -> 该提哪个仓库 PR（全生态 19 仓归仓决策表）
 
 | 你想贡献或修改什么 | 目标公开仓库 | 开源协议 | 主要目录与职责说明 |
 | :--- | :--- | :--- | :--- |
@@ -44,7 +44,6 @@ PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在�
 | **增强纯 Python GKI 6.x ABI/KMI/KCFI/BTF/DTBO 校验工具** | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | `gki_porting_sdk/tools/`（9 个 CLI 工具 + `_elfmod.py`） |
 | **提交新适配机型的声明式清单（`device.yaml`）** | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | `devices/<厂商>/<代号>/`（`device.yaml`、`capabilities.json`、`tier0-preload.txt`） |
 | **改进跨芯片图形恢复核心（`20` 个纯 C11 模块）** | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` | `core/`（`rec_ui`、`rec_charger`、`rec_boot_ctrl`、`rec_log_export`、`paeonia_vec_raster`、`Fastbootd`、`HDC`） |
-| **贡献主机投屏、60 秒 GOP 取证、`LeaseGate` 或 MCP 工作台** | [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) | `Apache-2.0` | `protocol/`、`device-agent/`、`crates/`、`adapters/`、`integrations/`、`ui-web/`、`desktop-tauri/` |
 | **提交可选强著佐权或混合协议扩展插件** | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | 多协议独立授权 | `plugins/<插件名>/` 与 `registry/plugins.json`（如 `cb1-hdr`） |
 | **修订芯片分组织主页或芯片团队治理规范** | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | `TEAM-GOVERNANCE*` 与芯片移植团队准入准则 |
 | **适配玄戒 XRING O1 HAL、`recovery-platform` 或 `dijun` 板级配置** | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | `common/`（12 个硬件适配 + 10 个宿主联测恢复绑定源文件 / 目录共 25 文件）+ `profiles/xiaomi/dijun/` |
@@ -135,15 +134,6 @@ cd plugin
 
 # 运行卫生门禁、构建 generic 与 xring-o1 输出后端并运行主机测试
 make hygiene && make all && make test
-```
-
-```bash [PaeoniaOS/uniodeck]
-git clone https://github.com/PaeoniaOS/uniodeck.git
-cd uniodeck
-
-# 运行 Rust 控制面工作区编译与单测（前置依赖：protobuf-compiler clang ffmpeg）
-cargo check --workspace
-cargo test --workspace
 ```
 
 :::

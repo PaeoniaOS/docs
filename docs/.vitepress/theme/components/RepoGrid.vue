@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData } from 'vitepress'
@@ -78,14 +79,6 @@ const coreRepos: RepoItem[] = [
   },
   {
     org: 'PaeoniaOS',
-    name: 'uniodeck',
-    licenseType: 'apache',
-    licenseText: 'Apache-2.0',
-    enDesc: 'Host device testing, live mirroring, redacted log forensics, and lease-gated automation workbench.',
-    zhDesc: '主机侧真机调试、实时投屏操控、日志脱敏取证与租约门控自动化工作台。'
-  },
-  {
-    org: 'PaeoniaOS',
     name: 'plugin',
     licenseType: 'multi',
     licenseText: 'Multi-license',
@@ -150,7 +143,7 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
           PaeoniaOS
         </a>
         <span class="repo-group-meta">
-          {{ isZh ? '核心适配与工具链组织（9 个跨平台仓库，非独立 OS）' : 'Porting Core & Tooling Organization (9 Cross-Platform Repos, Not a Standalone OS)' }}
+          {{ isZh ? '核心适配与工具链组织（8 个跨平台仓库，非独立 OS）' : 'Porting Core & Tooling Organization (8 Cross-Platform Repos, Not a Standalone OS)' }}
         </span>
       </div>
       <div class="paeonia-grid-3">
