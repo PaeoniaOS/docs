@@ -29,6 +29,8 @@ PaeoniaOS 基于或参考了以下开源项目与社区实践：
 - **LVGL（`v9.2.2`）**（`MIT`）：驱动 `PaeoniaOS/recovery` 跨芯片图形界面的开源嵌入式图形库。
 - **`CroqueMr/libreelec-CB1`**（`GPL-2.0-or-later`）：为 `PaeoniaOS/plugin` 中可选 `cb1-hdr` 动态 HDR 插件提供上游算法与 RPU 解析基础。
 - **Noto Sans（`SIL OFL 1.1`）**：用于以可复现方式离线生成 `PaeoniaOS/recovery` 预计算欧氏 SDF 开屏字标数据的开源字体。
+- **`ljlVink/haucet`**（`GPL-3.0-only`，[`github.com/ljlVink/haucet`](https://github.com/ljlVink/haucet)）：独立外部可选只读固件拆包工具鸣谢（仅允许用户自装子进程调用 `online`/`unpack`/`partition-info`/`oeminfo`/`entropy`；PaeoniaOS 不内嵌、不二次分发、不重授权其二进制或源码）。
+- **`Waydroid 1.6.3` / `Lepton` / `Redroid` 与 `hapsigner-rs`（`MIT`）**：远期阶段二纯开源安卓容器与签名工具链参考方向。
 - **`AnyHarmonyOS` 与 `AnyHarmonyOSNext`**：早期非侵入式多阶段启动与兼容层实践。
 
 ::: info 项目定位与非官方关联说明

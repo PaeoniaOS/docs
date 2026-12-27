@@ -25,16 +25,25 @@ paeonia-builder validate-device examples/dijun-reference.yaml --schema schemas/d
 
 ### `open-base-info`
 
-查看 **方式 A** 纯开源 `Apache-2.0` OpenHarmony 基座根文件系统目标规格（`uniohos-open-base-<arch>.erofs`）。
+查看 **方式 A** 纯开源 `Apache-2.0` OpenHarmony 基座根文件系统目标规格（`paeonia-ohos-open-base-<arch>.erofs`，兼容旧名 `uniohos-open-base-<arch>.erofs`）。
 
 ```bash
 paeonia-builder open-base-info --arch arm64
 paeonia-builder open-base-info --arch x86_64 --json
 ```
 
+### `ohos-plan`
+
+生成纯开源 OpenHarmony 顶层干跑计划，输出 `southbound-oss` 通用南向组装步骤、HDI/VDI 校验与零闭源供体断言。
+
+```bash
+paeonia-builder ohos-plan --arch arm64 --dry-run
+paeonia-builder ohos-plan --arch x86_64 --dry-run --json
+```
+
 ### `byof-plan`
 
-校验机型清单并生成可复现的 **方式 B** 五步纯离线本地合成规划（`remote_blob_downloads: 0`）。
+校验机型清单并生成可复现的 **方式 B** 五步纯离线本地合成规划（`remote_blob_downloads: 0`，`bundled_gpl3_binaries: 0`），按配方支持 `unpacker`（`native` / 外部只读 `haucet-readonly` 子进程）与 `system_patch_mode`（`bind-mount` 优先不重压 `system.img` vs `repack` / `hybrid` 16 核混合 EROFS 兜底）。外部只读拆包工具正式鸣谢 [`ljlVink/haucet`](https://github.com/ljlVink/haucet)（`GPL-3.0-only`，不内嵌不分发）。
 
 ```bash
 paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run
@@ -45,6 +54,7 @@ paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run --jso
 | :--- | :--- | :--- |
 | `validate-device` | `<device_yaml>` | `--schema <路径>`、`--json` |
 | `open-base-info` | *（无）* | `--arch arm64\|x86_64`（默认 `arm64`）、`--json` |
+| `ohos-plan` | *（无）* | `--device <device_yaml>`、`--arch arm64\|x86_64`（默认 `arm64`）、`--dry-run`、`--json` |
 | `byof-plan` | `--device <device_yaml>` | `--schema <路径>`、`--dry-run`（默认开启）、`--json` |
 
 ## 3. 存储工具（`fs-tools/`）与热挂载工装（`harness/`）

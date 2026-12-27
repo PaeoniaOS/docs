@@ -21,7 +21,7 @@
 2. **基于 `PaeoniaOS/core/early-bringup` 定制带仪表的 `init_boot`**：
    - **`misc` 持久化环形日志区**：将极早期 `/dev/kmsg` 与 PID1 各阶段检查点写入 `misc+0x1000` 保留偏移；哪怕发生硬重启或看门狗复位，切回原系统或通过 fastboot 读回 `misc` 即可精确定位崩溃前最后执行点。
    - **早期 ConfigFS `USB ACM` 虚拟串口**：通过 `usb-udc-guard` 在进入用户态前拉起 USB ConfigFS，暴露 `/dev/ttyACM0`（可与 `hdc` 共存），无需拆机焊线即可实时抓日志与交互排障。
-   - **PC / 单板机形态**：具备网口或实体串口的设备（如华为擎云 L420x）可直接采用以太网串口或 UART 控制台作为 Stage 0 通道。
+   - **PC / 单板机形态**：具备网口或实体串口的设备（如华为擎云 L420x）优先采用网口 SSH/SCP（或 UART 控制台）作为 Stage 0/1 主调试通道。
 
 ::: warning 自建第一阶段 PID1 最容易踩的 3 个系统性坑
 1. **`/dev` 目录权限被 `umask` 建成 `0700`**：早期 `mkdir("/dev")` 后必须显式执行 `chmod 0755 /dev`（以及 `/dev/unix/socket`），否则所有非 root 的 OpenHarmony 服务连接 Unix Socket 会静默报错 `EACCES`。

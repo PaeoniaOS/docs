@@ -15,7 +15,7 @@
 
 ## 2. 双组织与 19 仓拓扑结构
 
-PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在具体机型仓中重复拷贝，`Apache-2.0` 用户态代码与 `GPL-2.0-only` 内核补丁树严格分仓隔离；加上 `@Hi-Jiajun` 维护的 6 座操作系统中立芯片开源 K/U/F 与生态伴生公开仓，共组成 **19 座公开仓**：
+PaeoniaOS 采用双组织物理分仓结构：跨芯片公共运行态绝不在具体机型仓中重复拷贝，`Apache-2.0` 用户态代码与 `GPL-2.0-only` 内核补丁树严格分仓隔离。当前共导出 **`16+1` 座活跃公开仓**（`8` 座 `PaeoniaOS` + `3` 座已导出 `PaeoniaOS-Devices` + `5` 座已导出 `Hi-Jiajun` 伴生仓 + `1` 座无线研究伴生仓 `Hi-Jiajun/mt6639-wifi7-dijun`；另含 `2` 座海思 Charlotte Stage 1 实码仓 `hisilicon-charlotte-{bsp,kernel}`，GitHub 公开总览合计 **19 座公开仓**；原 `PaeoniaOS/uniodeck` 已转为私有维护）：
 
 <div class="paeonia-diagram-wrap">
 
@@ -58,8 +58,8 @@ git clone https://github.com/PaeoniaOS/recovery.git   # 跨芯片图形恢复
 | **修订芯片分组织主页或芯片团队治理规范** | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | `TEAM-GOVERNANCE*` 与芯片移植团队准入准则 |
 | **适配玄戒 XRING O1 HAL、`recovery-platform` 或 `dijun` 板级配置** | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | `common/`（12 个硬件适配 + 10 个宿主联测恢复绑定源文件 / 目录共 25 文件）+ `profiles/xiaomi/dijun/` |
 | **修改 XRING O1 Linux 6.18 鸿蒙补丁栈、设备树叠加层或 `.ko`** | [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | `patches/`、`overlays/`、`kmod/` |
-| **推进海思麒麟 Kirin 9000C / 华为擎云 L420x PC 用户态 BSP** | [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | `Apache-2.0` | `common/` + `profiles/huawei/qingyun-l420x/` |
-| **修改麒麟 Kirin 9000C 内核补丁、设备树/ACPI 或 `ION` `.ko`** | [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | `GPL-2.0-only` | `patches/`、`dts/huawei/qingyun-l420x/`、`modules/` |
+| **推进海思麒麟 Kirin 9000C / 华为擎云 L420x PC 用户态 BSP** | [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | `Apache-2.0` | `common/display-vdi/` + `profiles/huawei/qingyun-l420x/`（已按许可排除 GPL-3.0 HDI VDI） |
+| **维护麒麟 Kirin 9000C 内核基线、配置片段或可选 `ION` `.ko`** | [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | `GPL-2.0-only` | `patches/`（未改 UOS `5.10.97` 空补丁序列 + 配置片段）、`dts/huawei/qingyun-l420x/`、`modules/ion/` |
 | **开发跨 OS 中立 XRING O1 K 轨内核模块与 KUnit 门禁** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | `xring-modules/`、`kernel-patches/`、`tests/kunit/`、L1-L3 离线门禁 |
 | **开发跨 OS 中立 XRING O1 U 轨用户态驱动（VPU/NPU/充电/RIL）** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | `open-batterysecret/`、`vpu-stateless/`、`npu-nnrt/`、`npu-timvx-aot/`、`camera-cdi/`、`modem-gpl2/` |
 | **开发零原厂固件 F 轨安全校验器与覆盖工具（`F-1`/`F-2`/`F-3`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp/`、`vdsp-xrp/`、`isp-overlay/`（零原厂二进制） |

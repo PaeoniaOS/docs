@@ -34,10 +34,11 @@ Non-GPU vendor hardware stacks — video codecs (`VPU`), neural accelerators (`N
 - **Silicon-Level `K/U/F` Open-Source Replacement Path**:
   - Because every subsystem sits behind an explicit IPC or VDI interface, silicon stacks can migrate incrementally to open-source drivers and tooling. On Xiaomi `XRING O1`, the companion `K/U/F` track publishes kernel modules (`xiaomi-xring-o1-kernel-modules`, `GPL-2.0-only`), OS-neutral userspace drivers (`xiaomi-xring-o1-user-drivers`: `open-batterysecret`, `vpu-stateless`, `npu-nnrt`, `npu-timvx-aot`, `camera-cdi`, and IPC-isolated `modem-gpl2`), firmware validators (`xiaomi-xring-o1-firmware`), and pure-text DeviceTree (`xiaomi-dijun-devicetree`).
 
-## 3. Android Container Native Integration (`PaeoniaOS/core/android-container`)
+## 3. Two-Stage Android Container Roadmap (`PaeoniaOS/core/android-container`)
 
-For workloads requiring a compatible Android runtime alongside OpenHarmony without container-level UI hacks:
+For running Android applications alongside OpenHarmony, PaeoniaOS uses an explicit two-phase container strategy:
 
-- **Zero-Copy Viewport Composition**: Renders container windows directly into OpenHarmony **`XComponent`** surfaces with zero-copy buffer handoff and synchronized landscape touch mapping.
-- **Native Storage & Audio Paths**: Uses kernel **`FUSE_PASSTHROUGH`** for native-speed shared file I/O alongside read-only container runtime isolation.
-- **Standby & Security Compliance**: Suspends idle background container cgroups on screen-off via **`cgroup.freeze`**, preserves `SELinux Enforcing=1`, and ships zero root or attestation-bypass payloads.
+| Phase | Container Track | Architecture & Compliance Boundary |
+| :--- | :--- | :--- |
+| **Phase 1 (Near-Term)** | Compatible Donor Android Container (`container-legacy`, `hmos-donor` only) | Zero-copy `XComponent` viewport composition, `FUSE_PASSTHROUGH` storage, `cgroup.freeze` standby suspension; **zero root**, zero stealth anti-detection patches, `SELinux Enforcing=1`. |
+| **Phase 2 (Long-Term OSS)** | **`Waydroid 1.6.3` / `Lepton` / `Redroid`** (`container-oss` reserved slot) | Targets `ohos-oss` and long-term de-donorization behind the same viewport/storage/freeze boundary, paired with MIT-licensed **`hapsigner-rs`** signing tooling. |

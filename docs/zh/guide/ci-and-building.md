@@ -15,7 +15,7 @@
 
 | 仓库 | CI 工作流覆盖内容 | 本地等价复现命令 |
 | :--- | :--- | :--- |
-| [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `hygiene-pr.yml` + `deploy-pages.yml`：卫生与 DCO 门禁、VitePress 死链校验、`dist/CNAME`（`paeoniaos.com`）校验与 Pages 发布 | `npm install && npm run docs:build && python3 scripts/check_hygiene.py` |
+| [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `hygiene-pr.yml` + `deploy-pages.yml`：卫生与 DCO 门禁、VitePress 死链校验、`dist/CNAME`（`paeoniaos.com`）与 `dist/robots.txt` 校验及 Pages 发布 | `npm install && npm run docs:build && python3 scripts/check_hygiene.py` |
 | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | 卫生与 DCO 门禁 + 原生 `bootanimation` CPU 自测 | `python3 scripts/check_hygiene.py && make -C device-parts/bootanimation/native-player test-cpu` |
 | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | 卫生与 DCO 门禁 + 三模式宿主验证（`Normal`、`ASan+UBSan+LSan`、`TSan`，启用 `-D_FORTIFY_SOURCE=3`） | `make CC=clang verify` |
 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | 命令行入口校验（`paeonia-builder` / `uniohos-builder`）、Schema 单测与卫生门禁 | `python3 -m unittest discover -s tests -v && python3 scripts/check_hygiene.py` |

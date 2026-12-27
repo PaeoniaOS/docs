@@ -7,14 +7,14 @@ PaeoniaOS 的工程演进严格遵循 **优先级队列** 与 **前后置技术�
 | 优先级 | 工程任务 | 前置依赖 | 归口仓库与验收门禁 |
 | :---: | :--- | :--- | :--- |
 | **P0** | 清除 `PaeoniaOS/core` 剩余板级参考默认值（`usb-udc-guard` 默认 UDC 路径参数化、`hybris-bridge` 图形库探测通用化、`control-center` 中 `smart_chg` 等节点完全由 `capabilities.json` 驱动）。 | 无（可按模块拆小 PR 并行推进） | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) + [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)（`test-cpu`、`check_hygiene.py`） |
-| **P1** | 在 `open-base-info` 规格基础上落地 **方式 A**（`uniohos-open-base-<arch>.erofs`）纯开源基座自动构建配方与 CI 验证流水线。 | 目标架构（`arm64` / `x86_64`）Core P0 参数化完成 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)（`unittest` + `fsck.erofs` SHA-256 校验） |
+| **P1** | 在 `open-base-info` 与 `ohos-plan` 规格基础上落地 **方式 A**（`paeonia-ohos-open-base-<arch>.erofs`，兼容旧名 `uniohos-open-base-<arch>.erofs`）纯开源基座自动构建配方与 CI 验证流水线。 | 目标架构（`arm64` / `x86_64`）Core P0 参数化完成 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)（`unittest` + `fsck.erofs` SHA-256 校验） |
 | **P1** | 将 **方式 B** `byof-plan` 从离线规划（`--dry-run`）演进至本地可复现 EROFS/super 自动拼装流程，内建关键分区 `ro,norecovery` 强断言。 | 统一 16 核单档 EROFS 打包器（`fs-tools`）+ `gki-sdk` 离线门禁 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)（`R1 == R2` 双遍可复现校验） |
 
 ## 队列二：新芯片接入与多设备形态扩展（`PaeoniaOS-Devices`）
 
 | 优先级 | 工程任务 | 前后置依赖链 | 归口仓库与验收门禁 |
 | :---: | :--- | :--- | :--- |
-| **P0** | 推动 **华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`）** 从 Stage 1（以太网串口 + `HDC`）迈向 **Stage 2**（DRM/KMS 笔记本屏幕送显、`ION` 兼容模块、SSD `fstab`、内置键盘与触控板输入及 `PaeoniaOS/devices` 清单登记）。 | 合入现有 Kirin 9000C Stage 1 BSP/Kernel PR -> Core P0 参数化 | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp)、[`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) |
+| **P0** | 推动 **华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`）** 从 Stage 1（原厂 UOS `5.10.97` 未改内核、CPU/DRM 实时帧、SSH/SCP 为主、`/dev/sdd7` 数据盘）迈向 **Stage 2**（解决 RenderService `SA10` 可见性阻断以点亮原生 OpenHarmony 首帧、内置键盘与触控板输入 HAL、Wi-Fi/音频及 `PaeoniaOS/devices` 清单登记；`GPU/HVGR` 当前未开始）。 | 解除 RenderService `SA10` 可见性阻断 -> Core P0 参数化 | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp)、[`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) |
 | **P1** | 收口 **小米 15S Pro（`dijun`）** 剩余 `Stage 3` 外设尾项（Type-C `DP-1` `6.18.67-4k` 链路状态复测、GNSS 定位白名单自启、完整 SCP 子传感器目录、SPI 红外自启）并完成低功耗深睡（`< 1% CPU`）回归以达成 **Stage 4**。 | 既有 Day-0 `SELinux Enforcing=1` 基线 | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) |
 | **P2** | 在同芯片 `XRING O1` 平板设备上复用 `xiaomi-xring-o1-{bsp,kernel}`（通过 `profiles/xiaomi/<代号>/` 与独立 `dtbo_target` 隔离差异，零复制 `common/`）。 | Core P0 + `dijun` Stage 3 收口 | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) |
 | **P2** | 接纳新芯片族（**高通 Snapdragon**、**联发科 Dimensity**、**瑞芯微 Rockchip** 与 **`x86_64` PC**）贡献者通过 Intake Issue 申请 `PaeoniaOS-Devices/<厂商>-<芯片>-{bsp,kernel}` 双仓。 | Stage 0/1 实机启动日志 + 准入审核 | [`PaeoniaOS/.github/issues`](https://github.com/PaeoniaOS/.github/issues)、[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) |
@@ -24,6 +24,7 @@ PaeoniaOS 的工程演进严格遵循 **优先级队列** 与 **前后置技术�
 1. **开源 Mesa 与 DRM/KMS 对等路径（`P0 -> P1`）**：强化 `PaeoniaOS/core/hybris-bridge` 中的 `PanVK` / `Turnip` / `RADV` / `ANV` 零拷贝渲染链路，确保方式 A 在零闭源 GPU 库下同等稳定进桌面。
 2. **芯片 `K/U/F` 纯开源驱动渐进接入（`P1 -> P2`）**：在 `PaeoniaOS-Devices/xiaomi-xring-o1-bsp` 内逐步扩大中立 U 轨（`vpu-stateless`、`npu-nnrt`、`npu-timvx-aot`、`open-batterysecret`）与 F 轨（`cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`）对 Sidecar 闭源适配器的替换比例。
 3. **Linux 7.x `K7` 内核演进准备（`P2`）**：在守住 `6.18.32-4k / 6.18.67-4k LTS` 零 KMI 漂移的同时，持续使用 `audit_k7_readiness.py` 与 `gki-btf-diff` 追踪上游符号与结构体迁移。
+4. **阶段二纯开源安卓容器与重仓切换判据（`P1 -> P2`）**：在预留 `container-oss` 接口槽对接 `Waydroid 1.6.3 / Lepton / Redroid` 与 MIT `hapsigner-rs`；当以下 3 项客观判据满足至少 2 项（`>= 2/3`）时，重仓切向纯开源 `ohos-oss`：① 开源兼容层覆盖主流日常生态应用（能稳定运行核心日常应用）；② 开源 `window_scene_board` 与系统应用套件具备社区可持续维护能力；③ 本地合成路线因上游限制不再可持续（或开源方案已全面追平消费级体验）（详见 [方式 A 与方式 B（BYOF）工作流](/zh/guide/byof-workflow)）。
 
 ## 队列四：适合外部社区贡献者的 `Good First Contributions`
 

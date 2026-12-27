@@ -29,10 +29,11 @@
 - 正式机型清单、刷机引导与外设验证矩阵尚未公开发布。
 - 详见 [华为 MatePad Air 2024（`BKY-W20N`）](/zh/devices/huawei-bky-w20n)。
 
-### 华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`，`Stage 1 初始建仓`）
+### 华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`，`Stage 1 基础可启动`）
 
-- 以太网串口调试与 `HDC` Shell 已验证。
-- 显示（`DRM/KMS`）、SSD 分区整理、内置键盘/触控板、Wi-Fi/蓝牙、音频与 ACPI 电源管理仍在推进或规划中。
+- 直接运行原厂未修改 UOS `5.10.97-arm64-desktop-full` 内核（补丁序列有意为空 + 可选 `ion_compat.c`），以网口 SSH/SCP 为主要调试通道（`HDC` 主机侧会话可能陈旧需重连），OpenHarmony 数据盘复用 `/dev/sdd7`（保留原厂 UOS 根、`/data`、GPT 与 ESP 不动）。
+- `drm-query`、DRM 启动画面与 CPU 软件桌面已在内置屏幕输出实时帧；**原生 OpenHarmony 桌面阻塞于 `SA10` 可见性**（RenderService 已注册 SA10，但 Foundation 仍报 `GetSaWrap SA:10 not start`），**`GPU/HVGR` 未开始**，且 **GPL-3.0 衍生 HDI VDI 已按许可隔离排除**。
+- 内置键盘/触控板、Wi-Fi/蓝牙、音频、USB/外接显示、摄像头/生物识别与 ACPI 电源管理仍处计划阶段。
 - 详见 [华为擎云 L420x（PC）](/zh/devices/huawei-qingyun-l420x)。
 
 ---

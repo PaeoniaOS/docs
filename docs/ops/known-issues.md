@@ -29,10 +29,11 @@ Full hardware table: [Xiaomi 15S Pro (`dijun`)](/devices/xiaomi-dijun).
 - Full board manifests, user-facing installation guides, and peripheral verification matrices are **not yet publicly released**.
 - See [HUAWEI MatePad Air 2024 (`BKY-W20N`)](/devices/huawei-bky-w20n).
 
-### HUAWEI Qingyun L420x (`qingyun-l420x` / `Kirin 9000C`, `Stage 1 Bootstrap`)
+### HUAWEI Qingyun L420x (`qingyun-l420x` / `Kirin 9000C`, `Stage 1 Minimal Boot`)
 
-- Ethernet serial debug and `HDC` shell are verified.
-- Display (`DRM/KMS`), SSD layout cleanup, built-in keyboard/touchpad, Wi-Fi/BT, audio, and ACPI power management are still in progress or planned.
+- Runs on the unmodified stock UOS `5.10.97-arm64-desktop-full` kernel (empty patch series + optional `ion_compat.c`), with Ethernet SSH/SCP as the primary debug transport (`HDC` host sessions can go stale and need reconnect) and OpenHarmony data on `/dev/sdd7` (leaving UOS root, `/data`, GPT, and ESP intact).
+- `drm-query`, DRM splash, and the CPU software desktop output live frames on the internal panel; **native OpenHarmony desktop is blocked at `SA10` visibility** (RenderService registers SA10, but Foundation still reports `GetSaWrap SA:10 not start`), **`GPU/HVGR: Not started`**, and the **GPL-3.0-derived HDI VDI is excluded by license isolation**.
+- Built-in keyboard/touchpad, Wi-Fi/BT, audio, USB/external video, camera/biometrics, and ACPI power management remain planned.
 - See [Huawei Qingyun L420x](/devices/huawei-qingyun-l420x).
 
 ---

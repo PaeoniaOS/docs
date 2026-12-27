@@ -29,6 +29,8 @@ PaeoniaOS uses and acknowledges the following open-source projects and community
 - **LVGL (`v9.2.2`)** (`MIT`) — embedded graphics library used by the cross-silicon UI inside `PaeoniaOS/recovery`.
 - **`CroqueMr/libreelec-CB1`** (`GPL-2.0-or-later`) — upstream dynamic HDR FEL reconstruction and RPU reference used by the optional `cb1-hdr` plugin in `PaeoniaOS/plugin`.
 - **Noto Sans (`SIL OFL 1.1`)** — open-source typeface used to reproducibly generate the precomputed Euclidean SDF wordmark data in `PaeoniaOS/recovery`.
+- **`ljlVink/haucet`** (`GPL-3.0-only`, [`github.com/ljlVink/haucet`](https://github.com/ljlVink/haucet)) — acknowledged as an independent, optional, user-installed external read-only firmware unpacker (`online`/`unpack`/`partition-info`/`oeminfo`/`entropy` only; never embedded, redistributed, or relicensed by PaeoniaOS).
+- **`Waydroid 1.6.3` / `Lepton` / `Redroid` & `hapsigner-rs` (`MIT`)** — Phase-2 open-source Android container and signing toolchain references.
 - **`AnyHarmonyOS` & `AnyHarmonyOSNext`** — early community porting explorations in non-invasive multi-stage boot and compatibility layers.
 
 ::: info Positioning & Non-Affiliation Reminder

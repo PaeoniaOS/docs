@@ -25,7 +25,7 @@
     <path d="M 210.22 713.06 C 223.05 724.57 236.39 735.63 249.07 747.4 C 270.15 766.95 290.71 786.77 315.33 801.93 C 360.74 829.88 414.97 838.8 467.25 829.12 C 485.96 825.66 505.27 820.54 521.66 811.23 C 460.52 744.1 372.39 701.68 280.98 703.14 C 257.28 703.52 232.71 705.85 210.22 713.06 Z" fill="#23644C"/>
   </g>
   <text x="86" y="40" fill="#F8FAFC" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">PaeoniaOS 19-Repository Porting Topology</text>
-  <text x="86" y="60" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12">Bringing HarmonyOS to more devices | HarmonyOS &amp; OpenHarmony Porting (Not a Standalone OS) | 13 Org + 6 Companion Repos</text>
+  <text x="86" y="60" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="12">HarmonyOS &amp; OpenHarmony Porting (Not a Standalone OS) | 13 Org + 6 Companion Repos | Zero Proprietary Binaries</text>
   <rect x="862" y="24" width="234" height="36" rx="8" fill="#181A20" stroke="#5C1826" stroke-width="1.2"/>
   <text x="979" y="46" text-anchor="middle" fill="#F38FA3" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700">Apache-2.0 / MIT vs GPL-2.0-only</text>
 
@@ -46,7 +46,7 @@
   <text x="262" y="145" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">docs</text>
   <rect x="356" y="132" width="82" height="18" rx="5" fill="#1B4D3A"/>
   <text x="397" y="145" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">CC-BY-4.0</text>
-  <text x="262" y="166" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">27x2 VitePress portal,</text>
+  <text x="262" y="166" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">32x2 VitePress portal,</text>
   <text x="262" y="182" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">llms.txt, sitemap &amp; schemas</text>
 
   <rect x="460" y="124" width="200" height="72" rx="9" fill="#1A171C" stroke="#AD1D38" stroke-width="1.2"/>
@@ -70,27 +70,27 @@
   <text x="892" y="166" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">9 pure-Python offline</text>
   <text x="892" y="182" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">ABI/KMI/KCFI/BTF/FDT tools</text>
 
-  <!-- Row 2 (3 cards: 337, 337, 338, gap 14) -->
-  <rect x="40" y="206" width="337" height="70" rx="9" fill="#1A171C" stroke="#AD1D38" stroke-width="1.2"/>
+  <!-- Row 2 (3 cards x 340w) -->
+  <rect x="40" y="206" width="340" height="70" rx="9" fill="#1A171C" stroke="#AD1D38" stroke-width="1.2"/>
   <text x="52" y="227" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">devices</text>
-  <rect x="281" y="214" width="84" height="18" rx="5" fill="#5C1826"/>
-  <text x="323" y="227" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">Apache-2.0</text>
+  <rect x="284" y="214" width="84" height="18" rx="5" fill="#5C1826"/>
+  <text x="326" y="227" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">Apache-2.0</text>
   <text x="52" y="247" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">Board registry (devices/&lt;vendor&gt;/&lt;board&gt;/)</text>
   <text x="52" y="263" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">Validated against device.schema.json</text>
 
-  <rect x="391" y="206" width="337" height="70" rx="9" fill="#1A171C" stroke="#AD1D38" stroke-width="1.2"/>
-  <text x="403" y="227" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">recovery</text>
-  <rect x="628" y="214" width="88" height="18" rx="5" fill="#5C1826"/>
-  <text x="672" y="227" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">Apache+MIT</text>
-  <text x="403" y="247" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">20 pure-C11 core modules (LVGL v9.2),</text>
-  <text x="403" y="263" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">rec_charger, rec_boot_ctrl, Fastbootd</text>
+  <rect x="390" y="206" width="340" height="70" rx="9" fill="#1A171C" stroke="#AD1D38" stroke-width="1.2"/>
+  <text x="402" y="227" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">recovery</text>
+  <rect x="630" y="214" width="88" height="18" rx="5" fill="#5C1826"/>
+  <text x="674" y="227" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">Apache+MIT</text>
+  <text x="402" y="247" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">20 pure-C11 core modules (LVGL v9.2),</text>
+  <text x="402" y="263" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">rec_charger, rec_boot_ctrl, Fastbootd</text>
 
-  <rect x="742" y="206" width="338" height="70" rx="9" fill="#1A171C" stroke="#7C3AED" stroke-width="1.2"/>
-  <text x="754" y="227" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">plugin</text>
+  <rect x="740" y="206" width="340" height="70" rx="9" fill="#1A171C" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="752" y="227" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700">plugin</text>
   <rect x="978" y="214" width="90" height="18" rx="5" fill="#3B0764"/>
   <text x="1023" y="227" text-anchor="middle" fill="#DDD6FE" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">Multi-license</text>
-  <text x="754" y="247" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">Mere-aggregation optional plugins</text>
-  <text x="754" y="263" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">cb1-hdr (GPL-2.0-or-later) generic/xring</text>
+  <text x="752" y="247" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">Mere-aggregation optional plugins</text>
+  <text x="752" y="263" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">cb1-hdr (GPL-2.0-or-later) generic/xring</text>
 
   <!-- UAPI & Compatibility Boundary Strip -->
   <line x1="24" y1="311" x2="1096" y2="311" stroke="#3A3E4A" stroke-width="1.5" stroke-dasharray="6 5"/>
@@ -136,9 +136,9 @@
   <text x="732" y="416" text-anchor="middle" fill="#F7B8C5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">Apache-2.0</text>
   <rect x="782" y="403" width="70" height="18" rx="5" fill="#2B2E38"/>
   <text x="817" y="416" text-anchor="middle" fill="#CBD5E1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">Stage 1</text>
-  <text x="690" y="440" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">Kirin 9000C userspace BSP</text>
-  <text x="690" y="456" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">Huawei Qingyun L420x PC</text>
-  <text x="690" y="472" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">DRM/KMS bootstrap active</text>
+  <text x="690" y="440" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">Qingyun L420x (Kirin 9000C)</text>
+  <text x="690" y="456" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">CPU/DRM live; SA10 blocked</text>
+  <text x="690" y="472" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">No GPL-3.0 VDI; GPU not started</text>
 
   <rect x="884" y="372" width="196" height="108" rx="9" fill="#1A1811" stroke="#D97706" stroke-width="1.2"/>
   <text x="896" y="394" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">hisilicon-charlotte-kernel</text>
@@ -146,9 +146,9 @@
   <text x="943" y="416" text-anchor="middle" fill="#FCD34D" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">GPL-2.0-only</text>
   <rect x="998" y="403" width="66" height="18" rx="5" fill="#2B2E38"/>
   <text x="1031" y="416" text-anchor="middle" fill="#CBD5E1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">Stage 1</text>
-  <text x="896" y="440" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">Kirin 9000C kernel stack</text>
-  <text x="896" y="456" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="11">DTS/ACPI &amp; ION .ko base</text>
-  <text x="896" y="472" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">Ethernet serial + HDC</text>
+  <text x="896" y="440" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">Stock UOS 5.10.97 unmodified</text>
+  <text x="896" y="456" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">Empty patches + ion_compat.c</text>
+  <text x="896" y="472" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">SSH/SCP primary; /dev/sdd7</text>
 
   <!-- Layer 3: Hi-Jiajun Open-Silicon K/U/F & Companion Public Repos (6 Repos) -->
   <rect x="24" y="510" width="1072" height="176" rx="14" fill="#16141F" stroke="#F59E0B" stroke-width="1.5"/>
@@ -191,7 +191,7 @@
 
   <rect x="740" y="550" width="165" height="120" rx="9" fill="#1A1628" stroke="#8B5CF6" stroke-width="1.2"/>
   <text x="750" y="570" fill="#C4B5FD" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">OmniSU (v0.2.0)</text>
-  <text x="750" y="587" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">unisu</text>
+  <text x="750" y="587" fill="#F8FAFC" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">Hi-Jiajun/OmniSU</text>
   <text x="750" y="621" fill="#DDD6FE" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="8.5">GPL-2.0-only + Apache-2.0</text>
   <text x="750" y="641" fill="#CBD5E1" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10.5">Native kernel policy</text>
   <text x="750" y="657" fill="#94A3B8" font-family="'Inter', 'DejaVu Sans', Arial, sans-serif" font-size="10">gate &amp; 4D priv broker</text>

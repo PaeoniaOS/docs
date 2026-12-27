@@ -66,8 +66,8 @@ function docUrl(path: string): string {
               <tr>
                 <td><strong>{{ isZh ? '华为擎云 L420x' : 'HUAWEI Qingyun L420x' }}</strong><br><code>qingyun-l420x</code></td>
                 <td><code>HiSilicon Kirin 9000C</code><br><small>laptop / arm64</small></td>
-                <td><StageBadge type="stage-1" :text="isZh ? 'Stage 1 初始' : 'Stage 1 Bootstrap'" /></td>
-                <td>{{ isZh ? '以太网串口与 HDC 已验证，DRM/KMS 与仓库源码整理中' : 'Ethernet serial + HDC verified; DRM/KMS & Stage 1 sources being organized' }}</td>
+                <td><StageBadge type="stage-1" :text="isZh ? 'Stage 1 基础启动' : 'Stage 1 Minimal Boot'" /></td>
+                <td>{{ isZh ? '原厂 UOS 5.10.97 未改内核 + 可选 ion_compat.c；CPU/DRM 已出实时帧、SSH/SCP 为主、/dev/sdd7 数据盘；原生桌面受阻于 SA10，GPU/HVGR 未开始，已按许可排除 GPL-3.0 VDI' : 'Stock UOS 5.10.97 unmodified kernel + optional ion_compat.c; CPU/DRM live frames, SSH/SCP primary, /dev/sdd7 data; native desktop blocked at SA10, GPU/HVGR not started, GPL-3.0 VDI excluded' }}</td>
                 <td><a :href="docUrl('/devices/huawei-qingyun-l420x')">{{ isZh ? '档案' : 'Profile' }}</a></td>
               </tr>
             </tbody>

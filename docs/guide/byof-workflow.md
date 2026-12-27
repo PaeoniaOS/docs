@@ -11,25 +11,53 @@ PaeoniaOS keeps all public repositories 100% free of proprietary vendor binaries
 | **Graphics Stack** | Open-source Mesa (`PanVK` / `Turnip` / `RADV` / `ANV` / `llvmpipe`) | Dual-engine router: local GPU via `hybris-bridge` with automatic Mesa fallback |
 | **Non-GPU Hardware** | Open-source kernel & native VDI drivers | Isolated `Bionic Sidecar` mounting local `/vendor` read-only, incrementally replaceable by open drivers |
 | **Primary Use Case** | Stage 0-2 bring-up, kernel/ABI testing, open driver & firmware development | Stage 3-4 full hardware enablement (`OpenHarmony / HarmonyOS`) on user-owned unlocked devices |
-| **Current Builder Support (`Release v0.2.0` / Python pkg `0.2.0` / Schema `v1.0`)** | `paeonia-builder open-base-info` (compat alias `uniohos-builder`; spec CLI) | `paeonia-builder validate-device` + `byof-plan --dry-run` + `fs-tools` |
+| **Current Builder Support (`Release v0.2.0` / Python pkg `0.2.0` / Schema `v1.0`)** | `paeonia-builder open-base-info` + `ohos-plan --dry-run` (compat alias `uniohos-builder`) | `paeonia-builder validate-device` + `byof-plan --dry-run` + `fs-tools` |
 
-## 2. Approach A: Inspecting the Pure Open-Source Base Spec
+## 2. One-Base-Two-Tops Southbound Contract (`southbound-oss`)
 
-Use `PaeoniaOS/builder` to query the `Apache-2.0` OpenHarmony base target specification for `arm64` or `x86_64`:
+Both top layers share one common `southbound-oss` foundation while isolating donor-only coupling:
+
+| Contract Surface | Approach A: Pure OSS `ohos-oss` | Approach B: Local BYOF `hmos-donor` |
+| :--- | :--- | :--- |
+| **`HDI / VDI` Interfaces** | Standard OpenHarmony `HDI/VDI` + open-source Mesa (`PanVK/Turnip/RADV/llvmpipe`); zero donor `sidecar`. | Same `HDI/VDI` layer; optional isolated `Bionic Sidecar` and dual-TLS GPU bridge only when local donor libs exist. |
+| **`fstab` & Read-Only Guards** | `ro,norecovery` on modem/calibration partitions; `byof_inputs.local_partitions: []`. | Same `ro,norecovery` guards; `/vendor` and `/odm` mounted strictly `MS_RDONLY`. |
+| **`init` Two-Stage Boot** | `stage1-init` -> `switch_root /usr /bin/init --second-stage` (`paeonia-ohos-open-base-<arch>.erofs`). | Shared `stage1-init` and two-stage root switch; zero bootchain modification. |
+| **`SELinux` Enforcement** | `Day-0 Enforcing=1`, `neverallow == 0`. | `Day-0 Enforcing=1` (or two-stage), `neverallow == 0`. |
+| **System Patch Mode (`system_patch_mode`)** | `bind-mount` or direct OSS build of `paeonia-ohos-open-base-<arch>.erofs` (zero donor `system.img` repack). | **`bind-mount` preferred** (runtime overlay without repacking `system.img`); fall back to **`repack` / `hybrid`** 16-worker EROFS only when static layout changes require it. |
+| **Unpacker Boundary (`unpacker`)** | `native` (zero external unpacker dependency; `haucet-readonly` disallowed). | `native` or user-installed external **`haucet-readonly`** subprocess (`online`/`unpack`/`partition-info`/`oeminfo`/`entropy` only; `erofs repack` / `fastboot` rejected). |
+| **Container Backend (`container_backend`)** | `none` or future `waydroid-lepton-oss` (`donor-android-container` forbidden). | Phase-1 `donor-android-container` (compatible donor container, zero root); Phase-2 switchable to `waydroid-lepton-oss`. |
+
+::: info External Read-Only Unpacker Attribution (`ljlVink/haucet`)
+When choosing `unpacker: "haucet-readonly"`, users install [`ljlVink/haucet`](https://github.com/ljlVink/haucet) (`GPL-3.0-only`) separately and invoke it out-of-process (e.g., `haucet unpack <local_firmware_pkg> --out <local_work_dir>`). PaeoniaOS (`Apache-2.0`) **does NOT embed, link, redistribute, or relicense** any `haucet` binary or source code.
+:::
+
+## 3. Hard Ecosystem/Security Limits & 3 Objective Criteria for Pure-OSS Pivot
+
+- **Approach A (`ohos-oss`) Ecosystem Limit**: Commercial closed-source HarmonyOS HAPs and closed-source HMS Core **cannot** run directly on the pure open-source OpenHarmony top layer.
+- **Approach B (`hmos-donor`) Security & Attestation Limits**: Constrained by an unlocked bootloader and server/TEE attestation gates including `OUCS 631008` and `DCM 12000012`; PaeoniaOS never supplies bypasses.
+- **3 Objective Criteria to Pivot Major Investment to Pure-OSS `ohos-oss` (threshold `>= 2/3`, at least 2 of 3 met)**:
+  1. Open-source compatibility layer covers mainstream daily-driver apps (can stably run core daily apps);
+  2. Open-source `window_scene_board` and system application suite reach community-sustainable maintainability;
+  3. Local BYOF synthesis becomes unsustainable due to upstream constraints (or the open-source stack reaches parity with consumer-grade experience).
+
+## 4. Approach A: Inspecting the Pure Open-Source Base Spec & Dry-Run Plan
+
+Use `PaeoniaOS/builder` to query the `Apache-2.0` OpenHarmony base target specification and emit a dry-run `southbound-oss` plan for `arm64` or `x86_64`:
 
 ```bash
 paeonia-builder open-base-info --arch arm64
 paeonia-builder open-base-info --arch x86_64 --json
+paeonia-builder ohos-plan --arch arm64 --dry-run --json
 ```
 
-The `arm64` specification targets `uniohos-open-base-arm64.erofs` (`Apache-2.0`, `proprietary_blobs_bytes: 0`), combining:
+The `arm64` specification targets `paeonia-ohos-open-base-arm64.erofs` (legacy compat alias: `uniohos-open-base-arm64.erofs`, `Apache-2.0`, `proprietary_blobs_bytes: 0`), combining:
 
 - OpenHarmony Musl libc, `init`, `samgr`, `hilog`, `hdf_devmgr`, and `hdc`
 - `PaeoniaOS/core` `early-bringup` plus generic DRM/KMS `composer_vdi` and `buffer_vdi`
 - Open-source Mesa 3D (`PanVK` for Arm Mali/Immortalis, `Turnip` for Qualcomm Adreno, `llvmpipe` fallback)
 - Critical modem and calibration partition `ro,norecovery` guards
 
-## 3. Approach B: Local BYOF Synthesis Workflow
+## 5. Approach B: Local BYOF Synthesis Workflow
 
 Under Approach B, all device-specific proprietary files stay strictly on the device owner's local workstation outside any Git directory.
 

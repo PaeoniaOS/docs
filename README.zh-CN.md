@@ -7,7 +7,7 @@
 > **官方文档专题**：[PaeoniaOS 官方双语文档站（`https://paeoniaos.com/zh/`）](https://paeoniaos.com/zh/)  
 > **项目定位与合规说明**：**把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
-**把鸿蒙带到更多设备。** **PaeoniaOS**（将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目，并非独立操作系统）中英双语 VitePress 静态文档站源码仓库，包含 **32 组 1:1 对等双语专题页**、4 套国色朱绯 / 曜石黑品牌矢量与分享卡片资产（`og-card.png`）、根路径独立域名 `CNAME`（`paeoniaos.com`）、原生 `sitemap.xml`、逐页 `canonical` / `og:url`、顶栏 `v0.2.0` 版本与更新导航菜单、AI 索引文件 `docs/public/llms.txt` 与 `docs/public/schemas/device.schema.json`。
+**把鸿蒙带到更多设备。** **PaeoniaOS**（将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目，并非独立操作系统）中英双语 VitePress 静态文档站源码仓库，包含 **32 组 1:1 对等双语专题页**、4 套国色朱绯 / 曜石黑品牌矢量与分享卡片资产（`og-card.png`）、根路径独立域名 `CNAME`（`paeoniaos.com`）、`docs/public/robots.txt`、原生 `sitemap.xml`、逐页 `canonical` / `og:url` / 动态双语 SEO 元信息、顶栏 `v0.2.0` 版本与更新导航菜单、AI 索引文件 `docs/public/llms.txt` 与 `docs/public/schemas/device.schema.json`。
 
 ---
 
@@ -21,7 +21,7 @@
 | **设备支持矩阵（`docs/devices/`、`docs/zh/devices/`）** | 5 组双语参考 | Stage 0-4 客观矩阵、`Xiaomi 15S Pro（dijun）`、**`华为 MatePad Air 2024（BKY-W20N）`** 筹备专题、`华为擎云 L420x` 硬件档案及 `device.yaml` 清单规范。 |
 | **工具与恢复（`docs/tools/`、`docs/zh/tools/`）** | 5 组双语手册 | `core`、`builder`、9 个 `gki-sdk` 工具、20 模块 `recovery`（嵌入 `recovery-architecture.svg`）与 `plugin`。 |
 | **合规与社区（`docs/legal/`、`docs/community/`）** | 6 组专题 + 双语首页 | 开源合规与 BYOF 政策、**`v0.1.0 -> v0.2.0` 更新日志**、**优先级与依赖顺序路线图**、DCO 1.1 贡献流程、FAQ 与致谢清单（含自愿赞赏说明）。 |
-| **公共静态资源（`docs/public/`）** | 视觉与索引资产 | `CNAME`（`paeoniaos.com`）、`logo.svg`、`paeonia-icon.svg`、`paeonia-lockup-light.svg`、`paeonia-lockup-dark.svg`、`favicon.png`、`paeonia-icon-512.png`、`og-card.svg` + `og-card.png`（`1200x630`）、2 套矢量架构图、6 套 SVG 图标、`llms.txt` 与 `schemas/device.schema.json`。 |
+| **公共静态资源（`docs/public/`）** | 视觉与索引资产 | `CNAME`（`paeoniaos.com`）、`robots.txt`、`logo.svg`、`paeonia-icon.svg`、`paeonia-lockup-light.svg`、`paeonia-lockup-dark.svg`、`favicon.png`、`paeonia-icon-512.png`、`og-card.svg` + `og-card.png`（`1200x630`）、2 套矢量架构图、6 套 SVG 图标、`llms.txt` 与 `schemas/device.schema.json`。 |
 
 ---
 
@@ -37,7 +37,7 @@
 ```bash
 npm install
 npm run docs:dev                  # 启动本地双语预览服务
-npm run docs:build                # 全量构建站点、生成 sitemap.xml 与 CNAME 并校验零死链
+npm run docs:build                # 全量构建站点、生成 sitemap.xml、CNAME 与 robots.txt 并校验零死链
 python3 scripts/check_hygiene.py  # 校验零私钥/隐私、零禁止二进制与 DCO 1.1
 ```
 
@@ -45,7 +45,7 @@ python3 scripts/check_hygiene.py  # 校验零私钥/隐私、零禁止二进制�
 
 ## 4. 相关仓库
 
-- **线上文档官网**：[`https://paeoniaos.com/zh/`](https://paeoniaos.com/zh/)（[`llms.txt`](https://paeoniaos.com/llms.txt) | [`sitemap.xml`](https://paeoniaos.com/sitemap.xml)）
+- **线上文档官网**：[`https://paeoniaos.com/zh/`](https://paeoniaos.com/zh/)（[`llms.txt`](https://paeoniaos.com/llms.txt) | [`sitemap.xml`](https://paeoniaos.com/sitemap.xml) | [`robots.txt`](https://paeoniaos.com/robots.txt)）
 - **双组织治理与 19 仓拓扑图**：[`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) 与 [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github)
 - **核心适配与工具链仓库**：[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)、[`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)、[`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)
 
