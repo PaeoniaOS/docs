@@ -24,10 +24,11 @@
 
 ## 3. Approach A vs Approach B Compliance Summary
 
-1. **Approach A (Pure Open-Source OpenHarmony Base)**:
-   - Run `paeonia-builder open-base-info` (compat alias `uniohos-builder`) to inspect the `Apache-2.0` OpenHarmony rootfs specification (`0` proprietary bytes). Automated build recipes and CI preview artifacts are tracked on the roadmap.
-2. **Approach B (Zero-Blob Local BYOF Synthesis)**:
-   - Device owners dump read-only partitions (`vendor`, `odm`, `vendor_boot`, `dtbo`) from their own legally unlocked device locally outside Git and run `paeonia-builder validate-device` and `byof-plan --dry-run`.
+1. **Approach A (Pure Open-Source OpenHarmony Base, `ohos-oss`)**:
+   - Run `paeonia-builder open-base-info` and `ohos-plan --dry-run` (compat alias `uniohos-builder`) to inspect the `paeonia-ohos-open-base-<arch>.erofs` spec (`0` proprietary bytes). Commercial closed-source HarmonyOS HAPs and closed-source HMS Core cannot run directly under Approach A.
+2. **Approach B (Zero-Blob Local BYOF Synthesis, `hmos-donor`)**:
+   - Device owners dump read-only partitions (`vendor`, `odm`, `vendor_boot`, `dtbo`) from their own legally unlocked device locally outside Git and run `paeonia-builder validate-device` and `byof-plan --dry-run` (still bounded by unlocked BL and `OUCS 631008` / `DCM 12000012` limits).
+   - If using the optional external read-only unpacker [`ljlVink/haucet`](https://github.com/ljlVink/haucet) (`GPL-3.0-only`), users install it separately and invoke read-only commands (`online`/`unpack`/`partition-info`/`oeminfo`/`entropy`) out-of-process. PaeoniaOS (`Apache-2.0`) **does NOT embed, redistribute, or relicense** any `GPL-3.0-only` binary or source code.
    - PaeoniaOS never hosts, mirrors, or redistributes extracted vendor images.
 
 ## 4. Security Integrity, Trademarks & DCO 1.1

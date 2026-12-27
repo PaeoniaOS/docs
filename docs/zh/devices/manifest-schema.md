@@ -37,6 +37,16 @@ devices/<厂商>/<代号>/
 | `safety` | *（对象）* | 可选 `oled_bri_zero_guard`、`untouched_bootchain_partitions` 与 `ufs_readonly_partitions`。 |
 | `byof_inputs` | `zero_remote_blobs`, `local_partitions` | **`zero_remote_blobs` 必须为 `true`**；`local_partitions` 列出本地需提供的只读分区名（方式 A 纯开源可为空数组 `[]`）。 |
 
+### 一底两顶与轻侵入可选扩展字段（向后兼容既有配方）
+
+| 可选字段 | 允许取值（枚举） | 约束与互斥规则 |
+| :--- | :--- | :--- |
+| `top_layer` | `ohos-oss`、`hmos-donor` | 一底两顶目标顶层：`ohos-oss` 允许 `sidecar.enabled: false` 与 `byof_inputs.local_partitions: []` 零闭源供体声明。 |
+| `system_patch_mode` | `bind-mount`、`repack`、`hybrid` | `bind-mount` 优先不重压 `system.img`；`repack` / `hybrid` 兜底走 16 核混合 EROFS。 |
+| `unpacker` | `native`、`haucet-readonly` | `top_layer == "ohos-oss"` 禁止强依赖 `haucet-readonly`；启用 `haucet-readonly` 时零内嵌 GPL-3.0 二进制。 |
+| `unpacker_subcommands` | string 数组 | 在 `unpacker == "haucet-readonly"` 时仅允许 `online`、`unpack`、`partition-info`、`oeminfo`、`entropy`，明确拒绝 `erofs repack` 与 `fastboot`。 |
+| `container_backend` | `donor-android-container`、`waydroid-lepton-oss`、`none` | `top_layer == "ohos-oss"` 禁止使用 `donor-android-container`，仅允许 `waydroid-lepton-oss` 或 `none`。 |
+
 ## 3. 参考清单示例（小米 15S Pro / `dijun`）
 
 ::: code-group

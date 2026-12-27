@@ -25,16 +25,25 @@ paeonia-builder validate-device examples/dijun-reference.yaml --schema schemas/d
 
 ### `open-base-info`
 
-Displays the **Approach A** pure open-source `Apache-2.0` OpenHarmony base rootfs specification (`uniohos-open-base-<arch>.erofs`).
+Displays the **Approach A** pure open-source `Apache-2.0` OpenHarmony base rootfs specification (`paeonia-ohos-open-base-<arch>.erofs`, legacy compat alias: `uniohos-open-base-<arch>.erofs`).
 
 ```bash
 paeonia-builder open-base-info --arch arm64
 paeonia-builder open-base-info --arch x86_64 --json
 ```
 
+### `ohos-plan`
+
+Generates a dry-run pure open-source OpenHarmony top-layer plan detailing `southbound-oss` assembly steps, HDI/VDI checks, and zero-proprietary-donor assertions.
+
+```bash
+paeonia-builder ohos-plan --arch arm64 --dry-run
+paeonia-builder ohos-plan --arch x86_64 --dry-run --json
+```
+
 ### `byof-plan`
 
-Validates a device recipe and emits the reproducible 5-step **Approach B** offline dry-run synthesis plan (`remote_blob_downloads: 0`).
+Validates a device recipe and emits the reproducible 5-step **Approach B** offline dry-run synthesis plan (`remote_blob_downloads: 0`, `bundled_gpl3_binaries: 0`), supporting `unpacker` (`native` / external read-only `haucet-readonly` subprocess) and `system_patch_mode` (`bind-mount` preferred without repacking `system.img` vs `repack` / `hybrid` 16-worker EROFS fallback). External read-only firmware unpacking acknowledges [`ljlVink/haucet`](https://github.com/ljlVink/haucet) (`GPL-3.0-only`, never bundled).
 
 ```bash
 paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run
@@ -45,6 +54,7 @@ paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run --jso
 | :--- | :--- | :--- |
 | `validate-device` | `<device_yaml>` | `--schema <path>`, `--json` |
 | `open-base-info` | *(none)* | `--arch arm64\|x86_64` (default `arm64`), `--json` |
+| `ohos-plan` | *(none)* | `--device <device_yaml>`, `--arch arm64\|x86_64` (default `arm64`), `--dry-run`, `--json` |
 | `byof-plan` | `--device <device_yaml>` | `--schema <path>`, `--dry-run` (default true), `--json` |
 
 ## 3. Storage Tooling (`fs-tools/`) & Hotbind Harness (`harness/`)

@@ -34,10 +34,11 @@ ARM64 Bionic GPU 驱动（EGL / GLES / Vulkan）会在热点代码中大量内�
 - **芯片级 `K/U/F` 开源替代路线**：
   - 得益于清晰的 IPC / VDI 分层契约，各硬件子系统可逐步平滑替换为原生开源实现。以小米 `XRING O1` 为例，独立配套的 `K/U/F` 仓库组已开源 `xiaomi-xring-o1-kernel-modules`（`GPL-2.0-only`）、操作系统中立用户态驱动 `xiaomi-xring-o1-user-drivers`（`open-batterysecret`、`vpu-stateless`、`npu-nnrt`、`npu-timvx-aot`、`camera-cdi` 与 IPC 隔离的 `modem-gpl2`）、纯开源固件工具 `xiaomi-xring-o1-firmware` 以及纯文本设备树 `xiaomi-dijun-devicetree`。
 
-## 3. 安卓方案（安卓容器方案）原生融合路线（`PaeoniaOS/core/android-container`）
+## 3. 两阶段安卓容器融合路线（`PaeoniaOS/core/android-container`）
 
-针对需要与 OpenHarmony 原生共存运行的 Android 应用容器工作负载：
+针对需要与 OpenHarmony 共存运行的 Android 应用生态，社区明确采用两阶段容器路线：
 
-- **零拷贝视口融合合成**：直接将容器窗口零拷贝接入 OpenHarmony **`XComponent`** 视口，并配套横屏触控坐标映射，避免传统虚拟机割裂感。
-- **原生存储与隔离控制**：借助内核 **`FUSE_PASSTHROUGH`** 保持共享目录原生 I/O 吞吐，并保持容器运行态与 GMS/microG 覆层的严格只读边界。
-- **待机与安全合规**：息屏时经 **`cgroup.freeze`** 冻结空闲后台容器以控制功耗，坚持 `SELinux Enforcing=1`，绝不携带 Root 或绕过安全校验的补丁。
+| 阶段 | 容器方案 | 架构与合规边界 |
+| :--- | :--- | :--- |
+| **阶段一（近期）** | 原厂兼容安卓容器（`container-legacy`，仅限 `hmos-donor` 供体顶层） | 零拷贝 `XComponent` 视口合成、`FUSE_PASSTHROUGH` 存储、`cgroup.freeze` 熄屏冻结；**零 Root**、零隐匿对抗补丁，维持 `SELinux Enforcing=1`。 |
+| **阶段二（远期纯开源）** | **`Waydroid 1.6.3` / `Lepton` / `Redroid`**（预留 `container-oss` 接口槽） | 面向 `ohos-oss` 与长远去供体路线，对接同一视口/存储/冻结边界，并配合 MIT 许可 **`hapsigner-rs`** 工具链完善纯开源签名工作流。 |

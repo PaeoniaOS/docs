@@ -92,6 +92,37 @@ def scan_repo(root: str, check_dco: bool = True, all_commits: bool = False) -> i
             if _cname_raw != b"paeoniaos.com\n":
                 failures.append("bad_docs_cname_content:docs/public/CNAME")
 
+    robots_path = os.path.join(root, "docs", "public", "robots.txt")
+    if not os.path.lexists(robots_path):
+        failures.append("missing_docs_robots:docs/public/robots.txt")
+    elif os.path.islink(robots_path) or not os.path.isfile(robots_path):
+        failures.append("bad_docs_robots_type:docs/public/robots.txt")
+    else:
+        robots_st = os.lstat(robots_path)
+        if not stat.S_ISREG(robots_st.st_mode):
+            failures.append("bad_docs_robots_type:docs/public/robots.txt")
+        else:
+            with open(robots_path, "r", encoding="utf-8", errors="replace") as _robots_fp:
+                _robots_txt = _robots_fp.read()
+            _rb_dirs = [
+                _ln for _ln in (_l.split("#", 1)[0].strip() for _l in _robots_txt.splitlines()) if _ln
+            ]
+            _rb_kv = [
+                (_d.partition(":")[0].strip().lower(), _d.partition(":")[2].strip())
+                for _d in _rb_dirs
+                if ":" in _d
+            ]
+            if any(_k == "disallow" for _k, _ in _rb_kv):
+                failures.append("bad_docs_robots_disallow:docs/public/robots.txt")
+            if not any(_k == "sitemap" and _v == "https://paeoniaos.com/sitemap.xml" for _k, _v in _rb_kv):
+                failures.append("bad_docs_robots_sitemap:docs/public/robots.txt")
+            if (
+                len(_rb_kv) != len(_rb_dirs)
+                or not any(_k == "user-agent" and _v == "*" for _k, _v in _rb_kv)
+                or not any(_k == "allow" and _v == "/" for _k, _v in _rb_kv)
+            ):
+                failures.append("bad_docs_robots_directives:docs/public/robots.txt")
+
     for dp, dn, fn in os.walk(root):
         dn[:] = [d for d in dn if d not in (".git", "node_modules", "dist", "build", "__pycache__")]
         for dname in list(dn):
@@ -185,6 +216,14 @@ def scan_repo(root: str, check_dco: bool = True, all_commits: bool = False) -> i
                 failures.append(f"legacy_github_io_docs_url:{rel}")
             if rel not in ("scripts/check_hygiene.py", "scripts/check_repo_hygiene.py") and re.search(r"dl\.ever" + r"beam\.cn|8620" + r"21495|" + "付费" + "买包|" + "付费" + "下载|" + "付费" + "获取|" + r"\b(?:paid\s+rom|paid\s+download|paid\s+firmware)\b", txt, re.I):
                 failures.append(f"private_domain_or_paid_rom_leak:{rel}")
+            if rel not in ("scripts/check_hygiene.py", "scripts/check_repo_hygiene.py", ".github/workflows/reusable-hygiene-gate.yml"):
+                _unisu_slug = "Hi-Jiajun/" + "uni" + "su"
+                if re.search(r"(?:https?://(?:www\.)?|//)?(?:github\.com|raw\.githubusercontent\.com|api\.github\.com/repos|img\.shields\.io/[^\s\"'<>)]*)/" + re.escape(_unisu_slug) + r"(?![A-Za-z0-9_-])|git@github\.com:" + re.escape(_unisu_slug) + r"(?![A-Za-z0-9_-])|remains\s+`?" + re.escape(_unisu_slug) + r"`?|保持\s+`?" + re.escape(_unisu_slug) + r"`?", txt, re.I):
+                    failures.append(f"archived_unisu_url_regression:{rel}")
+                elif rel not in ("docs/community/changelog.md", "docs/zh/community/changelog.md", "CHANGELOG.md", "CHANGELOG.zh-CN.md", "NOTICE") and re.search(r"(?<![A-Za-z0-9_-])" + re.escape(_unisu_slug) + r"(?![A-Za-z0-9_-])", txt, re.I):
+                    failures.append(f"archived_unisu_slug_regression:{rel}")
+            if rel not in ("scripts/check_hygiene.py", "scripts/check_repo_hygiene.py", ".github/workflows/reusable-hygiene-gate.yml") and re.search(r"Hi-Jiajun/Hi-Jiajun/(?:(?:blob|raw|tree|blame)/)?[^\s\"'<>)]*" + r"SPONSOR(?:\.zh-CN)?\.md(?![A-Za-z0-9_-])", txt, re.I):
+                failures.append(f"dead_sponsor_md_link:{rel}")
             for label, rx in FORBIDDEN_PATTERNS:
                 if rx.search(txt):
                     failures.append(f"{label}:{rel}")

@@ -21,7 +21,7 @@ Retail phones rarely expose UART test pads without hardware modification. Stage 
 2. **Instrument `init_boot` with `PaeoniaOS/core/early-bringup`**:
    - **`misc` Persistent Ring Buffer**: Write early `/dev/kmsg` and PID1 stage checkpoints into a reserved offset (`misc+0x1000`). Even after a hard reboot or kernel panic, booting back into stock OS or fastboot lets you read back the exact last checkpoint.
    - **Early ConfigFS `USB ACM` Console**: Bring up `usb-udc-guard` early in PID1 to expose `/dev/ttyACM0` over USB alongside `hdc`, providing live interactive logging without soldering UART wires.
-   - **PC / Laptop Targets**: On laptops and SBCs with Ethernet or exposed UART (such as Huawei Qingyun L420x), configure Ethernet serial transport or UART console as the Stage 0 channel.
+   - **PC / Laptop Targets**: On laptops and SBCs with Ethernet or exposed UART (such as Huawei Qingyun L420x), configure Ethernet SSH/SCP (or UART console) as the primary Stage 0/1 debug transport.
 
 ::: warning Three Classic Custom-PID1 Pitfalls
 1. **Directory `umask` Trap**: Explicitly run `chmod 0755 /dev` (and `/dev/unix/socket`). If early `mkdir("/dev")` inherits `0700`, non-root OpenHarmony services fail to connect to Unix domain sockets silently.

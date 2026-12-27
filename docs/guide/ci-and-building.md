@@ -15,7 +15,7 @@ Every published repository validates pull requests automatically using open tool
 
 | Repository | CI Workflow Highlights | Key Local Equivalent |
 | :--- | :--- | :--- |
-| [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `hygiene-pr.yml` + `deploy-pages.yml`: Hygiene/DCO gate, VitePress dead-link check, `dist/CNAME` (`paeoniaos.com`) check, GitHub Pages deploy | `npm install && npm run docs:build && python3 scripts/check_hygiene.py` |
+| [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `hygiene-pr.yml` + `deploy-pages.yml`: Hygiene/DCO gate, VitePress dead-link check, `dist/CNAME` (`paeoniaos.com`) & `dist/robots.txt` check, GitHub Pages deploy | `npm install && npm run docs:build && python3 scripts/check_hygiene.py` |
 | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | Hygiene/DCO gate + native `bootanimation` CPU self-test | `python3 scripts/check_hygiene.py && make -C device-parts/bootanimation/native-player test-cpu` |
 | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | Hygiene/DCO gate + 3-mode host verification (`Normal`, `ASan+UBSan+LSan`, `TSan`) with `-D_FORTIFY_SOURCE=3` | `make CC=clang verify` |
 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | Entrypoint checks (`paeonia-builder` / `uniohos-builder`), manifest schema tests, hygiene gate | `python3 -m unittest discover -s tests -v && python3 scripts/check_hygiene.py` |

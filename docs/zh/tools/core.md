@@ -9,7 +9,7 @@
 | [`early-bringup/`](https://github.com/PaeoniaOS/core/tree/main/early-bringup) | 模块化 Stage-0 / Stage-1 PID1 路由器（`stage1-init`）、`misc+0x1000` 持久化早期日志与 ConfigFS `USB ACM` / `hdc` 控制器守护（`usb-udc-guard`）。 |
 | [`sidecar-runtime/`](https://github.com/PaeoniaOS/core/tree/main/sidecar-runtime) | 隔离态 Android Bionic 挂载与链接命名空间启动器、关键分区 `ro,norecovery` 挂载守卫、共享属性区与类型化 IPC 协议头（芯片专属音频/DSP 桥接位于 `PaeoniaOS-Devices/*-bsp`）。 |
 | [`hybris-bridge/`](https://github.com/PaeoniaOS/core/tree/main/hybris-bridge) | ARM64 静态 `bti c` `TPIDR_EL0` 双 TLS 零拷贝 GPU 跳板池（`.data.rel.ro`、零 `TEXTREL`）、Musl<->Bionic ABI 垫片、WSI 桥接与开源 Mesa `PanVK`/`Turnip` 自动回退路由器。 |
-| [`android-container/`](https://github.com/PaeoniaOS/core/tree/main/android-container) | 安卓方案（安卓容器方案）运行态（`android-container/runtime`）：`XComponent` 视口合成、`FUSE_PASSTHROUGH` 共享存储、`cgroup.freeze` 休眠冻结及音频/相机/输入法/APK 桥接守护。 |
+| [`android-container/`](https://github.com/PaeoniaOS/core/tree/main/android-container) | 两阶段安卓容器引擎（`android-container/runtime`）：阶段一兼容原厂容器（`XComponent`、`FUSE_PASSTHROUGH`、`cgroup.freeze`、零 Root）；阶段二预留 `container-oss` 接口槽对接 `Waydroid 1.6.3` / `Lepton` / `Redroid` + MIT `hapsigner-rs`。 |
 | [`device-parts/`](https://github.com/PaeoniaOS/core/tree/main/device-parts) | 设置页硬件控制扩展（由机型 `capabilities.json` 驱动的 `control-center` 与独立 `hap-signer`），以及原生 120Hz GLES3 实时 SDF 着色器 [`bootanimation/`](https://github.com/PaeoniaOS/core/tree/main/device-parts/bootanimation)。 |
 
 ## 2. 主机端验证命令

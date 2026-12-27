@@ -35,13 +35,13 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 
    | 仓库分组 | 涵盖仓库 | 本地验证入口 |
    | :--- | :--- | :--- |
-   | **含 `scripts/check_hygiene.py` 仓库（`13` 座）** | `PaeoniaOS/{docs,core,builder,gki-sdk,devices,plugin,recovery}`、`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`、`Hi-Jiajun/{xiaomi-dijun-devicetree,unisu,xiaomi-xring-o1-kernel-modules,xiaomi-xring-o1-user-drivers,xiaomi-xring-o1-firmware}` | `python3 scripts/check_hygiene.py`（其中 3 座 `xiaomi-xring-o1-*` 芯片仓另须运行 `python3 scripts/check_repo_hygiene.py --root . --check-dco`，并按各仓 README 运行 `make` / `unittest` 套件） |
+   | **含 `scripts/check_hygiene.py` 仓库（`13` 座）** | `PaeoniaOS/{docs,core,builder,gki-sdk,devices,plugin,recovery}`、`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`、`Hi-Jiajun/{xiaomi-dijun-devicetree,OmniSU,xiaomi-xring-o1-kernel-modules,xiaomi-xring-o1-user-drivers,xiaomi-xring-o1-firmware}` | `python3 scripts/check_hygiene.py`（其中 3 座 `xiaomi-xring-o1-*` 芯片仓另须运行 `python3 scripts/check_repo_hygiene.py --root . --check-dco`，并按各仓 README 运行 `make` / `unittest` 套件） |
    | **组织治理仓库（`2` 座）** | `PaeoniaOS/.github`、`PaeoniaOS-Devices/.github` | 由 `.github/workflows/hygiene-selfcheck.yml` 校验（YAML 语法、`CODEOWNERS`、零检出 PR 助手规则） |
-   | **XRING O1 内核与麒麟初始仓（`3` 座）** | `PaeoniaOS-Devices/xiaomi-xring-o1-kernel`、`PaeoniaOS-Devices/hisilicon-charlotte-{bsp,kernel}` | `make verify`（`xiaomi-xring-o1-kernel`）及各自 `.github/workflows/ci.yml` + 共享 `reusable-hygiene-gate.yml` |
+   | **XRING O1 内核与海思 Charlotte 仓（`3` 座）** | `PaeoniaOS-Devices/xiaomi-xring-o1-kernel`、`PaeoniaOS-Devices/hisilicon-charlotte-{bsp,kernel}` | `make verify`（`xiaomi-xring-o1-kernel`）及各自 `.github/workflows/ci.yml` + 共享 `reusable-hygiene-gate.yml` |
    | **MT6639 无线研究仓（`1` 座）** | `Hi-Jiajun/mt6639-wifi7-dijun` | `find modules tools tests -type f -name '*.sh' -print0 \| xargs -0 -n 1 sh -n` 与 `python3 -m unittest discover -s tests -v` |
 
    - **贡献者统一合规要求（全部 `19` 座公开仓）**：无论各仓 CI 自动化覆盖颗粒度如何，面向全部 19 座公开仓的提交均须遵守零闭源二进制、零 NUL 字节、零私钥、零个人开发机路径（`/home/<用户>/`）以及合法的 DCO 1.1 `Signed-off-by: Name <email>` 签署规范（`git commit -s`）。
-   - **各仓 CI 自动门禁实际覆盖范围（`18` 仓自动化卫生与 DCO 门禁 + `1` 仓 PR 人工审查核验）**：前 `18` 座公开仓库（`13` 座复用共享 `reusable-hygiene-gate.yml` 的双组织仓 + 芯片 `3` 仓 + `Hi-Jiajun/unisu` + `Hi-Jiajun/xiaomi-dijun-devicetree`）均由自动化脚本或 CI 校验仓库卫生与 DCO 1.1；`Hi-Jiajun/mt6639-wifi7-dijun` 当前 `.github/workflows/ci.yml` 仅自动执行 Shell 语法检查（`sh -n`）与 Python 离线单元测试（`unittest discover`），其 DCO 1.1 与卫生合规在 PR 人工审查阶段核验。
+   - **各仓 CI 自动门禁实际覆盖范围（`18` 仓自动化卫生与 DCO 门禁 + `1` 仓 PR 人工审查核验）**：前 `18` 座公开仓库（`13` 座复用共享 `reusable-hygiene-gate.yml` 的双组织仓 + 芯片 `3` 仓 + `Hi-Jiajun/OmniSU` + `Hi-Jiajun/xiaomi-dijun-devicetree`）均由自动化脚本或 CI 校验仓库卫生与 DCO 1.1；`Hi-Jiajun/mt6639-wifi7-dijun` 当前 `.github/workflows/ci.yml` 仅自动执行 Shell 语法检查（`sh -n`）与 Python 离线单元测试（`unittest discover`），其 DCO 1.1 与卫生合规在 PR 人工审查阶段核验。
 2. **补充匹配的 SPDX 许可头**：新增源码文件顶部须标注与目标仓库一致的 `SPDX-License-Identifier:`。
 3. **对齐 Ubuntu 24.04 编译强化选项**：GitHub Actions `ubuntu-latest`（Ubuntu 24.04）默认开启 `-D_FORTIFY_SOURCE=3`，C/C++ 变更建议本地先以 `-O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3` 与 ASan/UBSan/TSan 跑通主机单测（`make CC=clang verify`、`make test-sanitizers`）。
 4. **保持中英文档分离与零死链**：公开仓库主文档为纯英文，中文内容放在独立的 `.zh-CN.md`（文档站放在 `docs/zh/`）中。

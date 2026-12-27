@@ -37,6 +37,16 @@ All 14 top-level keys below are **required** by `device.schema.json`:
 | `safety` | *(object)* | Optional `oled_bri_zero_guard`, `untouched_bootchain_partitions`, and `ufs_readonly_partitions`. |
 | `byof_inputs` | `zero_remote_blobs`, `local_partitions` | **`zero_remote_blobs` MUST be `true`**; `local_partitions` lists user-owned read-only partitions required locally (may be empty `[]` for pure Approach A). |
 
+### Optional One-Base-Two-Tops & Light-Invasive Extension Fields (Backward-Compatible)
+
+| Optional Key | Allowed Values (Enum) | Constraints & Mutual-Exclusion Rules |
+| :--- | :--- | :--- |
+| `top_layer` | `ohos-oss`, `hmos-donor` | Selects target top layer; `ohos-oss` allows zero-donor `sidecar.enabled: false` and `byof_inputs.local_partitions: []`. |
+| `system_patch_mode` | `bind-mount`, `repack`, `hybrid` | `bind-mount` prefers runtime overlays without repacking `system.img`; `repack` / `hybrid` fall back to 16-worker EROFS. |
+| `unpacker` | `native`, `haucet-readonly` | `top_layer == "ohos-oss"` forbids forcing `haucet-readonly`; zero GPL-3.0 binaries bundled. |
+| `unpacker_subcommands` | string array | When `unpacker == "haucet-readonly"`, restricted to `online`, `unpack`, `partition-info`, `oeminfo`, `entropy` (rejects `erofs repack` and `fastboot`). |
+| `container_backend` | `donor-android-container`, `waydroid-lepton-oss`, `none` | `top_layer == "ohos-oss"` forbids `donor-android-container` (only `waydroid-lepton-oss` or `none`). |
+
 ## 3. Reference Manifest Examples (`Xiaomi 15S Pro / dijun`)
 
 ::: code-group

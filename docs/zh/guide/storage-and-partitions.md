@@ -61,7 +61,7 @@ lpdump super.img   # 查看 super 总容量、对齐块大小以及 slot_a / slo
 | `userdata`（`/data`） | **按需备份与初始化** | 保持原生 **F2FS**。首次切换至 OpenHarmony 用户态前务必先完整备份个人数据，按需初始化，或做好目录隔离与 SELinux 扩展属性修复。 |
 | `misc` | **仅保留偏移复用** | 保留标准 BCB 区域不动；Stage 0 排障期可将极早期日志写入保留偏移（如 `misc+0x1000`）实现无串口取证。 |
 | `persist`、`modem_*`、`nvram`、`nvdata`、`nvcfg`、`protect1`、`protect2` | **前提条件：严格只读保护** | 关键基带、EFS 与硬件校准分区，严禁刷写或格式化；在 `fstab` 与 Sidecar 中均须严格设为 `ro,norecovery` 只读挂载。 |
-| `xloader_*`、`bl2_*`、`uefi_*`、`tee_*`、GPT 分区表 | **无需修改（建议保持原厂）** | 设备底层引导链与分区表。OpenHarmony 移植无需改动这些分区，建议保持原样以保留 `fastboot` 回退通道。升级系统刷写时，务必先连续两次校验 `getvar product == dijun`，再先刷入体积较小的物理分区（`boot`、`init_boot`、`vendor_boot`、`dtbo`、`recovery`、`vbmeta`），最后刷入 `super`，刷完 `super` 后立刻强制执行 `fastboot reboot-bootloader` 冲刷 UFS 写缓存同步落盘，并再次连续两次复验 `getvar product` 后再执行 `set_active` 与 `reboot`。 |
+| `xloader_*`、`bl2_*`、`uefi_*`、`tee_*`、GPT 分区表 | **无需修改（建议保持原厂）** | 设备底层引导链与分区表。OpenHarmony 移植无需改动这些分区，建议保持原样以保留 `fastboot` 回退通道。升级系统刷写时，务必先连续两次校验 `getvar product == <codename>`，再先刷入体积较小的物理分区（`boot`、`init_boot`、`vendor_boot`、`dtbo`、`recovery`、`vbmeta`），最后刷入 `super`，刷完 `super` 后立刻强制执行 `fastboot reboot-bootloader` 冲刷 UFS 写缓存同步落盘，并再次连续两次复验 `getvar product` 后再执行 `set_active` 与 `reboot`。 |
 
 ## 5. 文件系统选型与统一 16 核单档 EROFS 规范
 

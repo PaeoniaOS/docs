@@ -118,16 +118,16 @@ const siliconRepos: RepoItem[] = [
     name: 'hisilicon-charlotte-bsp',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'HiSilicon Kirin 9000C userspace BSP and Huawei Qingyun L420x (PC) Stage 1 bootstrap profile.',
-    zhDesc: '海思麒麟 9000C 用户态 BSP 与华为擎云 L420x（PC）Stage 1 初始建仓档案。'
+    enDesc: 'HiSilicon Kirin 9000C userspace BSP (Qingyun L420x): DRM/KMS & CPU software desktop live frames; native OHOS desktop blocked at SA10; GPL-3.0 HDI VDI excluded.',
+    zhDesc: '海思麒麟 9000C 用户态 BSP（擎云 L420x）：DRM/KMS 与 CPU 软件桌面已出实时帧；原生桌面受阻于 SA10；已按许可排除 GPL-3.0 衍生 HDI VDI。'
   },
   {
     org: 'PaeoniaOS-Devices',
     name: 'hisilicon-charlotte-kernel',
     licenseType: 'gpl',
     licenseText: 'GPL-2.0-only',
-    enDesc: 'Pure-source kernel patch series, DeviceTree/ACPI layout, and module skeleton for Kirin 9000C.',
-    zhDesc: '海思麒麟 9000C 纯源码内核补丁序列、设备树/ACPI 骨架与树外模块目录。'
+    enDesc: 'HiSilicon Kirin 9000C kernel track: stock unmodified UOS 5.10.97-arm64-desktop-full baseline (empty patch series), config fragment & optional ion_compat.c; GPU/HVGR not started.',
+    zhDesc: '海思麒麟 9000C 内核轨：原厂 UOS 5.10.97-arm64-desktop-full 未改内核基线（空补丁序列）、配置片段与可选 ion_compat.c；GPU/HVGR 未开始。'
   }
 ]
 

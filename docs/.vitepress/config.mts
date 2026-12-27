@@ -20,10 +20,44 @@ export default defineConfig({
       .replace(/(^|\/)index\.md$/, '$1')
       .replace(/\.md$/, '')
     if (route && !route.startsWith('/')) route = '/' + route
-    const canonicalUrl = `https://paeoniaos.com${route || '/'}`
+    const normalizedRoute = route || '/'
+    const canonicalUrl = `https://paeoniaos.com${normalizedRoute}`
+    const isZh = normalizedRoute === '/zh/' || normalizedRoute.startsWith('/zh/')
+    const enRoute = isZh ? (normalizedRoute.replace(/^\/zh(?=\/|$)/, '') || '/') : normalizedRoute
+    const zhRoute = enRoute === '/' ? '/zh/' : `/zh${enRoute}`
+    const enUrl = `https://paeoniaos.com${enRoute}`
+    const zhUrl = `https://paeoniaos.com${zhRoute}`
+    const siteName = isZh ? 'PaeoniaOS 文档站' : 'PaeoniaOS Documentation'
+    const defaultTitle = isZh ? 'PaeoniaOS 文档站' : 'PaeoniaOS Documentation Portal'
+    const defaultDesc = isZh
+      ? '把鸿蒙带到更多设备（并非独立操作系统）：面向 HarmonyOS 与 OpenHarmony 移植的开源硬件适配层（BSP）、GKI 6.x 内核校验、跨芯片图形恢复与测试工具链，社区零闭源固件托管。'
+      : 'Bringing HarmonyOS to more devices (not a standalone OS): open-source BSP adaptation layers, GKI 6.x verification, graphical recovery, and testing tooling for HarmonyOS & OpenHarmony with zero proprietary binaries.'
+    const rawTitle = (pageData.title || '').trim()
+    const ogTitle = rawTitle && rawTitle !== 'PaeoniaOS'
+      ? `${rawTitle} | PaeoniaOS`
+      : defaultTitle
+    const fmDesc = typeof pageData.frontmatter?.description === 'string'
+      ? pageData.frontmatter.description
+      : ''
+    const heroTagline = typeof pageData.frontmatter?.hero?.tagline === 'string'
+      ? pageData.frontmatter.hero.tagline
+      : ''
+    const ogDescription = (pageData.description || fmDesc || heroTagline || '').trim() || defaultDesc
+    const ogLocale = isZh ? 'zh_CN' : 'en_US'
+    const ogLocaleAlternate = isZh ? 'en_US' : 'zh_CN'
     return [
       ['link', { rel: 'canonical', href: canonicalUrl }],
-      ['meta', { property: 'og:url', content: canonicalUrl }]
+      ['link', { rel: 'alternate', hreflang: 'en-US', href: enUrl }],
+      ['link', { rel: 'alternate', hreflang: 'zh-CN', href: zhUrl }],
+      ['link', { rel: 'alternate', hreflang: 'x-default', href: enUrl }],
+      ['meta', { property: 'og:url', content: canonicalUrl }],
+      ['meta', { property: 'og:site_name', content: siteName }],
+      ['meta', { property: 'og:locale', content: ogLocale }],
+      ['meta', { property: 'og:locale:alternate', content: ogLocaleAlternate }],
+      ['meta', { property: 'og:title', content: ogTitle }],
+      ['meta', { property: 'og:description', content: ogDescription }],
+      ['meta', { name: 'twitter:title', content: ogTitle }],
+      ['meta', { name: 'twitter:description', content: ogDescription }]
     ]
   },
   head: [
@@ -31,15 +65,10 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/png', sizes: '64x64', href: `${siteBase}favicon.png` }],
     ['meta', { name: 'theme-color', content: '#D62846' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: 'PaeoniaOS Documentation' }],
-    ['meta', { property: 'og:title', content: 'PaeoniaOS Documentation Portal' }],
-    ['meta', { property: 'og:description', content: 'Bringing HarmonyOS to more devices — not a standalone operating system; open-source BSP, verification, recovery & tooling for HarmonyOS & OpenHarmony across 19 public repos, zero proprietary binaries' }],
     ['meta', { property: 'og:image', content: 'https://paeoniaos.com/og-card.png' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'PaeoniaOS Documentation Portal' }],
-    ['meta', { name: 'twitter:description', content: 'Bringing HarmonyOS to more devices — not a standalone OS: open-source BSP, GKI 6.x verification, graphical recovery & tooling for HarmonyOS & OpenHarmony' }],
     ['meta', { name: 'twitter:image', content: 'https://paeoniaos.com/og-card.png' }]
   ],
 

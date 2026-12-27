@@ -35,4 +35,4 @@
 
 ## 3. 当前实机验证范围
 
-目前实机验证主要在 **小米 15S Pro（`dijun` / 小米玄戒 `XRING O1`，Stage 3，已验证 Day-0 `SELinux Enforcing=1` 零可行动 AVC）** 上完成，并配套 K/U/F 三轨及独立设备树仓（共四仓）；首批笔记本形态目标 **华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`，Stage 1）** 已完成初始建仓。跨芯片参数化改造与其他平台的真机测试报告统一在 [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) 与 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 追踪。
+目前实机验证主要在 **小米 15S Pro（`dijun` / 小米玄戒 `XRING O1`，Stage 3，已验证 Day-0 `SELinux Enforcing=1` 零可行动 AVC）** 上完成，并配套 K/U/F 三轨及独立设备树仓（共四仓）；首个笔记本形态目标 **华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`，Stage 1）** 已发布基于原厂未改 UOS `5.10.97` 内核与可选 `ion_compat.c` 的 CPU/DRM 实时帧源码（原生桌面受阻于 `SA10`，`GPU/HVGR` 未开始）。跨芯片参数化改造与其他平台的真机测试报告统一在 [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) 与 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 追踪。

@@ -24,10 +24,11 @@
 
 ## 3. 方式 A 与方式 B 合规要点
 
-1. **方式 A（纯开源 OpenHarmony 基座）**：
-   - 通过 `paeonia-builder open-base-info`（兼容别名 `uniohos-builder`）查看 `Apache-2.0` OpenHarmony 基座规格（`0` 字节闭源二进制）；自动化构建配方与 CI 预览镜像列入后续路线图。
-2. **方式 B（本地自有固件 BYOF 合成）**：
-   - 设备持有人在本人电脑（Git 目录之外）只读备份本人合法解锁设备的 `vendor`/`odm`/`vendor_boot`/`dtbo` 分区，使用 `paeonia-builder validate-device` 与 `byof-plan --dry-run` 规划本地合成。
+1. **方式 A（纯开源 OpenHarmony 基座，`ohos-oss`）**：
+   - 通过 `paeonia-builder open-base-info` 与 `ohos-plan --dry-run`（兼容别名 `uniohos-builder`）查看 `paeonia-ohos-open-base-<arch>.erofs` 规格（`0` 字节闭源二进制）。商用闭源鸿蒙 HAP 与闭源 HMS Core 不可在方式 A 下直接运行。
+2. **方式 B（本地自有固件 BYOF 合成，`hmos-donor`）**：
+   - 设备持有人在本人电脑（Git 目录之外）只读备份本人合法解锁设备的 `vendor`/`odm`/`vendor_boot`/`dtbo` 分区，使用 `paeonia-builder validate-device` 与 `byof-plan --dry-run` 规划本地合成（仍受解锁 BL 与 `OUCS 631008` / `DCM 12000012` 约束）。
+   - 若选用外部只读拆包工具 [`ljlVink/haucet`](https://github.com/ljlVink/haucet)（`GPL-3.0-only`），须由用户自行安装并在仓外以子进程执行只读命令（`online`/`unpack`/`partition-info`/`oeminfo`/`entropy`）；PaeoniaOS（`Apache-2.0`）**不内嵌、不二次分发、不重授权**任何 `GPL-3.0-only` 二进制或源码。
    - 社区绝不托管、镜像或再分发提取自零售设备的厂商镜像。
 
 ## 4. 安全完整性、商标卫生与 DCO 1.1
