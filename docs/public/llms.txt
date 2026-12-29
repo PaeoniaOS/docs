@@ -1,102 +1,55 @@
 # PaeoniaOS Documentation
 
-> Bringing HarmonyOS to more devices. PaeoniaOS is not a standalone operating system or distribution; it provides open-source hardware adaptation (BSP), kernel verification tools, graphical recovery, and multi-SoC workspace manifests for running HarmonyOS & OpenHarmony on non-native ARM64 and x86_64 hardware. Zero proprietary firmware or commercial binaries are hosted in public Git repositories or GitHub Releases. Builds use upstream OpenHarmony + Mesa 3D (Route A) or local BYOF synthesis from partitions read off the user's own unlocked device (Route B).
+> Bringing HarmonyOS to more devices. PaeoniaOS is not a standalone operating system or distribution; it provides open-source hardware adaptation (BSP), GKI 6.x verification tools, graphical recovery, and multi-SoC workspace manifests for running HarmonyOS & OpenHarmony on non-native ARM64 and x86_64 hardware. Zero proprietary firmware or commercial binaries are hosted in public Git repositories or GitHub Releases. Builds use upstream OpenHarmony + Mesa 3D (Route A) or local BYOF synthesis from read-only partitions pulled off the user's own unlocked device (Route B).
 
-> Why "OS" in the organization name? The project brand is Paeonia (peony genus). The GitHub organization name PaeoniaOS marks its focus on OS-level porting engineering (kernels, drivers, boot, system integration), separates it from generic Paeonia, and pairs with PaeoniaOS-Devices.
+## Ecosystem Topology (16 Dual-Org Public + 6 Personal Companion Repos; 9 SoCs / 13 Devices)
 
-## Ecosystem Topology (16 Dual-Org Public Repositories + 6 Personal Companion Repositories)
+- **PaeoniaOS (11 Public Repos)**: `PaeoniaOS` (Apache-2.0, `./paeonia` CLI & `manifests/`), `.github` (MIT), `docs` (CC-BY-4.0), `core` (Apache-2.0), `builder` (Apache-2.0, manifest validator & offline dry-run planner), `gki-sdk` (MIT), `recovery` (Apache-2.0 + MIT LVGL), `ohos-kernel-drivers` (GPL-2.0-only, **[SCAFFOLD_ONLY: RFC / Directory Scaffold, No Source Code Yet]**), `mesa-ohos` (MIT, **[SCAFFOLD_ONLY: RFC / Directory Scaffold, No Source Code Yet]**), `devices` (Apache-2.0), `plugin` (per-directory isolated plugins).
+- **PaeoniaOS-Devices (5 Public + 47 Private 2+2 Incubation/Firmware Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp`, `xiaomi-xring-o1-kernel`, `hisilicon-charlotte-bsp`, `hisilicon-charlotte-kernel`. Covers **9 SoCs and 13 confirmed devices** (`xiaomi/dijun` Stage 3, `huawei/qingyun-l420x` Stage 1, `xiaomi/jinghu`, `apple/snowcastle`, `oppo/r11s`, `xiaomi/violin`, `oneplus/opd2513`, `honor/aap-an00`, `xiaomi/sheng`, `huawei/dby-w09`, `xiaomi/elish`, `motorola/cancunf`, and `xiaomi/tschick` on MediaTek `MT5895`).
+- **Hi-Jiajun Personal Companion Repos (6 Public Repos Outside Dual Orgs)**: `xiaomi-xring-o1-kernel-modules` (K), `xiaomi-xring-o1-user-drivers` (U), `xiaomi-xring-o1-firmware` (F), `xiaomi-dijun-devicetree`, `OmniSU`, `mt6639-wifi7-dijun`.
 
-- **PaeoniaOS (11 Public Repos)**: `PaeoniaOS` (Apache-2.0, entry manifests & `./paeonia` CLI), `.github` (MIT), `docs` (CC-BY-4.0), `core` (Apache-2.0), `builder` (Apache-2.0, manifest validator & offline dry-run BYOF planner), `gki-sdk` (MIT), `recovery` (Apache-2.0 + MIT LVGL), `ohos-kernel-drivers` (GPL-2.0-only, **Status: RFC / Directory Scaffold, No Source Code Yet**), `mesa-ohos` (MIT, **Status: RFC / Directory Scaffold, No Source Code Yet**), `devices` (Apache-2.0), `plugin` (Multi-license per-directory isolated plugins).
-- **PaeoniaOS-Devices (5 Public Repos + 47 Private 2+2 Incubation/Firmware Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp` (Apache-2.0), `xiaomi-xring-o1-kernel` (GPL-2.0-only), `hisilicon-charlotte-bsp` (Apache-2.0, Stage 1 CPU/DRM live frames; native OHOS desktop blocked at SA10; GPL-3.0 HDI VDI excluded), `hisilicon-charlotte-kernel` (GPL-2.0-only, unmodified UOS 5.10.97-arm64-desktop-full baseline, config fragment & optional ion_compat.c; GPU/HVGR not started). Standard `2+2` split (`<vendor>-<soc>-{bsp,kernel}` + `<brand>-<codename>-{overlay,firmware}`, plus shared private `qualcomm-common`) covers 8 SoCs and 12 active devices.
-- **Hi-Jiajun Personal Companion Repos (6 Public K/U/F & Companion Repos, Outside Dual Orgs)**: `xiaomi-xring-o1-kernel-modules` (K-Track, GPL-2.0-only), `xiaomi-xring-o1-user-drivers` (U-Track, Apache-2.0 / Apache-2.0 OR MIT + IPC-isolated GPL-2.0-only `modem-gpl2/`), `xiaomi-xring-o1-firmware` (F-Track, Apache-2.0 OR MIT, zero OEM blobs), `xiaomi-dijun-devicetree` (GPL-2.0-only, MIT tools), `OmniSU` (GPL-2.0-only kmod + Apache-2.0 userspace), `mt6639-wifi7-dijun` (GPL-3.0).
+## 1. Build & Guide (`/guide/` & `/ops/`)
 
-## Home & Getting Started
+- [Home](https://paeoniaos.com/): Concise entry hero, actively maintained hardware strip, 4 task routes, and compliance/community links.
+- [Build & Setup Overview](https://paeoniaos.com/guide/): Four-stage reading path from setup to troubleshooting.
+- [Quickstart & Workspace](https://paeoniaos.com/guide/getting-started): `./paeonia` public-only init, host tools, 16+6 repo routing table, and offline host checks.
+- [CI Builds & Local Compilation](https://paeoniaos.com/guide/ci-and-building): GitHub Actions CI coverage vs host-local Route B assembly.
+- [Route A vs Route B (Local BYOF)](https://paeoniaos.com/guide/byof-workflow): Comparison, `southbound-oss` contract, and offline dry-run planner commands (`[PLAN_ONLY]`).
+- [Storage & super Partitions](https://paeoniaos.com/guide/storage-and-partitions): Physical A/B layout, `super` LP orchestration, unified 16-worker EROFS, and `ro,norecovery` guards.
+- [Flashing & Anti-Brick Guide](https://paeoniaos.com/ops/): Small-partitions-first flashing order, `fastboot reboot bootloader` barrier, and ASCII `.bat` rules.
+- [Sideload & Diagnostic Logs](https://paeoniaos.com/ops/sideload-and-logs): `hdc` sideload, local self-signing, `hilog`/`dmesg`/`faultlogger`, and privacy redaction.
+- [MS_BIND Hot-Mount Debugging](https://paeoniaos.com/guide/hotbind-iteration): Single-file `hotbind_test_harness.sh` workflow and external helper precondition.
+- [Troubleshooting, Known Issues & FAQ](https://paeoniaos.com/guide/faq): Single authoritative troubleshooting & active device limitations page (consolidates `/ops/known-issues` and `/community/faq`).
 
-- [Home](https://paeoniaos.com/): Overview of PaeoniaOS dual-org layout, hardware snapshot, clone commands, Route A/B summary, and community links.
-- [Quickstart & Repository Map](https://paeoniaos.com/guide/getting-started): `./paeonia` and `repo` workspace bootstrap, 16 dual-org public + 6 personal companion repository map, PR routing table, and offline verification commands.
-- [CI Builds & Local Compilation](https://paeoniaos.com/guide/ci-and-building): GitHub Actions CI builds for open-source repos vs local BYOF synthesis boundaries.
-- [Storage & super Partitions](https://paeoniaos.com/guide/storage-and-partitions): Physical A/B boot partitions, dynamic super LP geometry, 16-worker EROFS, and read-only calibration partition guards.
-- [Device Porting Guide (Stage 0-4)](https://paeoniaos.com/guide/porting-guide): Practical guide from Stage 0 early logs and GKI ABI alignment to SELinux Enforcing=1 and deep sleep.
-- [Route A vs Route B (Local BYOF)](https://paeoniaos.com/guide/byof-workflow): Comparison and CLI workflows for Route A (Pure OSS) vs Route B (Local BYOF) synthesis.
-- [MS_BIND Hot-Mount Debugging](https://paeoniaos.com/guide/hotbind-iteration): Single-file MS_BIND hot-mount debugging inside PID1 mount namespaces without repacking super images.
+## 2. Port a Device (`/porting/`)
 
-## Ops & Support
+- [Port a Device Overview](https://paeoniaos.com/porting/): Four porting phases, `2+2` repository layout, and silicon intake criteria.
+- [Stage 0 to Stage 4 Workflow](https://paeoniaos.com/porting/stages): Reusable five-stage bring-up handbook and failure isolation table.
+- [Device Manifest Schema](https://paeoniaos.com/porting/manifest-schema): JSON Schema Draft 2020-12 reference for `device.yaml`, `capabilities.json`, and `tier0-preload.txt`.
+- [Cross-Device Subsystem Porting](https://paeoniaos.com/porting/subsystems): Subsystem wiring map across `core`, `gki-sdk`, `recovery`, and `<soc>-{bsp,kernel}`.
 
-- [Flashing & Anti-Brick Troubleshooting](https://paeoniaos.com/ops/): Small-partitions-first flashing order, `fastboot set_active` + `reboot-bootloader`, pure ASCII Windows batch rules, and Recovery entry points.
-- [App Sideloading & Diagnostic Logs](https://paeoniaos.com/ops/sideload-and-logs): `hdc install` sideload and self-signing workflow, `hilog`/`dmesg`/`faultlogger` capture, and log redaction checklist.
-- [Public Known Issues & FAQ](https://paeoniaos.com/ops/known-issues): Public milestone limitations and troubleshooting FAQ cross-linked with `/community/faq`.
+## 3. Supported Devices (`/devices/`)
 
-## System Architecture
+- [Supported & Incubating Devices](https://paeoniaos.com/devices/): Two 4-column tables separating 2 maintained hardware targets from 11 incubating devices (9 SoCs / 13 devices total).
+- [Xiaomi 15S Pro (dijun)](https://paeoniaos.com/devices/xiaomi-dijun): Stage 3 (`XRING O1`, Linux 6.18 LTS, Day-0 `Enforcing=1`) status summary, Asahi-style matrix, and build checks.
+- [Huawei Qingyun L420x](https://paeoniaos.com/devices/huawei-qingyun-l420x): Stage 1 (`Kirin 9000C`) unmodified UOS 5.10.97 kernel, CPU/DRM live frames, `SA10` block.
 
-- [Architecture Overview](https://paeoniaos.com/architecture/overview): Four-layer dual-org architecture separating Apache-2.0 userland, `Linux-syscall-note` UAPI, GPL-2.0-only kernels, shared driver pools, and `2+2` device repos.
-- [Boot Chain & Storage](https://paeoniaos.com/architecture/boot-and-storage): Stage-1 three-way PID1 router, `misc+0x1000` persistent log, `switch_root /usr`, 16-worker EROFS, and F2FS HMFS ioctl compatibility.
-- [Graphics Bridge & Sidecar](https://paeoniaos.com/architecture/graphics-and-sidecar): ARM64 GPU cross-ABI bridge (`TPIDR_EL0` dual-TLS switch), Mesa `Turnip`/`Freedreno`/`PowerVR`/`PanVK`/`Venus` fallback, isolated Bionic Sidecar IPC, and Android container runtime integration.
-- [Security, SELinux & Standby](https://paeoniaos.com/architecture/security-and-power): Stage 0-3 Permissive vs Stage 4 Enforcing rules, `dijun` verified Day-0 Enforcing=1, Fail-Closed biometrics/keystore, and `cgroup.freeze` standby.
-- [Recovery & Plugin Isolation](https://paeoniaos.com/architecture/recovery-and-plugins): 20-module C11 PaeoniaOS Recovery core vs per-silicon `recovery-platform` and per-directory plugin isolation under GPLv2 Section 2.
-- [Open-Silicon K/U/F Tracks](https://paeoniaos.com/architecture/open-silicon-tracks): Architecture of Kernel (K), Userspace (U), and Firmware (F-1/F-2/F-3) open-source replacement repositories.
+## 4. Technical Reference (`/reference/`, `/tools/`, `/community/`, `/legal/`)
 
-## Supported Devices & Manifest Schema
+- [Technical Reference Hub](https://paeoniaos.com/reference/): Three reverse-lookup tables (change -> file -> procedure -> verification command).
+- [Architecture Overview](https://paeoniaos.com/reference/concepts/overview): Four-layer ownership split and hard UAPI invariants.
+- [Boot Chain & Storage](https://paeoniaos.com/reference/concepts/boot-and-storage): Verified `stage1_router.h` & `djbc_block_t` (`misc+0x1000`) byte layout, EROFS/F2FS contract, failure isolation.
+- [Graphics Bridge & Sidecar](https://paeoniaos.com/reference/concepts/graphics-and-sidecar): Verified `dijun_bionic_tcb_t` offsets, `TPIDR_EL0` dual-TLS bridge, and 24-byte `DJSC` IPC header.
+- [Security, SELinux & Standby](https://paeoniaos.com/reference/concepts/security-and-power): KCFI/GOT invariants, two-phase SELinux, Fail-Closed auth, and `< 1%` event-driven standby.
+- [Recovery & Plugin Isolation](https://paeoniaos.com/reference/concepts/recovery-and-plugins): Two-layer C11 recovery split and per-directory multi-license plugin rules.
+- [Open-Silicon K/U/F Tracks](https://paeoniaos.com/reference/concepts/open-silicon-tracks): Cross-OS Kernel, Userspace, and zero-blob Firmware validator tracks.
+- [Core Runtime](https://paeoniaos.com/tools/core) | [Builder CLI](https://paeoniaos.com/tools/builder) | [GKI 6.x SDK](https://paeoniaos.com/tools/gki-sdk) | [Recovery](https://paeoniaos.com/tools/recovery) | [Plugins](https://paeoniaos.com/tools/plugins)
+- [Upstream References (52 Verified Links)](https://paeoniaos.com/community/references) | [Acknowledgements & Channels](https://paeoniaos.com/community/acknowledgements) | [Contributing & Sync Policy](https://paeoniaos.com/community/contributing) | [Roadmap](https://paeoniaos.com/community/roadmap) | [Changelog](https://paeoniaos.com/community/changelog) | [Compliance & BYOF Policy](https://paeoniaos.com/legal/compliance)
 
-- [Device Support Matrix](https://paeoniaos.com/devices/): Stage 0 to Stage 4 status across 8 SoCs and 12 active devices (`dijun` Stage 3, `jinghu` Slot-A 120Hz SceneBoard/THP verified, `qingyun-l420x` Stage 1, `snowcastle` Stage 1-2, `r11s`, `violin`, Qualcomm `SM8850`/`SM8550`/`SM8250`, `cancunf`) plus archival rules.
-- [Xiaomi 15S Pro (dijun)](https://paeoniaos.com/devices/xiaomi-dijun): Stage 3 (`Linux 6.18.67-4k` LTS, Day-0 `SELinux Enforcing=1` verified, 1Hz GRAM AOD, DP-1 partial pending retest) hardware matrix, known limits, open K/U/F links, and build commands.
-- [Huawei Qingyun L420x](https://paeoniaos.com/devices/huawei-qingyun-l420x): Stage 1 status on HiSilicon Kirin 9000C (unmodified UOS `5.10.97-arm64-desktop-full` kernel + optional `ion_compat.c`, CPU/DRM live frames, Ethernet SSH/SCP + `/dev/sdd7`, native OHOS desktop blocked at `SA10`, GPU/HVGR not started, GPL-3.0 HDI VDI excluded).
-- [Device Manifest Schema](https://paeoniaos.com/devices/manifest-schema): JSON Schema Draft 2020-12 reference for `device.yaml`, `capabilities.json`, `tier0-preload.txt`, and SELinux stage rules.
+## Simplified Chinese Mirror (`/zh/`)
 
-## Tools, SDK & Recovery
+Every route above has a symmetric Simplified Chinese mirror under `https://paeoniaos.com/zh/` (e.g. `https://paeoniaos.com/zh/guide/`, `https://paeoniaos.com/zh/porting/`, `https://paeoniaos.com/zh/devices/`, `https://paeoniaos.com/zh/reference/`).
 
-- [Core Runtime (PaeoniaOS/core)](https://paeoniaos.com/tools/core): Five cross-silicon runtime subsystems (`early-bringup`, `sidecar-runtime`, `hybris-bridge`, `android-container`, `device-parts`).
-- [PaeoniaOS Builder & fs-tools](https://paeoniaos.com/tools/builder): CLI reference for `paeonia-builder`, `validate-device`, `open-base-info`, `byof-plan`, 16-worker EROFS profile, and `MS_BIND` hot-mount debug tool.
-- [GKI 6.x Verification SDK](https://paeoniaos.com/tools/gki-sdk): Pure-Python catalog covering all 9 CLI verification commands (`gki-abi-gate`, `gki-kcfi-ko-gate`, `gki-btf-diff`, DTBO tools) and `KoElf` API.
-- [PaeoniaOS Recovery](https://paeoniaos.com/tools/recovery): 20-module pure-C11 LVGL v9.2 graphical recovery, 120fps flat peony intro, 34 WCAG 2.1 AA screens, `rec_charger` FSM, `rec_boot_ctrl` dynamic A/B control, and sanitizer tests.
-- [Optional Plugins (PaeoniaOS/plugin)](https://paeoniaos.com/tools/plugins): Per-directory plugin isolation vs runtime GPL compatibility and `cb1-hdr` dynamic HDR plugin.
+## Machine-Readable Assets
 
-## Compliance & Community
-
-- [Compliance & BYOF Policy](https://paeoniaos.com/legal/compliance): Zero-blob Git vs GitHub Releases rules, license separation matrix, visibility fuse, Fail-Closed security, and non-affiliation notice.
-- [Changelog (v0.2.0 & 2026-12 Alignment)](https://paeoniaos.com/community/changelog): Milestone summary covering PaeoniaOS rebrand, `paeoniaos.com`, `PaeoniaOS/PaeoniaOS` entry repo, `ohos-kernel-drivers`, `mesa-ohos`, `2+2` device layout, Linux 6.18.67-4k LTS, `paeonia-bootanim`, 20-module Recovery, and `OmniSU`.
-- [Engineering Roadmap](https://paeoniaos.com/community/roadmap): Priority and dependency-ordered engineering queues (zero calendar timelines), silicon expansion, open K/U/F tracks, and Good First Contributions.
-- [Contributing, DCO & Governance](https://paeoniaos.com/community/contributing): DCO 1.1 sign-off workflow, 22-repo PR routing, `* @Hi-Jiajun` default `CODEOWNERS`, Push/PR cross-repo documentation sync (and 6-point device release checklist), Ubuntu 24.04 `FORTIFY_SOURCE=3` checklist, and silicon team onboarding.
-- [Troubleshooting & FAQ](https://paeoniaos.com/community/faq): Practical answers for Stage-1 PID1 pitfalls, GKI ABI/KCFI mismatches, `TPIDR_EL0` crashes, SELinux Stage 3 vs `dijun` Day-0 Enforcing=1, and licensing.
-- [Community & Acknowledgements](https://paeoniaos.com/community/acknowledgements): Open-source acknowledgements (`#acknowledgements`), GitHub Discussions (`PaeoniaOS/PaeoniaOS/discussions`), Intake Issues, QQ Group `913205784`, voluntary personal sponsorship, and security reporting.
-- [Upstream References](https://paeoniaos.com/community/references): Categorized catalog of 52 verified upstream documentation, Linux kernel subsystem, AOSP/GKI, Mesa/graphics, toolchain, vendor kernel, and peer porting references.
-
-## Simplified Chinese Mirror (All 32 Direct Routes)
-
-- [Home (ZH)](https://paeoniaos.com/zh/): Simplified Chinese landing overview of PaeoniaOS.
-- [Quickstart & Repository Map (ZH)](https://paeoniaos.com/zh/guide/getting-started): Simplified Chinese 16 dual-org public + 6 personal companion repository map, `./paeonia` CLI, and offline verification commands.
-- [CI Builds & Local Compilation (ZH)](https://paeoniaos.com/zh/guide/ci-and-building): Simplified Chinese CI builds vs local BYOF synthesis guide.
-- [Storage & super Partitions (ZH)](https://paeoniaos.com/zh/guide/storage-and-partitions): Simplified Chinese A/B boot partitions and dynamic super orchestration guide.
-- [Device Porting Guide (Stage 0-4) (ZH)](https://paeoniaos.com/zh/guide/porting-guide): Simplified Chinese Stage 0 to Stage 4 porting guide.
-- [Route A vs Route B (Local BYOF) (ZH)](https://paeoniaos.com/zh/guide/byof-workflow): Simplified Chinese Route A vs Route B workflow reference.
-- [MS_BIND Hot-Mount Debugging (ZH)](https://paeoniaos.com/zh/guide/hotbind-iteration): Simplified Chinese single-file `MS_BIND` hot-mount debug tool guide.
-- [Flashing & Anti-Brick Troubleshooting (ZH)](https://paeoniaos.com/zh/ops/): Simplified Chinese flashing and anti-brick guide.
-- [App Sideloading & Diagnostic Logs (ZH)](https://paeoniaos.com/zh/ops/sideload-and-logs): Simplified Chinese `hdc` sideload, log capture, and redaction checklist.
-- [Public Known Issues & FAQ (ZH)](https://paeoniaos.com/zh/ops/known-issues): Simplified Chinese public known issues and troubleshooting FAQ.
-- [Architecture Overview (ZH)](https://paeoniaos.com/zh/architecture/overview): Simplified Chinese dual-org four-layer architecture overview.
-- [Boot Chain & Storage (ZH)](https://paeoniaos.com/zh/architecture/boot-and-storage): Simplified Chinese Stage-1 PID1, `switch_root`, EROFS, and F2FS compatibility guide.
-- [Graphics Bridge & Sidecar (ZH)](https://paeoniaos.com/zh/architecture/graphics-and-sidecar): Simplified Chinese `TPIDR_EL0` GPU bridge, Mesa fallback, and Bionic Sidecar guide.
-- [Security, SELinux & Standby (ZH)](https://paeoniaos.com/zh/architecture/security-and-power): Simplified Chinese SELinux enforcement phases, Fail-Closed security, and deep sleep guide.
-- [Recovery & Plugin Isolation (ZH)](https://paeoniaos.com/zh/architecture/recovery-and-plugins): Simplified Chinese 20-module recovery split and plugin aggregation architecture.
-- [Open-Silicon K/U/F Tracks (ZH)](https://paeoniaos.com/zh/architecture/open-silicon-tracks): Simplified Chinese open-silicon K/U/F replacement tracks architecture.
-- [Device Support Matrix (ZH)](https://paeoniaos.com/zh/devices/): Simplified Chinese 8-SoC / 12-device Stage 0-4 matrix.
-- [Xiaomi 15S Pro (dijun) (ZH)](https://paeoniaos.com/zh/devices/xiaomi-dijun): Simplified Chinese Xiaomi 15S Pro hardware matrix, known limits, and build commands.
-- [Huawei Qingyun L420x (ZH)](https://paeoniaos.com/zh/devices/huawei-qingyun-l420x): Simplified Chinese Huawei Qingyun L420x Stage 1 hardware status and bring-up notes.
-- [Device Manifest Schema (ZH)](https://paeoniaos.com/zh/devices/manifest-schema): Simplified Chinese `device.yaml` JSON Schema reference.
-- [Core Runtime (PaeoniaOS/core) (ZH)](https://paeoniaos.com/zh/tools/core): Simplified Chinese `PaeoniaOS/core` subsystems and verification reference.
-- [PaeoniaOS Builder & fs-tools (ZH)](https://paeoniaos.com/zh/tools/builder): Simplified Chinese `paeonia-builder` CLI and `fs-tools` reference.
-- [GKI 6.x Verification SDK (ZH)](https://paeoniaos.com/zh/tools/gki-sdk): Simplified Chinese pure-Python GKI 6.x SDK command catalog.
-- [PaeoniaOS Graphical Recovery (ZH)](https://paeoniaos.com/zh/tools/recovery): Simplified Chinese 20-module graphical recovery manual.
-- [Optional Plugins (PaeoniaOS/plugin) (ZH)](https://paeoniaos.com/zh/tools/plugins): Simplified Chinese `PaeoniaOS/plugin` license boundaries and `cb1-hdr` guide.
-- [Compliance & BYOF Policy (ZH)](https://paeoniaos.com/zh/legal/compliance): Simplified Chinese open-source compliance, visibility fuse, and license separation policy.
-- [Changelog (v0.2.0 & 2026-12 Alignment) (ZH)](https://paeoniaos.com/zh/community/changelog): Simplified Chinese release changelog and 2026-12 alignment.
-- [Engineering Roadmap (ZH)](https://paeoniaos.com/zh/community/roadmap): Simplified Chinese priority and dependency engineering roadmap.
-- [Contributing, DCO & Governance (ZH)](https://paeoniaos.com/zh/community/contributing): Simplified Chinese DCO 1.1 sign-off, Push/PR cross-repo documentation sync, and per-repository verification table.
-- [Troubleshooting & FAQ (ZH)](https://paeoniaos.com/zh/community/faq): Simplified Chinese technical troubleshooting FAQ.
-- [Community & Acknowledgements (ZH)](https://paeoniaos.com/zh/community/acknowledgements): Simplified Chinese open-source acknowledgements, community channels, and voluntary sponsorship.
-- [Upstream References (ZH)](https://paeoniaos.com/zh/community/references): Simplified Chinese categorized catalog of 52 verified upstream OS, kernel, AOSP/GKI, graphics, toolchain, and peer porting references.
-
-## Optional Machine-Readable Resources
-
-- [Device JSON Schema](https://paeoniaos.com/schemas/device.schema.json): JSON Schema Draft 2020-12 schema for `device.yaml`.
-- [XML Sitemap](https://paeoniaos.com/sitemap.xml): Full canonical URL index generated by VitePress.
-- [Robots Policy](https://paeoniaos.com/robots.txt): Crawler directives pointing to `https://paeoniaos.com/sitemap.xml`.
+- [Device JSON Schema](https://paeoniaos.com/schemas/device.schema.json) | [XML Sitemap](https://paeoniaos.com/sitemap.xml) | [Robots Policy](https://paeoniaos.com/robots.txt)

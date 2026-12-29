@@ -1,72 +1,78 @@
-# `MS_BIND` Hot-Mount Debug Tool (`hotbind_test_harness.sh`)
+---
+title: MS_BIND Hot-Mount Debugging
+description: Hot-swap single VDI libraries or daemons inside PID1 mount namespaces via hotbind_test_harness.sh without repacking super.img.
+---
 
-Rebuilding and flashing a multi-gigabyte `super` image for every single VDI or daemon edit slows down bring-up and wears flash. [`PaeoniaOS/builder/harness/hotbind_test_harness.sh`](https://github.com/PaeoniaOS/builder/blob/main/harness/hotbind_test_harness.sh) bind-mounts a single compiled binary inside the device's `PID1` mount namespace and restarts only the target OpenHarmony service.
+# `MS_BIND` Hot-Mount Debugging (`hotbind_test_harness.sh`)
 
-## Default Safety Guards
+During hardware bring-up, [`PaeoniaOS/builder`][builder] provides `harness/hotbind_test_harness.sh` to bind-mount a single updated binary inside the device's `PID1` mount namespace and restart only its owning service instead of repacking `super.img`.
 
-- Running without a mode flag (or with `FORCE_DRY_RUN=1`) defaults to offline `--dry-run`, executing syntax and argument checks without touching any connected device.
-- Target paths are checked before mount: relative paths, shell metacharacters, `..` traversal, and top-level mountpoints (`/`, `/dev`, `/proc`, `/sys`, `/data`, `/etc`, `/system`, `/vendor`, `/sys_prod`, `/chip_prod`) are rejected.
-- `mount -o bind` runs inside `nsenter -t 1 -m` (or `chipset`/`system` sandbox mode), rejects duplicate mounts, verifies host-to-device SHA-256 parity, and restarts only the specified service via `param set ohos.ctl.stop/start`.
-- Unattended runs set `BRI=0` after operations and on abnormal exit traps for OLED protection; pass `--keep-screen` when inspecting UI interactively.
-
-## Host Environment Variables
-
-`hotbind_test_harness.sh` delegates serial control and remote command execution to local host helpers resolved through environment variables (defaulting under `PAEONIA_WORKSPACE`, falling back to legacy `UNIOHOS_WORKSPACE` or `$(pwd)`):
-
-| Environment Variable | Default | Purpose |
-| :--- | :--- | :--- |
-| `PAEONIA_WORKSPACE` (`UNIOHOS_WORKSPACE` fallback) | `$(pwd)` | Base directory for resolving default helper paths. |
-| `PAEONIA_PROBE_RW_DIR` (`UNIOHOS_PROBE_RW_DIR` fallback) | `$PAEONIA_WORKSPACE/tools/oled-guard` | Directory containing host serial helper `probe_rw.py`. |
-| `PAEONIA_COLLECTOR_SCRIPT` (`UNIOHOS_COLLECTOR_SCRIPT` fallback) | `$PAEONIA_WORKSPACE/tools/flash_and_verify.py` | Remote execution helper script (`safe_exec`). |
-| `HDC_BIN` | `$HOME/.local/bin/hdc` | Path to the OpenHarmony `hdc` host binary. |
-| `FORCE_DRY_RUN` | `0` | Set to `1` to force `--dry-run` regardless of mode flags. |
-
-::: info `--dry-run` External Helper Contract
-`probe_rw.py` and `flash_and_verify.py` are external host dependencies not bundled inside `PaeoniaOS/builder`. Even in `--dry-run` mode, the harness imports both modules and checks required symbols and function signatures before running its static syntax and argument-guard self-checks (empty placeholder files fail). Point `PAEONIA_PROBE_RW_DIR` and `PAEONIA_COLLECTOR_SCRIPT` (legacy `UNIOHOS_*` also accepted) at your workstation helpers or interface-compatible test doubles in CI.
+::: warning External Host Helper Precondition
+Even `--dry-run` imports two workstation helper scripts (`probe_rw.py` and `flash_and_verify.py`) located outside the public `PaeoniaOS/builder` repository. Set `PAEONIA_PROBE_RW_DIR` and `PAEONIA_COLLECTOR_SCRIPT` to your local helpers (or matching test doubles) before running.
 :::
 
-## Command Reference
+## Safety Invariants
+
+- Defaults to offline `--dry-run` when invoked without a mode flag (or with `FORCE_DRY_RUN=1`).
+- Rejects relative paths, shell metacharacters, `..` traversal, and top-level mount points (`/`, `/dev`, `/proc`, `/sys`, `/data`, `/etc`, `/system`, `/vendor`, `/sys_prod`, `/chip_prod`).
+- Verifies host-to-device SHA-256 after `mount -o bind` and resets OLED `BRI=0` on exit unless `--keep-screen` is passed.
+
+## Environment Variables
+
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `PAEONIA_WORKSPACE` | `$(pwd)` | Base directory for helper resolution |
+| `PAEONIA_PROBE_RW_DIR` | `$WS/tools/oled-guard` | Directory containing `probe_rw.py` |
+| `PAEONIA_COLLECTOR_SCRIPT` | `$WS/tools/flash_and_verify.py` | Remote `safe_exec` wrapper script |
+| `HDC_BIN` | `$HOME/.local/bin/hdc` | Host OpenHarmony `hdc` binary |
+| `FORCE_DRY_RUN` | `0` | Forces `--dry-run` when set to `1` |
+
+Legacy `UNIOHOS_*` variable names remain supported as fallbacks.
+
+## Common Commands
 
 ::: code-group
 
-```bash [Dry-Run Self-Check]
-# Offline syntax, guard, and CLI validation (zero device mutation)
+```bash [Dry-Run]
 sh harness/hotbind_test_harness.sh --dry-run
 ```
 
-```bash [Inspect Active Bind Status]
-# Read-only check of current hotbind mounts and target SHA-256
-sh harness/hotbind_test_harness.sh --status --target /vendor/lib64/libdisplay_composer_vdi_impl.z.so --keep-screen
+```bash [Status]
+sh harness/hotbind_test_harness.sh --status \
+  --target /vendor/lib64/libdisplay_composer_vdi_impl.z.so --keep-screen
 ```
 
-```bash [Apply Single-File Hotbind]
-# Push one binary, bind-mount into PID1 namespace, and restart only render_service
-sh harness/hotbind_test_harness.sh --apply --local out/libdisplay_composer_vdi_impl.z.so --target /vendor/lib64/libdisplay_composer_vdi_impl.z.so --service render_service --keep-screen
+```bash [Apply]
+sh harness/hotbind_test_harness.sh --apply \
+  --local out/libdisplay_composer_vdi_impl.z.so \
+  --target /vendor/lib64/libdisplay_composer_vdi_impl.z.so \
+  --service render_service --keep-screen
 ```
 
-```bash [Rollback & Unmount]
-# Unmount the bind override, clean staging files, and restore the stock read-only file
-sh harness/hotbind_test_harness.sh --unmount --target /vendor/lib64/libdisplay_composer_vdi_impl.z.so --service render_service --keep-screen
+```bash [Unmount]
+sh harness/hotbind_test_harness.sh --unmount \
+  --target /vendor/lib64/libdisplay_composer_vdi_impl.z.so \
+  --service render_service --keep-screen
 ```
 
 :::
 
-## Supported Flags
+## CLI Options
 
-| Flag | Description |
+| Flag | Purpose |
 | :--- | :--- |
-| `--dry-run` | Default mode. Offline hygiene, path guard, and CLI stub self-check. |
-| `--status` | Read-only status query and target SHA-256 check inside the PID1 mount namespace. |
-| `--apply` | Push `--local <file>`, bind-mount onto `--target <dev_path>`, verify SHA-256, and restart `--service`. |
-| `--unmount` | Unmount `--target <dev_path>`, clean temporary staged file, and restart `--service`. |
-| `--local <file>` | Local compiled binary or config to push (required for `--apply`). |
-| `--target <dev_path>` | Absolute on-device destination path (required for `--apply` and `--unmount`). |
-| `--service <svc_or_none>` | Single OpenHarmony service name to restart, or `none` (required for `--apply` and `--unmount`). |
-| `--sandbox <mode>` | Target mount namespace mode: `pid1` (default), `chipset`, or `system`. |
-| `--hdc-check <subsys_id>` | Optional post-apply host-side `hdc shell hidumper -s <id>` verification. |
-| `--keep-screen` | Skip post-run `BRI=0` screen blanking when viewing the screen interactively. |
-| `--log-dir <dir>` | Custom log output directory (defaults to `.paeonia-logs/hb_<ts>`). |
+| `--dry-run` | Default offline syntax, path, and helper check |
+| `--status` | Read-only mount status & target SHA-256 |
+| `--apply` | Push `--local`, bind-mount `--target`, restart `--service` |
+| `--unmount` | Unmount `--target`, clean temp file, restart `--service` |
+| `--local <file>` | Local binary to push (required by `--apply`) |
+| `--target <path>` | Device absolute path (required by `--apply`/`--unmount`) |
+| `--service <name>` | Single OHOS service to restart, or `none` |
+| `--sandbox <mode>` | Target namespace: `pid1` (default), `chipset`, `system` |
+| `--hdc-check <id>` | Optional `hdc shell hidumper -s <id>` post-check |
+| `--keep-screen` | Skip automatic `BRI=0` screen-off trap |
+| `--log-dir <dir>` | Custom log directory (default `.paeonia-logs/hb_*`) |
 
-::: tip Inner Loop vs Cold Boot
-`MS_BIND` overlays live in memory only and disappear on reboot. Fold verified binaries back into your EROFS partition build and pass a clean cold boot before closing a milestone.
-:::
+Hot-mount edits live in RAM only; always pack verified changes into EROFS and run a clean cold boot before closing a milestone.
+
+[builder]: https://github.com/PaeoniaOS/builder

@@ -391,38 +391,16 @@ html[lang="zh-CN"] body {
   text-align: center;
 }
 
-/* Prevent tablet/laptop (including 1280px) navbar right-edge overflow with 7 top-level items */
-@media (min-width: 768px) and (max-width: 1380px) {
-  .VPNavBar .wrapper {
-    padding: 0 16px !important;
-  }
-  .VPNavBar.has-sidebar .content {
-    padding-right: 16px !important;
-  }
-  .VPNavBarMenuLink,
-  .VPNavBarMenuGroup .button {
-    padding: 0 6px !important;
-    font-size: 13px !important;
-  }
-  .VPNavBarSearch {
-    padding-left: 8px !important;
-  }
-  .VPNavBarSearch .DocSearch-Button {
-    padding: 0 8px !important;
-  }
-  .VPNavBarTranslations::before,
-  .VPNavBarAppearance::before,
-  .VPNavBarSocialLinks::before {
-    margin-left: 8px !important;
-    margin-right: 8px !important;
-  }
+/* Clean code wrapping inside documentation and tables (UniXNU pre-wrap hygiene) */
+.vp-doc code {
+  overflow-wrap: break-word;
 }
 
 .vp-doc td code,
 .vp-doc th code {
   overflow-wrap: anywhere;
   word-break: break-word;
-  white-space: normal;
+  white-space: pre-wrap;
 }
 
 .vp-doc td a,

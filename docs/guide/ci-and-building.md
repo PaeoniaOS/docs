@@ -1,48 +1,54 @@
+---
+title: CI Builds & Local Compilation
+description: Separation between public GitHub Actions open-source CI verification and host-local Route B BYOF image assembly.
+---
+
 # CI Builds & Local Compilation
 
-Public GitHub Actions CI only compiles and tests open-source repositories. Local BYOF synthesis (**Route B (Local BYOF)**) runs on the device owner's workstation outside Git so public repos hold 0 bytes of proprietary binaries.
+Public GitHub Actions workflows compile and verify pure open-source code only; Route B local BYOF synthesis runs strictly on the device owner's workstation outside Git directories (see [Compliance & BYOF Policy](/legal/compliance)).
 
 <div class="paeonia-diagram-wrap">
-  <img src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS Dual-Route Build and Offline Verification Flow" class="vp-diagram-light" />
-  <img src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS Dual-Route Build and Offline Verification Flow" class="vp-diagram-dark" />
+  <img src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS dual-route build flow" class="vp-diagram-light" />
+  <img src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS dual-route build flow" class="vp-diagram-dark" />
 </div>
 
-<p class="paeonia-diagram-caption"><a href="/diagrams/byof-build-flow-light.svg" target="_blank" rel="noopener">Open Light SVG</a> | <a href="/diagrams/byof-build-flow-dark.svg" target="_blank" rel="noopener">Open Dark SVG</a></p>
+## Build Domain Split
 
-## Build Domains
-
-| Build Domain | Execution Host | Allowed Inputs | Outputs & Hosting |
+| Domain | Runner | Allowed Inputs | Outputs |
 | :--- | :--- | :--- | :--- |
-| Pure open-source repository CI | GitHub Actions (`ubuntu-latest` / Ubuntu 24.04) | Public UTF-8 source, open headers, pure-text `.dts` overlays, synthetic test fixtures | Host unit tests, sanitizers (`ASan`/`UBSan`/`TSan`), static docs site (`paeoniaos.com`), source-provenance artifacts |
-| Route B (Local BYOF) synthesis | Device owner's Linux workstation (outside Git) | Open-source PaeoniaOS repos plus local read-only partitions dumped from the owner's unlocked device | Local test images flashed only by the owner; never uploaded to GitHub or public mirrors |
+| Public CI | GitHub Actions (`ubuntu-24.04`) | UTF-8 source, `.dts`, synthetic fixtures | Unit/sanitizer logs, `paeoniaos.com` |
+| Local BYOF | Owner Linux host (outside Git) | Open repos + local read-only partitions | Local images only (never uploaded) |
 
-## Public Repository CI Workflows
+## Public CI Coverage & Local Parity
 
-Every published repository validates pull requests with open toolchains (`clang`, `python3`, `dtc`, `node`) and `PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main` (DCO 1.1, zero-blob check, visibility fuse). Additional repositories (`ohos-kernel-drivers`, `mesa-ohos`, `devices`, and graduated `PaeoniaOS-Devices` repos) run the same hygiene gate on every push and PR.
+All active public repos run `reusable-hygiene-gate.yml` (DCO 1.1, zero-blob, visibility checks). Full local verification commands live in the [Technical Reference Hub](/reference/#_3-verification-commands-by-change-scope):
 
-| Repository | CI Checks | Local Equivalent |
+| Repository | CI Coverage | Evidence Tier |
 | :--- | :--- | :--- |
-| [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) | `ci.yml`: Hygiene/DCO gate, manifest & CLI unit tests, `./paeonia` smoke checks | `python3 -B -m unittest discover -s tests -v && ./paeonia init --device xiaomi/dijun --dry-run` |
-| [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `hygiene-pr.yml` + `deploy-pages.yml`: Hygiene/DCO gate, VitePress dead-link check, `dist/CNAME` (`paeoniaos.com`) & `dist/robots.txt` check, Pages deploy | `npm install && npm run docs:build && python3 scripts/check_hygiene.py` |
-| [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | Hygiene/DCO gate + native `bootanimation` CPU self-test | `python3 scripts/check_hygiene.py && make -C device-parts/bootanimation/native-player test-cpu` |
-| [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | Hygiene/DCO gate + 3-mode host verification (`Normal`, `ASan+UBSan+LSan`, `TSan`) with `-D_FORTIFY_SOURCE=3` | `make CC=clang verify` |
-| [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | Entrypoint checks (`paeonia-builder` / `uniohos-builder`), manifest schema tests, hygiene gate | `python3 -m unittest discover -s tests -v && python3 scripts/check_hygiene.py` |
-| [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | Pure-Python unit tests (zero third-party dependencies) & hygiene gate | `python3 -m unittest discover -s tests -v && python3 scripts/check_hygiene.py` |
-| [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | Hygiene gate + `SINK=generic` and `SINK=xring-o1` builds & host sanitizer tests | `make hygiene && make all && make test` |
-| [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | DeviceTree overlay compilation (`dtc`), `dtbo.img` pack check, public-readiness audit | `make overlays && make dtboimg-hmos && make verify` |
+| [`PaeoniaOS/PaeoniaOS`][hub] | Manifest/CLI unit tests + hygiene | `host-verified` |
+| [`PaeoniaOS/docs`][docs] | VitePress dead-link build + hygiene | `host-verified` |
+| [`PaeoniaOS/core`][core] | `bootanimation` CPU test + hygiene | `host-verified` |
+| [`PaeoniaOS/recovery`][rec] | 3-mode sanitizer (`clang`) + hygiene | `host-verified` |
+| [`PaeoniaOS/builder`][builder] | Schema/CLI tests + hygiene | `host-verified` |
+| [`PaeoniaOS/gki-sdk`][gki] | Pure-Python unit tests + hygiene | `host-verified` |
+| [`PaeoniaOS/plugin`][plug] | `generic`/`xring-o1` build + sanitizers | `host-verified` |
+| [`xiaomi-xring-o1-kernel`][x-kern] | `dtc` overlay build, `dtbo.img`, KMI | `host-verified` |
+| [`ohos-kernel-drivers`][kdrv], [`mesa-ohos`][mesa] | Docs & hygiene only (`RFC scaffold`) | `planned` |
 
-## Local BYOF Build Steps
+## Local Route B Assembly Checklist
 
-When assembling images locally for your own unlocked device (**Route B (Local BYOF)**):
+1. Store read-only stock backups (`vendor_a`, `odm_a`, `vendor_boot_a`, `dtbo_a`) under `PAEONIA_WORK_DIR` outside Git.
+2. Run offline manifest and GKI gates (`validate-device`, `byof-plan --dry-run`, `gki-abi-gate`, `gki-kcfi-ko-gate`).
+3. Pack read-only partitions using the unified 16-worker EROFS command in [Storage & super Partitions](/guide/storage-and-partitions) and verify two-pass equality + `fsck.erofs`.
+4. Flash to the inactive slot following [Flashing & Anti-Brick Guide](/ops/).
 
-1. Keep dumped device partitions (`vendor_a`, `odm_a`, `vendor_boot_a`, `dtbo_a`) in a private directory outside every Git checkout (`PAEONIA_WORK_DIR`).
-2. Run offline verification gates before flashing:
-   - `paeonia-builder validate-device devices/<vendor>/<codename>/device.yaml`
-   - `paeonia-builder byof-plan --device devices/<vendor>/<codename>/device.yaml --dry-run`
-   - `gki-abi-gate` and `gki-kcfi-ko-gate` from [`PaeoniaOS/gki-sdk`](/tools/gki-sdk)
-3. Pack read-only logical images with the unified 16-worker EROFS profile (`mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`, without `-Ededupe`), then check `R1 == R2` determinism and `fsck.erofs`.
-4. Flash to the inactive target slot following [Flashing & Anti-Brick Guide](/ops/).
-
-::: info Zero Proprietary Binary Distribution
-`PaeoniaOS` and `PaeoniaOS-Devices` do not distribute closed-source firmware blobs, commercial system images, or prebuilt ROM packages via Git or GitHub Releases. See [Compliance & BYOF Policy](/legal/compliance).
-:::
+[hub]: https://github.com/PaeoniaOS/PaeoniaOS
+[docs]: https://github.com/PaeoniaOS/docs
+[core]: https://github.com/PaeoniaOS/core
+[rec]: https://github.com/PaeoniaOS/recovery
+[builder]: https://github.com/PaeoniaOS/builder
+[gki]: https://github.com/PaeoniaOS/gki-sdk
+[plug]: https://github.com/PaeoniaOS/plugin
+[x-kern]: https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel
+[kdrv]: https://github.com/PaeoniaOS/ohos-kernel-drivers
+[mesa]: https://github.com/PaeoniaOS/mesa-ohos

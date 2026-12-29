@@ -1,44 +1,60 @@
+---
+title: Engineering Roadmap
+description: Priority and dependency-ordered engineering queues across core runtime, 9-SoC / 13-device bring-up, open K/U/F tracks, and Good First Contributions.
+---
+
 # Engineering Roadmap
 
-Work is ordered strictly by priority tier and technical dependency with no calendar estimates. Items merge after passing host or on-device regression tests and repository hygiene gates.
+Work items are ordered strictly by technical priority and dependencies (zero calendar estimates). Every milestone merges only after host or hardware regression tests and hygiene gates pass.
 
-## Core, Shared Drivers & Builder (`PaeoniaOS`)
+## Core Runtime, Shared Pools & Tooling (`PaeoniaOS`)
 
-| Priority | Work Item | Prerequisite | Target & Verification Gate |
+| Priority | Task | Dependency | Target Repo |
 | :---: | :--- | :--- | :--- |
-| **P0** | Parameterize remaining `dijun_*` defaults in `PaeoniaOS/core` (`usb-udc-guard` UDC paths, `hybris-bridge` GPU library probing, `capabilities.json`-driven `smart_chg` sysfs bindings in `control-center`). | None | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) + [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) (`make -C device-parts/bootanimation/native-player test-cpu`, `check_hygiene.py`) |
-| **P1** | Implement automated **Route A (Pure OSS)** (`paeonia-ohos-open-base-<arch>.erofs`, compat alias `uniohos-open-base-<arch>.erofs`) build recipes and CI artifact verification on top of `open-base-info`, `ohos-plan`, and `PaeoniaOS/PaeoniaOS` manifests. | Core P0 parameterization for target arch (`arm64` / `x86_64`) | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) (`unittest` + `fsck.erofs` SHA-256 roundtrip) |
-| **P1** | Advance **Route B (Local BYOF)** `byof-plan` from offline `--dry-run` planning to deterministic local EROFS/`super` synthesis runners with `ro,norecovery` assertions. | Unified 16-worker EROFS packer (`fs-tools`) + `gki-sdk` gates | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) + [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) (`R1 == R2` deterministic pack verification) |
-| **P1** | Consolidate shared OpenHarmony Linux kernel drivers in `PaeoniaOS/ohos-kernel-drivers` and Mesa WSI patches / ICD templates in `PaeoniaOS/mesa-ohos` across silicon families. | Target SoC kernel / DRM-KMS baseline | [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers), [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) (`reusable-hygiene-gate.yml` + build checks) |
+| `P0` | Parameterize remaining board defaults in `core` | None | [`core`][core], [`devices`][devs] |
+| `P1` | Automate Route A (`ohos-oss`) EROFS recipes | Core `P0` | [`builder`][builder], [`core`][core] |
+| `P1` | Evolve `byof-plan` from dry-run to local packer | `fs-tools`, `gki-sdk` | [`builder`][builder], [`gki-sdk`][gki] |
+| `P1` | Land initial source in shared driver/Mesa pools | Target kernel / DRM | [`ohos-kernel-drivers`][kdrv], [`mesa-ohos`][mesa] |
 
-## Multi-Silicon `2+2` Device Expansion (`PaeoniaOS-Devices`)
+## Multi-Silicon `2+2` Device Bring-up (9 SoCs / 13 Devices)
 
-Active `2+2` workspaces span 8 silicon families and 12 confirmed devices (including shared `qualcomm-common`).
-
-| Priority | Work Item | Dependency Chain | Target Repositories |
+| Priority | Target | Next Milestone | Repos |
 | :---: | :--- | :--- | :--- |
-| **P0** | Advance **Huawei Qingyun L420x (`qingyun-l420x` / Kirin 9000C)** from Stage 1 (unmodified stock UOS `5.10.97`, CPU/DRM live frames, SSH/SCP primary, `/dev/sdd7` data) to Stage 2: resolve RenderService `SA10` visibility blocker for native OpenHarmony first frame, add keyboard/touchpad input HAL, Wi-Fi/audio, and register in `PaeoniaOS/devices` (`GPU/HVGR` remains not started; GPL-3.0 HDI VDI stays excluded). | Resolve `SA10` visibility blocker -> Core P0 parameterization | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp), [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel), [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) |
-| **P1** | Close remaining `Stage 3` peripheral tail items on **Xiaomi 15S Pro (`dijun`)** (Type-C `DP-1` `6.18.67-4k` link-status retest, GNSS whitelist autostart, full SCP sub-sensor catalog, `ir-spi` autostart) and validate deep-sleep standby (`< 1% CPU`) for Stage 4. | Verified Day-0 `SELinux Enforcing=1` baseline | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) |
-| **P1** | Advance **Xiaomi Pad 7 Ultra (`jinghu` / `XRING O1`)** beyond Slot-A hardware-verified unplugged boot (`3200x2136@120Hz` SceneBoard, `120Hz` THP touch, `hdcd`, persistent `o80_data_a`) and bring up sibling `violin` (`2+2` ready) while sharing `xiaomi-xring-o1-{bsp,kernel}` with zero duplicated `common/` code. | Core P0 + `dijun` Stage 3 convergence | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp), [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) |
-| **P1 -> P2** | Continue **`snowcastle`** (Stage 1-2), **`r11s`** (mainline Linux + `edk2-msm` UEFI + Freedreno `FD5xx`), Qualcomm targets sharing `qualcomm-common`, and new silicon families via Intake issues. | Stage 0/1 bring-up evidence + Intake review | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices), [`PaeoniaOS/.github/issues`](https://github.com/PaeoniaOS/.github/issues) |
+| `P0` | `qingyun-l420x` | Unblock `SA10`, add input/Wi-Fi, register | [`charlotte-bsp`][h-bsp], [`devices`][devs] |
+| `P1` | `xiaomi/dijun` | Close `DP-1`/GNSS/IR/SCP & `< 1%` sleep | [`xring-o1-bsp`][x-bsp] |
+| `P1` | `jinghu`, `violin` | Finish Wi-Fi/audio/Enforcing & `violin` | [`xring-o1-bsp`][x-bsp], [`devices`][devs] |
+| `P2` | Other 9 boards | Mainline / PanVK / Freedreno / QCOM pool | `PaeoniaOS-Devices/*`, [Intake][issues] |
 
-## Route A (Pure OSS), Mesa & Open-Silicon `K/U/F` Tracks
+## Open Mesa, K/U/F & Route A Switchover
 
-| Priority | Track | Dependency / Objective Criteria |
+| Priority | Track | Gate / Criterion |
 | :---: | :--- | :--- |
-| **P0 -> P1** | Harden zero-copy `PanVK` / `Turnip` / `Freedreno` / `PowerVR` / `Venus` / `RADV` / `ANV` paths across `PaeoniaOS/mesa-ohos` and `PaeoniaOS/core/hybris-bridge` so Stage 2 boots without proprietary GPU libraries. | DRM/KMS atomic commit + `mesa-ohos` WSI alignment |
-| **P1 -> P2** | Expand `xiaomi-xring-o1-bsp` adoption of U-track (`vpu-stateless`, `npu-nnrt`, `npu-timvx-aot`, `open-batterysecret`) and F-track (`cirrus-csdsp`, `vdsp-xrp`, `isp-overlay`) libraries behind clean Sidecar / VDI boundaries. | Upstream K/U/F offline gates green |
-| **P2** | Keep `6.18.32-4k` / `6.18.67-4k LTS` zero-KMI-drift while auditing Linux 7.x `K7` symbol and struct transitions offline with `audit_k7_readiness.py` and `gki-btf-diff`. | `PaeoniaOS/gki-sdk` offline ABI gates |
-| **P1 -> P2** | Align the reserved `container-oss` slot with `Waydroid 1.6.3` / `Lepton` / `Redroid` and MIT `hapsigner-rs`; shift primary investment to pure-OSS `ohos-oss` once at least 2 of 3 criteria hold (`>= 2/3`): (1) open-source compatibility layer stably runs core daily apps, (2) open-source `window_scene_board` and system apps are community-maintainable, and (3) local BYOF synthesis becomes unsustainable due to upstream constraints or the open-source stack reaches daily-driver parity; see [Route A vs Route B (Local BYOF)](/guide/byof-workflow). | Objective `>= 2/3` trigger check |
+| `P0-P1` | Zero-copy Mesa (`PanVK`/`Turnip`/`pvr`/`Venus`) | Atomic DRM/KMS + `mesa-ohos` WSI |
+| `P1-P2` | Expand U-Track & F-Track replacements in BSP | Upstream K/U/F offline gates PASS |
+| `P1-P2` | Wire `container-oss` (Waydroid / Lepton / Redroid) | `>= 2/3` Route A switchover rule ([Routes](/guide/byof-workflow)) |
+| `P2` | Zero-KMI-drift Linux 6.18 LTS & Linux 7.x prep | `gki-sdk` offline ABI & BTF diff |
 
-## Good First Contributions (No Target Hardware Required)
+## Good First Contributions (No Special Hardware)
 
-These tasks run on a standard Linux `x86_64` or `arm64` host:
+| Area | Starter Task | Target Repo |
+| :--- | :--- | :--- |
+| GKI offline gates | Add ELF64 / BTF / DTBO edge tests | [`PaeoniaOS/gki-sdk`][gki] |
+| Manifest & schema | Improve validator errors & non-A/B fixtures | [`PaeoniaOS/builder`][builder] |
+| Graphical recovery | Refine LVGL layouts & C11 unit assertions | [`PaeoniaOS/recovery`][rec] |
+| Optional plugins | Add `SINK=generic` sanitizer tests | [`PaeoniaOS/plugin`][plug] |
+| Documentation | Keep bilingual docs synced & zero dead links | [`PaeoniaOS/docs`][docs] |
 
-| Area | Scope | Target Repo | Local Check |
-| :--- | :--- | :--- | :--- |
-| GKI offline gates | Add ELF64 edge-case unit tests or extend pure-Python BTF / DTBO diagnostics. | `PaeoniaOS/gki-sdk` | `python3 -m unittest discover -s tests -v` |
-| Manifest & schema | Improve `paeonia-builder` error diagnostics or add schema fixtures for non-A/B laptops and SBCs. | `PaeoniaOS/builder` | `python3 -m unittest discover -s tests -v` |
-| Graphical recovery | Refine LVGL v9.2 layouts and translations, or add unit assertions in `tests/test_recovery_core.c`. | `PaeoniaOS/recovery` | `make CC=clang verify` |
-| Optional plugins | Add host sanitizer test vectors or generic plugin adapters (`SINK=generic`). | `PaeoniaOS/plugin` | `make hygiene && make all && make test` |
-| Bilingual docs | Tighten EN/ZH technical clarity, troubleshooting FAQs, or architecture diagrams. | `PaeoniaOS/docs` | `npm install && npm run docs:build && python3 scripts/check_hygiene.py` |
+Run each repository's local command from the [Technical Reference Hub](/reference/).
+
+[core]: https://github.com/PaeoniaOS/core
+[devs]: https://github.com/PaeoniaOS/devices
+[builder]: https://github.com/PaeoniaOS/builder
+[gki]: https://github.com/PaeoniaOS/gki-sdk
+[kdrv]: https://github.com/PaeoniaOS/ohos-kernel-drivers
+[mesa]: https://github.com/PaeoniaOS/mesa-ohos
+[rec]: https://github.com/PaeoniaOS/recovery
+[plug]: https://github.com/PaeoniaOS/plugin
+[docs]: https://github.com/PaeoniaOS/docs
+[x-bsp]: https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp
+[h-bsp]: https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp
+[issues]: https://github.com/PaeoniaOS/.github/issues

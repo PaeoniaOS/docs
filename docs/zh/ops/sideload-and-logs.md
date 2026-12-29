@@ -68,7 +68,7 @@ hdc shell "ls -lt /data/log/faultlog/faultlogger/ | head -n 30" > faultlog_list.
 
 反馈偶发崩溃或显示异常时，请附带机型代号、内核版本（`uname -r`）、明确复现步骤、冷启/休眠唤醒场景，以及 `hilog.txt` 与 `dmesg.txt` 中的故障时间窗。
 
-设备在拉起 `hdc` 之前卡死时，使用 [`PaeoniaOS/recovery`](/zh/tools/recovery) 中的 `rec_log_export`，或参考 [设备移植指南（Stage 0）](/zh/guide/porting-guide) 通过 `misc+0x1000` / USB ACM 通道采集早期日志。
+设备在拉起 `hdc` 之前卡死时，使用 [`PaeoniaOS/recovery`](/zh/tools/recovery) 中的 `rec_log_export`，或参考 [Stage 0 移植流程](/zh/porting/stages) 通过 `misc+0x1000` / USB ACM 通道采集早期日志。
 
 ## 提交前隐私脱敏检查单
 

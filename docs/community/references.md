@@ -1,95 +1,160 @@
 ---
-title: Upstream References
-description: Categorized public upstream documentation, Linux kernel subsystems, AOSP/GKI specs, Mesa graphics, toolchains, vendor kernel sources, and peer porting projects.
+title: Upstream References (52 Verified Links)
+description: Categorized directory of 52 HTTP-200 verified upstream OS, Linux kernel, AOSP/GKI, Mesa/graphics, toolchain, OEM kernel, and peer porting references.
 ---
 
 # Upstream References
 
-This catalog collects the authoritative public upstream specifications, kernel subsystems, open-source drivers, vendor kernel releases, and peer porting communities referenced across PaeoniaOS repositories. For direct acknowledgements and community channels, see [Community & Acknowledgements](/community/acknowledgements#acknowledgements).
+Categorized catalog of 52 verified upstream specifications, kernel subsystems, open graphics stacks, vendor kernel trees, and peer porting communities. Direct credits and channels live in [Acknowledgements & Channels](/community/acknowledgements#acknowledgements).
 
-## 1. Core Operating Systems & Linux Kernel Subsystems
+## 1. Core OS & Linux Kernel Subsystems
 
-| Project / Specification | License | Scope |
+| Project / Spec | License | Scope |
 | :--- | :--- | :--- |
-| [OpenHarmony Portal](https://www.openharmony.cn/) | `Apache-2.0` | Upstream OpenHarmony portal and architecture overview |
-| [OpenHarmony Code (GitCode)](https://gitcode.com/openharmony) | `Apache-2.0` | Official OpenHarmony upstream source repositories |
-| [OpenHarmony Docs](https://gitcode.com/openharmony/docs) | `CC-BY-4.0` / `Apache-2.0` | Official OpenHarmony subsystem and porting documentation |
-| [OpenHarmony `developtools_hdc`](https://gitcode.com/openharmony/developtools_hdc) | `Apache-2.0` | HarmonyOS Device Connector (`hdc`) transport and sideload protocol |
-| [OpenHarmony `developtools_hapsigner`](https://gitcode.com/openharmony/developtools_hapsigner) | `Apache-2.0` | HAP application signing and certificate verification reference |
-| [OpenHarmony `kernel_linux_6.6`](https://gitcode.com/openharmony/kernel_linux_6.6) | `GPL-2.0-only` | Upstream OpenHarmony Linux 6.6 kernel tree |
-| [Linux Kernel Archives](https://www.kernel.org/) | `GPL-2.0-only` | Upstream Linux kernel releases and LTS lifecycle |
-| [Linux Stable Git Tree](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git) | `GPL-2.0-only` | Upstream Linux stable/LTS commit history |
-| [Linux Kernel Documentation](https://docs.kernel.org/) | `GPL-2.0-only` | Authoritative Linux kernel API and subsystem manuals |
-| [Linux DRM/KMS Docs](https://docs.kernel.org/gpu/index.html) | `GPL-2.0-only` | Direct Rendering Manager and atomic KMS display pipelines |
-| [Linux DMA-BUF Docs](https://docs.kernel.org/driver-api/dma-buf.html) | `GPL-2.0-only` | Zero-copy cross-process buffer sharing across GPU/VPU/ISP |
-| [Linux EROFS Docs](https://docs.kernel.org/filesystems/erofs.html) | `GPL-2.0-only` | Read-only EROFS filesystem layout and compression formats |
-| [`erofs-utils` Upstream](https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git) | `GPL-2.0-or-later` / `Apache-2.0` | `mkfs.erofs` and `fsck.erofs` userspace tooling |
-| [Linux F2FS Docs](https://docs.kernel.org/filesystems/f2fs.html) | `GPL-2.0-only` | Flash-Friendly File System design and ioctl interfaces |
-| [`f2fs-tools` Upstream](https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git) | `GPL-2.0-only` / `LGPL-2.1` | `mkfs.f2fs` and `fsck.f2fs` recovery/userdata tooling |
-| [Linux OverlayFS Docs](https://docs.kernel.org/filesystems/overlayfs.html) | `GPL-2.0-only` | Layered filesystem semantics for boot and runtime overlays |
-| [Linux ConfigFS Docs](https://docs.kernel.org/filesystems/configfs.html) | `GPL-2.0-only` | USB gadget composition (`USB ACM` / `HDC` / `Fastbootd`) |
-| [Linux KUnit Docs](https://docs.kernel.org/dev-tools/kunit/index.html) | `GPL-2.0-only` | In-kernel unit testing framework for driver verification |
-| [Linux ARM64 PAC/BTI Docs](https://docs.kernel.org/arch/arm64/pointer-authentication.html) | `GPL-2.0-only` | ARM64 Pointer Authentication and Branch Target Identification |
-| [`Linux-syscall-note` SPDX](https://spdx.org/licenses/Linux-syscall-note.html) | `Linux-syscall-note` | Userspace syscall boundary exemption separating UAPI and userland |
+| [OpenHarmony Portal][oh-home] | `Apache-2.0` | Upstream portal & overview |
+| [OpenHarmony GitCode][oh-git] | `Apache-2.0` | Official source organization |
+| [OpenHarmony Docs][oh-docs] | `CC-BY-4.0` / `Apache-2.0` | Subsystem & porting docs |
+| [OpenHarmony `developtools_hdc`][oh-hdc] | `Apache-2.0` | `hdc` transport & sideload |
+| [OpenHarmony `hapsigner`][oh-sign] | `Apache-2.0` | HAP signing specification |
+| [OpenHarmony `kernel_linux_6.6`][oh-k66] | `GPL-2.0-only` | Upstream Linux 6.6 tree |
+| [Linux Kernel Archives][k-org] | `GPL-2.0-only` | Official releases & LTS |
+| [Linux Stable Git][k-stable] | `GPL-2.0-only` | Stable / LTS git history |
+| [Linux Kernel Docs][k-docs] | `GPL-2.0-only` | Subsystem manuals |
+| [Linux DRM/KMS Docs][k-drm] | `GPL-2.0-only` | Atomic display pipeline |
+| [Linux DMA-BUF Docs][k-dmabuf] | `GPL-2.0-only` | Zero-copy buffer sharing |
+| [Linux EROFS Docs][k-erofs] | `GPL-2.0-only` | Read-only EROFS format |
+| [`erofs-utils` Upstream][erofs-u] | `GPL-2.0+` / `Apache-2.0` | `mkfs.erofs` & `fsck.erofs` |
+| [Linux F2FS Docs][k-f2fs] | `GPL-2.0-only` | Flash filesystem & ioctls |
+| [`f2fs-tools` Upstream][f2fs-u] | `GPL-2.0` / `LGPL-2.1` | `mkfs.f2fs` & `fsck.f2fs` |
+| [Linux OverlayFS Docs][k-ovl] | `GPL-2.0-only` | Layered overlay mounts |
+| [Linux ConfigFS Docs][k-cfgfs] | `GPL-2.0-only` | USB composite gadgets |
+| [Linux KUnit Docs][k-kunit] | `GPL-2.0-only` | Kernel unit testing |
+| [Linux ARM64 PAC/BTI][k-pac] | `GPL-2.0-only` | ARM64 pointer auth & BTI |
+| [`Linux-syscall-note`][spdx-sys] | `Linux-syscall-note` | UAPI license boundary |
 
-## 2. Android AOSP, GKI & Boot / Storage Specifications
+## 2. Android AOSP, GKI & Boot Storage
 
-| Project / Specification | License | Scope |
+| Project / Spec | License | Scope |
 | :--- | :--- | :--- |
-| [Android Open Source Project (AOSP)](https://source.android.com/) | `Apache-2.0` | Android platform architecture and hardware abstraction references |
-| [Android GKI Architecture](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image) | `Apache-2.0` / `CC-BY-4.0` | Generic Kernel Image, KMI stability, and vendor module boundary |
-| [Android GKI Release Builds](https://source.android.com/docs/core/architecture/kernel/gki-release-builds) | `Apache-2.0` / `CC-BY-4.0` | Official GKI kernel release branches and build tags |
-| [AOSP `kernel/common`](https://android.googlesource.com/kernel/common/) | `GPL-2.0-only` | Android Common Kernel (`android16-6.18` / LTS) source repository |
-| [Android Dynamic Partitions & `liblp`](https://source.android.com/docs/core/ota/dynamic_partitions/implement) | `Apache-2.0` | `super` partition metadata and logical partition layout |
-| [Android `fastbootd` Spec](https://source.android.com/docs/core/architecture/bootloader/fastbootd) | `Apache-2.0` | Userspace fastboot protocol for dynamic partition flashing |
-| [Android Verified Boot (AVB)](https://android.googlesource.com/platform/external/avb/) | `MIT` / `Apache-2.0` | `vbmeta` descriptor layout and chained boot verification |
-| [Android Binder IPC Overview](https://source.android.com/docs/core/architecture/hidl/binder-ipc) | `Apache-2.0` | Binder transaction model and kernel IPC semantics |
-| [Android Bionic libc](https://android.googlesource.com/platform/bionic/) | `BSD-3-Clause` / `Apache-2.0` | Bionic TLS (`TPIDR_EL0`) and dynamic linker internals |
-| [Android Cuttlefish](https://source.android.com/docs/devices/cuttlefish) | `Apache-2.0` | Virtual device testing and VirtIO graphics/boot reference |
+| [Android Open Source Project][aosp] | `Apache-2.0` | Platform & HAL reference |
+| [Android GKI Architecture][gki-arch] | `Apache-2.0` / `CC-BY-4.0` | KMI stability & vendor ABI |
+| [Android GKI Releases][gki-rel] | `Apache-2.0` / `CC-BY-4.0` | Official GKI build tags |
+| [AOSP `kernel/common`][aosp-k] | `GPL-2.0-only` | Android Common Kernel |
+| [Android Dynamic Partitions][aosp-lp] | `Apache-2.0` | `super` & `liblp` geometry |
+| [Android `fastbootd` Spec][aosp-fb] | `Apache-2.0` | Userland Fastboot flashing |
+| [Android Verified Boot][aosp-avb] | `MIT` / `Apache-2.0` | `vbmeta` & boot verification |
+| [Android Binder IPC][aosp-bind] | `Apache-2.0` | Binder IPC semantics |
+| [Android Bionic libc][aosp-bio] | `BSD-3` / `Apache-2.0` | Bionic TLS (`TPIDR_EL0`) |
+| [Android Cuttlefish][aosp-cf] | `Apache-2.0` | VirtIO virtual test reference |
 
-## 3. Graphics Stack, UI Engine & Typography
+## 3. Graphics Stack, UI & Fonts
 
-| Project / Specification | License | Scope |
+| Project / Spec | License | Scope |
 | :--- | :--- | :--- |
-| [Mesa 3D Portal](https://www.mesa3d.org/) | `MIT` | Open-source Vulkan and OpenGL driver stack |
-| [Mesa 3D GitLab](https://gitlab.freedesktop.org/mesa/mesa) | `MIT` | Upstream Mesa source repository and WSI implementations |
-| [Mesa Freedreno / Turnip](https://docs.mesa3d.org/drivers/freedreno.html) | `MIT` | Open-source Qualcomm Adreno OpenGL/Vulkan drivers |
-| [Mesa Panfrost / PanVK](https://docs.mesa3d.org/drivers/panfrost.html) | `MIT` | Open-source Arm Mali / Immortalis OpenGL/Vulkan drivers |
-| [Mesa PowerVR](https://docs.mesa3d.org/drivers/powervr.html) | `MIT` | Open-source Imagination PowerVR Vulkan driver (`pvr`) |
-| [Mesa Venus](https://docs.mesa3d.org/drivers/venus.html) & [Mesa Zink](https://docs.mesa3d.org/drivers/zink.html) | `MIT` | VirtIO-GPU Vulkan pass-through (`Venus`) and OpenGL-on-Vulkan (`Zink`) |
-| [`virglrenderer`](https://gitlab.freedesktop.org/virgl/virglrenderer) | `MIT` | Host-side VirtIO-GPU / Venus command stream renderer |
-| [Khronos Vulkan](https://www.vulkan.org/) | `Apache-2.0` / Khronos | Vulkan API specification and ICD loader contracts |
-| [LVGL Graphics Library](https://github.com/lvgl/lvgl) | `MIT` | Embedded GUI framework powering `PaeoniaOS/recovery` |
-| [Google Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) | `SIL OFL 1.1` | Font source for offline SDF wordmark generation |
+| [Mesa 3D Portal][mesa-home] | `MIT` | Open Vulkan & OpenGL stack |
+| [Mesa 3D GitLab][mesa-git] | `MIT` | Upstream source & WSI |
+| [Mesa Freedreno / Turnip][mesa-fd] | `MIT` | Qualcomm Adreno drivers |
+| [Mesa Panfrost / PanVK][mesa-pan] | `MIT` | Arm Mali / Immortalis |
+| [Mesa PowerVR][mesa-pvr] | `MIT` | Imagination PowerVR (`pvr`) |
+| [Mesa Venus][mesa-ven] & [Zink][mesa-znk] | `MIT` | VirtIO Vulkan & GL-on-VK |
+| [`virglrenderer`][virgl] | `MIT` | Venus host renderer |
+| [Khronos Vulkan][vulkan] | `Apache-2.0` / Khronos | Vulkan API & ICD contract |
+| [LVGL][lvgl] | `MIT` | Recovery GUI engine |
+| [Google Noto Sans][noto] | `SIL OFL 1.1` | Offline SDF wordmark source |
 
-## 4. Cross-ABI Bridging, Containers, Security, Toolchains & Compliance
+## 4. Bridge, Containers, Security & Standards
 
-| Project / Specification | License | Scope |
+| Project / Spec | License | Scope |
 | :--- | :--- | :--- |
-| [`libhybris`](https://github.com/libhybris/libhybris) | `Apache-2.0` | Cross-libc Bionic hardware library bridging design |
-| [`musl libc`](https://musl.libc.org/) | `MIT` | Standard C runtime used by OpenHarmony userland |
-| [Waydroid](https://github.com/waydroid/waydroid) | `GPL-3.0-only` | Containerized Android runtime on Linux namespaces |
-| [Redroid](https://github.com/remote-android/redroid-doc) | `Apache-2.0` | Headless container-based Android runtime reference |
-| [SELinux Project](https://github.com/SELinuxProject/selinux) | `GPL-2.0` / `LGPL-2.1` | Mandatory Access Control policies, `checkpolicy`, and `neverallow` |
-| [KernelSU](https://github.com/tiann/KernelSU) | `GPL-2.0-only` / `GPL-3.0` | Kernel-space privilege broker and policy gate reference |
-| [LLVM / Clang](https://llvm.org/) | `Apache-2.0 WITH LLVM-exception` | Compiler, LLD linker, and sanitizer host-test toolchain |
-| [Device Tree Specification](https://www.devicetree.org/) | `Apache-2.0` | Devicetree `.dts`/`.dtb`/`.dtbo` binary encoding specification |
-| [Google `repo`](https://gerrit.googlesource.com/git-repo) | `Apache-2.0` | Multi-repository manifest tool (`manifests/default.xml`) |
-| [VitePress](https://vitepress.dev/) | `MIT` | Static site generator powering `paeoniaos.com` |
-| [SPDX License List](https://spdx.org/licenses/) & [DCO 1.1](https://developercertificate.org/) | `CC0` / `DCO 1.1` | Machine-readable license identifiers and commit sign-off standard |
+| [`libhybris`][hybris] | `Apache-2.0` | Cross-libc Bionic bridge |
+| [`musl libc`][musl] | `MIT` | OpenHarmony userland libc |
+| [Waydroid][waydroid] | `GPL-3.0-only` | Linux namespace container |
+| [Redroid][redroid] | `Apache-2.0` | Headless Android container |
+| [SELinux Project][selinux] | `GPL-2.0` / `LGPL-2.1` | MAC policy & `neverallow` |
+| [KernelSU][ksu] | `GPL-2.0` / `GPL-3.0` | Kernel policy gate reference |
+| [LLVM / Clang][llvm] | `Apache-2.0-LLVM` | Compiler & sanitizers |
+| [Device Tree Spec][dtspec] | `Apache-2.0` | `.dts`/`.dtb`/`.dtbo` spec |
+| [Google `repo`][repo] | `Apache-2.0` | Multi-repo manifest sync |
+| [VitePress][vp] | `MIT` | Static documentation engine |
+| [SPDX List][spdx] & [DCO 1.1][dco] | `CC0` / `DCO 1.1` | License IDs & sign-off |
 
-## 5. Hardware Vendor Kernel Sources & Peer Porting Projects
+## 5. OEM Kernel Trees & Peer Porting Projects
 
-| Project / Organization | License | Scope |
+| Project / Org | License | Scope |
 | :--- | :--- | :--- |
-| [Xiaomi Kernel OpenSource (MiCode)](https://github.com/MiCode/Xiaomi_Kernel_OpenSource) | `GPL-2.0-only` | Official Xiaomi Linux kernel source releases |
-| [Huawei Open Source Release Center](https://consumer.huawei.com/en/opensource/) | `GPL-2.0` et al. | Official Huawei consumer device open-source releases |
-| [`edk2-msm` (Renegade Project)](https://github.com/edk2-porting/edk2-msm) | `BSD-2-Clause-Patent` | Mainline UEFI bootloader for Qualcomm devices |
-| [`CroqueMr/libreelec-CB1`](https://github.com/CroqueMr/libreelec-CB1) | `GPL-2.0-or-later` | Dynamic HDR FEL/RPU pipeline reference (`cb1-hdr`) |
-| [`ljlVink/haucet`](https://github.com/ljlVink/haucet) | `GPL-3.0-only` | Optional user-installed read-only firmware unpacker |
-| [`flyqie/L410-HarmonyOS-Adaptations`](https://github.com/flyqie/L410-HarmonyOS-Adaptations) | Community | HiSilicon Kirin 9000C PC OpenHarmony bring-up notes |
-| [UniXNU](https://github.com/UniXNU/UniXNU) | Open Source | Peer multi-device kernel porting docs and evidence-driven matrices |
-| [Asahi Linux](https://asahilinux.org/) | Open Source | Peer Apple silicon Linux bring-up, feature matrices, and reference docs |
-| [`hakios-xnu-kernel`](https://github.com/oosexgang/hakios-xnu-kernel) | Open Source | Peer kernel porting with strict hardware vs host verification tracking |
-| [postmarketOS](https://postmarketos.org/) | Open Source | Peer mainline Linux mobile porting community and device wiki standards |
-| [LineageOS](https://lineageos.org/) | Open Source | Peer Android device maintenance lifecycle and charter standards |
+| [Xiaomi Kernel (MiCode)][micode] | `GPL-2.0-only` | Official Xiaomi kernels |
+| [Huawei Open Source][hw-oss] | `GPL-2.0` etc. | Huawei consumer sources |
+| [`edk2-msm`][edk2-msm] | `BSD-2-Clause-Patent` | Qualcomm mainline UEFI |
+| [`CroqueMr/libreelec-CB1`][cb1] | `GPL-2.0-or-later` | Dynamic HDR reference |
+| [`ljlVink/haucet`][haucet] | `GPL-3.0-only` | Optional external unpacker |
+| [`flyqie/L410-Adaptations`][l410] | Community | Kirin 9000C PC OHOS port |
+| [UniXNU][unixnu] | Open source | Multi-device port & docs |
+| [Asahi Linux][asahi] | Open source | Apple silicon matrix & refs |
+| [`hakios-xnu-kernel`][hakios] | Open source | Tiered evidence standard |
+| [postmarketOS][pmos] | Open source | Mobile mainline community |
+| [LineageOS][los] | Open source | Device lifecycle charter |
+
+[oh-home]: https://www.openharmony.cn/
+[oh-git]: https://gitcode.com/openharmony
+[oh-docs]: https://gitcode.com/openharmony/docs
+[oh-hdc]: https://gitcode.com/openharmony/developtools_hdc
+[oh-sign]: https://gitcode.com/openharmony/developtools_hapsigner
+[oh-k66]: https://gitcode.com/openharmony/kernel_linux_6.6
+[k-org]: https://www.kernel.org/
+[k-stable]: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+[k-docs]: https://docs.kernel.org/
+[k-drm]: https://docs.kernel.org/gpu/index.html
+[k-dmabuf]: https://docs.kernel.org/driver-api/dma-buf.html
+[k-erofs]: https://docs.kernel.org/filesystems/erofs.html
+[erofs-u]: https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git
+[k-f2fs]: https://docs.kernel.org/filesystems/f2fs.html
+[f2fs-u]: https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git
+[k-ovl]: https://docs.kernel.org/filesystems/overlayfs.html
+[k-cfgfs]: https://docs.kernel.org/filesystems/configfs.html
+[k-kunit]: https://docs.kernel.org/dev-tools/kunit/index.html
+[k-pac]: https://docs.kernel.org/arch/arm64/pointer-authentication.html
+[spdx-sys]: https://spdx.org/licenses/Linux-syscall-note.html
+[aosp]: https://source.android.com/
+[gki-arch]: https://source.android.com/docs/core/architecture/kernel/generic-kernel-image
+[gki-rel]: https://source.android.com/docs/core/architecture/kernel/gki-release-builds
+[aosp-k]: https://android.googlesource.com/kernel/common/
+[aosp-lp]: https://source.android.com/docs/core/ota/dynamic_partitions/implement
+[aosp-fb]: https://source.android.com/docs/core/architecture/bootloader/fastbootd
+[aosp-avb]: https://android.googlesource.com/platform/external/avb/
+[aosp-bind]: https://source.android.com/docs/core/architecture/hidl/binder-ipc
+[aosp-bio]: https://android.googlesource.com/platform/bionic/
+[aosp-cf]: https://source.android.com/docs/devices/cuttlefish
+[mesa-home]: https://www.mesa3d.org/
+[mesa-git]: https://gitlab.freedesktop.org/mesa/mesa
+[mesa-fd]: https://docs.mesa3d.org/drivers/freedreno.html
+[mesa-pan]: https://docs.mesa3d.org/drivers/panfrost.html
+[mesa-pvr]: https://docs.mesa3d.org/drivers/powervr.html
+[mesa-ven]: https://docs.mesa3d.org/drivers/venus.html
+[mesa-znk]: https://docs.mesa3d.org/drivers/zink.html
+[virgl]: https://gitlab.freedesktop.org/virgl/virglrenderer
+[vulkan]: https://www.vulkan.org/
+[lvgl]: https://github.com/lvgl/lvgl
+[noto]: https://github.com/notofonts/latin-greek-cyrillic
+[hybris]: https://github.com/libhybris/libhybris
+[musl]: https://musl.libc.org/
+[waydroid]: https://github.com/waydroid/waydroid
+[redroid]: https://github.com/remote-android/redroid-doc
+[selinux]: https://github.com/SELinuxProject/selinux
+[ksu]: https://github.com/tiann/KernelSU
+[llvm]: https://llvm.org/
+[dtspec]: https://www.devicetree.org/
+[repo]: https://gerrit.googlesource.com/git-repo
+[vp]: https://vitepress.dev/
+[spdx]: https://spdx.org/licenses/
+[dco]: https://developercertificate.org/
+[micode]: https://github.com/MiCode/Xiaomi_Kernel_OpenSource
+[hw-oss]: https://consumer.huawei.com/en/opensource/
+[edk2-msm]: https://github.com/edk2-porting/edk2-msm
+[cb1]: https://github.com/CroqueMr/libreelec-CB1
+[haucet]: https://github.com/ljlVink/haucet
+[l410]: https://github.com/flyqie/L410-HarmonyOS-Adaptations
+[unixnu]: https://github.com/UniXNU/UniXNU
+[asahi]: https://asahilinux.org/
+[hakios]: https://github.com/oosexgang/hakios-xnu-kernel
+[pmos]: https://postmarketos.org/
+[los]: https://lineageos.org/

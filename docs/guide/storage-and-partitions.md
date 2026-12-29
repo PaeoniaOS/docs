@@ -1,69 +1,59 @@
-# Storage Layout & `super` Dynamic Partition Orchestration
+---
+title: Storage & super Partition Orchestration
+description: Physical A/B boot partitions, dynamic super LP geometry, unified 16-worker EROFS parameters, and read-only calibration guards.
+---
 
-Map physical boot partitions and `super` logical partitions before modifying any boot image on an ARM64 A/B device so stock rollback stays intact and calibration partitions stay read-only.
+# Storage & `super` Partition Orchestration
 
-## Physical Boot Partitions vs `super` Dynamic Partitions
+Before flashing an ARM64 A/B device, inspect `super` capacity and separate modifiable target-slot partitions from read-only calibration and stock bootchain partitions.
 
-Android GKI 6.x A/B devices separate storage into physical boot partitions and one dynamic `super` container:
-
-- Physical A/B boot partitions:
-  - `boot_{a,b}`: Linux GKI kernel `Image`.
-  - `init_boot_{a,b}`: Generic first-stage ramdisk and PID1 `/init`.
-  - `vendor_boot_{a,b}`: Vendor ramdisk, early `.ko` kernel modules, `bootconfig`, and early `fstab`.
-  - `dtbo_{a,b}`: Board DeviceTree overlay table.
-  - `recovery_{a,b}` *(optional)*: Dedicated recovery partition on devices that do not pack recovery inside `vendor_boot`.
-  - `vbmeta*`, `misc` (Bootloader Control Block / scratch space), and `userdata` (`/data`).
-- `super` dynamic partition (AOSP `liblp` / Linux `dm-linear`):
-  - One contiguous physical partition (commonly `8-16 GiB`) divided by LP metadata headers into logical partitions (`system`, `vendor`, `product`, `odm`, `system_ext`, `*_dlkm`), mapped at boot via kernel `device-mapper` (`dm-linear`) under `/dev/block/mapper/<name>`.
-
-## Inspecting Stock `super` Geometry & Slot Planning
-
-Inspect the stock `super` layout first with AOSP `lpdump` / `lpunpack` / `lpmake`:
+## 1. Inspect Stock `super` Geometry
 
 ```bash
-lpdump super.img   # Inspect total super size, alignment, and slot_a / slot_b group limits
+lpdump super.img
 ```
 
-Pick a slot layout based on free `super` capacity:
+Choose a slot layout based on available headroom:
 
-1. Dual-slot rollback layout (recommended during early bring-up): leave all stock `slot_a` logical partitions (`*_a`) untouched inside `super` and place OpenHarmony logical partitions in `slot_b` (`*_b`). While the stock slot and its boot dependencies remain intact, `fastboot set_active a` switches the next boot back to stock (rollback depends on successful boot and does not guarantee user-data recovery).
-2. Full-capacity single-target layout: when OpenHarmony rootfs plus vendor partitions exceed half of `super`, back up the full stock `super.img` offline first, then resize LP group limits with `lpmake`.
-3. External loop-mounted auxiliary images: keep large optional runtime images (such as an Android Container rootfs) as read-only `.erofs` files under `/data` and attach them via loop devices on demand instead of consuming `super` space.
+1. **Dual-slot rollback (recommended for bring-up)**: Keep stock `*_a` logical partitions intact and place OpenHarmony partitions in `*_b`, preserving `fastboot set_active a` rollback.
+2. **Full-capacity single-target repack**: Back up stock `super.img` offline first, then resize LP groups with `lpmake`.
+3. **Loop auxiliary images**: Store large optional container `.erofs` images under `/data` and loop-mount on demand instead of crowding `super`.
 
-## Logical Partition Composition Inside `super`
+## 2. Dynamic `super` Logical Partitions
 
-Both **Route A (Pure OSS)** and **Route B (Local BYOF)** share the same logical partition structure:
-
-| Logical Partition (Target Slot) | Base Source | Composition & Required Adjustments |
+| Logical Partition | Source | Role & Boundary |
 | :--- | :--- | :--- |
-| `system` (`system_b`) | OpenHarmony / target system rootfs (Route A open-source build, or Route B local user-owned system image; not stock Android `system`) | Post-`switch_root` root and `/system`. Overlay cross-silicon `PaeoniaOS/core` runtime components (`sidecar-runtime`, `hybris-bridge`, `device-parts`) and incremental `.cil` SELinux deltas, then repack as read-only EROFS (unified 16-worker profile, `64 KiB` cluster, hot code `>= 64 KiB` uncompressed). |
-| `vendor` (`vendor_b`) | Target device stock `vendor` (or open-source OpenHarmony `vendor` in Route A) | Under Route B, keep stock `vendor` firmware, HAL libraries, and hardware configs read-only (mounted in isolated `Bionic Sidecar` and accessed by the GPU cross-ABI bridge), while injecting/binding SoC adapters (`composer_vdi`, `buffer_vdi`, audio/camera/RIL/power VDIs) and OpenHarmony `init` configs. Repack as read-only EROFS. |
-| `sys_prod` (`sys_prod_b`) | OpenHarmony system product config layer | Strip conflicting reference-device triggers or policies and tune resolution, DPI, display, power, and peripheral properties for the target board. |
-| `chip_prod` (`chip_prod_b`) | SoC & board product layer (`PaeoniaOS-Devices/<vendor>-<soc>-bsp/common/` + `profiles/<vendor>/<codename>/` or `<brand>-<codename>-overlay`) | Holds silicon `HDF`/`HDI` configs, audio mixer topology, charging/thermal configs, and board panel/sensor/modem profiles so `system` stays device-independent. |
-| `odm` (`odm_b`) | Target device stock `odm` (conditional) | Keep read-only if stock `odm` holds board-specific firmware, camera calibration, speaker amp configs, or NFC/sensor assets (as a logical partition or mapped for Sidecar); otherwise trim or omit. |
-| `product` / `system_ext` | Target device stock Android overlays | Unused by OpenHarmony userland. In the target slot (e.g. `_b`), shrink to zero or drop from the `_b` LP group to reclaim `super` space (keep `*_a` intact when preserving dual-slot rollback). |
-| `vendor_dlkm` / `odm_dlkm` / `system_dlkm` | Target device stock GKI kernel-module partitions | Hold loadable `.ko` drivers (Wi-Fi, charging, audio, peripherals). Keep read-only (or merge required `.ko` files into `vendor_boot` / `vendor`) so hardware drivers load at boot. |
+| `system` (`_b`) | OpenHarmony / target root | Primary root after `switch_root`; read-only EROFS |
+| `vendor` (`_b`) | Stock `vendor` or OSS `vendor` | Read-only vendor HALs + SoC VDI (`MS_RDONLY`) |
+| `sys_prod` (`_b`) | System product layer | Target resolution, DPI, display & power props |
+| `chip_prod` (`_b`) | `<soc>-bsp` + board profile | SoC HDF/HDI configs & audio/thermal topology |
+| `odm` (`_b`) | Stock `odm` (optional) | Keep read-only if board calibration lives here |
+| `product`, `system_ext` | Stock Android upper layers | Unused by OHOS; shrink to 0 B on target slot |
+| `*_dlkm` (`_b`) | Stock GKI modules | Keep read-only or merge early `.ko` into `vendor_boot` |
 
-## Physical Partitions Outside `super`
+## 3. Physical Partitions Outside `super`
 
-| Physical Partition | Modification Needed | Required Adjustments & Safety Notes |
+| Physical Partition | Action | Safety Boundary |
 | :--- | :--- | :--- |
-| `boot_{a,b}` | Yes (target slot) | Flash the GKI ABI-aligned Linux kernel `Image` (required EROFS algorithms, `HMFS ioctl` compat, SELinux options, device patches). Run `PaeoniaOS/gki-sdk` offline gates before flashing. |
-| `init_boot_{a,b}` | Yes (mandatory on target slot) | Replace stock Android first-stage ramdisk with OpenHarmony / `PaeoniaOS/core/early-bringup` PID1: initializes `misc` logging and ConfigFS `USB ACM`, parses `super` LP metadata for `dm-linear`, loads early `.ko` closures, fixes `/dev` mode (`0755`), mounts `/usr`, and executes `switch_root /usr /bin/init --second-stage`. |
-| `vendor_boot_{a,b}` | Yes (repack from stock base) | Unpack stock `vendor_boot` as baseline: keep early `.ko` drivers and firmware, add custom out-of-tree `.ko` modules (checked by `gki-kcfi-ko-gate`), update first-stage `fstab` / `fstab.required` for the new `super` layout (keeping modem/calibration partitions `ro,norecovery`), and adjust `bootconfig` / cmdline as needed. |
-| `recovery_{a,b}` *(optional)* | Optional | Dedicated recovery partition. Optionally deploy [`PaeoniaOS/recovery`](/tools/recovery) with per-SoC `recovery-platform/` for `HDC Sideload` and `Fastbootd`; verify no OEM trigger wipes `system` or `userdata`. |
-| `dtbo_{a,b}` | Optional / as needed | Rebuild board DeviceTree overlays from pure-text `.dts` sources when tuning panel timing, DP Alt-Mode, touch, USB peripheral role, or charging nodes; reuse stock `dtbo` initially if nodes already match. |
-| `vbmeta*` | Yes (verification flags) | On an unlocked bootloader with modified `boot`/`init_boot`/`vendor_boot`/`super`, flash `vbmeta` with `--disable-verity --disable-verification` (or re-sign with your own AVB keys). Only for devices owned and unlocked by the user; never use to bypass device locks. |
-| `userdata` (`/data`) | Backup & initialize as needed | Keep native **F2FS**. Back up personal data before first boot into OpenHarmony; initialize `/data` if needed, or maintain clean directory separation and SELinux xattr labels. |
-| `misc` | Reserved offset only | Leave the standard BCB region intact; Stage 0 early logging may write checkpoints to a reserved offset (such as `misc+0x1000`). |
-| `persist`, `modem_*`, `nvram`, `nvdata`, `nvcfg`, `protect1`, `protect2` | Keep read-only | Critical modem, EFS, and hardware calibration partitions. Leave untouched and mount `ro,norecovery` in both `fstab` and Sidecar. |
-| `xloader_*`, `bl2_*`, `uefi_*`, `tee_*`, GPT table | Keep stock | Low-level bootloader chain and partition table do not need changes; leaving them stock preserves fastboot recovery. When flashing a build, verify `fastboot getvar product` twice (`<codename>`), flash small physical target-slot partitions first (`boot`, `init_boot`, `vendor_boot`, `dtbo`, `recovery`, `vbmeta`), stream `super` last, immediately run `fastboot reboot-bootloader` to flush UFS writes, and verify `getvar product` twice again before `set_active` and `reboot`. |
+| `boot_{a,b}` | Replace target slot | GKI-aligned Linux `Image`; pass `gki-sdk` first |
+| `init_boot_{a,b}` | Replace target slot | Stage-1 PID1 (`early-bringup` + `switch_root`) |
+| `vendor_boot_{a,b}` | Repack from stock | Keep early `.ko`, update `fstab`, enforce `ro,norecovery` |
+| `recovery_{a,b}` | Optional replace | Deploy [`PaeoniaOS/recovery`](/tools/recovery) |
+| `dtbo_{a,b}` | Rebuild if needed | Compile from text `.dts` via `gki-mkdtboimg` |
+| `vbmeta*` | Update AVB flags | Unlocked owned devices only (`--disable-verity`) |
+| `userdata` (`/data`) | Back up; keep F2FS | Native F2FS + kernel `HMFS ioctl` compat |
+| `misc` | Offset `0x1000` only | Keep `0x0000` BCB & `0x0800` BCAB untouched |
+| `persist`, `modem_*`, `nv*`, `protect*` | **Never write** | Mandatory `ro,norecovery` in `fstab` & Sidecar |
+| `xloader*`, `bl2*`, `uefi*`, `tee*`, `gpt` | **Keep stock** | Preserves Fastboot recovery path |
 
-## Filesystem Selection & 16-Worker EROFS Profile
+## 4. Unified 16-Worker EROFS Command
 
-- Read-only logical partitions (`system`, `vendor`, `sys_prod`, `chip_prod`, `odm`): pack with **EROFS** using the unified 2026-12-19 single-profile flags (`mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`, without `-Ededupe`), dual-pass determinism (`R1 == R2`), and full `fsck.erofs`. Budget caps: `system_b <= 4.0 GiB` (`4,294,967,296 B`) and `MIN_SUPER_HEADROOM_MIB = 2200.0`.
-- Writable `/data`: retain native **F2FS** and add lightweight `HMFS` `ioctl` (`0xf5xx`) compatibility in the kernel patch stack instead of reformatting to proprietary filesystems.
+Pack all read-only logical partitions (`system`, `vendor`, `sys_prod`, `chip_prod`, `odm`) with one profile (no `-Ededupe`; stage on NVMe, not `/tmp` or `/dev/shm`):
 
-::: tip Next Step
-Once the storage layout is settled, continue to [Device Porting Guide (Stage 0-4)](/guide/porting-guide).
-:::
+```bash
+mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id \
+  -zlz4hc,level=12:zstd,level=9 -Eztailpacking <out.img> <src_dir>
+fsck.erofs --extract=no <out.img>
+```
+
+Verify deterministic two-pass equality (`R1 == R2`) before flashing. Next step: [Flashing & Anti-Brick Guide](/ops/) or [Port a Device](/porting/).

@@ -1,8 +1,266 @@
 // SPDX-License-Identifier: Apache-2.0
-import { defineConfig } from 'vitepress'
+import { defineConfig, type DefaultTheme } from 'vitepress'
 import { tokenizeBilingual } from './searchTokenizer'
 
 const siteBase = process.env.VITEPRESS_BASE || '/'
+
+const enGuideSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: '1. Prepare & Quickstart',
+    collapsed: false,
+    items: [
+      { text: 'Build & Setup Overview', link: '/guide/' },
+      { text: 'Quickstart & Workspace', link: '/guide/getting-started' },
+      { text: 'CI Builds & Local Compilation', link: '/guide/ci-and-building' }
+    ]
+  },
+  {
+    text: '2. Routes & Storage',
+    collapsed: false,
+    items: [
+      { text: 'Route A vs Route B (Local BYOF)', link: '/guide/byof-workflow' },
+      { text: 'Storage & super Partitions', link: '/guide/storage-and-partitions' }
+    ]
+  },
+  {
+    text: '3. Flashing & Debugging',
+    collapsed: false,
+    items: [
+      { text: 'Flashing & Anti-Brick Guide', link: '/ops/' },
+      { text: 'Sideload & Diagnostic Logs', link: '/ops/sideload-and-logs' },
+      { text: 'MS_BIND Hot-Mount Debugging', link: '/guide/hotbind-iteration' }
+    ]
+  },
+  {
+    text: '4. Troubleshooting & FAQ',
+    collapsed: false,
+    items: [
+      { text: 'Troubleshooting, Known Issues & FAQ', link: '/guide/faq' }
+    ]
+  }
+]
+
+const enPortingSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: '1. Porting Overview',
+    collapsed: false,
+    items: [
+      { text: 'Port a Device (Overview & Intake)', link: '/porting/' },
+      { text: 'Stage 0 to Stage 4 Workflow', link: '/porting/stages' }
+    ]
+  },
+  {
+    text: '2. Describe Hardware',
+    collapsed: false,
+    items: [
+      { text: 'Device Manifest Schema (device.yaml)', link: '/porting/manifest-schema' }
+    ]
+  },
+  {
+    text: '3. Adapt Subsystems',
+    collapsed: false,
+    items: [
+      { text: 'Cross-Device Subsystem Porting', link: '/porting/subsystems' }
+    ]
+  }
+]
+
+const enDevicesSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Device Catalog',
+    collapsed: false,
+    items: [
+      { text: 'Supported & Incubating Devices', link: '/devices/' }
+    ]
+  },
+  {
+    text: 'Maintained Hardware',
+    collapsed: false,
+    items: [
+      { text: 'Xiaomi 15S Pro (dijun)', link: '/devices/xiaomi-dijun' },
+      { text: 'Huawei Qingyun L420x', link: '/devices/huawei-qingyun-l420x' }
+    ]
+  }
+]
+
+const enReferenceSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Reference Hub',
+    items: [
+      { text: 'Task & File Lookup Index', link: '/reference/' }
+    ]
+  },
+  {
+    text: 'Core Concepts',
+    collapsed: true,
+    items: [
+      { text: 'Architecture Overview', link: '/reference/concepts/overview' },
+      { text: 'Boot Chain & Storage', link: '/reference/concepts/boot-and-storage' },
+      { text: 'Graphics Bridge & Sidecar', link: '/reference/concepts/graphics-and-sidecar' },
+      { text: 'Security, SELinux & Standby', link: '/reference/concepts/security-and-power' },
+      { text: 'Recovery & Plugin Isolation', link: '/reference/concepts/recovery-and-plugins' },
+      { text: 'Open-Silicon K/U/F Tracks', link: '/reference/concepts/open-silicon-tracks' }
+    ]
+  },
+  {
+    text: 'Tools & SDK',
+    collapsed: true,
+    items: [
+      { text: 'Core Runtime (PaeoniaOS/core)', link: '/tools/core' },
+      { text: 'Builder CLI & fs-tools', link: '/tools/builder' },
+      { text: 'GKI 6.x Verification SDK', link: '/tools/gki-sdk' },
+      { text: 'PaeoniaOS Recovery', link: '/tools/recovery' },
+      { text: 'Optional Plugins (PaeoniaOS/plugin)', link: '/tools/plugins' }
+    ]
+  },
+  {
+    text: 'Upstream & Community',
+    collapsed: true,
+    items: [
+      { text: 'Upstream References (52 Links)', link: '/community/references' },
+      { text: 'Acknowledgements & Channels', link: '/community/acknowledgements' },
+      { text: 'Contributing, DCO & Sync Policy', link: '/community/contributing' },
+      { text: 'Engineering Roadmap', link: '/community/roadmap' },
+      { text: 'Changelog (v0.2.0 / 2026-12)', link: '/community/changelog' }
+    ]
+  },
+  {
+    text: 'Compliance & Legal',
+    collapsed: true,
+    items: [
+      { text: 'Compliance & BYOF Policy', link: '/legal/compliance' }
+    ]
+  }
+]
+
+const zhGuideSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: '1. 环境与入门',
+    collapsed: false,
+    items: [
+      { text: '构建与上手总览', link: '/zh/guide/' },
+      { text: '快速开始与工作区', link: '/zh/guide/getting-started' },
+      { text: 'CI 自编译与本地构建', link: '/zh/guide/ci-and-building' }
+    ]
+  },
+  {
+    text: '2. 路线 A/B 与存储',
+    collapsed: false,
+    items: [
+      { text: '路线 A 与路线 B（本地 BYOF）', link: '/zh/guide/byof-workflow' },
+      { text: '存储布局与 super 分区', link: '/zh/guide/storage-and-partitions' }
+    ]
+  },
+  {
+    text: '3. 刷写与热挂载调试',
+    collapsed: false,
+    items: [
+      { text: '通用刷机与防砖指南', link: '/zh/ops/' },
+      { text: '应用侧载与诊断日志', link: '/zh/ops/sideload-and-logs' },
+      { text: 'MS_BIND 热挂载调试', link: '/zh/guide/hotbind-iteration' }
+    ]
+  },
+  {
+    text: '4. 常见问题与排障',
+    collapsed: false,
+    items: [
+      { text: '常见问题、已知限制与排障', link: '/zh/guide/faq' }
+    ]
+  }
+]
+
+const zhPortingSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: '1. 移植总览与准备',
+    collapsed: false,
+    items: [
+      { text: '移植新设备（总览与准入）', link: '/zh/porting/' },
+      { text: 'Stage 0 至 Stage 4 移植流程', link: '/zh/porting/stages' }
+    ]
+  },
+  {
+    text: '2. 描述硬件清单',
+    collapsed: false,
+    items: [
+      { text: '设备清单规范（device.yaml）', link: '/zh/porting/manifest-schema' }
+    ]
+  },
+  {
+    text: '3. 跨机型子系统适配',
+    collapsed: false,
+    items: [
+      { text: '子系统移植入口', link: '/zh/porting/subsystems' }
+    ]
+  }
+]
+
+const zhDevicesSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: '设备目录',
+    collapsed: false,
+    items: [
+      { text: '已支持与孵化设备总览', link: '/zh/devices/' }
+    ]
+  },
+  {
+    text: '主力实机维护',
+    collapsed: false,
+    items: [
+      { text: '小米 15S Pro（dijun）', link: '/zh/devices/xiaomi-dijun' },
+      { text: '华为擎云 L420x', link: '/zh/devices/huawei-qingyun-l420x' }
+    ]
+  }
+]
+
+const zhReferenceSidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: '参考枢纽',
+    items: [
+      { text: '改动、源码与验收反查表', link: '/zh/reference/' }
+    ]
+  },
+  {
+    text: '核心原理',
+    collapsed: true,
+    items: [
+      { text: '架构总览与仓拓扑', link: '/zh/reference/concepts/overview' },
+      { text: '启动链与存储架构', link: '/zh/reference/concepts/boot-and-storage' },
+      { text: '图形桥接与 Bionic Sidecar', link: '/zh/reference/concepts/graphics-and-sidecar' },
+      { text: '安全模型、SELinux 与待机', link: '/zh/reference/concepts/security-and-power' },
+      { text: '恢复环境与插件隔离', link: '/zh/reference/concepts/recovery-and-plugins' },
+      { text: '芯片级纯开源 K/U/F 替代轨', link: '/zh/reference/concepts/open-silicon-tracks' }
+    ]
+  },
+  {
+    text: '工具链与 SDK',
+    collapsed: true,
+    items: [
+      { text: '核心运行时（PaeoniaOS/core）', link: '/zh/tools/core' },
+      { text: 'Builder 工具链与 fs-tools', link: '/zh/tools/builder' },
+      { text: 'GKI 6.x 内核验证工具包', link: '/zh/tools/gki-sdk' },
+      { text: '图形恢复环境（PaeoniaOS Recovery）', link: '/zh/tools/recovery' },
+      { text: '可选扩展插件（PaeoniaOS/plugin）', link: '/zh/tools/plugins' }
+    ]
+  },
+  {
+    text: '上游参考与社区',
+    collapsed: true,
+    items: [
+      { text: '公共上游参考资料（52 条实链）', link: '/zh/community/references' },
+      { text: '开源致谢与社区渠道', link: '/zh/community/acknowledgements' },
+      { text: '参与贡献、DCO 与联动规范', link: '/zh/community/contributing' },
+      { text: '公开工程路线图', link: '/zh/community/roadmap' },
+      { text: '版本演进与更新日志', link: '/zh/community/changelog' }
+    ]
+  },
+  {
+    text: '开源合规',
+    collapsed: true,
+    items: [
+      { text: '开源合规与 BYOF 政策', link: '/zh/legal/compliance' }
+    ]
+  }
+]
 
 export default defineConfig({
   base: siteBase,
@@ -95,33 +353,10 @@ export default defineConfig({
       description: 'Bringing HarmonyOS to more devices (not a standalone OS: HarmonyOS & OpenHarmony porting)',
       themeConfig: {
         nav: [
-          { text: 'Guide', link: '/guide/getting-started', activeMatch: '^/guide/' },
+          { text: 'Build & Guide', link: '/guide/', activeMatch: '^/(guide|ops)/' },
+          { text: 'Port a Device', link: '/porting/', activeMatch: '^/porting/' },
           { text: 'Devices', link: '/devices/', activeMatch: '^/devices/' },
-          { text: 'Ops & Support', link: '/ops/', activeMatch: '^/ops/' },
-          { text: 'Architecture', link: '/architecture/overview', activeMatch: '^/architecture/' },
-          { text: 'Tools', link: '/tools/core', activeMatch: '^/tools/' },
-          {
-            text: 'Community',
-            activeMatch: '^/(legal|community)/',
-            items: [
-              { text: 'Compliance & BYOF Policy', link: '/legal/compliance' },
-              { text: 'Changelog (v0.2.0 / 2026-12)', link: '/community/changelog' },
-              { text: 'Engineering Roadmap', link: '/community/roadmap' },
-              { text: 'Contributing & DCO', link: '/community/contributing' },
-              { text: 'Troubleshooting & FAQ', link: '/community/faq' },
-              { text: 'Community & Acknowledgements', link: '/community/acknowledgements' },
-              { text: 'Upstream References', link: '/community/references' },
-              { text: 'PaeoniaOS-Devices Org', link: 'https://github.com/PaeoniaOS-Devices' }
-            ]
-          },
-          {
-            text: 'v0.2.0 / 2026-12',
-            items: [
-              { text: 'Changelog (v0.2.0 / 2026-12)', link: '/community/changelog' },
-              { text: 'Engineering Roadmap', link: '/community/roadmap' },
-              { text: 'Core Releases', link: 'https://github.com/PaeoniaOS/core/releases' }
-            ]
-          }
+          { text: 'Reference', link: '/reference/', activeMatch: '^/(reference|architecture|tools|community|legal)/' }
         ],
         outline: {
           level: [2, 3],
@@ -131,77 +366,19 @@ export default defineConfig({
           pattern: 'https://github.com/PaeoniaOS/docs/edit/main/docs/:path',
           text: 'Edit this page on GitHub'
         },
-        sidebar: [
-          {
-            text: 'Getting Started & Building',
-            collapsed: false,
-            items: [
-              { text: 'Quickstart & Repo Map', link: '/guide/getting-started' },
-              { text: 'CI Builds & Local Compilation', link: '/guide/ci-and-building' },
-              { text: 'Storage & super Partitions', link: '/guide/storage-and-partitions' },
-              { text: 'Device Porting Guide (Stage 0-4)', link: '/guide/porting-guide' },
-              { text: 'Route A vs Route B (Local BYOF)', link: '/guide/byof-workflow' },
-              { text: 'MS_BIND Hot-Mount Debugging', link: '/guide/hotbind-iteration' }
-            ]
-          },
-          {
-            text: 'Ops & Support',
-            collapsed: false,
-            items: [
-              { text: 'Flashing & Anti-Brick Guide', link: '/ops/' },
-              { text: 'Sideload & Diagnostic Logs', link: '/ops/sideload-and-logs' },
-              { text: 'Known Issues & FAQ', link: '/ops/known-issues' }
-            ]
-          },
-          {
-            text: 'Architecture',
-            collapsed: false,
-            items: [
-              { text: 'Architecture Overview', link: '/architecture/overview' },
-              { text: 'Boot Chain & Storage', link: '/architecture/boot-and-storage' },
-              { text: 'Graphics Bridge & Sidecar', link: '/architecture/graphics-and-sidecar' },
-              { text: 'Security, SELinux & Standby', link: '/architecture/security-and-power' },
-              { text: 'Recovery & Plugin Isolation', link: '/architecture/recovery-and-plugins' },
-              { text: 'Open-Silicon K/U/F Tracks', link: '/architecture/open-silicon-tracks' }
-            ]
-          },
-          {
-            text: 'Supported Devices',
-            collapsed: false,
-            items: [
-              { text: 'Device Support Matrix', link: '/devices/' },
-              { text: 'Xiaomi 15S Pro (dijun)', link: '/devices/xiaomi-dijun' },
-              { text: 'Huawei Qingyun L420x', link: '/devices/huawei-qingyun-l420x' },
-              { text: 'Device Manifest Schema', link: '/devices/manifest-schema' }
-            ]
-          },
-          {
-            text: 'Tools, SDK & Recovery',
-            collapsed: false,
-            items: [
-              { text: 'Core Runtime (PaeoniaOS/core)', link: '/tools/core' },
-              { text: 'Builder CLI & fs-tools (paeonia-builder)', link: '/tools/builder' },
-              { text: 'GKI 6.x Verification SDK', link: '/tools/gki-sdk' },
-              { text: 'PaeoniaOS Recovery', link: '/tools/recovery' },
-              { text: 'Optional Plugins (PaeoniaOS/plugin)', link: '/tools/plugins' }
-            ]
-          },
-          {
-            text: 'Compliance & Community',
-            collapsed: false,
-            items: [
-              { text: 'Compliance & BYOF Policy', link: '/legal/compliance' },
-              { text: 'Changelog (v0.2.0 / 2026-12)', link: '/community/changelog' },
-              { text: 'Engineering Roadmap', link: '/community/roadmap' },
-              { text: 'Contributing, DCO & Governance', link: '/community/contributing' },
-              { text: 'Troubleshooting & FAQ', link: '/community/faq' },
-              { text: 'Community & Acknowledgements', link: '/community/acknowledgements' },
-              { text: 'Upstream References', link: '/community/references' }
-            ]
-          }
-        ],
+        sidebar: {
+          '/guide/': enGuideSidebar,
+          '/ops/': enGuideSidebar,
+          '/porting/': enPortingSidebar,
+          '/devices/': enDevicesSidebar,
+          '/reference/': enReferenceSidebar,
+          '/architecture/': enReferenceSidebar,
+          '/tools/': enReferenceSidebar,
+          '/community/': enReferenceSidebar,
+          '/legal/': enReferenceSidebar
+        },
         footer: {
-          message: 'Not a standalone operating system. Independent open-source project porting HarmonyOS & OpenHarmony to non-native hardware (CC-BY-4.0). Not affiliated with Huawei, HiSilicon, OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, or Arm.',
+          message: 'Not a standalone operating system. Independent open-source project porting HarmonyOS & OpenHarmony to non-native hardware (CC-BY-4.0; zero proprietary blobs). See Compliance & BYOF Policy.',
           copyright: 'Copyright (c) 2026 PaeoniaOS Contributors'
         }
       }
@@ -214,33 +391,10 @@ export default defineConfig({
       description: '把鸿蒙带到更多设备（并非独立操作系统：面向 HarmonyOS 与 OpenHarmony 的开源移植项目）',
       themeConfig: {
         nav: [
-          { text: '入门与构建', link: '/zh/guide/getting-started', activeMatch: '^/zh/guide/' },
-          { text: '设备矩阵', link: '/zh/devices/', activeMatch: '^/zh/devices/' },
-          { text: '排障与实操', link: '/zh/ops/', activeMatch: '^/zh/ops/' },
-          { text: '系统架构', link: '/zh/architecture/overview', activeMatch: '^/zh/architecture/' },
-          { text: '工具链', link: '/zh/tools/core', activeMatch: '^/zh/tools/' },
-          {
-            text: '社区与合规',
-            activeMatch: '^/zh/(legal|community)/',
-            items: [
-              { text: '开源合规与 BYOF 政策', link: '/zh/legal/compliance' },
-              { text: '版本演进与更新日志', link: '/zh/community/changelog' },
-              { text: '公开工程路线图', link: '/zh/community/roadmap' },
-              { text: '参与贡献与 DCO 治理', link: '/zh/community/contributing' },
-              { text: '常见问题与排障参考', link: '/zh/community/faq' },
-              { text: '社区渠道与开源致谢', link: '/zh/community/acknowledgements' },
-              { text: '公共上游参考资料', link: '/zh/community/references' },
-              { text: '设备移植组织', link: 'https://github.com/PaeoniaOS-Devices' }
-            ]
-          },
-          {
-            text: 'v0.2.0 / 2026-12',
-            items: [
-              { text: '版本演进（2026-12 / v0.2.0）', link: '/zh/community/changelog' },
-              { text: '公开工程路线图', link: '/zh/community/roadmap' },
-              { text: 'Core Releases 发布页', link: 'https://github.com/PaeoniaOS/core/releases' }
-            ]
-          }
+          { text: '构建与上手', link: '/zh/guide/', activeMatch: '^/zh/(guide|ops)/' },
+          { text: '移植设备', link: '/zh/porting/', activeMatch: '^/zh/porting/' },
+          { text: '设备支持', link: '/zh/devices/', activeMatch: '^/zh/devices/' },
+          { text: '技术参考', link: '/zh/reference/', activeMatch: '^/zh/(reference|architecture|tools|community|legal)/' }
         ],
         outline: {
           level: [2, 3],
@@ -263,77 +417,19 @@ export default defineConfig({
           pattern: 'https://github.com/PaeoniaOS/docs/edit/main/docs/:path',
           text: '在 GitHub 上编辑此页'
         },
-        sidebar: [
-          {
-            text: '入门与构建',
-            collapsed: false,
-            items: [
-              { text: '快速开始与仓库总览', link: '/zh/guide/getting-started' },
-              { text: 'CI 自编译与本地构建', link: '/zh/guide/ci-and-building' },
-              { text: '存储布局与 super 分区编排', link: '/zh/guide/storage-and-partitions' },
-              { text: '设备移植指南（Stage 0-4）', link: '/zh/guide/porting-guide' },
-              { text: '路线 A 与路线 B（本地 BYOF）工作流', link: '/zh/guide/byof-workflow' },
-              { text: 'MS_BIND 热挂载调试工具', link: '/zh/guide/hotbind-iteration' }
-            ]
-          },
-          {
-            text: '排障与实操',
-            collapsed: false,
-            items: [
-              { text: '通用刷机与防砖排障', link: '/zh/ops/' },
-              { text: '应用侧载与诊断日志采集', link: '/zh/ops/sideload-and-logs' },
-              { text: '公开版已知问题与 FAQ', link: '/zh/ops/known-issues' }
-            ]
-          },
-          {
-            text: '系统架构详解',
-            collapsed: false,
-            items: [
-              { text: '系统架构总览', link: '/zh/architecture/overview' },
-              { text: '启动链、动态分区与存储', link: '/zh/architecture/boot-and-storage' },
-              { text: '双引擎图形桥接与 Sidecar', link: '/zh/architecture/graphics-and-sidecar' },
-              { text: '安全模型、SELinux 与低功耗', link: '/zh/architecture/security-and-power' },
-              { text: '跨芯片恢复与插件隔离', link: '/zh/architecture/recovery-and-plugins' },
-              { text: '芯片级纯开源 K/U/F 替代轨', link: '/zh/architecture/open-silicon-tracks' }
-            ]
-          },
-          {
-            text: '设备支持矩阵',
-            collapsed: false,
-            items: [
-              { text: '活跃设备支持矩阵', link: '/zh/devices/' },
-              { text: '小米 15S Pro（dijun）', link: '/zh/devices/xiaomi-dijun' },
-              { text: '华为擎云 L420x（PC）', link: '/zh/devices/huawei-qingyun-l420x' },
-              { text: '设备清单规范（device.yaml）', link: '/zh/devices/manifest-schema' }
-            ]
-          },
-          {
-            text: '工具链、SDK 与恢复环境',
-            collapsed: false,
-            items: [
-              { text: '核心运行时（PaeoniaOS/core）', link: '/zh/tools/core' },
-              { text: 'Builder 工具链与 fs-tools', link: '/zh/tools/builder' },
-              { text: 'GKI 6.x 内核验证工具包', link: '/zh/tools/gki-sdk' },
-              { text: '图形恢复环境（PaeoniaOS Recovery）', link: '/zh/tools/recovery' },
-              { text: '可选扩展插件（PaeoniaOS/plugin）', link: '/zh/tools/plugins' }
-            ]
-          },
-          {
-            text: '开源合规与社区治理',
-            collapsed: false,
-            items: [
-              { text: '开源合规与 BYOF 政策', link: '/zh/legal/compliance' },
-              { text: '版本演进与更新日志', link: '/zh/community/changelog' },
-              { text: '公开工程路线图', link: '/zh/community/roadmap' },
-              { text: '参与贡献、DCO 与治理', link: '/zh/community/contributing' },
-              { text: '常见问题与排障参考', link: '/zh/community/faq' },
-              { text: '社区渠道与开源致谢', link: '/zh/community/acknowledgements' },
-              { text: '公共上游参考资料', link: '/zh/community/references' }
-            ]
-          }
-        ],
+        sidebar: {
+          '/zh/guide/': zhGuideSidebar,
+          '/zh/ops/': zhGuideSidebar,
+          '/zh/porting/': zhPortingSidebar,
+          '/zh/devices/': zhDevicesSidebar,
+          '/zh/reference/': zhReferenceSidebar,
+          '/zh/architecture/': zhReferenceSidebar,
+          '/zh/tools/': zhReferenceSidebar,
+          '/zh/community/': zhReferenceSidebar,
+          '/zh/legal/': zhReferenceSidebar
+        },
         footer: {
-          message: '并非独立操作系统，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的独立开源项目（CC-BY-4.0），与华为、海思、开放原子开源基金会、小米、高通、联发科及 Arm 无隶属或背书关系。',
+          message: '并非独立操作系统，而是面向非原生硬件的 HarmonyOS / OpenHarmony 开源移植项目（CC-BY-4.0，零闭源固件托管）。详见合规与 BYOF 政策。',
           copyright: 'Copyright (c) 2026 PaeoniaOS Contributors'
         }
       }
