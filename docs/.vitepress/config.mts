@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { defineConfig, type DefaultTheme } from 'vitepress'
 import { tokenizeBilingual } from './searchTokenizer'
+import { generateLlmsArtifacts } from '../../scripts/gen_llms_artifacts.mjs'
 
 const siteBase = process.env.VITEPRESS_BASE || '/'
 
@@ -88,6 +89,14 @@ const enReferenceSidebar: DefaultTheme.SidebarItem[] = [
     text: 'Reference Hub',
     items: [
       { text: 'Task & File Lookup Index', link: '/reference/' }
+    ]
+  },
+  {
+    text: 'Contracts & Ledgers',
+    collapsed: true,
+    items: [
+      { text: 'Cross-Repo ABI Contracts', link: '/reference/contracts' },
+      { text: 'Negative Results Ledger', link: '/reference/negative-results' }
     ]
   },
   {
@@ -220,6 +229,14 @@ const zhReferenceSidebar: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
+    text: '跨仓契约与台账',
+    collapsed: true,
+    items: [
+      { text: '跨仓 ABI 契约', link: '/zh/reference/contracts' },
+      { text: '负结果台账（已排除路径）', link: '/zh/reference/negative-results' }
+    ]
+  },
+  {
     text: '核心原理',
     collapsed: true,
     items: [
@@ -271,6 +288,12 @@ export default defineConfig({
   sitemap: {
     hostname: 'https://paeoniaos.com/'
   },
+  async buildEnd(siteConfig) {
+    await generateLlmsArtifacts({
+      docsDir: siteConfig.srcDir,
+      outDir: siteConfig.outDir
+    })
+  },
   transformHead({ pageData }) {
     if (pageData.relativePath === '404.md') return []
     const rel = pageData.relativePath.replace(/\\/g, '/')
@@ -303,8 +326,10 @@ export default defineConfig({
     const ogDescription = (pageData.description || fmDesc || heroTagline || '').trim() || defaultDesc
     const ogLocale = isZh ? 'zh_CN' : 'en_US'
     const ogLocaleAlternate = isZh ? 'en_US' : 'zh_CN'
+    const mdAlternateHref = `${siteBase}${rel}`
     return [
       ['link', { rel: 'canonical', href: canonicalUrl }],
+      ['link', { rel: 'alternate', type: 'text/markdown', href: mdAlternateHref }],
       ['link', { rel: 'alternate', hreflang: 'en-US', href: enUrl }],
       ['link', { rel: 'alternate', hreflang: 'zh-CN', href: zhUrl }],
       ['link', { rel: 'alternate', hreflang: 'x-default', href: enUrl }],

@@ -25,6 +25,7 @@ description: 三张紧凑反查表打通改动目标、归口仓库与源码路�
 
 | 主题 | 权威参考页 |
 | :--- | :--- |
+| 契约与负结果 | [跨仓 ABI 契约][r-ctr]、[负结果台账][r-neg] |
 | 架构与仓拓扑 | [架构总览][c-ov]、[K/U/F 替代轨][c-kuf] |
 | 启动与存储 | [启动链与存储][c-boot]、[存储布局][g-stor] |
 | 图形与容器 | [图形与 Sidecar][c-gfx]、[核心运行时][t-core] |
@@ -47,6 +48,8 @@ description: 三张紧凑反查表打通改动目标、归口仓库与源码路�
 | 官网文档与死链 | `npm run docs:build` + `check_hygiene.py` | 零死链，PASS |
 | 任意公开仓 PR | `python3 scripts/check_hygiene.py` | `HYGIENE_GATE=PASS` |
 
+[r-ctr]: /zh/reference/contracts
+[r-neg]: /zh/reference/negative-results
 [c-ov]: /zh/reference/concepts/overview
 [c-kuf]: /zh/reference/concepts/open-silicon-tracks
 [c-boot]: /zh/reference/concepts/boot-and-storage

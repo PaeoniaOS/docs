@@ -43,7 +43,7 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 
 ### 设备、BSP 与内核仓 6 项联动收口清单
 
-1. **官网文档（`PaeoniaOS/docs`）**：同步双语机型页、[设备支持](/zh/devices/) 与 `docs/public/llms.txt`。
+1. **官网文档（`PaeoniaOS/docs`）**：同步双语机型页与 [设备支持](/zh/devices/)；`llms*.txt` 与 `.md` 镜像由 `npm run docs:build` 自动生成。
 2. **旗舰主仓（`PaeoniaOS/PaeoniaOS`）**：同步 `manifests/devices.toml` 与双语 `README*.md`。
 3. **机型登记仓（`PaeoniaOS/devices`）**：同步 `PORTING-MATRIX*.md` 与 `devices/<厂商>/<代号>/device.yaml`。
 4. **组织主页（`PaeoniaOS-Devices/.github`）**：更新 `profile/README*.md`（涉及双组织拓扑变更时一并更新 `PaeoniaOS/.github`）。

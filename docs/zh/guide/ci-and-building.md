@@ -26,11 +26,11 @@ description: 公开仓 GitHub Actions 纯开源 CI 校验边界与设备持有�
 | 仓库 | CI 实测内容 | 证据级别 |
 | :--- | :--- | :--- |
 | [`PaeoniaOS/PaeoniaOS`][hub] | 清单/CLI 单测 + 卫生门禁 | `host-verified` |
-| [`PaeoniaOS/docs`][docs] | VitePress 死链构建 + 卫生门禁 | `host-verified` |
+| [`PaeoniaOS/docs`][docs] | VitePress 构建、`llms*.txt`、表格与卫生 | `host-verified` |
 | [`PaeoniaOS/core`][core] | `bootanimation` CPU 单测 + 卫生 | `host-verified` |
 | [`PaeoniaOS/recovery`][rec] | `clang` 三模式清理器 + 卫生 | `host-verified` |
 | [`PaeoniaOS/builder`][builder] | Schema/CLI 单测 + 卫生门禁 | `host-verified` |
-| [`PaeoniaOS/gki-sdk`][gki] | 纯 Python 单元测试 + 卫生 | `host-verified` |
+| [`PaeoniaOS/gki-sdk`][gki] | 全 9 工具合成夹具单测 + 卫生 | `host-verified` |
 | [`PaeoniaOS/plugin`][plug] | `generic`/`xring-o1` 构建 + 清理器 | `host-verified` |
 | [`xiaomi-xring-o1-kernel`][x-kern] | `dtc` 叠加层、`dtbo.img` 与 KMI | `host-verified` |
 | [`ohos-kernel-drivers`][kdrv]、[`mesa-ohos`][mesa] | 仅文档与卫生校验（`RFC 骨架`） | `planned` |

@@ -35,7 +35,7 @@
 | `/zh/porting/` | `docs/{,zh/}porting/` | 准入、Stage 0-4、`device.yaml`、子系统 |
 | `/zh/devices/` | `docs/{,zh/}devices/` | 9 芯片 / 13 机型总览与主力实机页 |
 | `/zh/reference/` | `docs/{,zh/}{reference,tools,community,legal}/` | 反查枢纽、原理、工具、52 条上游参考 |
-| `/public/` | `docs/public/` | `CNAME`、`robots.txt`、SVG、`llms.txt` |
+| `/public/` | `docs/public/` | `CNAME`、`robots.txt`、SVG、Schema（`llms*.txt` 构建期自动生成） |
 
 历史路由（`/architecture/*`、`/ops/known-issues`、`/community/faq`、`/guide/porting-guide`、`/devices/manifest-schema`）保留轻量跳转页，确保零 404。
 
@@ -43,10 +43,14 @@
 
 ```bash
 npm install
-npm run docs:dev                  # 启动本地双语预览服务
-npm run docs:build                # 构建静态站点并校验零死链
-python3 scripts/check_hygiene.py  # 校验零私钥、零禁止二进制与 DCO 1.1
+npm run docs:dev                                    # 启动本地双语预览服务
+npm run docs:build                                  # 构建静态站点并自动生成 llms*.txt 与 dist/<route>.md
+node scripts/verify_llms_artifacts.mjs              # 校验 llms*.txt、.md 镜像、零残余 Vue 标签与零 404
+python3 scripts/check_markdown_tables.py --strict-p2 # 校验 <=4 列表格与中英页面对称
+python3 scripts/check_hygiene.py                    # 校验零私钥、零禁止二进制与 DCO 1.1
 ```
+
+> **CI 校验边界**：公开 GitHub Actions 仅校验 DCO 1.1、卫生门禁、Markdown 表格与双语对称（`--strict-p2`）、VitePress 零死链构建、`CNAME`/`robots.txt` 以及生成的 `llms*.txt` / `.md` 产物；**不**校验外部第三方链接可达性、真实浏览器渲染效果或设备固件构建。
 
 ## 参考资料与致谢
 

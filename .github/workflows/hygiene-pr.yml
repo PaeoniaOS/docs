@@ -1,3 +1,5 @@
+# CI Scope — Verifies: reusable org hygiene & DCO 1.1 gate, local hygiene & Markdown table symmetry (--strict-p2), VitePress dead-link build, CNAME/robots.txt integrity, and generated llms*.txt / dist/<route>.md artifacts.
+# CI Scope — Does NOT verify: live GitHub Pages deployment, external third-party URL reachability, browser layout rendering, or device firmware/kernel compilation.
 name: Docs Pull Request Hygiene & Build Gate
 
 on:
@@ -18,8 +20,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Run Local Hygiene Check
-        run: python3 scripts/check_hygiene.py
+      - name: Run Local Hygiene & Table Check
+        run: |
+          python3 scripts/check_hygiene.py
+          python3 scripts/check_markdown_tables.py --strict-p2
       - name: Setup Node.js 22
         uses: actions/setup-node@v7
         with:
@@ -28,5 +32,6 @@ jobs:
         run: |
           npm install
           npm run docs:build
+          node scripts/verify_llms_artifacts.mjs
           python3 -c "import os, stat, sys; p = 'docs/.vitepress/dist/CNAME'; st = os.lstat(p); ok = (not os.path.islink(p)) and os.path.isfile(p) and stat.S_ISREG(st.st_mode) and open(p, 'rb').read() == b'paeoniaos.com\n'; sys.exit(0 if ok else 1)"
           python3 -c "import os, stat, sys; r = 'docs/.vitepress/dist/robots.txt'; rst = os.lstat(r); dirs = [ln for ln in (l.split('#', 1)[0].strip() for l in open(r, 'r', encoding='utf-8').read().splitlines()) if ln]; kv = [(d.partition(':')[0].strip().lower(), d.partition(':')[2].strip()) for d in dirs if ':' in d]; rok = (not os.path.islink(r)) and os.path.isfile(r) and stat.S_ISREG(rst.st_mode) and len(kv) == len(dirs) and all(k != 'disallow' for k, _ in kv) and any(k == 'user-agent' and v == '*' for k, v in kv) and any(k == 'allow' and v == '/' for k, v in kv) and any(k == 'sitemap' and v == 'https://paeoniaos.com/sitemap.xml' for k, v in kv); sys.exit(0 if rok else 1)"
