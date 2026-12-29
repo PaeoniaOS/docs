@@ -46,12 +46,12 @@
 | `docs/architecture/`, `docs/zh/architecture/` | 6 pairs | Dual-org boundaries, boot and storage, GPU cross-ABI bridge and Sidecar, SELinux, recovery and plugins, and open-silicon K/U/F tracks. |
 | `docs/devices/`, `docs/zh/devices/` | 5 pairs | Stage 0-4 matrix, Xiaomi 15S Pro (`dijun`), Huawei MatePad Air 2024 (Soft Light Edition), Huawei Qingyun L420x, and `device.yaml` schema. |
 | `docs/tools/`, `docs/zh/tools/` | 5 pairs | `core`, `builder`, 9 `gki-sdk` commands, `PaeoniaOS Recovery`, and `plugin`. |
-| `docs/legal/`, `docs/community/`, home | 7 pairs | Home page, compliance policy, changelog, engineering roadmap, contributing, FAQ, and acknowledgements. |
+| `docs/legal/`, `docs/community/`, home | 8 pairs | Home page, compliance policy, changelog, engineering roadmap, contributing, FAQ, acknowledgements, and upstream references. |
 | `docs/public/` | Assets | `CNAME` (`paeoniaos.com`), `robots.txt`, brand marks, 5 dual-theme SVG diagram sets, 12 linear module icons, `llms.txt`, and `device.schema.json`. |
 
 ## Local Preview & Checks
 
-Every English route under `docs/` has a 1:1 Chinese peer under `docs/zh/` (`32 == 32`), and `docs:build` fails on any dead internal link:
+Every English route under `docs/` has a 1:1 Chinese peer under `docs/zh/` (`33 == 33`), and `docs:build` fails on any dead internal link:
 
 ```bash
 npm install
@@ -59,6 +59,13 @@ npm run docs:dev                  # Local bilingual preview server
 npm run docs:build                # Build static site, sitemap.xml, and verify zero dead links
 python3 scripts/check_hygiene.py  # Check zero secrets, zero forbidden blobs, and DCO 1.1
 ```
+
+## References & Credits
+
+- [VitePress](https://vitepress.dev/) (`MIT`) static documentation site generator
+- [OpenHarmony](https://www.openharmony.cn/) (`Apache-2.0`) and [Linux Kernel Documentation](https://docs.kernel.org/) (`GPL-2.0-only`)
+- [Android Open Source Project (AOSP)](https://source.android.com/) (`Apache-2.0`) and [SPDX License List](https://spdx.org/licenses/)
+- Full categorized upstream catalog (52 verified links): [paeoniaos.com/community/references](https://paeoniaos.com/community/references)
 
 ## License & Contributing
 
