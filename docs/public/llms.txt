@@ -37,9 +37,9 @@
 
 ## Supported Devices & Manifest Schema
 
-- [Device Support Matrix](https://paeoniaos.com/devices/): Stage 0 to Stage 4 status across 9 SoCs and 13 active devices (`dijun` Stage 3, `jinghu` Slot-A 120Hz SceneBoard/THP verified, `qingyun-l420x` Stage 1, `snowcastle` Stage 1-2, `r11s`, `violin`, `bky-w20n`, Qualcomm `SM8850`/`SM8550`/`SM8250`, `cancunf`) plus archival rules.
+- [Device Support Matrix](https://paeoniaos.com/devices/): Stage 0 to Stage 4 status across 9 SoCs and 13 active devices (`dijun` Stage 3, `bky-w20n` Stage 3, `jinghu` Slot-A 120Hz SceneBoard/THP verified, `qingyun-l420x` Stage 1, `snowcastle` Stage 1-2, `r11s`, `violin`, Qualcomm `SM8850`/`SM8550`/`SM8250`, `cancunf`) plus archival rules.
 - [Xiaomi 15S Pro (dijun)](https://paeoniaos.com/devices/xiaomi-dijun): Stage 3 (`Linux 6.18.67-4k` LTS, Day-0 `SELinux Enforcing=1` verified, 1Hz GRAM AOD, DP-1 partial pending retest) hardware matrix, known limits, open K/U/F links, and build commands.
-- [Huawei MatePad Air 2024 (Soft Light Edition) (BKY-W20N)](https://paeoniaos.com/devices/huawei-bky-w20n): `Kirin T90` (`hisilicon,charlotte`) `2+2` private incubation topic covering security positioning and repo convergence.
+- [Huawei MatePad Air 2024 (Soft Light Edition) (BKY-W20N)](https://paeoniaos.com/devices/huawei-bky-w20n): Stage 3 dual-track `Kirin T90` (`hisilicon,charlotte`) profile (`Linux 6.18.67-lts` Fix 4-P2 with `sdd87` `NO-GO` on `tmpfs`, `5.10.43 #20` H1-B2 TEEOS bridge, native `SLG .130` V2.5 `Enforcing=1`, and merged `PaeoniaOS/devices` manifest).
 - [Huawei Qingyun L420x](https://paeoniaos.com/devices/huawei-qingyun-l420x): Stage 1 status on HiSilicon Kirin 9000C (unmodified UOS `5.10.97-arm64-desktop-full` kernel + optional `ion_compat.c`, CPU/DRM live frames, Ethernet SSH/SCP + `/dev/sdd7`, native OHOS desktop blocked at `SA10`, GPU/HVGR not started, GPL-3.0 HDI VDI excluded).
 - [Device Manifest Schema](https://paeoniaos.com/devices/manifest-schema): JSON Schema Draft 2020-12 reference for `device.yaml`, `capabilities.json`, `tier0-preload.txt`, and SELinux stage rules.
 
@@ -80,7 +80,7 @@
 - [Open-Silicon K/U/F Tracks (ZH)](https://paeoniaos.com/zh/architecture/open-silicon-tracks): Simplified Chinese open-silicon K/U/F replacement tracks architecture.
 - [Device Support Matrix (ZH)](https://paeoniaos.com/zh/devices/): Simplified Chinese 9-SoC / 13-device Stage 0-4 matrix.
 - [Xiaomi 15S Pro (dijun) (ZH)](https://paeoniaos.com/zh/devices/xiaomi-dijun): Simplified Chinese Xiaomi 15S Pro hardware matrix, known limits, and build commands.
-- [Huawei MatePad Air 2024 (Soft Light Edition) (BKY-W20N) (ZH)](https://paeoniaos.com/zh/devices/huawei-bky-w20n): Simplified Chinese MatePad Air 2024 Soft Light Edition topic.
+- [Huawei MatePad Air 2024 (Soft Light Edition) (BKY-W20N) (ZH)](https://paeoniaos.com/zh/devices/huawei-bky-w20n): Simplified Chinese Stage 3 dual-track hardware matrix, open items, and merged registry links.
 - [Huawei Qingyun L420x (ZH)](https://paeoniaos.com/zh/devices/huawei-qingyun-l420x): Simplified Chinese Huawei Qingyun L420x Stage 1 hardware status and bring-up notes.
 - [Device Manifest Schema (ZH)](https://paeoniaos.com/zh/devices/manifest-schema): Simplified Chinese `device.yaml` JSON Schema reference.
 - [Core Runtime (PaeoniaOS/core) (ZH)](https://paeoniaos.com/zh/tools/core): Simplified Chinese `PaeoniaOS/core` subsystems and verification reference.
