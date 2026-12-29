@@ -110,6 +110,7 @@ export default defineConfig({
               { text: 'Contributing & DCO', link: '/community/contributing' },
               { text: 'Troubleshooting & FAQ', link: '/community/faq' },
               { text: 'Community & Acknowledgements', link: '/community/acknowledgements' },
+              { text: 'Upstream References', link: '/community/references' },
               { text: 'PaeoniaOS-Devices Org', link: 'https://github.com/PaeoniaOS-Devices' }
             ]
           },
@@ -195,7 +196,8 @@ export default defineConfig({
               { text: 'Engineering Roadmap', link: '/community/roadmap' },
               { text: 'Contributing, DCO & Governance', link: '/community/contributing' },
               { text: 'Troubleshooting & FAQ', link: '/community/faq' },
-              { text: 'Community & Acknowledgements', link: '/community/acknowledgements' }
+              { text: 'Community & Acknowledgements', link: '/community/acknowledgements' },
+              { text: 'Upstream References', link: '/community/references' }
             ]
           }
         ],
@@ -228,6 +230,7 @@ export default defineConfig({
               { text: '参与贡献与 DCO 治理', link: '/zh/community/contributing' },
               { text: '常见问题与排障参考', link: '/zh/community/faq' },
               { text: '社区渠道与开源致谢', link: '/zh/community/acknowledgements' },
+              { text: '公共上游参考资料', link: '/zh/community/references' },
               { text: '设备移植组织', link: 'https://github.com/PaeoniaOS-Devices' }
             ]
           },
@@ -326,7 +329,8 @@ export default defineConfig({
               { text: '公开工程路线图', link: '/zh/community/roadmap' },
               { text: '参与贡献、DCO 与治理', link: '/zh/community/contributing' },
               { text: '常见问题与排障参考', link: '/zh/community/faq' },
-              { text: '社区渠道与开源致谢', link: '/zh/community/acknowledgements' }
+              { text: '社区渠道与开源致谢', link: '/zh/community/acknowledgements' },
+              { text: '公共上游参考资料', link: '/zh/community/references' }
             ]
           }
         ],

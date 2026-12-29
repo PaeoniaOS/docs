@@ -4,16 +4,16 @@
 
 > Why "OS" in the organization name? The project brand is Paeonia (peony genus). The GitHub organization name PaeoniaOS marks its focus on OS-level porting engineering (kernels, drivers, boot, system integration), separates it from generic Paeonia, and pairs with PaeoniaOS-Devices.
 
-## Ecosystem Topology (22 Active Public Repositories + 2+2 Device Workspaces)
+## Ecosystem Topology (16 Dual-Org Public Repositories + 6 Personal Companion Repositories)
 
-- **PaeoniaOS (11 Public Repos)**: `PaeoniaOS` (Apache-2.0, entry manifests & `./paeonia` CLI), `.github` (MIT), `docs` (CC-BY-4.0), `core` (Apache-2.0), `builder` (Apache-2.0), `gki-sdk` (MIT), `recovery` (Apache-2.0 + MIT LVGL), `ohos-kernel-drivers` (GPL-2.0-only), `mesa-ohos` (MIT), `devices` (Apache-2.0), `plugin` (Multi-license per-directory isolated plugins).
-- **PaeoniaOS-Devices (5 Public Repos + 47 Private 2+2 Incubation/Firmware Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp` (Apache-2.0), `xiaomi-xring-o1-kernel` (GPL-2.0-only), `hisilicon-charlotte-bsp` (Apache-2.0, Stage 1 CPU/DRM live frames; native OHOS desktop blocked at SA10; GPL-3.0 HDI VDI excluded), `hisilicon-charlotte-kernel` (GPL-2.0-only, unmodified UOS 5.10.97-arm64-desktop-full baseline, config fragment & optional ion_compat.c; GPU/HVGR not started). Standard `2+2` split (`<vendor>-<soc>-{bsp,kernel}` + `<brand>-<codename>-{overlay,firmware}`, plus shared `qualcomm-common`) covers 9 SoCs and 13 active devices.
-- **Hi-Jiajun (6 Public K/U/F & Companion Repos)**: `xiaomi-xring-o1-kernel-modules` (K-Track, GPL-2.0-only), `xiaomi-xring-o1-user-drivers` (U-Track, Apache-2.0 / Apache-2.0 OR MIT + IPC-isolated GPL-2.0-only `modem-gpl2/`), `xiaomi-xring-o1-firmware` (F-Track, Apache-2.0 OR MIT, zero OEM blobs), `xiaomi-dijun-devicetree` (GPL-2.0-only, MIT tools), `OmniSU` (GPL-2.0-only kmod + Apache-2.0 userspace), `mt6639-wifi7-dijun` (GPL-3.0).
+- **PaeoniaOS (11 Public Repos)**: `PaeoniaOS` (Apache-2.0, entry manifests & `./paeonia` CLI), `.github` (MIT), `docs` (CC-BY-4.0), `core` (Apache-2.0), `builder` (Apache-2.0, manifest validator & offline dry-run BYOF planner), `gki-sdk` (MIT), `recovery` (Apache-2.0 + MIT LVGL), `ohos-kernel-drivers` (GPL-2.0-only, **Status: RFC / Directory Scaffold, No Source Code Yet**), `mesa-ohos` (MIT, **Status: RFC / Directory Scaffold, No Source Code Yet**), `devices` (Apache-2.0), `plugin` (Multi-license per-directory isolated plugins).
+- **PaeoniaOS-Devices (5 Public Repos + 47 Private 2+2 Incubation/Firmware Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp` (Apache-2.0), `xiaomi-xring-o1-kernel` (GPL-2.0-only), `hisilicon-charlotte-bsp` (Apache-2.0, Stage 1 CPU/DRM live frames; native OHOS desktop blocked at SA10; GPL-3.0 HDI VDI excluded), `hisilicon-charlotte-kernel` (GPL-2.0-only, unmodified UOS 5.10.97-arm64-desktop-full baseline, config fragment & optional ion_compat.c; GPU/HVGR not started). Standard `2+2` split (`<vendor>-<soc>-{bsp,kernel}` + `<brand>-<codename>-{overlay,firmware}`, plus shared private `qualcomm-common`) covers 9 SoCs and 13 active devices.
+- **Hi-Jiajun Personal Companion Repos (6 Public K/U/F & Companion Repos, Outside Dual Orgs)**: `xiaomi-xring-o1-kernel-modules` (K-Track, GPL-2.0-only), `xiaomi-xring-o1-user-drivers` (U-Track, Apache-2.0 / Apache-2.0 OR MIT + IPC-isolated GPL-2.0-only `modem-gpl2/`), `xiaomi-xring-o1-firmware` (F-Track, Apache-2.0 OR MIT, zero OEM blobs), `xiaomi-dijun-devicetree` (GPL-2.0-only, MIT tools), `OmniSU` (GPL-2.0-only kmod + Apache-2.0 userspace), `mt6639-wifi7-dijun` (GPL-3.0).
 
 ## Home & Getting Started
 
 - [Home](https://paeoniaos.com/): Overview of PaeoniaOS dual-org layout, hardware snapshot, clone commands, Route A/B summary, and community links.
-- [Quickstart & Repository Map](https://paeoniaos.com/guide/getting-started): `./paeonia` and `repo` workspace bootstrap, 22-repository map, PR routing table, and offline verification commands.
+- [Quickstart & Repository Map](https://paeoniaos.com/guide/getting-started): `./paeonia` and `repo` workspace bootstrap, 16 dual-org public + 6 personal companion repository map, PR routing table, and offline verification commands.
 - [CI Builds & Local Compilation](https://paeoniaos.com/guide/ci-and-building): GitHub Actions CI builds for open-source repos vs local BYOF synthesis boundaries.
 - [Storage & super Partitions](https://paeoniaos.com/guide/storage-and-partitions): Physical A/B boot partitions, dynamic super LP geometry, 16-worker EROFS, and read-only calibration partition guards.
 - [Device Porting Guide (Stage 0-4)](https://paeoniaos.com/guide/porting-guide): Practical guide from Stage 0 early logs and GKI ABI alignment to SELinux Enforcing=1 and deep sleep.
@@ -58,12 +58,13 @@
 - [Engineering Roadmap](https://paeoniaos.com/community/roadmap): Priority and dependency-ordered engineering queues (zero calendar timelines), silicon expansion, open K/U/F tracks, and Good First Contributions.
 - [Contributing, DCO & Governance](https://paeoniaos.com/community/contributing): DCO 1.1 sign-off workflow, 22-repo PR routing, `* @Hi-Jiajun` default `CODEOWNERS`, Ubuntu 24.04 `FORTIFY_SOURCE=3` checklist, and silicon team onboarding.
 - [Troubleshooting & FAQ](https://paeoniaos.com/community/faq): Practical answers for Stage-1 PID1 pitfalls, GKI ABI/KCFI mismatches, `TPIDR_EL0` crashes, SELinux Stage 3 vs `dijun` Day-0 Enforcing=1, and licensing.
-- [Community & Acknowledgements](https://paeoniaos.com/community/acknowledgements): GitHub Discussions (`PaeoniaOS/PaeoniaOS/discussions`), Intake Issues, QQ Group `913205784`, voluntary personal sponsorship, security reporting, and upstream acknowledgements.
+- [Community & Acknowledgements](https://paeoniaos.com/community/acknowledgements): Open-source acknowledgements (`#acknowledgements`), GitHub Discussions (`PaeoniaOS/PaeoniaOS/discussions`), Intake Issues, QQ Group `913205784`, voluntary personal sponsorship, and security reporting.
+- [Upstream References](https://paeoniaos.com/community/references): Categorized catalog of 52 verified upstream documentation, Linux kernel subsystem, AOSP/GKI, Mesa/graphics, toolchain, vendor kernel, and peer porting references.
 
-## Simplified Chinese Mirror (All 32 Direct Routes)
+## Simplified Chinese Mirror (All 33 Direct Routes)
 
 - [Home (ZH)](https://paeoniaos.com/zh/): Simplified Chinese landing overview of PaeoniaOS.
-- [Quickstart & Repository Map (ZH)](https://paeoniaos.com/zh/guide/getting-started): Simplified Chinese 22-repository map, `./paeonia` CLI, and offline verification commands.
+- [Quickstart & Repository Map (ZH)](https://paeoniaos.com/zh/guide/getting-started): Simplified Chinese 16 dual-org public + 6 personal companion repository map, `./paeonia` CLI, and offline verification commands.
 - [CI Builds & Local Compilation (ZH)](https://paeoniaos.com/zh/guide/ci-and-building): Simplified Chinese CI builds vs local BYOF synthesis guide.
 - [Storage & super Partitions (ZH)](https://paeoniaos.com/zh/guide/storage-and-partitions): Simplified Chinese A/B boot partitions and dynamic super orchestration guide.
 - [Device Porting Guide (Stage 0-4) (ZH)](https://paeoniaos.com/zh/guide/porting-guide): Simplified Chinese Stage 0 to Stage 4 porting guide.
@@ -93,7 +94,8 @@
 - [Engineering Roadmap (ZH)](https://paeoniaos.com/zh/community/roadmap): Simplified Chinese priority and dependency engineering roadmap.
 - [Contributing, DCO & Governance (ZH)](https://paeoniaos.com/zh/community/contributing): Simplified Chinese DCO 1.1 sign-off and per-repository verification table.
 - [Troubleshooting & FAQ (ZH)](https://paeoniaos.com/zh/community/faq): Simplified Chinese technical troubleshooting FAQ.
-- [Community & Acknowledgements (ZH)](https://paeoniaos.com/zh/community/acknowledgements): Simplified Chinese community channels, voluntary sponsorship, and open-source acknowledgements.
+- [Community & Acknowledgements (ZH)](https://paeoniaos.com/zh/community/acknowledgements): Simplified Chinese open-source acknowledgements, community channels, and voluntary sponsorship.
+- [Upstream References (ZH)](https://paeoniaos.com/zh/community/references): Simplified Chinese categorized catalog of 52 verified upstream OS, kernel, AOSP/GKI, graphics, toolchain, and peer porting references.
 
 ## Optional Machine-Readable Resources
 

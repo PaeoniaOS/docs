@@ -1,6 +1,6 @@
 # CI 自编译与本地构建
 
-公开仓库的 GitHub Actions CI 只编译和测试纯开源代码；**路线 B（本地 BYOF）**合成仅在设备持有人本机的 Git 目录外执行，公开仓不托管任何闭源二进制。
+公开仓库的 GitHub Actions CI 只编译和测试纯开源代码；**路线 B（本地 BYOF）** 合成仅在设备持有人本机的 Git 目录外执行，公开仓不托管任何闭源二进制。
 
 <div class="paeonia-diagram-wrap">
   <img src="/diagrams/byof-build-flow-zh-light.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-light" />

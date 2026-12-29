@@ -82,16 +82,16 @@ const coreRepos: RepoItem[] = [
     name: 'ohos-kernel-drivers',
     licenseType: 'gpl',
     licenseText: 'GPL-2.0-only',
-    enDesc: 'Shared OHOS kernel drivers (accesstokenid, ashmem, ion-compat) and LTS Kconfig fragments.',
-    zhDesc: '跨芯片 OHOS 通用内核驱动（accesstokenid、ashmem、ion-compat）与 LTS Kconfig 片段。'
+    enDesc: 'Status: RFC / Directory Scaffold (No Source Code Yet). Planned home for shared OHOS kernel drivers and LTS Kconfig fragments.',
+    zhDesc: '状态：RFC 与目录骨架（源码待合入）。规划承载跨芯片 OHOS 通用内核驱动与 LTS Kconfig 片段。'
   },
   {
     org: 'PaeoniaOS',
     name: 'mesa-ohos',
     licenseType: 'mit',
     licenseText: 'MIT',
-    enDesc: 'OpenHarmony Mesa 3D WSI, Vulkan ICD templates, and Turnip/Freedreno/PowerVR/PanVK/Venus recipes.',
-    zhDesc: 'OpenHarmony Mesa 3D WSI、Vulkan ICD 模板与 Turnip/Freedreno/PowerVR/PanVK/Venus 配方。'
+    enDesc: 'Status: RFC / Directory Scaffold (No Source Code Yet). Planned home for OpenHarmony Mesa 3D WSI, Vulkan ICD templates, and GPU recipes.',
+    zhDesc: '状态：RFC 与目录骨架（源码待合入）。规划承载 OpenHarmony Mesa 3D WSI、Vulkan ICD 模板与 GPU 配方。'
   },
   {
     org: 'PaeoniaOS',

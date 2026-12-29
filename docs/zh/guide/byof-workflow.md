@@ -1,6 +1,6 @@
 # 路线 A（纯开源）与路线 B（本地 BYOF）工作流
 
-所有公开 PaeoniaOS 仓库不托管任何闭源二进制。构建分两条路线：**路线 A（纯开源）**直接基于上游开源 `OpenHarmony` 与 `Mesa 3D` 构建；**路线 B（本地 BYOF）**在设备持有人本机上结合本人已解锁设备的只读分区合成。
+所有公开 PaeoniaOS 仓库不托管任何闭源二进制。构建分两条路线：**路线 A（纯开源）** 直接接基于上游开源 `OpenHarmony` 与 `Mesa 3D` 构建；**路线 B（本地 BYOF）** 在设备持有人本机上结合本人已解锁设备的只读分区合成。
 
 <div class="paeonia-diagram-wrap">
   <img src="/diagrams/byof-build-flow-zh-light.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-light" />

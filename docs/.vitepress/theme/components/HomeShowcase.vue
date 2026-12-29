@@ -53,7 +53,7 @@ function docUrl(path: string): string {
                 <td><strong>{{ isZh ? '小米 15S Pro' : 'Xiaomi 15S Pro' }}</strong><br><code>dijun</code></td>
                 <td><code>Xiaomi XRING O1</code><br><small>phone / arm64</small></td>
                 <td><StageBadge type="stage-3" /></td>
-                <td>{{ isZh ? 'Linux 6.18.67-4k LTS、Day-0 Enforcing=1 已验证（neverallow == 0）；DP-1 暂列部分正常待复测' : 'Linux 6.18.67-4k LTS, Day-0 Enforcing=1 verified (neverallow == 0); DP-1 partial pending retest' }}</td>
+                <td>{{ isZh ? 'Linux 6.18 LTS 基线、Day-0 Enforcing=1 已验证（neverallow == 0）；DP-1 暂列部分正常' : 'Linux 6.18 LTS baseline, Day-0 Enforcing=1 verified (neverallow == 0); DP-1 currently partial' }}</td>
                 <td><a :href="docUrl('/devices/xiaomi-dijun')">{{ isZh ? '档案' : 'Profile' }}</a> / <a :href="docUrl('/ops/known-issues')">{{ isZh ? '已知问题' : 'Issues' }}</a></td>
               </tr>
               <tr>
@@ -100,13 +100,13 @@ function docUrl(path: string): string {
           <p class="paeonia-section-sub">
             {{
               isZh
-                ? '跨芯片核心与工具（PaeoniaOS 11 座公开仓）和芯片平台移植仓（PaeoniaOS-Devices 5 座公开仓 + 2+2 私有孵化区）物理分离，加上 6 座 Hi-Jiajun 开源 K/U/F 与伴生仓共 22 座活跃公开仓。'
-                : 'Cross-silicon core/tooling (11 public PaeoniaOS repos) and silicon repos (5 public + 2+2 incubating under PaeoniaOS-Devices) stay separate alongside 6 Hi-Jiajun K/U/F companion repos (22 active public repos).'
+                ? '双组织 16 座公开仓（PaeoniaOS 11 座 + PaeoniaOS-Devices 5 座，另含 2+2 私有孵化区）与 6 座 Hi-Jiajun 个人伴生仓物理分离；其中 ohos-kernel-drivers 与 mesa-ohos 当前为 RFC 与目录骨架（源码待合入）。'
+                : '16 dual-org public repositories (11 under PaeoniaOS + 5 under PaeoniaOS-Devices, plus private 2+2 incubation) stay separate from 6 personal companion repositories under Hi-Jiajun; ohos-kernel-drivers and mesa-ohos are currently RFC / directory scaffolds (no source code yet).'
             }}
           </p>
         </div>
         <a :href="docUrl('/guide/getting-started')" class="showcase-more-link">
-          {{ isZh ? '完整 22 仓清单' : 'Full 22-Repo Map' }} &rarr;
+          {{ isZh ? '完整仓库清单' : 'Full Repository Map' }} &rarr;
         </a>
       </div>
 
@@ -265,8 +265,8 @@ function docUrl(path: string): string {
             <a :href="docUrl('/legal/compliance')" class="status-pill-link">
               {{ isZh ? '合规与 BYOF 政策' : 'Compliance & BYOF Policy' }}
             </a>
-            <a :href="docUrl('/community/acknowledgements#sponsorship')" class="status-pill-link">
-              {{ isZh ? '赞赏与致谢' : 'Sponsorship & Credits' }}
+            <a :href="docUrl('/community/acknowledgements#acknowledgements')" class="status-pill-link">
+              {{ isZh ? '开源致谢与赞赏' : 'Acknowledgements & Support' }}
             </a>
           </div>
         </div>
