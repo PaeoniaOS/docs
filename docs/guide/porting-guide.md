@@ -10,6 +10,13 @@ Engineering stages for porting **HarmonyOS & OpenHarmony** onto ARM64 A/B dynami
 
 ## Workspace Bootstrap & `2+2` Repository Layout
 
+<div class="paeonia-diagram-wrap">
+  <img src="/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 Porting Architecture and Workspace Workflow" class="vp-diagram-light" />
+  <img src="/diagrams/porting-2plus2-dark.svg" alt="PaeoniaOS 2+2 Porting Architecture and Workspace Workflow" class="vp-diagram-dark" />
+</div>
+
+<p class="paeonia-diagram-caption"><a href="/diagrams/porting-2plus2-light.svg" target="_blank" rel="noopener">Open Light SVG</a> | <a href="/diagrams/porting-2plus2-dark.svg" target="_blank" rel="noopener">Open Dark SVG</a></p>
+
 Initialize a per-device workspace from [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) (or sync all public repos with `repo`):
 
 ```bash
@@ -91,7 +98,7 @@ Stage 2 exit criterion: native DRM/KMS display output, working touch or keyboard
    - Multi-camera ISP daemon, frame/metadata transport, and NPU RPC bridge.
    - Audio routing (speaker/earpiece/BT/USB-DAC) and `HRil` <-> modem RIL adapter.
    - Each service sits behind an IPC/VDI boundary so native open-source drivers can replace it independently.
-2. Where local vendor GPU libraries are present, load them via `PaeoniaOS/core/hybris-bridge`. ARM64 proprietary GPU libraries inline `mrs xN, tpidr_el0` assuming Bionic TCB offsets; `hybris-bridge` uses static ARM64 `bti c` trampolines (`.text` + `.data.rel.ro`, zero `TEXTREL`, PAC/BTI-safe) to swap `TPIDR_EL0` to a paired Bionic TCB on entry and restore Musl `TPIDR_EL0` on return, falling back to Stage 2 Mesa when vendor GPU libraries are absent.
+2. Where local vendor GPU libraries are present, load them via `PaeoniaOS/core/hybris-bridge`. ARM64 proprietary GPU libraries inline `mrs xN, tpidr_el0` assuming Bionic TCB offsets; `hybris-bridge` implements an in-process GPU cross-ABI bridge (`TPIDR_EL0` dual-TLS switching via static ARM64 `bti c` stubs in `.text` + `.data.rel.ro`, zero `TEXTREL`, PAC/BTI-safe) that swaps `TPIDR_EL0` to a paired Bionic TCB on entry and restores Musl `TPIDR_EL0` on return, falling back to Stage 2 Mesa when vendor GPU libraries are absent.
 3. Register `devices/<vendor>/<codename>/` (`device.yaml`, `capabilities.json`, `tier0-preload.txt`, bilingual READMEs) in `PaeoniaOS/devices` per [Device Manifest Schema](/devices/manifest-schema) and run offline validation:
    ```bash
    paeonia-builder validate-device devices/xiaomi/dijun/device.yaml

@@ -1,4 +1,4 @@
-# Inner-Loop Hotbind Testing (`hotbind_test_harness.sh`)
+# `MS_BIND` Hot-Mount Debug Tool (`hotbind_test_harness.sh`)
 
 Rebuilding and flashing a multi-gigabyte `super` image for every single VDI or daemon edit slows down bring-up and wears flash. [`PaeoniaOS/builder/harness/hotbind_test_harness.sh`](https://github.com/PaeoniaOS/builder/blob/main/harness/hotbind_test_harness.sh) bind-mounts a single compiled binary inside the device's `PID1` mount namespace and restarts only the target OpenHarmony service.
 

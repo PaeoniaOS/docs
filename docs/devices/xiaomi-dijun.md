@@ -80,7 +80,7 @@ Declared in [`devices/xiaomi/dijun/device.yaml`](https://github.com/PaeoniaOS/de
 - Read-only (`ro,norecovery`) modem and calibration partitions: `persist`, `modem_a`, `modem_b`, `nvram`, `nvdata`, `nvcfg`, `protect1`, `protect2`.
 - Keep stock low-level bootchain partitions untouched: `xloader_{a,b}`, `bl2_{a,b}`, `uefi_{a,b}`, `tee_{a,b}`, and physical `gpt`. Never run `flash_all_lock` or re-lock an active ported slot so fastboot rollback remains available.
 - Dual-slot flash sequence: check `fastboot getvar product` twice (`dijun`), flash small target-slot boot partitions first (`boot_b`, `init_boot_b`, `vendor_boot_b`, `dtbo_b`, `recovery_b`, `vbmeta`), stream sparse `super` last, run `fastboot reboot-bootloader` immediately to flush UFS writes, and verify `getvar product` twice again before `set_active` and `reboot`. Do not overwrite `boot_logo_{a,b}` across both slots.
-- Local user-owned BYOF inputs (Approach B, extracted on the owner's machine and never uploaded to Git): `vendor_a`, `odm_a`, `vendor_boot_a`, `dtbo_a`.
+- Local user-owned BYOF inputs (**Route B (Local BYOF)**, extracted on the owner's machine and never uploaded to Git): `vendor_a`, `odm_a`, `vendor_boot_a`, `dtbo_a`.
 
 ## XRING O1 Open-Source K/U/F Companion Track
 

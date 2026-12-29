@@ -2,19 +2,19 @@
 
 [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) 存放采用强著佐权或混合上游协议（如 `GPL-2.0-or-later`）的独立可选插件，使 `PaeoniaOS/core` 与 `PaeoniaOS-Devices/*-bsp` 源码保持纯 `Apache-2.0`。
 
-## 仓库级聚合与运行态许可
+## 目录隔离与运行时许可
 
-仓库静态存放与运行态加载适用不同的许可边界：
+仓库静态存放与运行时加载适用不同的许可边界：
 
-### 仓库级单纯聚合（Mere Aggregation，`GPLv2 Section 2`）
+### 按插件目录独立隔离（不与核心层静态链接，依据 `GPLv2 Section 2`）
 
-顶层脚手架（`Makefile`、`scripts/`、`registry/plugins.json`）采用 `Apache-2.0`。各插件位于独立的 `plugins/<id>/` 目录，自带 `LICENSE`、`NOTICE`、`plugin.json` 与测试，不静态链接进 `PaeoniaOS/core` 或 `*-bsp`。
+顶层脚手架（`Makefile`、`scripts/`、`registry/plugins.json`）采用 `Apache-2.0`。各插件位于独立的 `plugins/<id>/` 目录，自带 `LICENSE`、`NOTICE`、`plugin.json` 与测试，不与 `PaeoniaOS/core` 或 `*-bsp` 静态链接。
 
-### 运行态组合
+### 运行时组合
 
 | 调用方式 | 生效许可要求 |
 | :--- | :--- |
-| 进程内动态加载（`dlopen`） | 将 `GPL-2.0-or-later` 动态库载入 `Apache-2.0` 宿主进程时，组合运行态整体遵循 `GPL-3.0-or-later` 兼容条款（依赖 `or later` 条款，`Apache-2.0` 与 `GPL-3.0` 兼容）。 |
+| 进程内动态加载（`dlopen`） | 将 `GPL-2.0-or-later` 动态库载入 `Apache-2.0` 宿主进程时，组合运行时整体遵循 `GPL-3.0-or-later` 兼容条款（依赖 `or later` 条款，`Apache-2.0` 与 `GPL-3.0` 兼容）。 |
 | 独立进程（CLI / IPC） | 若宿主进程须保持纯 `Apache-2.0`，通过独立进程经 CLI/IPC 调用插件，或不启用该插件。 |
 
 ## 现有插件：`cb1-hdr`（`GPL-2.0-or-later`）

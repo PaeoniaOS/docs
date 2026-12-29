@@ -23,11 +23,11 @@ Sponsorship is voluntary and non-transactional. It grants no entitlement to clos
 | :--- | :--- | :--- |
 | OpenHarmony | `Apache-2.0` | Core OS architecture, HDF/HDI/VDI interfaces, Musl userland, system service contracts |
 | Linux Kernel & AOSP | `GPL-2.0-only` / `Apache-2.0` | Kernel subsystems, DRM/KMS, `DMA-BUF`, ConfigFS, `liblp`, `Linux-syscall-note` UAPI |
-| Mesa 3D (`PanVK`, `Panfrost`, `Turnip`, `Freedreno`, `PowerVR`, `Venus`, `Zink`, `RADV`, `ANV`) | `MIT` | Open-source Vulkan and OpenGL drivers for Approach A bring-up and fallback (`PaeoniaOS/mesa-ohos`) |
+| Mesa 3D (`PanVK`, `Panfrost`, `Turnip`, `Freedreno`, `PowerVR`, `Venus`, `Zink`, `RADV`, `ANV`) | `MIT` | Open-source Vulkan and OpenGL drivers for **Route A (Pure OSS)** bring-up and fallback (`PaeoniaOS/mesa-ohos`) |
 | `libhybris` | `Apache-2.0` | Design reference for bridging Bionic libraries across C runtimes |
 | LVGL (`v9.2.2`) | `MIT` | Embedded graphics engine used by `PaeoniaOS/recovery` |
 | `CroqueMr/libreelec-CB1` | `GPL-2.0-or-later` | Dynamic HDR FEL reconstruction and RPU reference for the optional `cb1-hdr` plugin in `PaeoniaOS/plugin` |
 | Noto Sans | `SIL OFL 1.1` | Typeface used to generate precomputed Euclidean SDF wordmark data in `PaeoniaOS/recovery` and `paeonia-bootanim` |
 | [`ljlVink/haucet`](https://github.com/ljlVink/haucet) | `GPL-3.0-only` | Optional, user-installed external read-only firmware unpacker (`online`, `unpack`, `partition-info`, `oeminfo`, `entropy` out-of-process only; never embedded, redistributed, or relicensed) |
-| `Waydroid 1.6.3` / `Lepton` / `Redroid` & `hapsigner-rs` | `MIT` (`hapsigner-rs`) | Phase-2 open-source Android container and signing toolchain references |
+| `Waydroid 1.6.3` / `Lepton` / `Redroid` & `hapsigner-rs` | `MIT` (`hapsigner-rs`) | Phase-2 open-source Android container runtime and signing toolchain references |
 | `AnyHarmonyOS` & `AnyHarmonyOSNext` | Community | Early porting explorations in non-invasive multi-stage boot and compatibility layers |

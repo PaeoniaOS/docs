@@ -1,6 +1,11 @@
 # Architecture Overview
 
-PaeoniaOS is a porting layer, not a standalone operating system or distribution. It runs HarmonyOS and OpenHarmony userland on ARM64 and x86_64 hardware across strict license boundaries, with zero proprietary binary hosting, supporting both open-source drivers (Approach A) and local read-only firmware reuse (Approach B).
+PaeoniaOS is a porting layer, not a standalone operating system or distribution. It runs HarmonyOS and OpenHarmony userland on ARM64 and x86_64 hardware across strict license boundaries, with zero proprietary binary hosting, supporting both **Route A (Pure OSS)** and **Route B (Local BYOF)** local read-only firmware reuse.
+
+## Ecosystem Repository Map
+
+<img class="vp-diagram-light" src="/diagrams/ecosystem-map-light.svg" alt="PaeoniaOS 22-Repository Ecosystem Map (Light)" />
+<img class="vp-diagram-dark" src="/diagrams/ecosystem-map-dark.svg" alt="PaeoniaOS 22-Repository Ecosystem Map (Dark)" />
 
 ## Layered Stack and Organization Boundary
 
@@ -11,10 +16,10 @@ Public development spans 22 active repositories: 11 under `PaeoniaOS`, 5 under `
 ### Cross-Silicon Core and Shared Stacks (`PaeoniaOS/*`, 11 public repos)
 
 - `PaeoniaOS/PaeoniaOS` serves as the top-level entry repository; `.github` and `docs` hold org policies, hygiene CI, and documentation.
-- `core`, `recovery`, `builder`, `gki-sdk`, and `devices` contain silicon-independent C/C++/ArkTS runtime components, the graphical recovery engine, build schemas, GKI ABI/KMI gates, and device manifests. Device repos never copy files from `PaeoniaOS/*`; they pin minimum versions (`compatibility.core_min_version`, `builder_min_version`) in `device.yaml`.
+- `core`, `recovery`, `builder`, `gki-sdk`, and `devices` contain silicon-independent C/C++/ArkTS runtime components, the graphical recovery environment (`PaeoniaOS Recovery`), build schemas, GKI ABI/KMI gates, and device manifests. Device repos never copy files from `PaeoniaOS/*`; they pin minimum versions (`compatibility.core_min_version`, `builder_min_version`) in `device.yaml`.
 - `mesa-ohos` maintains OpenHarmony-targeted Mesa 3D graphics drivers covering `Turnip`, `Freedreno FD5xx`, `PowerVR` (`pvr` + Zink), `PanVK`, and `Venus`.
 - `ohos-kernel-drivers` (`GPL-2.0-only`) provides shared OpenHarmony kernel subsystems (`accesstokenid`, `ashmem`, `ion-compat`) and multi-LTS Kconfig fragments.
-- `plugin` groups optional copyleft or mixed-license extensions (such as `cb1-hdr` under `GPL-2.0-or-later`) under `plugins/<id>/` via repository-level mere aggregation (`GPLv2 Section 2`), never statically linked into `core` or `*-bsp`.
+- `plugin` isolates optional copyleft or mixed-license extensions (such as `cb1-hdr` under `GPL-2.0-or-later`) per plugin directory under `plugins/<id>/` (no static linking into `core` or `*-bsp`, per `GPLv2 Section 2`).
 
 ### Per-Silicon Adaptation and Kernel (`PaeoniaOS-Devices/*`, 5 public repos)
 
@@ -33,7 +38,7 @@ Six companion repositories (`xiaomi-xring-o1-kernel-modules`, `xiaomi-xring-o1-u
 | Subsystem | Covered Components | Page |
 | :--- | :--- | :--- |
 | Boot Chain & Storage | Stage-1 3-way router (`early-bringup` / recovery / off-mode charger), `misc+0x1000`, `usb-udc-guard`, dual-slot flash barrier, `super`/`dm-linear`, `switch_root`, 16-worker EROFS, F2FS `HMFS ioctl` | [Boot Chain & Storage](/architecture/boot-and-storage) |
-| Graphics & Sidecar | ARM64 `TPIDR_EL0` static `bti c` GPU bridge, `mesa-ohos` (`Turnip`/`FD5xx`/`PowerVR`/`PanVK`/`Venus`), `composer_vdi`/`buffer_vdi`, isolated `Bionic Sidecar` IPC, Android Container, `K/U/F` replacement path | [Graphics Bridge & Sidecar](/architecture/graphics-and-sidecar) |
+| Graphics & Sidecar | ARM64 `TPIDR_EL0` dual-TLS GPU cross-ABI bridge (`bti c`), `mesa-ohos` (`Turnip`/`FD5xx`/`PowerVR`/`PanVK`/`Venus`), `composer_vdi`/`buffer_vdi`, isolated `Bionic Sidecar` IPC, Android container runtime, `K/U/F` replacement path | [Graphics Bridge & Sidecar](/architecture/graphics-and-sidecar) |
 | Security & Standby | Day-0 `SELinux Enforcing=1` (`dijun`), `neverallow == 0`, hardware `Fail-Closed`, `epoll`/`netlink` daemons, `cgroup.freeze`, deep sleep | [Security, SELinux & Standby](/architecture/security-and-power) |
 | Recovery & Plugins | Split `PaeoniaOS/recovery` (20 C11 modules: LVGL v9.2, `rec_charger`, `rec_boot_ctrl`, `rec_log_export`, `paeonia_vec_raster`) vs `recovery-platform`, external `f2fs-tools`, `PaeoniaOS/plugin` license boundaries | [Recovery & Plugin Isolation](/architecture/recovery-and-plugins) |
 | Open-Silicon K/U/F | OS-neutral silicon stack: K-track kernel modules, U-track userspace drivers (IPC-isolated `modem-gpl2/`), F-track zero-blob firmware (`F-1`/`F-2`/`F-3`), DeviceTree | [Open-Silicon K/U/F Tracks](/architecture/open-silicon-tracks) |

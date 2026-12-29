@@ -1,8 +1,11 @@
 # 跨芯片图形恢复与多协议插件隔离架构
 
-为保持 `PaeoniaOS/core` 与各芯片 BSP 仓纯 `Apache-2.0`，图形恢复核心（`PaeoniaOS/recovery`）与可选多协议插件（`PaeoniaOS/plugin`）独立拆仓并明确分层与运行态边界。
+为保持 `PaeoniaOS/core` 与各芯片 BSP 仓纯 `Apache-2.0`，图形恢复环境（PaeoniaOS Recovery，`PaeoniaOS/recovery`）与可选多协议插件（`PaeoniaOS/plugin`）独立拆仓并明确分层与运行时边界。
 
 ## 两层跨芯片图形恢复（`PaeoniaOS/recovery`）
+
+<img class="vp-diagram-light" src="/diagrams/recovery-architecture-light.svg" alt="PaeoniaOS 图形恢复环境两层架构图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/recovery-architecture-dark.svg" alt="PaeoniaOS 图形恢复环境两层架构图（深色）" />
 
 <ArchitectureDiagram diagram="recovery-layers" />
 
@@ -28,8 +31,8 @@
 
 | 隔离层面 | 机制 | 许可边界 |
 | :--- | :--- | :--- |
-| 仓库与存储层 | 单纯聚合（`GPLv2 Section 2`）：顶层 `Makefile`、`scripts/` 与 `registry/plugins.json` 为 `Apache-2.0`；每个插件独立置于 `plugins/<id>/` 并自带 `LICENSE`、`NOTICE` 与 `plugin.json`，不静态链接进 `core` 或 `*-bsp`。 | 存放 `cb1-hdr` 等插件不改变 `PaeoniaOS/core` 与 `*-bsp` 源码态的 `Apache-2.0` 许可。 |
-| 进程内运行态（`dlopen`） | 将 `GPL-2.0-or-later` 动态库（如 `libuniohos_cb1_hdr.so`）加载到 `Apache-2.0` 宿主进程。 | 组合后的运行态按 `GPL-3.0-or-later` 兼容条款运行（借助 `or later` 条款，`Apache-2.0` 与 `GPL-3.0` 兼容）。 |
-| 独立进程运行态（CLI / IPC） | 以独立子进程通过 CLI / IPC 调用插件，或在构建时省略该插件。 | 宿主进程运行态保持纯 `Apache-2.0`。 |
+| 仓库与存储层 | 按插件目录独立隔离（不与核心层静态链接，依据 `GPLv2 Section 2`）：顶层 `Makefile`、`scripts/` 与 `registry/plugins.json` 为 `Apache-2.0`；每个插件独立置于 `plugins/<id>/` 并自带 `LICENSE`、`NOTICE` 与 `plugin.json`。 | 存放 `cb1-hdr` 等插件不改变 `PaeoniaOS/core` 与 `*-bsp` 源码态的 `Apache-2.0` 许可。 |
+| 进程内运行时（`dlopen`） | 将 `GPL-2.0-or-later` 动态库（如 `libuniohos_cb1_hdr.so`）加载到 `Apache-2.0` 宿主进程。 | 组合后的运行时按 `GPL-3.0-or-later` 兼容条款运行（借助 `or later` 条款，`Apache-2.0` 与 `GPL-3.0` 兼容）。 |
+| 独立进程运行时（CLI / IPC） | 以独立子进程通过 CLI / IPC 调用插件，或在构建时省略该插件。 | 宿主进程运行时保持纯 `Apache-2.0`。 |
 
 `cb1-hdr` 的输出模式（`SINK=generic` 与 `SINK=xring-o1`）与插件提交流程见 [可选扩展插件（`PaeoniaOS/plugin`）](/zh/tools/plugins)。

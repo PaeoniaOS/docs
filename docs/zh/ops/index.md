@@ -42,7 +42,7 @@ fastboot flash super super.img
 ### `set_active` 前后强制 `reboot bootloader` 刷盘
 
 ::: danger 必须经过 Bootloader 重启屏障
-现代 UFS / UEFI Fastboot 实现上，刷完 `super` 或执行 `fastboot set_active` 后直接 `fastboot reboot` 可能遭遇写缓存未落盘或槽位状态陈旧。切槽前后必须重启一次 Bootloader 并复验 `product` 再开机。
+现代 UFS / UEFI Fastboot 实现上，刷完 `super` 或执行 `fastboot set_active` 后直接 `fastboot reboot` 可能遭遇写缓存尚未刷入存储或槽位状态陈旧。切槽前后必须重启一次 Bootloader 并复验 `product` 再开机。
 :::
 
 ```bash

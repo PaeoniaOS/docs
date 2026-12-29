@@ -32,7 +32,7 @@ devices/<厂商>/<代号>/
 | `selinux` | `target_mode`, `zero_neverallow` | `target_mode`（`enforcing` / `permissive`），**`zero_neverallow` 必须为 `true`**；可选 `enforcement_model`（`day-0` / `two-stage` / `permissive`）与 `two_stage_boot_done`。 |
 | `power` | `standby_cpu_budget_pct` | 休眠守护 CPU 预算上限不超过 `5.0`%；可选 `charge_bypass_percent`（`50` 至 `100`）。 |
 | `safety` | *（对象）* | 可选 `oled_bri_zero_guard`、`untouched_bootchain_partitions` 与 `ufs_readonly_partitions`。 |
-| `byof_inputs` | `zero_remote_blobs`, `local_partitions` | **`zero_remote_blobs` 必须为 `true`**；`local_partitions` 列出本地需提供的只读分区名（方式 A 纯开源可为空数组 `[]`）。 |
+| `byof_inputs` | `zero_remote_blobs`, `local_partitions` | **`zero_remote_blobs` 必须为 `true`**；`local_partitions` 列出本地需提供的只读分区名（**路线 A（纯开源）** 可为空数组 `[]`）。 |
 
 ### 一底两顶与轻侵入可选扩展字段（向后兼容）
 

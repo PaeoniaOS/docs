@@ -1,8 +1,11 @@
 # Cross-Silicon Graphical Recovery & Multi-License Plugin Isolation
 
-To keep `PaeoniaOS/core` and per-silicon BSP repos strictly `Apache-2.0`, the graphical recovery engine (`PaeoniaOS/recovery`) and optional copyleft/mixed-license extensions (`PaeoniaOS/plugin`) live in dedicated repositories with explicit layering and runtime boundaries.
+To keep `PaeoniaOS/core` and per-silicon BSP repos strictly `Apache-2.0`, the graphical recovery environment (`PaeoniaOS Recovery`, `PaeoniaOS/recovery`) and optional copyleft/mixed-license extensions (`PaeoniaOS/plugin`) live in dedicated repositories with explicit layering and runtime boundaries.
 
 ## Two-Layer Graphical Recovery (`PaeoniaOS/recovery`)
+
+<img class="vp-diagram-light" src="/diagrams/recovery-architecture-light.svg" alt="PaeoniaOS Recovery Two-Layer Architecture (Light)" />
+<img class="vp-diagram-dark" src="/diagrams/recovery-architecture-dark.svg" alt="PaeoniaOS Recovery Two-Layer Architecture (Dark)" />
 
 <ArchitectureDiagram diagram="recovery-layers" />
 
@@ -18,7 +21,7 @@ To keep `PaeoniaOS/core` and per-silicon BSP repos strictly `Apache-2.0`, the gr
 
 ### Silicon Adaptation Layer (`PaeoniaOS-Devices/<vendor>-<soc>-bsp/common/recovery-platform/`, `Apache-2.0`)
 
-Holds per-SoC hardware bindings separately from the core engine. On `XRING O1`, `common/recovery-platform/` contains `25` files (`10` host-tested hardware binding sources plus the `stage1-init/` router) covering DRM/KMS atomic modeset, touchscreen and linear haptics, USB ConfigFS FunctionFS (`ACM` + `HDC` + `Fastbootd`), early `.ko` DAG loading, charger telemetry, and Stage-1 boot routing.
+Holds per-SoC hardware bindings separately from the core recovery layer. On `XRING O1`, `common/recovery-platform/` contains `25` files (`10` host-tested hardware binding sources plus the `stage1-init/` router) covering DRM/KMS atomic modeset, touchscreen and linear haptics, USB ConfigFS FunctionFS (`ACM` + `HDC` + `Fastbootd`), early `.ko` DAG loading, charger telemetry, and Stage-1 boot routing.
 
 Build and host-test commands are in [PaeoniaOS Graphical Recovery](/tools/recovery).
 
@@ -28,7 +31,7 @@ Optional hardware features derived from strong-copyleft upstream projects (such 
 
 | Boundary Layer | Mechanism | License Implication |
 | :--- | :--- | :--- |
-| Repository & Storage | Mere Aggregation (`GPLv2 Section 2`): top-level `Makefile`, `scripts/`, and `registry/plugins.json` are `Apache-2.0`; each plugin under `plugins/<id>/` carries its own `LICENSE`, `NOTICE`, and `plugin.json` and never statically links into `core` or `*-bsp`. | Hosting `cb1-hdr` in `PaeoniaOS/plugin` leaves `PaeoniaOS/core` and `*-bsp` pure `Apache-2.0` in source form. |
+| Repository & Storage | Isolated per plugin directory (no static linking into `core` or `*-bsp`, per `GPLv2 Section 2`): top-level `Makefile`, `scripts/`, and `registry/plugins.json` are `Apache-2.0`; each plugin under `plugins/<id>/` carries its own `LICENSE`, `NOTICE`, and `plugin.json`. | Hosting `cb1-hdr` in `PaeoniaOS/plugin` leaves `PaeoniaOS/core` and `*-bsp` pure `Apache-2.0` in source form. |
 | In-Process Runtime (`dlopen`) | Dynamically loading a `GPL-2.0-or-later` shared library (e.g. `libuniohos_cb1_hdr.so`) into an `Apache-2.0` host process. | Combined runtime operates under `GPL-3.0-or-later` compatibility (via the "or later" clause, since `Apache-2.0` is compatible with `GPL-3.0`). |
 | Out-of-Process Runtime (CLI / IPC) | Running the plugin as a standalone process over CLI/IPC, or omitting it at build time. | Host process remains `Apache-2.0` at runtime. |
 

@@ -1,6 +1,9 @@
 # Builder 工具链与存储打包（`PaeoniaOS/builder`）
 
-[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)（`Apache-2.0`，包名 `paeonia-builder`，兼容别名 `uniohos-builder`）用于 HarmonyOS / OpenHarmony 移植（非独立操作系统），包含 `device.yaml` 校验器、方式 A OpenHarmony 规格查询 CLI、方式 B 离线 BYOF 规划器、16 核单档 EROFS 存储工具（`fs-tools/`）以及单文件热挂载工装（`harness/`）。
+[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)（`Apache-2.0`，包名 `paeonia-builder`，兼容别名 `uniohos-builder`）用于 HarmonyOS / OpenHarmony 移植（非独立操作系统），包含 `device.yaml` 校验器、**路线 A（纯开源）** OpenHarmony 规格查询 CLI、**路线 B（本地 BYOF）** 离线规划器、16 核单档 EROFS 存储工具（`fs-tools/`）以及单文件 `MS_BIND` 热挂载调试工具（`harness/`）。
+
+<img class="vp-diagram-light" src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS 双轨构建与本地 BYOF 流程图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS 双轨构建与本地 BYOF 流程图（深色）" />
 
 ## 安装
 
@@ -27,7 +30,7 @@ paeonia-builder validate-device examples/dijun-reference.yaml --schema schemas/d
 
 ### `open-base-info`
 
-输出方式 A 纯开源 `Apache-2.0` OpenHarmony 基座根文件系统规格（`paeonia-ohos-open-base-<arch>.erofs`，兼容旧名 `uniohos-open-base-<arch>.erofs`）。
+输出 **路线 A（纯开源）** `Apache-2.0` OpenHarmony 基础根文件系统规格（`paeonia-ohos-open-base-<arch>.erofs`，兼容旧名 `uniohos-open-base-<arch>.erofs`）。
 
 ```bash
 paeonia-builder open-base-info --arch arm64
@@ -45,7 +48,7 @@ paeonia-builder ohos-plan --arch x86_64 --dry-run --json
 
 ### `byof-plan`
 
-校验机型清单并输出可复现的方式 B 五步离线本地合成计划（`remote_blob_downloads: 0`，`bundled_gpl3_binaries: 0`）。按配置支持 `unpacker`（`native` 或外部只读 `haucet-readonly` 子进程）和 `system_patch_mode`（优先 `bind-mount` 免重压 `system.img`，或回退至 `repack` / `hybrid` 16 核 EROFS 打包）。外部只读拆包调用 [`ljlVink/haucet`](https://github.com/ljlVink/haucet)（`GPL-3.0-only`，仅作外部进程调用，不内嵌分发）。
+校验机型清单并输出可复现的 **路线 B（本地 BYOF）** 五步离线本地合成计划（`remote_blob_downloads: 0`，`bundled_gpl3_binaries: 0`）。按配置支持 `unpacker`（`native` 或外部只读 `haucet-readonly` 子进程）和 `system_patch_mode`（优先 `bind-mount` 免重压 `system.img`，或回退至 `repack` / `hybrid` 16 核 EROFS 打包）。外部只读拆包调用 [`ljlVink/haucet`](https://github.com/ljlVink/haucet)（`GPL-3.0-only`，仅作外部进程调用，不内嵌分发）。
 
 ```bash
 paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run
@@ -59,14 +62,14 @@ paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run --jso
 | `ohos-plan` | *（无）* | `--device <device_yaml>`、`--arch arm64\|x86_64`（默认 `arm64`）、`--dry-run`、`--json` |
 | `byof-plan` | `--device <device_yaml>` | `--schema <路径>`、`--dry-run`（默认开启）、`--json` |
 
-## 存储工具（`fs-tools/`）与热挂载工装（`harness/`）
+## 存储工具（`fs-tools/`）与 `MS_BIND` 热挂载调试工具（`harness/`）
 
 | 路径 | 职责 |
 | :--- | :--- |
 | `fs-tools/tools/` | 统一 16 核单档 EROFS 打包工具（`mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`，禁用 `-Ededupe`，约束 `system_b <= 4.0 GiB` 与 `MIN_SUPER_HEADROOM_MIB = 2200.0`），附双遍可复现比对（`R1 == R2`）与 `fsck.erofs` 校验。 |
 | `fs-tools/tools/hmfs_ioctl_compat.h` | 与内核 F2FS 兼容层配套的用户态 `HMFS` `ioctl` UAPI 头文件。 |
 | `fs-tools/configs/` | 通用 `erofs_tier_rules_super_v21.json` 与 `erofs_compress_hints_super_v21.txt` 模板。 |
-| `harness/hotbind_test_harness.sh` | 单文件 `MS_BIND` 内环调试工装，用法见 [单文件热挂载调试（MS_BIND）](/zh/guide/hotbind-iteration)。 |
+| `harness/hotbind_test_harness.sh` | 单文件 `MS_BIND` 热挂载调试工具，用法见 [单文件热挂载调试（MS_BIND）](/zh/guide/hotbind-iteration)。 |
 
 ## 测试与卫生检查
 

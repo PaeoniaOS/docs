@@ -1,6 +1,6 @@
 # Open-Silicon K / U / F Replacement Tracks
 
-Approach B (BYOF) brings up hardware using read-only firmware already on an unlocked device. In parallel, PaeoniaOS replaces closed-source kernel modules, userspace HALs, and plaintext firmware tooling with OS-neutral open-source code split into three tracks: **K (Kernel)**, **U (Userspace)**, and **F (Firmware)**.
+**Route B (Local BYOF)** brings up hardware using read-only firmware already on an unlocked device. In parallel, PaeoniaOS replaces closed-source kernel modules, userspace HALs, and plaintext firmware tooling with OS-neutral open-source code split into three tracks: **K (Kernel)**, **U (Userspace)**, and **F (Firmware)**.
 
 Using Xiaomi `XRING O1` (`dijun` / `violin`) as the reference silicon, `@Hi-Jiajun` publishes these tracks across 6 public companion repositories (K/U/F, DeviceTree, `mt6639-wifi7-dijun`, and `OmniSU`) with zero vendor binaries and strict license separation.
 

@@ -33,7 +33,7 @@ GKI 6.6 / 6.18 内核强制检查 `EXTENDED_MODVERSIONS` 符号 CRC、`.gnu.link
 :::
 
 ::: details 为什么在 OpenHarmony Musl 线程里直接调用厂商 GPU 动态库会崩溃？
-ARM64 Android GPU 驱动会内联 `mrs xN, tpidr_el0` 按 Bionic TCB 偏移访问 TLS，与 Musl libc 布局冲突。Stage 2 先用开源 Mesa（`PaeoniaOS/mesa-ohos`：`PanVK`、`Turnip`、`Freedreno`、`PowerVR`、`Venus`）点亮显示，Stage 3 再启用 [`PaeoniaOS/core/hybris-bridge`](/zh/architecture/graphics-and-sidecar) 的静态 `bti c` 双 TLS 跳板。
+ARM64 Android GPU 驱动会内联 `mrs xN, tpidr_el0` 按 Bionic TCB 偏移访问 TLS，与 Musl libc 布局冲突。Stage 2 先用开源 Mesa（`PaeoniaOS/mesa-ohos`：`PanVK`、`Turnip`、`Freedreno`、`PowerVR`、`Venus`）点亮显示，Stage 3 再启用 [`PaeoniaOS/core/hybris-bridge`](/zh/architecture/graphics-and-sidecar) 的静态 `bti c` GPU 跨 ABI 桥接层（`TPIDR_EL0` 双 TLS 切换）。
 :::
 
 ::: details 为什么通用移植规则允许 Stage 3 处于 Permissive，而小米 15S Pro（dijun）在 Stage 3 就已验证 Day-0 SELinux Enforcing=1？
@@ -46,12 +46,12 @@ ARM64 Android GPU 驱动会内联 `mrs xN, tpidr_el0` 按 Bionic TCB 偏移访�
 
 ## 许可边界、BYOF 与社区协作
 
-::: details 可以把本地合成的方式 B 镜像或提取的 vendor 闭源固件上传到 GitHub Releases 或 PR 吗？
-不可以。`PaeoniaOS` 与 `PaeoniaOS-Devices` 全部 Git 仓库与 GitHub Releases 均不托管闭源二进制。公开分享仅提交开源代码、构建脚本、补丁与 `device.yaml` 清单，方式 B 本地合成仅在设备持有人本机执行。
+::: details 可以把本地合成的路线 B（本地 BYOF）镜像或提取的 vendor 闭源固件上传到 GitHub Releases 或 PR 吗？
+不可以。`PaeoniaOS` 与 `PaeoniaOS-Devices` 全部 Git 仓库与 GitHub Releases 均不托管闭源二进制。公开分享仅提交开源代码、构建脚本、补丁与 `device.yaml` 清单，**路线 B（本地 BYOF）** 本地合成仅在设备持有人本机执行。
 :::
 
 ::: details 如果我想使用 GPL-2.0-or-later 插件的能力，同时让宿主进程保持纯 Apache-2.0，应该怎么做？
-将该插件以独立子进程方式通过 CLI 或 IPC 调用（或不启用该可选插件）。若在 `Apache-2.0` 进程内通过 `dlopen` 载入 `cb1-hdr` 等 `GPL-2.0-or-later` 动态库，运行态整体须遵循 `GPL-3.0-or-later` 兼容条款。
+将该插件以独立子进程方式通过 CLI 或 IPC 调用（或不启用该可选插件）。若在 `Apache-2.0` 进程内通过 `dlopen` 载入 `cb1-hdr` 等 `GPL-2.0-or-later` 动态库，运行时整体须遵循 `GPL-3.0-or-later` 兼容条款。
 :::
 
 ::: details 在哪里进行技术讨论，或私密反馈安全漏洞与版权问题？

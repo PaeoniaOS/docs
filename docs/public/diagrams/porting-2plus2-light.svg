@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="PaeoniaOS 2+2 Repository Architecture and paeonia-ws Workspace Workflow">
+  <defs>
+    <linearGradient id="p22LBg" x1="0" y1="0" x2="1120" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="p22LGlow" cx="560" cy="40" r="537" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D62846" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#D62846" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="1118" height="678" rx="18" fill="url(#p22LBg)" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1" y="1" width="1118" height="678" rx="18" fill="url(#p22LGlow)"/>
+  <rect x="26" y="20" width="44" height="44" rx="11" fill="#FFFFFF" stroke="#E2B4BE" stroke-width="1.3"/>
+  <g transform="translate(28,22) scale(0.0390625)">
+    <path d="M 184.32 485.14 C 175.78 495.9 166.33 506.2 161.75 519.72 C 148.66 558.4 169.67 595.28 198.2 620.42 C 226.55 645.4 262.85 661.65 299.11 671.29 C 332.67 680.2 367.19 684.19 399.79 696.7 C 425.48 706.56 448.08 721.61 472.22 734.07 C 462.02 712.42 450.21 691.68 441.45 669.23 C 422.45 620.48 412.68 564.16 423.21 512.35 C 432.54 466.47 465.02 425.47 515.26 425.38 C 523.93 425.37 532.59 426.56 540.87 429.14 C 560.91 435.41 574.1 448.48 588.62 462.42 C 587.44 448.9 584.57 436.53 578.81 424.1 C 573.99 413.72 567.68 404.43 559.69 396.23 C 511.13 346.4 430.17 356.77 384 403.87 C 341.87 446.84 329.67 514.08 339.61 571.78 C 343.37 593.68 351.99 613.55 358.15 634.51 C 341.75 620.2 328.45 602.14 316.96 583.62 C 288.38 537.56 271.9 484.94 268.43 430.87 C 266.88 406.75 269.19 383.11 270.69 359.13 C 225.35 353.36 176.67 380.72 171.57 429.42 C 169.48 449.3 176.1 467.43 184.32 485.14 Z" fill="#D62846"/>
+    <path d="M 464.12 230.37 C 448.46 224.48 433.56 218.07 416.39 217.64 C 373.34 216.57 340.73 248.35 322.18 284.32 C 288.43 349.77 285.2 437.47 309.7 506.4 C 315.05 487.73 317.43 467.81 324.55 449.25 C 340.51 407.65 370.66 370.79 411.36 351.4 C 423.98 345.39 437.43 340.91 451.21 338.54 C 458.66 337.27 467.92 338.2 474.91 335.48 C 480.17 333.43 485.04 328.48 489.83 325.46 C 499.45 319.4 509.69 314.54 520.42 310.79 C 555.07 298.69 594.17 299.58 627.68 314.94 C 641 321.05 652.51 330.08 664.45 338.2 C 663.33 325.66 660.58 313.46 656.75 301.35 C 639 245.22 594.57 180.12 527.06 191.08 C 517.19 192.68 507.58 195.87 498.76 200.59 C 484.96 207.99 474.42 218.81 464.12 230.37 Z" fill="#D62846"/>
+    <path d="M 465.72 652.7 C 468.52 670.64 478.32 688.86 487.15 705.16 C 513.04 752.92 553.8 799.49 604.27 821.81 C 642.48 838.72 691.65 838.15 719.33 802.6 C 727.8 791.72 732.26 779.74 736.19 766.69 C 754.74 764.06 772.77 762.53 789.47 752.56 C 796.33 748.46 802.51 743.21 807.86 737.28 C 840.11 701.45 830.35 652.52 806.88 615.13 C 795.52 620.94 785.03 629.52 773.93 636.61 C 758.2 646.67 741.74 655.53 724.57 662.9 C 664.24 688.78 593.14 699.25 529.03 681.68 C 505.95 675.35 486.11 664.88 465.72 652.7 Z" fill="#D62846"/>
+    <path d="M 683.8 291.26 C 685.64 309.82 691.72 328.63 693.49 347.74 C 694.23 355.72 694.63 363.71 694.61 371.71 C 694.6 375.97 693.41 381.58 694.6 385.69 C 696.62 392.67 704.33 399.06 708.37 405.12 C 715.35 415.6 721 427.23 725.56 438.95 C 746.93 493.91 739 558.61 705.08 606.88 C 691.81 625.77 675.22 640.53 657.44 654.99 C 677.67 653.84 698.78 645.41 717.52 636.95 C 767.55 614.39 816.18 578.68 845.41 531.49 C 867.23 496.26 875.69 449.8 845.66 416.45 C 836.93 406.76 826.29 400.65 814.96 394.51 C 816.73 377.21 819.55 360.47 814.54 343.21 C 812.32 335.55 808.98 328.14 804.63 321.44 C 778.12 280.58 725.96 279.06 683.8 291.26 Z" fill="#D62846"/>
+    <path d="M 697 444.33 C 691.08 465.71 685.79 486.5 674.34 505.92 C 650.19 546.89 608.37 578.81 562.76 591.92 C 537.91 599.06 510.49 600.56 486.11 590.92 C 470.58 584.79 459.31 574.75 447.12 563.81 C 448.35 573.87 450.83 582.84 455.07 592.24 C 480.11 647.64 543.73 669.56 600.17 652.81 C 683.13 628.19 738.66 524.46 697 444.33 Z" fill="#D62846"/>
+    <path d="M 520.27 342.07 C 531.63 346.27 542.77 350.2 553.05 356.75 C 595.35 383.67 620.18 429.84 616.53 480.28 C 614.79 504.18 605.54 524.85 596.78 546.53 C 645 518.53 680.65 458.19 667.33 401.48 C 655.68 351.94 607.72 325.8 559.01 330.17 C 548.24 331.14 531.14 332.46 522.29 339.38 C 521.41 340.07 521.19 341.44 520.27 342.07 Z" fill="#F38FA3"/>
+    <path d="M 210.22 713.06 C 223.05 724.57 236.39 735.63 249.07 747.4 C 270.15 766.95 290.71 786.77 315.33 801.93 C 360.74 829.88 414.97 838.8 467.25 829.12 C 485.96 825.66 505.27 820.54 521.66 811.23 C 460.52 744.1 372.39 701.68 280.98 703.14 C 257.28 703.52 232.71 705.85 210.22 713.06 Z" fill="#23644C"/>
+  </g>
+  <text x="84.0" y="39.0" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="19.5" font-weight="700">PaeoniaOS 2+2 Porting Split &amp; Workspace Sync Workflow</text>
+  <text x="84.0" y="59.0" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12">Four-repository SoC &amp; device boundary under PaeoniaOS-Devices with shared pools and one-command paeonia-ws setup</text>
+  <rect x="884" y="25" width="210" height="32" rx="9" fill="#FDECEF" stroke="#E5A0AE" stroke-width="1.1"/>
+  <text x="989.0" y="45.0" fill="#9E1B32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">2 SoC  +  2 Device  +  Pools</text>
+  <rect x="24" y="84" width="374" height="346" rx="14" fill="#FFF6F7" stroke="#E5A0AE" stroke-width="1.5"/>
+  <text x="42.0" y="110.0" fill="#B8203B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">SoC Layer (2 Shared Repos / Chipset)</text>
+  <text x="42.0" y="128.0" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Single main branch shared across devices on same SoC</text>
+  <rect x="42" y="142" width="338" height="130" rx="10" fill="#FFFFFF" stroke="#E5A0AE" stroke-width="1.3"/>
+  <text x="56.0" y="164.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2" font-weight="700" style="font-variant-ligatures:none">&lt;vendor&gt;-&lt;soc&gt;-bsp</text>
+  <rect x="56.0" y="173.0" width="92.0" height="18.0" rx="9.0" fill="#FDECEF"/>
+  <text x="102.0" y="185.2" fill="#9E1B32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.4" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Apache-2.0</text>
+  <rect x="156.0" y="173.0" width="108.0" height="18.0" rx="9.0" fill="#E2E8F0"/>
+  <text x="210.0" y="185.2" fill="#334155" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Public Stage 3+</text>
+  <text x="56.0" y="211.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">common/: Shared userspace HALs (12 subsystems)</text>
+  <text x="56.0" y="229.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">common/recovery-platform/: Board recovery HAL</text>
+  <text x="56.0" y="247.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">profiles/&lt;brand&gt;/&lt;codename&gt;/: Board profiles</text>
+  <text x="56.0" y="263.0" fill="#1E5B45" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.3" font-weight="600">Clean-history zero-blob public export</text>
+  <rect x="42" y="284" width="338" height="130" rx="10" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.3"/>
+  <text x="56.0" y="306.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2" font-weight="700" style="font-variant-ligatures:none">&lt;vendor&gt;-&lt;soc&gt;-kernel</text>
+  <rect x="56.0" y="315.0" width="102.0" height="18.0" rx="9.0" fill="#FEF3C7"/>
+  <text x="107.0" y="327.2" fill="#92400E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.4" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">GPL-2.0-only</text>
+  <rect x="166.0" y="315.0" width="108.0" height="18.0" rx="9.0" fill="#E2E8F0"/>
+  <text x="220.0" y="327.2" fill="#334155" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Public Stage 3+</text>
+  <text x="56.0" y="353.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Kernel patch series &amp; LTS defconfig fragments</text>
+  <text x="56.0" y="371.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Pure-text DTS / DTBO overlays &amp; ACPI tables</text>
+  <text x="56.0" y="389.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Out-of-tree .ko driver sources (0 compiled blobs)</text>
+  <text x="56.0" y="405.0" fill="#9A4D09" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.3" font-weight="600">Strict GPL isolation across Linux UAPI</text>
+  <circle cx="416" cy="257" r="14" fill="#FFFFFF" stroke="#D62846" stroke-width="1.5"/>
+  <text x="416.0" y="262.0" fill="#D62846" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="700" text-anchor="middle">+</text>
+  <rect x="434" y="84" width="356" height="346" rx="14" fill="#F2FBF7" stroke="#8ED1B5" stroke-width="1.5"/>
+  <text x="452.0" y="110.0" fill="#1E5B45" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">Device Layer (2 Repos / Model)</text>
+  <text x="452.0" y="128.0" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Isolated board tweaks and proprietary firmware</text>
+  <rect x="452" y="142" width="320" height="130" rx="10" fill="#FFFFFF" stroke="#96D6BC" stroke-width="1.3"/>
+  <text x="466.0" y="164.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" style="font-variant-ligatures:none">&lt;brand&gt;-&lt;codename&gt;-overlay</text>
+  <rect x="466.0" y="173.0" width="92.0" height="18.0" rx="9.0" fill="#FDECEF"/>
+  <text x="512.0" y="185.2" fill="#9E1B32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.4" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Apache-2.0</text>
+  <rect x="566.0" y="173.0" width="124.0" height="18.0" rx="9.0" fill="#E2E8F0"/>
+  <text x="628.0" y="185.2" fill="#334155" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Private -&gt; Public</text>
+  <text x="466.0" y="211.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">device.yaml &amp; capabilities.json metadata</text>
+  <text x="466.0" y="229.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Panel, touch, audio &amp; sensor calibration</text>
+  <text x="466.0" y="247.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Zero binaries; single-owner CODEOWNERS</text>
+  <text x="466.0" y="263.0" fill="#1E5B45" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.3" font-weight="600">Clean export before public graduation</text>
+  <rect x="452" y="284" width="320" height="130" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="466.0" y="306.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" style="font-variant-ligatures:none">&lt;brand&gt;-&lt;codename&gt;-firmware</text>
+  <rect x="466.0" y="315.0" width="110.0" height="18.0" rx="9.0" fill="#FEF3C7"/>
+  <text x="521.0" y="327.2" fill="#92400E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.3" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Always Private</text>
+  <rect x="584.0" y="315.0" width="112.0" height="18.0" rx="9.0" fill="#E2E8F0"/>
+  <text x="640.0" y="327.2" fill="#334155" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">No OSS License</text>
+  <text x="466.0" y="353.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Permanent-private firmware quarantine</text>
+  <text x="466.0" y="371.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">SHA256SUMS.example &amp; extraction notes</text>
+  <text x="466.0" y="389.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Hard-locked by CI Visibility Fuse</text>
+  <text x="466.0" y="405.0" fill="#9A4D09" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.3" font-weight="600">Public OSS tools use *-fw-tools instead</text>
+  <rect x="808" y="84" width="288" height="346" rx="14" fill="#F4F6FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="826.0" y="110.0" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">Cross-SoC Shared Pools</text>
+  <text x="826.0" y="128.0" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Zero copy across vendor repos</text>
+  <rect x="826" y="142" width="252" height="82" rx="9" fill="#FFFFFF" stroke="#E5A0AE" stroke-width="1.2"/>
+  <text x="838.0" y="164.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" style="font-variant-ligatures:none">qualcomm-common</text>
+  <rect x="998.0" y="151.0" width="72.0" height="18.0" rx="9.0" fill="#FDECEF"/>
+  <text x="1034.0" y="163.2" fill="#9E1B32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Apache-2.0</text>
+  <text x="838.0" y="189.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8">SM8850 / SM8550 / SM8250</text>
+  <text x="838.0" y="207.0" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5">SDM660 shared userspace pool</text>
+  <rect x="826" y="234" width="252" height="82" rx="9" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.2"/>
+  <text x="838.0" y="256.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" style="font-variant-ligatures:none">ohos-kernel-drivers</text>
+  <rect x="986.0" y="243.0" width="84.0" height="18.0" rx="9.0" fill="#FEF3C7"/>
+  <text x="1028.0" y="255.2" fill="#92400E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">GPL-2.0-only</text>
+  <text x="838.0" y="281.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8">accesstokenid, ashmem,</text>
+  <text x="838.0" y="299.0" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5">ion-compat &amp; LTS Kconfig</text>
+  <rect x="826" y="326" width="252" height="82" rx="9" fill="#FFFFFF" stroke="#96D6BC" stroke-width="1.2"/>
+  <text x="838.0" y="348.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" style="font-variant-ligatures:none">mesa-ohos</text>
+  <rect x="1024.0" y="335.0" width="46.0" height="18.0" rx="9.0" fill="#E6F6EF"/>
+  <text x="1047.0" y="347.2" fill="#174A38" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">MIT</text>
+  <text x="838.0" y="373.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8">OpenHarmony WSI &amp; ICD:</text>
+  <text x="838.0" y="391.0" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5">Turnip, PowerVR, PanVK, Venus</text>
+  <line x1="211.0" y1="430.0" x2="211.0" y2="448.5" stroke="#B8203B" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="211.0,456.0 206.8,448.5 215.2,448.5" fill="#B8203B"/>
+  <line x1="612.0" y1="430.0" x2="612.0" y2="448.5" stroke="#1E5B45" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="612.0,456.0 607.8,448.5 616.2,448.5" fill="#1E5B45"/>
+  <line x1="952.0" y1="430.0" x2="952.0" y2="448.5" stroke="#64748B" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="952.0,456.0 947.8,448.5 956.2,448.5" fill="#64748B"/>
+  <rect x="24" y="458" width="1072" height="198" rx="14" fill="#F8FAFC" stroke="#E5A0AE" stroke-width="1.5"/>
+  <text x="42.0" y="484.0" fill="#B8203B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">paeonia-ws / ./paeonia One-Command Workspace Assembly Flow</text>
+  <text x="1078.0" y="484.0" fill="#64748B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" text-anchor="end" style="font-variant-ligatures:none">./paeonia init --device &lt;vendor&gt;/&lt;codename&gt; [--layout ohos-symlink|byof] [--include-private]</text>
+  <rect x="42" y="500" width="238" height="138" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="52" y="501" width="218" height="3.5" rx="1.75" fill="#B8203B"/>
+  <text x="56.0" y="525.0" fill="#B8203B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" style="font-variant-ligatures:none">01 / MANIFEST</text>
+  <text x="56.0" y="546.0" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700">Read Hub Catalog</text>
+  <text x="56.0" y="571.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Parse manifests/devices.toml</text>
+  <text x="56.0" y="589.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">&amp; components.toml (zero deps)</text>
+  <text x="56.0" y="607.0" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.6">Validates IDs &amp; safe paths</text>
+  <line x1="282.0" y1="569.0" x2="298.5" y2="569.0" stroke="#B8203B" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="306.0,569.0 298.5,564.8 298.5,573.2" fill="#B8203B"/>
+  <rect x="308" y="500" width="238" height="138" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="318" y="501" width="218" height="3.5" rx="1.75" fill="#1E5B45"/>
+  <text x="322.0" y="525.0" fill="#1E5B45" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" style="font-variant-ligatures:none">02 / PUBLIC SYNC</text>
+  <text x="322.0" y="546.0" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700">Clone Core &amp; SoC</text>
+  <text x="322.0" y="571.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Fetch core, builder, gki-sdk,</text>
+  <text x="322.0" y="589.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">recovery, driver pools &amp;</text>
+  <text x="322.0" y="607.0" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.6">public SoC BSP / kernel repos</text>
+  <line x1="548.0" y1="569.0" x2="564.5" y2="569.0" stroke="#B8203B" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="572.0,569.0 564.5,564.8 564.5,573.2" fill="#B8203B"/>
+  <rect x="574" y="500" width="238" height="138" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="584" y="501" width="218" height="3.5" rx="1.75" fill="#9A4D09"/>
+  <text x="588.0" y="525.0" fill="#9A4D09" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" style="font-variant-ligatures:none">03 / PRIVATE 2+2</text>
+  <text x="588.0" y="546.0" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700">Attach Team Repos</text>
+  <text x="588.0" y="571.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Opt-in --include-private pulls</text>
+  <text x="588.0" y="589.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">device -overlay, -firmware &amp;</text>
+  <text x="588.0" y="607.0" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.6">qualcomm-common safely</text>
+  <line x1="814.0" y1="569.0" x2="830.5" y2="569.0" stroke="#B8203B" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="838.0,569.0 830.5,564.8 830.5,573.2" fill="#B8203B"/>
+  <rect x="840" y="500" width="238" height="138" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="850" y="501" width="218" height="3.5" rx="1.75" fill="#5B21B6"/>
+  <text x="854.0" y="525.0" fill="#5B21B6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" style="font-variant-ligatures:none">04 / LAYOUT</text>
+  <text x="854.0" y="546.0" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700">Wire &amp; Verify</text>
+  <text x="854.0" y="571.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Link ohos-soc/ (BUILD.gn) or</text>
+  <text x="854.0" y="589.0" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">common/ (BYOF) layout, then</text>
+  <text x="854.0" y="607.0" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.6">run gki-sdk &amp; builder gates</text>
+</svg>

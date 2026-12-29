@@ -14,15 +14,15 @@ GitHub Releases 遵循同样的零厂商闭源规则，仅可发布由公开源�
 | :--- | :--- | :--- |
 | `PaeoniaOS/.github`、`PaeoniaOS-Devices/.github`、`PaeoniaOS/gki-sdk`、`PaeoniaOS/mesa-ohos` | `MIT` | 治理文档、CI 工作流、纯 Python 离线 GKI 工具，以及 Mesa OpenHarmony WSI 补丁与 ICD 模板。 |
 | `PaeoniaOS/docs` | `CC-BY-4.0` + `Apache-2.0` | 文档正文遵循 `CC-BY-4.0`（`LICENSE`）；`scripts/check_hygiene.py` 与 VitePress 主题代码遵循 `Apache-2.0`（`LICENSE-APACHE`）。 |
-| `PaeoniaOS/PaeoniaOS`、`PaeoniaOS/core`、`PaeoniaOS/builder`、`PaeoniaOS/devices`、`PaeoniaOS-Devices/*-bsp` | `Apache-2.0` | 工作区引导（`./paeonia`、`manifests/`）、运行态桥接、构建 CLI、机型清单与用户态 BSP，仅经 `Linux-syscall-note` UAPI 与内核交互。 |
+| `PaeoniaOS/PaeoniaOS`、`PaeoniaOS/core`、`PaeoniaOS/builder`、`PaeoniaOS/devices`、`PaeoniaOS-Devices/*-bsp` | `Apache-2.0` | 工作区引导（`./paeonia`、`manifests/`）、运行时桥接、构建 CLI、机型清单与用户态 BSP，仅经 `Linux-syscall-note` UAPI 与内核交互。 |
 | `PaeoniaOS/recovery` | `Apache-2.0` + `MIT` | 纯 C11 核心（`Apache-2.0`）、上游 LVGL v9.2.2（`MIT`，已裁剪未启用的 `lv_font_simsun_{14,16}_cjk.c`）、SIL OFL 1.1 `Noto Sans Medium` SDF 数据；`GPL-2.0-only` 的 `f2fs-tools` 在构建期外部拉取。 |
 | `PaeoniaOS/ohos-kernel-drivers`、`PaeoniaOS-Devices/*-kernel` | `GPL-2.0-only` | 跨芯片与单芯片 Linux 内核驱动、补丁序列、`.dts`/`.dtsi`/`.asl` 叠加层、Kconfig 片段与树外 `.ko` 源码，保留上游版权声明。 |
-| `PaeoniaOS/plugin` | 多协议隔离 | 仓库级单纯聚合（`GPLv2 Section 2`）。在 `Apache-2.0` 宿主进程内 `dlopen` 载入 `GPL-2.0-or-later` 插件（如 `cb1-hdr`）时按 `GPL-3.0-or-later` 运行；需宿主维持纯 `Apache-2.0` 时改走独立进程 CLI/IPC。 |
+| `PaeoniaOS/plugin` | 多协议隔离 | 按插件目录独立隔离（不与核心层静态链接，依据 `GPLv2 Section 2`）。在 `Apache-2.0` 宿主进程内 `dlopen` 载入 `GPL-2.0-or-later` 插件（如 `cb1-hdr`）时按 `GPL-3.0-or-later` 运行；需宿主维持纯 `Apache-2.0` 时改走独立进程 CLI/IPC。 |
 
-## 方式 A 与方式 B（本地 BYOF）
+## 路线 A（纯开源）与路线 B（本地 BYOF）
 
-- 方式 A（`ohos-oss`）直接基于上游开源 OpenHarmony 构建，不含闭源二进制。可通过 `paeonia-builder open-base-info` 与 `ohos-plan --dry-run`（兼容别名 `uniohos-builder`）查看 `paeonia-ohos-open-base-<arch>.erofs` 规格；商用闭源鸿蒙 HAP 与闭源 HMS Core 不可直接在方式 A 运行。
-- 方式 B（`hmos-donor`）全程在设备持有人本机（Git 目录之外）完成：从本人合法解锁设备只读备份 `vendor`、`odm`、`vendor_boot`、`dtbo` 分区，再用 `paeonia-builder validate-device` 与 `byof-plan --dry-run` 规划本地合成（仍受解锁 BL 与 `OUCS 631008` / `DCM 12000012` 平台约束）。社区不托管、镜像或二次分发提取自零售设备的厂商镜像。
+- **路线 A（纯开源）**（`ohos-oss`）直接基于上游开源 OpenHarmony 构建，不含闭源二进制。可通过 `paeonia-builder open-base-info` 与 `ohos-plan --dry-run`（兼容别名 `uniohos-builder`）查看 `paeonia-ohos-open-base-<arch>.erofs` 规格；商用闭源鸿蒙 HAP 与闭源 HMS Core 不可直接在路线 A（纯开源）中运行。
+- **路线 B（本地 BYOF）**（`hmos-donor`）全程在设备持有人本机（Git 目录之外）完成：从本人合法解锁设备只读备份 `vendor`、`odm`、`vendor_boot`、`dtbo` 分区，再用 `paeonia-builder validate-device` 与 `byof-plan --dry-run` 规划本地合成（仍受解锁 BL 与 `OUCS 631008` / `DCM 12000012` 平台约束）。社区不托管、镜像或二次分发提取自零售设备的厂商镜像。
 - 如选用外部只读拆包工具 [`ljlVink/haucet`](https://github.com/ljlVink/haucet)（`GPL-3.0-only`），须由用户自行安装并在仓外以独立子进程调用只读命令（`online`、`unpack`、`partition-info`、`oeminfo`、`entropy`）。PaeoniaOS（`Apache-2.0`）不内嵌、不二次分发、不重授权任何 `GPL-3.0-only` 源码或二进制。
 
 ## 安全边界、商标规范与 DCO 1.1

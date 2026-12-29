@@ -2,6 +2,9 @@
 
 [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) (`MIT`, Python `>= 3.9`, zero third-party dependencies) checks Android GKI 6.6 / 6.18 kernel ABI, KMI symbol coverage, KCFI/GOT module invariants, BTF struct layouts, module dependency closures, and DeviceTree overlays offline before flashing. It applies to both `PaeoniaOS-Devices/*-kernel` builds and out-of-tree `.ko` modules from [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers).
 
+<img class="vp-diagram-light" src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS Offline GKI Gate and Build Flow (Light)" />
+<img class="vp-diagram-dark" src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS Offline GKI Gate and Build Flow (Dark)" />
+
 ## Installation
 
 ```bash

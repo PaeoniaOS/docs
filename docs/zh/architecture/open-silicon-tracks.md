@@ -1,6 +1,6 @@
 # 芯片级纯开源 K / U / F 替代三轨体系
 
-方式 B（本地 BYOF）通过只读复用已解锁设备自带的固件分区跑通硬件；同时，PaeoniaOS 按职责与开源协议拆分 **K 轨（内核）**、**U 轨（用户态驱动）** 与 **F 轨（固件工具与安全校验）**，将闭源内核模块、用户态 HAL 和明文固件工具逐层替换为跨操作系统中立的开源实现。
+**路线 B（本地 BYOF）** 通过只读复用已解锁设备自带的固件分区跑通硬件；同时，PaeoniaOS 按职责与开源协议拆分 **K 轨（内核）**、**U 轨（用户态驱动）** 与 **F 轨（固件工具与安全校验）**，将闭源内核模块、用户态 HAL 和明文固件工具逐层替换为跨操作系统中立的开源实现。
 
 以小米玄戒 `XRING O1`（`dijun` / `violin`）为参考平台，`@Hi-Jiajun` 在 6 座公开伴生仓（K/U/F 三轨、设备树、`mt6639-wifi7-dijun` 与 `OmniSU`）交付对应源码，仓内不含原厂二进制并按协议分仓隔离。
 
@@ -46,7 +46,7 @@
 
 ## F 轨：零原厂二进制的开源固件工具（`F-1` / `F-2` / `F-3`）
 
-`Hi-Jiajun/xiaomi-xring-o1-firmware`（`Apache-2.0 OR MIT`）仓内不存放任何原厂二进制，包括无签名的 Tier 1/3 明文固件、DSP 指令数组与调音/LUT 数组。设备保留只读原厂固件基座，F 轨提供 fail-closed 校验器与安全覆盖层生成器：
+`Hi-Jiajun/xiaomi-xring-o1-firmware`（`Apache-2.0 OR MIT`）仓内不存放任何原厂二进制，包括无签名的 Tier 1/3 明文固件、DSP 指令数组与调音/LUT 数组。设备保留只读原厂固件，F 轨提供 fail-closed 校验器与安全覆盖层生成器：
 
 - `F-1`（`cirrus-csdsp/`）：纯 C11 零 `libm` 的 `libxring_csdsp` 和 `xring-csdsp-ctl`，解析 `WMFW` v1/v2/v3 与 `WMDR` v1/v2 线格式；内置 fail-closed 限制，包括 `VBST <= 64%`（`<= 7040 mV`）升压上限、`<= 0.0 dB` 主增益与 EQ 上限、扬声器热保护/RMS/直流阻抗窗口，以及 `CS40L26A` LRA 振幅、占空比、F0 谐振频窗与直流偏移检查。
 - `F-2`（`vdsp-xrp/`）：`libxring_vdsp_xrp`、`xring-vdsp-ctl` 与独立插件模板（`op_id >= 0x80000000` 避开原厂命名空间），支持 8x8 Tile `64x64x64` Square 3D LUT / `.cube` 互转；执行 ELF32/ELF64 `W^X`/MMIO/IOVA 禁区拦截（封锁 `0xE9000000..0xE9FFFFFF` 及原厂 SRAM/SROM/COMM/MDR/DTS 保留区）、`"XVDP"` CRC-32 清单、`[0.0, 1.0]` 有限值 LUT 校验，以及 16 字节 VirtIO-RPMSG 与 `"XRPM"` 64 槽滑动窗口防重放封装。

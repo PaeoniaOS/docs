@@ -28,16 +28,16 @@ lpdump super.img   # 查看 super 总容量、对齐块大小以及 slot_a / slo
 
 1. 双槽回退布局（早期开荒推荐）：保持 `super` 内 `_a` 槽全部原厂逻辑分区（`*_a`）不动，利用剩余容量在 `_b` 槽逻辑组排布 OpenHarmony 逻辑分区（`*_b`）。只要原厂槽位及其启动依赖完好，可执行 `fastboot set_active a` 切回原厂启动（回退结果以实际启动成功为准，不保证用户数据恢复）。
 2. 单目标满容量重排布局：当目标系统与厂商只读镜像总大小超过 `super` 一半容量时，先在宿主机完整离线备份原厂 `super.img`，再用 `lpmake` 调整逻辑组上限回收空间。
-3. 外置 loop 辅助镜像：体积较大的可选运行态镜像（如安卓容器镜像）无需挤占 `super`，可作为只读 `.erofs` 文件存放在 `/data` 下按需 loop 挂载。
+3. 外置 loop 辅助镜像：体积较大的可选运行时镜像（如 Android 容器运行时镜像）无需挤占 `super`，可作为只读 `.erofs` 文件存放在 `/data` 下按需 loop 挂载。
 
 ## `super` 内部逻辑分区编排
 
-方式 A（纯开源 `OpenHarmony` 构建）与方式 B（本地自有固件 BYOF 合成）沿用同一套逻辑分区职责划分：
+**路线 A（纯开源）**与**路线 B（本地 BYOF）**沿用同一套逻辑分区职责划分：
 
 | `super` 逻辑分区（目标槽位） | 基础来源 | 编排组合与调整要点 |
 | :--- | :--- | :--- |
-| `system`（`system_b`） | OpenHarmony / 目标系统根文件系统（方式 A 来自开源 OpenHarmony 构建产物；方式 B 来自本地自有系统镜像；不含原机 Android `system`） | `switch_root` 后的主根与 `/system`。合入跨芯片 `PaeoniaOS/core` 运行态（`sidecar-runtime`、`hybris-bridge`、`device-parts`）与增量 `.cil` SELinux 策略后，用统一 16 核单档 `mkfs.erofs`（`64 KiB` 簇、`>= 64 KiB` 热代码免压）重打为只读镜像。 |
-| `vendor`（`vendor_b`） | 目标设备原厂底包的 `vendor` 分区（方式 A 可用开源 OpenHarmony `vendor` 替代） | 方式 B 以原机 `vendor` 为基础（保留固件、原厂 HAL 库与校准配置，供隔离态 `Bionic Sidecar` 与图形桥接只读访问），同时注入或绑定芯片硬件适配层（`composer_vdi`、`buffer_vdi`、音频/相机/通信/电源 VDI）及 OpenHarmony `init` 配置，保持只读 EROFS。 |
+| `system`（`system_b`） | OpenHarmony / 目标系统根文件系统（路线 A 来自开源构建；路线 B 来自本地自有镜像；不含原机 Android `system`） | `switch_root` 后的主根与 `/system`。合入跨芯片 `PaeoniaOS/core` 运行时（`sidecar-runtime`、`hybris-bridge`、`device-parts`）与增量 `.cil` SELinux 策略后，用统一 16 核单档 `mkfs.erofs`（`64 KiB` 簇、`>= 64 KiB` 热代码免压）重打为只读镜像。 |
+| `vendor`（`vendor_b`） | 目标机型原厂底包的 `vendor` 分区（路线 A 可用开源 OpenHarmony `vendor` 替代） | 路线 B 以原机 `vendor` 为基础（保留固件、原厂 HAL 库与校准配置，供隔离 `Bionic Sidecar` 与 GPU 跨 ABI 桥接层只读访问），同时注入或绑定芯片适配层（`composer_vdi`、`buffer_vdi`、音频/相机/通信/电源 VDI）及 OpenHarmony `init` 配置，保持只读 EROFS。 |
 | `sys_prod`（`sys_prod_b`） | OpenHarmony 系统产品配置层 | 清理与目标硬件冲突的原机型触发器或策略，按目标设备分辨率、DPI、显示、电源及外设能力调整系统属性。 |
 | `chip_prod`（`chip_prod_b`） | 芯片与板级产品配置层（`PaeoniaOS-Devices/<vendor>-<soc>-bsp/common/` + `profiles/<vendor>/<codename>/` 或 `<brand>-<codename>-overlay`） | 存放芯片 `HDF`/`HDI` 配置、音频路由拓扑、温控充电参数与板级屏幕/传感器/基带配置，使 `system` 与具体机型解耦。 |
 | `odm`（`odm_b`） | 目标设备原厂底包的 `odm` 分区（按需保留） | 原机 `odm` 若含该机型独有的相机校准、功放配置、NFC/传感器配置或硬件固件，需保留只读挂载（保留 `odm_b` 或映射给 Sidecar 只读访问）；否则可精简或省略。 |

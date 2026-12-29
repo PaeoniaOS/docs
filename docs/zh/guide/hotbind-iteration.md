@@ -1,10 +1,10 @@
-# 单文件热挂载调试（`MS_BIND` / `hotbind_test_harness.sh`）
+# `MS_BIND` 热挂载调试工具（`hotbind_test_harness.sh`）
 
 硬件适配期间，每次改一个 VDI 或守护进程就重打并刷写数 GB 的 `super` 镜像耗时且伤闪存。[`PaeoniaOS/builder/harness/hotbind_test_harness.sh`](https://github.com/PaeoniaOS/builder/blob/main/harness/hotbind_test_harness.sh) 在设备 `PID1` 挂载命名空间内对单个二进制执行 `MS_BIND` 热挂载，只重启对应的 OpenHarmony 服务。
 
 ## 默认安全约束
 
-- 不传模式参数（或设置 `FORCE_DRY_RUN=1`）时默认进入离线 `--dry-run`，只做语法、路径守卫与参数自检，不碰已连接设备。
+- 不传模式参数（或设置 `FORCE_DRY_RUN=1`）时默认进入离线 `--dry-run`，只做语法、路径校验与参数自检，不碰已连接设备。
 - 挂载前校验目标路径，拒绝相对路径、空白或 shell 元字符、`..` 路径穿越以及系统顶层挂载点（`/`、`/dev`、`/proc`、`/sys`、`/data`、`/etc`、`/system`、`/vendor`、`/sys_prod`、`/chip_prod`）。
 - 在 `nsenter -t 1 -m`（或 `chipset` / `system` 沙箱模式）内检测防重复挂载、执行 `mount -o bind`、核对宿主机与设备端 SHA-256，并仅通过 `param set ohos.ctl.stop/start` 重启指定的单个服务。
 - 无人值守测试默认在结束及异常退出 trap 时执行 `BRI=0` 息屏防烧屏；需要盯屏幕看效果时传 `--keep-screen` 跳过。
@@ -22,7 +22,7 @@
 | `FORCE_DRY_RUN` | `0` | 设为 `1` 时无条件强制进入 `--dry-run`，忽略其他模式参数。 |
 
 ::: info `--dry-run` 外部辅助脚本契约
-`probe_rw.py` 与 `flash_and_verify.py` 属于 `PaeoniaOS/builder` 之外的外部宿主机依赖。即便在 `--dry-run` 模式下，脚本在跑静态语法与路径守卫自检前也会导入这两个模块并校验必需符号与函数签名（空占位文件会失败）。请将 `PAEONIA_PROBE_RW_DIR` 与 `PAEONIA_COLLECTOR_SCRIPT`（兼容旧 `UNIOHOS_*` 变量）指向本地工作站工具，或在 CI 中提供满足相同接口签名的测试替身。
+`probe_rw.py` 与 `flash_and_verify.py` 属于 `PaeoniaOS/builder` 之外的外部宿主机依赖。即便在 `--dry-run` 模式下，脚本在跑静态语法与路径校验自检前也会导入这两个模块并校验必需符号与函数签名（空占位文件会失败）。请将 `PAEONIA_PROBE_RW_DIR` 与 `PAEONIA_COLLECTOR_SCRIPT`（兼容旧 `UNIOHOS_*` 变量）指向本地工作站工具，或在 CI 中提供满足相同接口签名的测试替身。
 :::
 
 ## 常用命令
@@ -30,7 +30,7 @@
 ::: code-group
 
 ```bash [离线自检（默认）]
-# 纯离线语法、路径守卫与参数校验（零设备改动）
+# 纯离线语法、路径校验与参数检查（零设备改动）
 sh harness/hotbind_test_harness.sh --dry-run
 ```
 
@@ -55,7 +55,7 @@ sh harness/hotbind_test_harness.sh --unmount --target /vendor/lib64/libdisplay_c
 
 | 参数 | 作用 |
 | :--- | :--- |
-| `--dry-run` | 默认模式。执行离线语法、路径守卫与桩 CLI 自检。 |
+| `--dry-run` | 默认模式。执行离线语法、路径校验与桩 CLI 自检。 |
 | `--status` | 在 PID1 挂载命名空间内只读查询当前热挂载状态与目标文件 SHA-256。 |
 | `--apply` | 推送 `--local <文件>`、热挂至 `--target <设备路径>`、校验 SHA-256 并重启 `--service`。 |
 | `--unmount` | 卸载 `--target <设备路径>`、清理暂存文件并重启 `--service`。 |

@@ -17,9 +17,9 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 | 贡献范围 | 目标仓库 | 许可证 |
 | :--- | :--- | :--- |
 | 工作区清单（`manifests/`）与 `./paeonia` CLI | [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) | `Apache-2.0` |
-| 跨芯片运行态（`early-bringup`、`sidecar-runtime`、`hybris-bridge`、`android-container`、`device-parts`） | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` |
-| 跨芯片图形恢复核心（`LVGL`、`Fastbootd`、`HDC Sideload`、`liblp`） | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` |
-| 设备 Schema、`paeonia-builder` CLI、通用 `fs-tools` 与 `hotbind` 工装 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` |
+| 跨芯片运行时（`early-bringup`、`sidecar-runtime`、`hybris-bridge`、`android-container`、`device-parts`） | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` |
+| 跨芯片图形恢复环境（PaeoniaOS Recovery：`LVGL`、`Fastbootd`、`HDC Sideload`、`liblp`） | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` |
+| 设备 Schema、`paeonia-builder` CLI、通用 `fs-tools` 与 `MS_BIND` 热挂载调试工具 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` |
 | 纯 Python GKI ABI/KMI/KCFI/BTF/FDT 离线验证脚本 | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` |
 | 跨芯片共享的 OpenHarmony Linux 内核驱动 | [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | `GPL-2.0-only` |
 | Mesa OpenHarmony WSI 补丁与 Vulkan/OpenGL ICD 模板 | [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | `MIT` |
