@@ -53,6 +53,23 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 - GitHub Actions `ubuntu-latest`（Ubuntu 24.04）默认启用 `-D_FORTIFY_SOURCE=3`，C/C++ 改动请先在本地以 `-O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3` 及仓内 Sanitizer 目标（`make CC=clang verify`、`make test-sanitizers`）跑通单测。
 - 中英文文档分别维护（`.md` + `.zh-CN.md`，文档站为 `docs/` + `docs/zh/`），提交前确认零死链。
 
+## 提交与 PR 联动更新文档规范
+
+凡推送代码或发起 PR（尤其是新增或变更功能、CLI、阶段状态、设备/BSP/内核仓发布或里程碑推进），未完成关联文档同步前不宣告完整收口：
+
+- **本仓双语 README 同步**：修改公开接口、CLI 子命令/参数、目录结构或构建校验命令时，必须在同一仓库同步更新 `README.md` 与 `README.zh-CN.md`。
+- **跨仓里程碑与状态联动**：跨仓里程碑推进、新能力合入或设备阶段变化时，必须联动更新 `PaeoniaOS/docs`（双语机型/指引页与 `docs/public/llms.txt`）、`PaeoniaOS/PaeoniaOS`（`manifests/devices.toml` 与 `README*.md`）、`PaeoniaOS/devices`（`PORTING-MATRIX*.md` 与 `device.yaml`）、组织主页 `profile/README*.md` 及兄弟公开仓互链。
+- **`Draft` PR 纪律与组织默认模板**：未完成本地自测或尚未同步关联文档前，PR 必须保持 `Draft` 状态；[`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/blob/main/.github/PULL_REQUEST_TEMPLATE.md) 与 [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github/blob/main/.github/PULL_REQUEST_TEMPLATE.md) 提供的组织级默认 PR 模板已内置对应勾选项并全组织自动继承。
+
+### 设备、BSP 与内核仓 6 项联动收口清单
+
+1. **官网文档（`PaeoniaOS/docs`）**：同步双语机型页、[设备支持矩阵](/zh/devices/) 与 `docs/public/llms.txt`。
+2. **旗舰主仓（`PaeoniaOS/PaeoniaOS`）**：同步 `manifests/devices.toml` 与双语 `README*.md`。
+3. **机型登记仓（`PaeoniaOS/devices`）**：同步 `PORTING-MATRIX.md`、`PORTING-MATRIX.zh-CN.md` 与 `devices/<厂商>/<代号>/device.yaml`。
+4. **组织主页（`PaeoniaOS-Devices/.github`）**：更新 `profile/README.md` 与 `profile/README.zh-CN.md`（涉及双组织拓扑变更时一并更新 `PaeoniaOS/.github`）。
+5. **兄弟公开仓互链（`*-bsp` / `*-kernel`）**：对齐配对公开仓互相引用链接，并消除“待合入”等过渡表述。
+6. **私有仓规范与零闭源二进制**：私有仓（`*-overlay`、`*-firmware`、`*-dev`、`qualcomm-common`）仅用行内代码标注，保持零 404 外链与零闭源二进制。
+
 ## 新芯片团队入驻（`PaeoniaOS-Devices`）
 
 按 [`TEAM-GOVERNANCE.zh-CN.md`](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.zh-CN.md) 执行：

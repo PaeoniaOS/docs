@@ -56,7 +56,7 @@
 - [Compliance & BYOF Policy](https://paeoniaos.com/legal/compliance): Zero-blob Git vs GitHub Releases rules, license separation matrix, visibility fuse, Fail-Closed security, and non-affiliation notice.
 - [Changelog (v0.2.0 & 2026-12 Alignment)](https://paeoniaos.com/community/changelog): Milestone summary covering PaeoniaOS rebrand, `paeoniaos.com`, `PaeoniaOS/PaeoniaOS` entry repo, `ohos-kernel-drivers`, `mesa-ohos`, `2+2` device layout, Linux 6.18.67-4k LTS, `paeonia-bootanim`, 20-module Recovery, and `OmniSU`.
 - [Engineering Roadmap](https://paeoniaos.com/community/roadmap): Priority and dependency-ordered engineering queues (zero calendar timelines), silicon expansion, open K/U/F tracks, and Good First Contributions.
-- [Contributing, DCO & Governance](https://paeoniaos.com/community/contributing): DCO 1.1 sign-off workflow, 22-repo PR routing, `* @Hi-Jiajun` default `CODEOWNERS`, Ubuntu 24.04 `FORTIFY_SOURCE=3` checklist, and silicon team onboarding.
+- [Contributing, DCO & Governance](https://paeoniaos.com/community/contributing): DCO 1.1 sign-off workflow, 22-repo PR routing, `* @Hi-Jiajun` default `CODEOWNERS`, Push/PR cross-repo documentation sync (and 6-point device release checklist), Ubuntu 24.04 `FORTIFY_SOURCE=3` checklist, and silicon team onboarding.
 - [Troubleshooting & FAQ](https://paeoniaos.com/community/faq): Practical answers for Stage-1 PID1 pitfalls, GKI ABI/KCFI mismatches, `TPIDR_EL0` crashes, SELinux Stage 3 vs `dijun` Day-0 Enforcing=1, and licensing.
 - [Community & Acknowledgements](https://paeoniaos.com/community/acknowledgements): Open-source acknowledgements (`#acknowledgements`), GitHub Discussions (`PaeoniaOS/PaeoniaOS/discussions`), Intake Issues, QQ Group `913205784`, voluntary personal sponsorship, and security reporting.
 - [Upstream References](https://paeoniaos.com/community/references): Categorized catalog of 52 verified upstream documentation, Linux kernel subsystem, AOSP/GKI, Mesa/graphics, toolchain, vendor kernel, and peer porting references.
@@ -92,7 +92,7 @@
 - [Compliance & BYOF Policy (ZH)](https://paeoniaos.com/zh/legal/compliance): Simplified Chinese open-source compliance, visibility fuse, and license separation policy.
 - [Changelog (v0.2.0 & 2026-12 Alignment) (ZH)](https://paeoniaos.com/zh/community/changelog): Simplified Chinese release changelog and 2026-12 alignment.
 - [Engineering Roadmap (ZH)](https://paeoniaos.com/zh/community/roadmap): Simplified Chinese priority and dependency engineering roadmap.
-- [Contributing, DCO & Governance (ZH)](https://paeoniaos.com/zh/community/contributing): Simplified Chinese DCO 1.1 sign-off and per-repository verification table.
+- [Contributing, DCO & Governance (ZH)](https://paeoniaos.com/zh/community/contributing): Simplified Chinese DCO 1.1 sign-off, Push/PR cross-repo documentation sync, and per-repository verification table.
 - [Troubleshooting & FAQ (ZH)](https://paeoniaos.com/zh/community/faq): Simplified Chinese technical troubleshooting FAQ.
 - [Community & Acknowledgements (ZH)](https://paeoniaos.com/zh/community/acknowledgements): Simplified Chinese open-source acknowledgements, community channels, and voluntary sponsorship.
 - [Upstream References (ZH)](https://paeoniaos.com/zh/community/references): Simplified Chinese categorized catalog of 52 verified upstream OS, kernel, AOSP/GKI, graphics, toolchain, and peer porting references.
