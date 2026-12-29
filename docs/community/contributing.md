@@ -53,6 +53,23 @@ Compliance and build checks that apply before merging:
 - GitHub Actions `ubuntu-latest` (Ubuntu 24.04) defaults to `-D_FORTIFY_SOURCE=3`. Verify C/C++ changes locally with `-O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3` plus ASan/UBSan/TSan where provided (`make CC=clang verify`, `make test-sanitizers`).
 - Keep English and Simplified Chinese documentation in separate files (`.md` + `.zh-CN.md`, or `docs/` + `docs/zh/` in `PaeoniaOS/docs`) with zero dead links.
 
+## Documentation & Cross-Repo Sync on Push / PR
+
+Pushing code or opening a PR that adds or changes features, CLI options, stage status, device/BSP/kernel releases, or milestones is not considered complete until linked documentation is updated:
+
+- **In-repo bilingual READMEs**: Any change to public interfaces, CLI subcommands/flags, directory layout, or build/verification commands must update both `README.md` and `README.zh-CN.md` in the same repository.
+- **Cross-repo milestone & status sync**: Cross-repo milestones, new capabilities, or device stage promotions must synchronously update `PaeoniaOS/docs` (bilingual device/guide pages and `docs/public/llms.txt`), `PaeoniaOS/PaeoniaOS` (`manifests/devices.toml` and `README*.md`), `PaeoniaOS/devices` (`PORTING-MATRIX*.md` and `device.yaml`), org `profile/README*.md`, and sibling public repository cross-links.
+- **`Draft` PR discipline & org PR templates**: Keep PRs in `Draft` status until local self-testing and required documentation sync are complete. Organization-wide default templates in [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/blob/main/.github/PULL_REQUEST_TEMPLATE.md) and [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github/blob/main/.github/PULL_REQUEST_TEMPLATE.md) enforce these checklist items automatically.
+
+### 6-Point Release Sync Checklist for Device / BSP / Kernel Repos
+
+1. **Official Site (`PaeoniaOS/docs`)**: Update bilingual device pages, the [Device Support Matrix](/devices/), and `docs/public/llms.txt`.
+2. **Flagship Hub (`PaeoniaOS/PaeoniaOS`)**: Sync `manifests/devices.toml` and bilingual `README*.md`.
+3. **Device Registry (`PaeoniaOS/devices`)**: Sync `PORTING-MATRIX.md`, `PORTING-MATRIX.zh-CN.md`, and `devices/<vendor>/<codename>/device.yaml`.
+4. **Organization Profile (`PaeoniaOS-Devices/.github`)**: Update `profile/README.md` and `profile/README.zh-CN.md` (plus `PaeoniaOS/.github` when org-wide topology changes).
+5. **Sibling Public `*-bsp` / `*-kernel` Cross-Links**: Align mutual links across paired public repositories and eliminate transitional "pending merge" wording.
+6. **Private Repo Hygiene & Zero Blobs**: Reference private repositories (`*-overlay`, `*-firmware`, `*-dev`, `qualcomm-common`) as inline code only with zero 404 external links and zero proprietary binaries.
+
 ## Onboarding a New Silicon Team (`PaeoniaOS-Devices`)
 
 Per [`TEAM-GOVERNANCE.md`](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md):
