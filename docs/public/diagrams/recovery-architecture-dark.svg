@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 666" width="1120" height="666" role="img" aria-label="PaeoniaOS Recovery Cross-Silicon C11 LVGL Architecture and Dynamic A/B Slot FSM">
+  <defs>
+    <linearGradient id="recDBg" x1="0" y1="0" x2="1120" y2="666" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1016"/>
+      <stop offset="100%" stop-color="#11151D"/>
+    </linearGradient>
+    <radialGradient id="recDGlow" cx="560" cy="40" r="537" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D62846" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D62846" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="1118" height="664" rx="18" fill="url(#recDBg)" stroke="#262D3B" stroke-width="1.6"/>
+  <rect x="1" y="1" width="1118" height="664" rx="18" fill="url(#recDGlow)"/>
+  <rect x="26" y="20" width="44" height="44" rx="11" fill="#151923" stroke="#7A1F32" stroke-width="1.3"/>
+  <g transform="translate(28,22) scale(0.0390625)">
+    <path d="M 184.32 485.14 C 175.78 495.9 166.33 506.2 161.75 519.72 C 148.66 558.4 169.67 595.28 198.2 620.42 C 226.55 645.4 262.85 661.65 299.11 671.29 C 332.67 680.2 367.19 684.19 399.79 696.7 C 425.48 706.56 448.08 721.61 472.22 734.07 C 462.02 712.42 450.21 691.68 441.45 669.23 C 422.45 620.48 412.68 564.16 423.21 512.35 C 432.54 466.47 465.02 425.47 515.26 425.38 C 523.93 425.37 532.59 426.56 540.87 429.14 C 560.91 435.41 574.1 448.48 588.62 462.42 C 587.44 448.9 584.57 436.53 578.81 424.1 C 573.99 413.72 567.68 404.43 559.69 396.23 C 511.13 346.4 430.17 356.77 384 403.87 C 341.87 446.84 329.67 514.08 339.61 571.78 C 343.37 593.68 351.99 613.55 358.15 634.51 C 341.75 620.2 328.45 602.14 316.96 583.62 C 288.38 537.56 271.9 484.94 268.43 430.87 C 266.88 406.75 269.19 383.11 270.69 359.13 C 225.35 353.36 176.67 380.72 171.57 429.42 C 169.48 449.3 176.1 467.43 184.32 485.14 Z" fill="#D62846"/>
+    <path d="M 464.12 230.37 C 448.46 224.48 433.56 218.07 416.39 217.64 C 373.34 216.57 340.73 248.35 322.18 284.32 C 288.43 349.77 285.2 437.47 309.7 506.4 C 315.05 487.73 317.43 467.81 324.55 449.25 C 340.51 407.65 370.66 370.79 411.36 351.4 C 423.98 345.39 437.43 340.91 451.21 338.54 C 458.66 337.27 467.92 338.2 474.91 335.48 C 480.17 333.43 485.04 328.48 489.83 325.46 C 499.45 319.4 509.69 314.54 520.42 310.79 C 555.07 298.69 594.17 299.58 627.68 314.94 C 641 321.05 652.51 330.08 664.45 338.2 C 663.33 325.66 660.58 313.46 656.75 301.35 C 639 245.22 594.57 180.12 527.06 191.08 C 517.19 192.68 507.58 195.87 498.76 200.59 C 484.96 207.99 474.42 218.81 464.12 230.37 Z" fill="#D62846"/>
+    <path d="M 465.72 652.7 C 468.52 670.64 478.32 688.86 487.15 705.16 C 513.04 752.92 553.8 799.49 604.27 821.81 C 642.48 838.72 691.65 838.15 719.33 802.6 C 727.8 791.72 732.26 779.74 736.19 766.69 C 754.74 764.06 772.77 762.53 789.47 752.56 C 796.33 748.46 802.51 743.21 807.86 737.28 C 840.11 701.45 830.35 652.52 806.88 615.13 C 795.52 620.94 785.03 629.52 773.93 636.61 C 758.2 646.67 741.74 655.53 724.57 662.9 C 664.24 688.78 593.14 699.25 529.03 681.68 C 505.95 675.35 486.11 664.88 465.72 652.7 Z" fill="#D62846"/>
+    <path d="M 683.8 291.26 C 685.64 309.82 691.72 328.63 693.49 347.74 C 694.23 355.72 694.63 363.71 694.61 371.71 C 694.6 375.97 693.41 381.58 694.6 385.69 C 696.62 392.67 704.33 399.06 708.37 405.12 C 715.35 415.6 721 427.23 725.56 438.95 C 746.93 493.91 739 558.61 705.08 606.88 C 691.81 625.77 675.22 640.53 657.44 654.99 C 677.67 653.84 698.78 645.41 717.52 636.95 C 767.55 614.39 816.18 578.68 845.41 531.49 C 867.23 496.26 875.69 449.8 845.66 416.45 C 836.93 406.76 826.29 400.65 814.96 394.51 C 816.73 377.21 819.55 360.47 814.54 343.21 C 812.32 335.55 808.98 328.14 804.63 321.44 C 778.12 280.58 725.96 279.06 683.8 291.26 Z" fill="#D62846"/>
+    <path d="M 697 444.33 C 691.08 465.71 685.79 486.5 674.34 505.92 C 650.19 546.89 608.37 578.81 562.76 591.92 C 537.91 599.06 510.49 600.56 486.11 590.92 C 470.58 584.79 459.31 574.75 447.12 563.81 C 448.35 573.87 450.83 582.84 455.07 592.24 C 480.11 647.64 543.73 669.56 600.17 652.81 C 683.13 628.19 738.66 524.46 697 444.33 Z" fill="#D62846"/>
+    <path d="M 520.27 342.07 C 531.63 346.27 542.77 350.2 553.05 356.75 C 595.35 383.67 620.18 429.84 616.53 480.28 C 614.79 504.18 605.54 524.85 596.78 546.53 C 645 518.53 680.65 458.19 667.33 401.48 C 655.68 351.94 607.72 325.8 559.01 330.17 C 548.24 331.14 531.14 332.46 522.29 339.38 C 521.41 340.07 521.19 341.44 520.27 342.07 Z" fill="#F38FA3"/>
+    <path d="M 210.22 713.06 C 223.05 724.57 236.39 735.63 249.07 747.4 C 270.15 766.95 290.71 786.77 315.33 801.93 C 360.74 829.88 414.97 838.8 467.25 829.12 C 485.96 825.66 505.27 820.54 521.66 811.23 C 460.52 744.1 372.39 701.68 280.98 703.14 C 257.28 703.52 232.71 705.85 210.22 713.06 Z" fill="#23644C"/>
+  </g>
+  <text x="84.0" y="39.0" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="19.5" font-weight="700">PaeoniaOS Recovery Architecture &amp; Dynamic A/B Slot FSM</text>
+  <text x="84.0" y="59.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12">Chip-independent C11 / LVGL v9.2 graphical recovery core decoupled from board-level recovery-platform HAL</text>
+  <rect x="852" y="25" width="242" height="32" rx="9" fill="#471622" stroke="#7E2437" stroke-width="1.1"/>
+  <text x="973.0" y="45.0" fill="#F7B8C5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">20 C11 Modules  |  Apache-2.0 + MIT</text>
+  <rect x="24" y="84" width="626" height="418" rx="14" fill="#171116" stroke="#8A2439" stroke-width="1.5"/>
+  <text x="42.0" y="110.0" fill="#F38FA3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">PaeoniaOS/recovery/core/ (20 Pure-C11 Modules, Zero SoC Headers)</text>
+  <rect x="42" y="124" width="590" height="66" rx="9" fill="#161B24" stroke="#7E2437" stroke-width="1.15"/>
+  <text x="56.0" y="144.0" fill="#F38FA3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700">UI, 120 Hz Intro &amp; Off-Mode Charger (7 Modules + LVGL v9.2.2 MIT)</text>
+  <text x="56.0" y="163.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" style="font-variant-ligatures:none">rec_ui | rec_charger | rec_intro_anim | paeonia_vec_raster</text>
+  <text x="56.0" y="179.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" style="font-variant-ligatures:none">rec_sdf_icons | rec_i18n | rec_screen_guard  (34 WCAG AA screens)</text>
+  <rect x="42" y="200" width="590" height="66" rx="9" fill="#161B24" stroke="#7E2437" stroke-width="1.15"/>
+  <text x="56.0" y="220.0" fill="#F38FA3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700">Dynamic A/B Boot Control, Sideload &amp; Partition Tools (5 Modules)</text>
+  <text x="56.0" y="239.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" style="font-variant-ligatures:none">rec_boot_ctrl | rec_hdc_sideload | rec_fastbootd</text>
+  <text x="56.0" y="255.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" style="font-variant-ligatures:none">rec_liblp | rec_ota_engine  (streaming sparse &amp; ZIP64)</text>
+  <rect x="42" y="276" width="590" height="66" rx="9" fill="#161B24" stroke="#7E2437" stroke-width="1.15"/>
+  <text x="56.0" y="296.0" fill="#F38FA3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700">Storage Maintenance, Terminal, On-Demand Wi-Fi &amp; LZ4 (5 Modules)</text>
+  <text x="56.0" y="315.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" style="font-variant-ligatures:none">rec_storage_box | rec_file_mgr | rec_terminal</text>
+  <text x="56.0" y="331.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" style="font-variant-ligatures:none">rec_wifi | rec_lz4  (zero persistent network daemon)</text>
+  <rect x="42" y="352" width="590" height="66" rx="9" fill="#161B24" stroke="#7E2437" stroke-width="1.15"/>
+  <text x="56.0" y="372.0" fill="#F38FA3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700">Crypto Verification, PIN Gate &amp; Redacted Logs (3 Modules)</text>
+  <text x="56.0" y="391.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" style="font-variant-ligatures:none">rec_crypto (CRC32 / SHA-256) | rec_pin_auth (6-digit PBKDF2)</text>
+  <text x="56.0" y="407.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" style="font-variant-ligatures:none">rec_log_export (auto-redacts serials &amp; host paths)</text>
+  <rect x="42" y="432" width="590" height="54" rx="9" fill="#1A160F" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="56.0" y="453.0" fill="#FBBF24" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11.0" font-weight="700">Build-Time Fetch (Zero Git GPL): fetch_f2fs_tools.sh -&gt; f2fs-tools 1.17.0 (GPL-2.0)</text>
+  <text x="56.0" y="473.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.4">Host verified in 3 modes (Normal, ASan+UBSan+LSan, TSan) across 3 standalone C test suites</text>
+  <line x1="337.0" y1="502.0" x2="337.0" y2="526.5" stroke="#52D1A0" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="337.0,534.0 332.8,526.5 341.2,526.5" fill="#52D1A0"/>
+  <rect x="352.0" y="508.0" width="224.0" height="18.0" rx="9.0" fill="#153D2F"/>
+  <text x="464.0" y="520.2" fill="#6EE7B7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">Platform HAL Contract (Zero SoC Headers)</text>
+  <rect x="24" y="536" width="626" height="106" rx="14" fill="#0F1B17" stroke="#256E53" stroke-width="1.5"/>
+  <text x="42.0" y="560.0" fill="#52D1A0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" style="font-variant-ligatures:none">PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-bsp/common/recovery-platform/</text>
+  <text x="42.0" y="583.0" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11.2" font-weight="600">Decoupled Board HAL (10 host-tested C sources incl. stage1-init router):</text>
+  <text x="42.0" y="603.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">DRM/KMS 120 Hz atomic modeset, touch, haptics, USB FunctionFS &amp; early .ko DAG</text>
+  <text x="42.0" y="623.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5">Reference implementation: xiaomi-xring-o1-bsp (Apache-2.0)</text>
+  <rect x="668" y="84" width="428" height="248" rx="14" fill="#131822" stroke="#2D3648" stroke-width="1.5"/>
+  <text x="686.0" y="110.0" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">Stage-1 PID 1 Three-Way Boot Router</text>
+  <rect x="774" y="124" width="216" height="36" rx="9" fill="#161B24" stroke="#D62846" stroke-width="1.4"/>
+  <text x="882.0" y="146.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">stage1-init + misc+0x1000</text>
+  <polyline points="830.0,160.0 830.0,180.0 746.0,180.0 746.0,192.5" fill="none" stroke="#F38FA3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="746.0,200.0 741.8,192.5 750.2,192.5" fill="#F38FA3"/>
+  <line x1="882.0" y1="160.0" x2="882.0" y2="192.5" stroke="#52D1A0" stroke-width="1.7" stroke-linecap="round"/>
+  <polygon points="882.0,200.0 877.8,192.5 886.2,192.5" fill="#52D1A0"/>
+  <polyline points="934.0,160.0 934.0,180.0 1018.0,180.0 1018.0,192.5" fill="none" stroke="#FBBF24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="1018.0,200.0 1013.8,192.5 1022.2,192.5" fill="#FBBF24"/>
+  <rect x="684" y="202" width="124" height="112" rx="9" fill="#161B24" stroke="#7E2437" stroke-width="1.25"/>
+  <text x="746.0" y="224.0" fill="#F38FA3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Normal Boot</text>
+  <text x="746.0" y="246.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" text-anchor="middle" style="font-variant-ligatures:none">switch_root</text>
+  <text x="746.0" y="265.0" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" text-anchor="middle" style="font-variant-ligatures:none">/usr /bin/init</text>
+  <text x="746.0" y="293.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.8" text-anchor="middle">dm-linear + EROFS</text>
+  <rect x="820" y="202" width="124" height="112" rx="9" fill="#161B24" stroke="#23644C" stroke-width="1.25"/>
+  <text x="882.0" y="224.0" fill="#52D1A0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Recovery UI</text>
+  <text x="882.0" y="246.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" text-anchor="middle" style="font-variant-ligatures:none">LVGL v9.2</text>
+  <text x="882.0" y="265.0" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" text-anchor="middle" style="font-variant-ligatures:none">HDC + Fastbootd</text>
+  <text x="882.0" y="293.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.8" text-anchor="middle">BCB / DJBC trigger</text>
+  <rect x="956" y="202" width="124" height="112" rx="9" fill="#161B24" stroke="#8C5815" stroke-width="1.25"/>
+  <text x="1018.0" y="224.0" fill="#FBBF24" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Charger FSM</text>
+  <text x="1018.0" y="246.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" text-anchor="middle" style="font-variant-ligatures:none">rec_charger</text>
+  <text x="1018.0" y="265.0" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" text-anchor="middle" style="font-variant-ligatures:none">OLED BRI guard</text>
+  <text x="1018.0" y="293.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.8" text-anchor="middle">Thermal + SoC FSM</text>
+  <rect x="668" y="348" width="428" height="294" rx="14" fill="#131822" stroke="#7E2437" stroke-width="1.5"/>
+  <text x="686.0" y="374.0" fill="#F38FA3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">rec_boot_ctrl &amp; Dual-Slot Flash Barrier</text>
+  <rect x="686" y="392" width="120" height="48" rx="9" fill="#161B24" stroke="#7E2437" stroke-width="1.2"/>
+  <text x="746.0" y="413.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Slot A (Stock)</text>
+  <text x="746.0" y="430.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10" text-anchor="middle">Untouched rollback</text>
+  <line x1="806.0" y1="416.0" x2="828.5" y2="416.0" stroke="#F38FA3" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="836.0,416.0 828.5,411.8 828.5,420.2" fill="#F38FA3"/>
+  <rect x="838" y="392" width="118" height="48" rx="9" fill="#471622" stroke="#D62846" stroke-width="1.2"/>
+  <text x="897.0" y="413.0" fill="#F7B8C5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">BCB / BCAB</text>
+  <text x="897.0" y="430.0" fill="#F7B8C5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" text-anchor="middle" style="font-variant-ligatures:none">/ DJBC One-Shot</text>
+  <line x1="956.0" y1="416.0" x2="978.5" y2="416.0" stroke="#52D1A0" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="986.0,416.0 978.5,411.8 978.5,420.2" fill="#52D1A0"/>
+  <rect x="988" y="392" width="90" height="48" rx="9" fill="#0F1B17" stroke="#23644C" stroke-width="1.4"/>
+  <text x="1033.0" y="413.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Slot B</text>
+  <text x="1033.0" y="430.0" fill="#52D1A0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.2" font-weight="600" text-anchor="middle">PaeoniaOS</text>
+  <rect x="686" y="458" width="392" height="166" rx="10" fill="#161B24" stroke="#2C3545" stroke-width="1.2"/>
+  <text x="702.0" y="483.0" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700">Mandatory Flashing &amp; Rollback Sequence</text>
+  <text x="702.0" y="509.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8">1. Zero GPT writes; verify 2x getvar product == target ID</text>
+  <text x="702.0" y="532.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8">2. Flash small partitions first (boot / init_boot / vendor_boot)</text>
+  <text x="702.0" y="555.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8">3. Stream sparse super image last (no async drops)</text>
+  <text x="702.0" y="578.0" fill="#F38FA3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8" font-weight="600">4. Force reboot-bootloader &amp; 2x getvar product flush</text>
+  <text x="702.0" y="601.0" fill="#52D1A0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8" font-weight="600">Rollback: fastboot set_active a restores intact stock Slot A</text>
+</svg>

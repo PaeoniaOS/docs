@@ -23,11 +23,11 @@ PaeoniaOS 是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的独立非�
 | :--- | :--- | :--- |
 | OpenHarmony | `Apache-2.0` | 核心系统架构、HDF/HDI/VDI 接口、Musl 用户态与系统服务契约 |
 | Linux 内核与 AOSP | `GPL-2.0-only` / `Apache-2.0` | 内核子系统、DRM/KMS、`DMA-BUF`、ConfigFS、`liblp` 与 `Linux-syscall-note` UAPI |
-| Mesa 3D（`PanVK`、`Panfrost`、`Turnip`、`Freedreno`、`PowerVR`、`Venus`、`Zink`、`RADV`、`ANV`） | `MIT` | 方式 A 纯开源图形启动与开源回退驱动栈（`PaeoniaOS/mesa-ohos`） |
+| Mesa 3D（`PanVK`、`Panfrost`、`Turnip`、`Freedreno`、`PowerVR`、`Venus`、`Zink`、`RADV`、`ANV`） | `MIT` | **路线 A（纯开源）** 图形启动与开源回退驱动栈（`PaeoniaOS/mesa-ohos`） |
 | `libhybris` | `Apache-2.0` | 跨 C 运行时桥接 Bionic 硬件库的设计参考 |
 | LVGL（`v9.2.2`） | `MIT` | `PaeoniaOS/recovery` 跨芯片图形界面引擎 |
 | `CroqueMr/libreelec-CB1` | `GPL-2.0-or-later` | `PaeoniaOS/plugin` 中可选 `cb1-hdr` 动态 HDR 插件的 FEL 与 RPU 参考 |
 | Noto Sans | `SIL OFL 1.1` | 离线生成 `PaeoniaOS/recovery` 与 `paeonia-bootanim` 预计算欧氏 SDF 字标数据 |
 | [`ljlVink/haucet`](https://github.com/ljlVink/haucet) | `GPL-3.0-only` | 独立外部可选只读拆包工具（仅由用户自装并仓外子进程调用 `online`/`unpack`/`partition-info`/`oeminfo`/`entropy`；不内嵌、不二次分发、不重授权） |
-| `Waydroid 1.6.3` / `Lepton` / `Redroid` 与 `hapsigner-rs` | `MIT`（签名工具） | 阶段二开源安卓容器与签名工具链参考 |
+| `Waydroid 1.6.3` / `Lepton` / `Redroid` 与 `hapsigner-rs` | `MIT`（签名工具） | 阶段二开源 Android 容器运行时与签名工具链参考 |
 | `AnyHarmonyOS` 与 `AnyHarmonyOSNext` | 社区探索 | 早期非侵入式多阶段启动与兼容层实践 |

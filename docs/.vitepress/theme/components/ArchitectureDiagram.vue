@@ -13,73 +13,81 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
 
 <template>
   <div class="paeonia-diagram-wrap">
-    <!-- 1. Layered Stack & Dual-Org Boundary -->
-    <svg v-if="diagram === 'layered-stack'" viewBox="0 0 960 444" role="img" :aria-label="isZh ? 'PaeoniaOS 分层架构与双组织边界图' : 'PaeoniaOS Layered Architecture and Dual-Org Boundary'">
+    <!-- 1. Layered Stack & Dual-Org Boundary (22 Public Repos / 9 SoCs / 13 Devices) -->
+    <svg v-if="diagram === 'layered-stack'" viewBox="0 0 960 476" role="img" :aria-label="isZh ? 'PaeoniaOS 分层架构与双组织 22 仓边界图' : 'PaeoniaOS Layered Architecture and 22-Repo Dual-Org Boundary'">
       <!-- Layer 1: OpenHarmony Userland -->
-      <rect x="24" y="16" width="912" height="62" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" />
-      <text x="44" y="42" fill="var(--paeonia-svg-text)" font-size="14" font-weight="700">
-        {{ isZh ? 'HarmonyOS / OpenHarmony 用户态（由 PaeoniaOS 适配层承接）' : 'HarmonyOS / OpenHarmony Userland (PaeoniaOS adaptation layers)' }}
+      <rect x="24" y="16" width="912" height="60" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" />
+      <text x="44" y="40" fill="var(--paeonia-svg-text)" font-size="14" font-weight="700">
+        {{ isZh ? 'HarmonyOS / OpenHarmony 用户态（由 PaeoniaOS 开源适配层承接，并非独立操作系统）' : 'HarmonyOS / OpenHarmony Userland (PaeoniaOS open adaptation layers, not a standalone OS)' }}
       </text>
-      <text x="44" y="64" fill="var(--paeonia-svg-muted)" font-size="12">
-        {{ isZh ? 'Musl libc | ArkUI | RenderService | samgr | hilogd | HDF / HDI 接口层' : 'Musl libc | ArkUI | RenderService | samgr | hilogd | HDF / HDI Contracts' }}
+      <text x="44" y="61" fill="var(--paeonia-svg-muted)" font-size="12">
+        {{ isZh ? 'Musl libc | ArkUI | RenderService | samgr | hilogd | HDF / HDI 接口契约' : 'Musl libc | ArkUI | RenderService | samgr | hilogd | HDF / HDI Contracts' }}
       </text>
 
-      <!-- Layer 2: PaeoniaOS Core Org -->
-      <rect x="24" y="94" width="590" height="98" rx="10" fill="var(--paeonia-svg-card-brand)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
-      <text x="44" y="120" fill="var(--paeonia-svg-border-brand)" font-size="14" font-weight="700">
-        PaeoniaOS/core (Apache-2.0)
+      <!-- Layer 2: PaeoniaOS Core Org (11 Public Repos) -->
+      <rect x="24" y="90" width="592" height="106" rx="10" fill="var(--paeonia-svg-card-brand)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
+      <text x="44" y="114" fill="var(--paeonia-svg-border-brand)" font-size="13.5" font-weight="700">
+        {{ isZh ? 'PaeoniaOS 主组织核心运行时与工具链（11 座公开仓，含 PaeoniaOS 主仓）' : 'PaeoniaOS Core Runtime &amp; Tooling (11 Public Repos incl. Hub)' }}
       </text>
-      <rect x="44" y="132" width="126" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
-      <text x="107" y="148" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">early-bringup</text>
-      <rect x="180" y="132" width="138" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
-      <text x="249" y="148" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">sidecar-runtime</text>
-      <rect x="328" y="132" width="130" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
-      <text x="393" y="148" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">hybris-bridge</text>
-      <rect x="468" y="132" width="126" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
-      <text x="531" y="148" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">android-container</text>
-      <text x="44" y="178" fill="var(--paeonia-svg-muted)" font-size="11.5">
-        {{ isZh ? 'device-parts (control-center, bootanimation) | 跨平台运行态组件' : 'device-parts (control-center, bootanimation) | Cross-silicon shared runtime' }}
+      <rect x="44" y="126" width="126" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="107" y="142" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">early-bringup</text>
+      <rect x="180" y="126" width="138" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="249" y="142" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">sidecar-runtime</text>
+      <rect x="328" y="126" width="130" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="393" y="142" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">hybris-bridge</text>
+      <rect x="468" y="126" width="130" height="24" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
+      <text x="533" y="142" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">android-container</text>
+      <text x="44" y="170" fill="var(--paeonia-svg-muted)" font-size="11.5">
+        {{ isZh ? 'device-parts (control-center, 120Hz bootanimation) | builder + gki-sdk + devices + docs + .github' : 'device-parts (control-center, 120Hz bootanimation) | builder + gki-sdk + devices + docs + .github' }}
+      </text>
+      <text x="44" y="187" fill="var(--paeonia-svg-border-teal)" font-size="11" font-weight="600">
+        {{ isZh ? '共享驱动池：mesa-ohos (MIT: Turnip / Freedreno / PowerVR / PanVK / Venus) 与 ohos-kernel-drivers (GPL-2.0-only)' : 'Shared Pools: mesa-ohos (MIT: Turnip / Freedreno / PowerVR / PanVK / Venus) &amp; ohos-kernel-drivers (GPL-2.0-only)' }}
       </text>
 
       <!-- Side boxes: Recovery & Plugin -->
-      <rect x="632" y="94" width="304" height="45" rx="10" fill="var(--paeonia-svg-card-teal)" stroke="var(--paeonia-svg-border-teal)" stroke-width="1.5" />
-      <text x="648" y="114" fill="var(--paeonia-svg-text)" font-size="12.5" font-weight="700">PaeoniaOS/recovery (Apache-2.0)</text>
-      <text x="648" y="130" fill="var(--paeonia-svg-muted)" font-size="11">LVGL v9.2 | HDC Sideload | Fastbootd</text>
+      <rect x="632" y="90" width="304" height="49" rx="10" fill="var(--paeonia-svg-card-teal)" stroke="var(--paeonia-svg-border-teal)" stroke-width="1.5" />
+      <text x="648" y="111" fill="var(--paeonia-svg-text)" font-size="12.5" font-weight="700">
+        {{ isZh ? 'PaeoniaOS Recovery（Apache-2.0）' : 'PaeoniaOS/recovery (Apache-2.0)' }}
+      </text>
+      <text x="648" y="129" fill="var(--paeonia-svg-muted)" font-size="11">LVGL v9.2 | HDC Sideload | Fastbootd</text>
 
-      <rect x="632" y="147" width="304" height="45" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" stroke-dasharray="5 3" />
-      <text x="648" y="167" fill="var(--paeonia-svg-text)" font-size="12.5" font-weight="700">PaeoniaOS/plugin (Multi-license)</text>
-      <text x="648" y="183" fill="var(--paeonia-svg-muted)" font-size="11">
-        {{ isZh ? '可选插件单纯聚合（cb1-hdr GPL-2.0-or-later）' : 'Mere aggregation (cb1-hdr GPL-2.0-or-later)' }}
+      <rect x="632" y="147" width="304" height="49" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" stroke-dasharray="5 3" />
+      <text x="648" y="168" fill="var(--paeonia-svg-text)" font-size="12.5" font-weight="700">PaeoniaOS/plugin (Multi-license)</text>
+      <text x="648" y="186" fill="var(--paeonia-svg-muted)" font-size="10.8">
+        {{ isZh ? '按插件目录独立隔离，不与核心层静态链接' : 'Per-directory isolated plugins (no static link to core)' }}
       </text>
 
-      <!-- Layer 3: PaeoniaOS-Devices BSP (all 12 subsystems accurately listed) -->
-      <rect x="24" y="208" width="912" height="98" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.5" />
-      <text x="44" y="232" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">
-        PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-bsp (Apache-2.0)
+      <!-- Layer 3: PaeoniaOS-Devices 2+2 Architecture -->
+      <rect x="24" y="210" width="912" height="106" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.5" />
+      <text x="44" y="234" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">
+        {{ isZh ? 'PaeoniaOS-Devices 2+2 芯片与机型层（5 座公开仓 + 47 座私仓 | 9 芯片平台 / 13 台机型）' : 'PaeoniaOS-Devices 2+2 Silicon &amp; Device Layer (5 Public + 47 Private | 9 SoCs / 13 Devices)' }}
       </text>
-      <text x="44" y="254" fill="var(--paeonia-svg-muted)" font-size="11.5">
-        common/ (12): display-vdi, gpu-hdr-opencl, vpu-bridge, npu-bridge, camera-daemon, ril-bridge
+      <text x="44" y="256" fill="var(--paeonia-svg-muted)" font-size="11.5">
+        &lt;vendor&gt;-&lt;soc&gt;-bsp (Apache-2.0): display-vdi, gpu-hdr-opencl, vpu/npu-bridge, camera, ril, audio-bt-dac, power-typec, recovery-platform
       </text>
-      <text x="44" y="272" fill="var(--paeonia-svg-muted)" font-size="11.5">
-        audio-bt-dac, power-typec, peripherals, security-fingerprint, perf-standby, recovery-platform
+      <text x="44" y="276" fill="var(--paeonia-svg-muted)" font-size="11.5">
+        {{ isZh ? '单机层：<brand>-<codename>-overlay（Apache-2.0）+ 永久私有 <brand>-<codename>-firmware + 高通复用池 qualcomm-common' : 'Device Layer: <brand>-<codename>-overlay (Apache-2.0) + permanent-private -firmware + shared qualcomm-common' }}
       </text>
-      <text x="44" y="294" fill="var(--paeonia-svg-border-brand)" font-size="11.5" font-weight="600">
-        {{ isZh ? 'profiles/<厂商>/<代号>/：单芯片多机型板级配置与 HARDWARE.md 矩阵（共享 main，不切分叉分支）' : 'profiles/<vendor>/<codename>/: Per-board configs & HARDWARE.md matrix on shared main branch' }}
+      <text x="44" y="300" fill="var(--paeonia-svg-border-brand)" font-size="11.5" font-weight="600">
+        {{ isZh ? '公开伴生轨：Hi-Jiajun 6 座开源 K/U/F 与设备树仓，合计 22 座活跃公开仓' : 'Companion Tracks: 6 public Hi-Jiajun open-silicon K/U/F &amp; DT repos (22 active public repos total)' }}
       </text>
 
       <!-- UAPI Boundary -->
-      <rect x="24" y="320" width="912" height="32" rx="8" fill="var(--paeonia-svg-card-uapi)" stroke="var(--paeonia-svg-border)" stroke-width="1.2" stroke-dasharray="6 4" />
-      <text x="480" y="341" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="12" font-weight="700">
+      <rect x="24" y="330" width="912" height="32" rx="8" fill="var(--paeonia-svg-card-uapi)" stroke="var(--paeonia-svg-border)" stroke-width="1.2" stroke-dasharray="6 4" />
+      <text x="480" y="351" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="12" font-weight="700">
         {{ isZh ? 'Linux 内核 UAPI 边界（Linux-syscall-note: ioctl / DRM-KMS / DMA-BUF / sysfs / procfs）' : 'Linux Kernel UAPI Boundary (Linux-syscall-note: ioctl / DRM-KMS / DMA-BUF / sysfs / procfs)' }}
       </text>
 
       <!-- Layer 4: Kernel -->
-      <rect x="24" y="366" width="912" height="62" rx="10" fill="var(--paeonia-svg-card-kernel)" stroke="var(--paeonia-svg-border-kernel)" stroke-width="1.6" />
-      <text x="44" y="392" fill="var(--paeonia-svg-border-kernel)" font-size="14" font-weight="700">
-        PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-kernel (GPL-2.0-only)
+      <rect x="24" y="376" width="912" height="82" rx="10" fill="var(--paeonia-svg-card-kernel)" stroke="var(--paeonia-svg-border-kernel)" stroke-width="1.6" />
+      <text x="44" y="402" fill="var(--paeonia-svg-border-kernel)" font-size="14" font-weight="700">
+        PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-kernel + PaeoniaOS/ohos-kernel-drivers (GPL-2.0-only)
       </text>
-      <text x="44" y="413" fill="var(--paeonia-svg-muted)" font-size="12">
-        {{ isZh ? '纯文本 DTS/ACPI 叠加层 | Linux 6.x GKI 补丁栈（OHOS IPC + F2FS HMFS ioctl） | 开源树外 .ko 源码' : 'Pure-text DTS/ACPI Overlays | Linux 6.x GKI Patch Stack (OHOS IPC + F2FS HMFS ioctl) | Out-of-tree .ko Sources' }}
+      <text x="44" y="425" fill="var(--paeonia-svg-muted)" font-size="12">
+        {{ isZh ? '纯文本 DTS/ACPI 叠加层 | Linux 6.x GKI 与主线补丁栈（accesstokenid / ashmem / ion-compat / F2FS HMFS ioctl）' : 'Pure-text DTS/ACPI Overlays | Linux 6.x GKI &amp; Mainline Patches (accesstokenid / ashmem / ion-compat / F2FS HMFS ioctl)' }}
+      </text>
+      <text x="44" y="445" fill="var(--paeonia-svg-muted)" font-size="11.5">
+        {{ isZh ? '树外 .ko 驱动源码与多 LTS Kconfig 片段（零闭源编译产物）' : 'Out-of-tree .ko driver sources &amp; multi-LTS Kconfig fragments (zero compiled binaries)' }}
       </text>
     </svg>
 
@@ -141,7 +149,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
     </svg>
 
     <!-- 3. Dual-Engine TPIDR_EL0 GPU Bridge -->
-    <svg v-else-if="diagram === 'gpu-bridge'" viewBox="0 0 960 294" role="img" :aria-label="isZh ? '双引擎图形路由器与 TPIDR_EL0 静态跳板架构' : 'Dual-Engine Graphics Router and TPIDR_EL0 Trampoline'">
+    <svg v-else-if="diagram === 'gpu-bridge'" viewBox="0 0 960 294" role="img" :aria-label="isZh ? '双引擎图形路由与 GPU 跨 ABI 桥接层架构' : 'Dual-Engine Graphics Router and TPIDR_EL0 GPU Cross-ABI Bridge'">
       <defs>
         <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--paeonia-svg-border-brand)" />
@@ -167,22 +175,22 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <text x="264" y="171" fill="var(--paeonia-svg-muted)" font-size="11.5">{{ isZh ? '统一零拷贝 DMA-BUF 缓冲' : 'Unified zero-copy DMA-BUF' }}</text>
       <text x="264" y="193" fill="var(--paeonia-svg-muted)" font-size="11">sync_file fence &rarr; composer_vdi</text>
 
-      <!-- Branch A: Mesa (matching teal arrowhead) -->
+      <!-- Branch A: Mesa -->
       <path d="M 472 112 L 496 112 L 496 68 L 516 68" fill="none" stroke="var(--paeonia-svg-border-teal)" stroke-width="2" marker-end="url(#arr-g-teal)" />
       <rect x="520" y="20" width="424" height="96" rx="10" fill="var(--paeonia-svg-card-teal)" stroke="var(--paeonia-svg-border-teal)" stroke-width="1.5" />
       <text x="538" y="48" fill="var(--paeonia-svg-border-teal)" font-size="13.5" font-weight="700">
-        {{ isZh ? '路径 A / 回退：开源 Mesa 3D 驱动' : 'Path A / Fallback: Open-Source Mesa 3D' }}
+        {{ isZh ? '路线 A / 回退：开源 Mesa 3D 驱动' : 'Route A / Fallback: Open-Source Mesa 3D' }}
       </text>
-      <text x="538" y="72" fill="var(--paeonia-svg-text)" font-size="12">PanVK / Panfrost (Mali) | Turnip / Zink (Adreno)</text>
+      <text x="538" y="72" fill="var(--paeonia-svg-text)" font-size="12">Turnip / Freedreno | PowerVR | PanVK / Venus</text>
       <text x="538" y="94" fill="var(--paeonia-svg-muted)" font-size="11.5">
         {{ isZh ? 'RADV / ANV / Iris / llvmpipe (PC/x86_64) | 零闭源依赖' : 'RADV / ANV / Iris / llvmpipe (PC/x86_64) | Zero proprietary blobs' }}
       </text>
 
-      <!-- Branch B: Static Trampoline -->
+      <!-- Branch B: GPU Cross-ABI Bridge -->
       <path d="M 472 178 L 496 178 L 496 206 L 516 206" fill="none" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-g)" />
       <rect x="520" y="136" width="424" height="138" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
       <text x="538" y="164" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">
-        {{ isZh ? '路径 B：ARM64 静态 bti c 双 TLS 跳板' : 'Path B: Static ARM64 bti c Dual-TLS Trampoline' }}
+        {{ isZh ? '路线 B：GPU 跨 ABI 桥接层（TPIDR_EL0 双 TLS 切换）' : 'Route B: GPU Cross-ABI Bridge (TPIDR_EL0 Dual-TLS)' }}
       </text>
       <text x="538" y="188" fill="var(--paeonia-svg-muted)" font-size="11.5">1. {{ isZh ? '保存 Musl TPIDR_EL0，切换至配对 Bionic TCB' : 'Save Musl TPIDR_EL0 and switch to paired Bionic TCB' }}</text>
       <text x="538" y="209" fill="var(--paeonia-svg-muted)" font-size="11.5">2. {{ isZh ? '进程内调用本地驱动（零拷贝 DMA-BUF + sync_file）' : 'Call local vendor GPU (0-copy DMA-BUF + sync_file)' }}</text>
@@ -211,7 +219,9 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <rect x="36" y="160" width="256" height="28" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
       <text x="164" y="178" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">Audio HDI / Cellular HRil</text>
       <rect x="36" y="196" width="256" height="28" rx="6" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" />
-      <text x="164" y="214" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">Android Container Host</text>
+      <text x="164" y="214" text-anchor="middle" fill="var(--paeonia-svg-text)" font-size="11.5">
+        {{ isZh ? 'Android 容器运行时宿主' : 'Android Container Runtime Host' }}
+      </text>
 
       <!-- Middle: Typed IPC Channel -->
       <line x1="316" y1="116" x2="364" y2="116" stroke="var(--paeonia-svg-border-brand)" stroke-width="2" marker-end="url(#arr-i)" />
@@ -244,7 +254,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
     </svg>
 
     <!-- 5. Recovery & Plugin Separation -->
-    <svg v-else-if="diagram === 'recovery-layers'" viewBox="0 0 960 266" role="img" :aria-label="isZh ? 'PaeoniaOS 跨芯片恢复环境分层架构' : 'PaeoniaOS Cross-Silicon Recovery Layered Architecture'">
+    <svg v-else-if="diagram === 'recovery-layers'" viewBox="0 0 960 266" role="img" :aria-label="isZh ? '图形恢复环境（PaeoniaOS Recovery）分层架构' : 'PaeoniaOS Recovery Layered Architecture'">
       <!-- Top: Recovery Core -->
       <rect x="24" y="16" width="612" height="122" rx="12" fill="var(--paeonia-svg-card-brand)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.6" />
       <text x="44" y="42" fill="var(--paeonia-svg-border-brand)" font-size="14" font-weight="700">
@@ -278,7 +288,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
         PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-bsp/common/recovery-platform/ (Apache-2.0)
       </text>
       <text x="44" y="208" fill="var(--paeonia-svg-text)" font-size="12">
-        {{ isZh ? '芯片硬件适配：DRM/KMS 原子送显 | 触控与线性马达反馈 | USB ConfigFS FunctionFS（ACM + HDC + Fastbootd）' : 'Silicon Adaptation: DRM/KMS Atomic Modeset | Touch &amp; Haptics | USB ConfigFS FunctionFS (ACM + HDC + Fastbootd)' }}
+        {{ isZh ? '芯片平台适配：DRM/KMS 原子送显 | 触控与线性马达反馈 | USB ConfigFS FunctionFS（ACM + HDC + Fastbootd）' : 'Silicon Adaptation: DRM/KMS Atomic Modeset | Touch &amp; Haptics | USB ConfigFS FunctionFS (ACM + HDC + Fastbootd)' }}
       </text>
       <text x="44" y="230" fill="var(--paeonia-svg-muted)" font-size="11.5">
         {{ isZh ? '参考实现：xiaomi-xring-o1-bsp（1440x3200@120Hz DRM、CS40L26A 触觉、Stage-1 路由）' : 'Reference: xiaomi-xring-o1-bsp (1440x3200@120Hz DRM, CS40L26A haptics, Stage-1 router)' }}

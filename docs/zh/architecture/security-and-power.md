@@ -15,10 +15,10 @@
 | 阶段 | 策略状态 | 目标 |
 | :--- | :--- | :--- |
 | Phase 1（Stage 0-3 移植期） | `Permissive（Enforcing=0）` + 全量 AVC 采集 | 每次增量 `.cil` 改动保持 `neverallow == 0`；清理 `dontaudit` 盲区，收齐各子系统的内核 AVC 与 `hilog` 审计日志。 |
-| Phase 2（Stage 4 必达，已在 `dijun` 实机验证） | Day-0 `Enforcing=1`（`t=0.0s` 起生效） | 冷启 `t=0.0s` 起锁定 `Enforcing=1`，核验 `/data` 扩展属性上下文（`el1`/`bundle`），达成 `neverallow == 0` 且运行态可行动 AVC 归零（已在小米 15S Pro `dijun` 多轮实机冷启通过）。 |
+| Phase 2（Stage 4 必达，已在 `dijun` 实机验证） | Day-0 `Enforcing=1`（`t=0.0s` 起生效） | 冷启 `t=0.0s` 起锁定 `Enforcing=1`，核验 `/data` 扩展属性上下文（`el1`/`bundle`），达成 `neverallow == 0` 且运行时可行动 AVC 归零（已在小米 15S Pro `dijun` 多轮实机冷启通过）。 |
 
 ::: info 通用阶段规则与小米 15S Pro（`dijun`）现状
-按 [设备移植指南](/zh/guide/porting-guide)，新机型在 Stage 0-3 允许暂用 `Permissive` 收敛 AVC，到 Stage 4 必须开启 `SELinux Enforcing=1`。小米 15S Pro（`dijun`）因部分非安全外设尾项（如完整 SCP 子传感器目录恢复）仍在收口，整机阶段仍标为 `Stage 3`，但其 SELinux 已在实机完成 Phase 2（冷启 `t=0.0s` Day-0 `Enforcing=1`、`neverallow == 0`、运行态可行动 AVC 为 0）。
+按 [设备移植指南](/zh/guide/porting-guide)，新机型在 Stage 0-3 允许暂用 `Permissive` 收敛 AVC，到 Stage 4 必须开启 `SELinux Enforcing=1`。小米 15S Pro（`dijun`）因部分非安全外设尾项（如完整 SCP 子传感器目录恢复）仍在收口，整机阶段仍标为 `Stage 3`，但其 SELinux 已在实机完成 Phase 2（冷启 `t=0.0s` Day-0 `Enforcing=1`、`neverallow == 0`、运行时可行动 AVC 为 0）。
 :::
 
 ## 硬件 `Fail-Closed` 路径

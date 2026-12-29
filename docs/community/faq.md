@@ -33,7 +33,7 @@ GKI 6.6 / 6.18 kernels enforce `EXTENDED_MODVERSIONS` symbol CRCs, exact `.gnu.l
 :::
 
 ::: details Why does calling a vendor GPU library directly from OpenHarmony Musl crash?
-ARM64 Android GPU drivers inline `mrs xN, tpidr_el0` assuming Bionic TCB slot offsets, which clash with Musl libc's TLS layout. Bring up Stage 2 on open-source Mesa (`PaeoniaOS/mesa-ohos`: `PanVK`, `Turnip`, `Freedreno`, `PowerVR`, `Venus`), then enable [`PaeoniaOS/core/hybris-bridge`](/architecture/graphics-and-sidecar) static `bti c` dual-TLS trampolines in Stage 3.
+ARM64 Android GPU drivers inline `mrs xN, tpidr_el0` assuming Bionic TCB slot offsets, which clash with Musl libc's TLS layout. Bring up Stage 2 on open-source Mesa (`PaeoniaOS/mesa-ohos`: `PanVK`, `Turnip`, `Freedreno`, `PowerVR`, `Venus`), then enable the static `bti c` GPU cross-ABI bridge (`TPIDR_EL0` dual-TLS switch) in [`PaeoniaOS/core/hybris-bridge`](/architecture/graphics-and-sidecar) during Stage 3.
 :::
 
 ::: details Why does Xiaomi 15S Pro (dijun) enforce Day-0 SELinux Enforcing=1 while the general guide allows Permissive during Stage 3?
@@ -46,8 +46,8 @@ On retail Xiaomi `XRING O1` hardware, the OEM EL2 hypervisor (`xhee`) occupies E
 
 ## Licensing, BYOF & Community
 
-::: details Can I upload a prebuilt Approach B image or stock vendor blobs to GitHub Releases or PRs?
-No. All Git repositories and GitHub Releases under `PaeoniaOS` and `PaeoniaOS-Devices` host zero proprietary binaries. Share only open-source code, build scripts, patches, and `device.yaml` recipes; Approach B synthesis runs locally on the device owner's machine.
+::: details Can I upload a prebuilt Route B (Local BYOF) image or stock vendor blobs to GitHub Releases or PRs?
+No. All Git repositories and GitHub Releases under `PaeoniaOS` and `PaeoniaOS-Devices` host zero proprietary binaries. Share only open-source code, build scripts, patches, and `device.yaml` recipes; **Route B (Local BYOF)** synthesis runs locally on the device owner's machine.
 :::
 
 ::: details How do I keep a host process Apache-2.0 while using a GPL-2.0-or-later plugin?

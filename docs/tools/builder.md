@@ -1,6 +1,9 @@
 # Builder CLI & Storage Tooling (`PaeoniaOS/builder`)
 
-[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) (`Apache-2.0`, package `paeonia-builder`, compat alias `uniohos-builder`) ships the `device.yaml` validator, Approach A OpenHarmony spec CLI, Approach B offline BYOF planner for HarmonyOS / OpenHarmony porting (not a standalone OS), 16-worker EROFS tooling (`fs-tools/`), and single-file hotbind harness (`harness/`).
+[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) (`Apache-2.0`, package `paeonia-builder`, compat alias `uniohos-builder`) ships the `device.yaml` validator, **Route A (Pure OSS)** OpenHarmony spec CLI, **Route B (Local BYOF)** offline planner for HarmonyOS / OpenHarmony porting (not a standalone OS), 16-worker EROFS tooling (`fs-tools/`), and the single-file `MS_BIND` hot-mount debug tool (`harness/`).
+
+<img class="vp-diagram-light" src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS Route A and Route B Build Flow (Light)" />
+<img class="vp-diagram-dark" src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS Route A and Route B Build Flow (Dark)" />
 
 ## Installation
 
@@ -27,7 +30,7 @@ paeonia-builder validate-device examples/dijun-reference.yaml --schema schemas/d
 
 ### `open-base-info`
 
-Prints the Approach A `Apache-2.0` OpenHarmony base rootfs specification (`paeonia-ohos-open-base-<arch>.erofs`, legacy compat alias `uniohos-open-base-<arch>.erofs`).
+Prints the **Route A (Pure OSS)** `Apache-2.0` OpenHarmony base rootfs specification (`paeonia-ohos-open-base-<arch>.erofs`, legacy compat alias `uniohos-open-base-<arch>.erofs`).
 
 ```bash
 paeonia-builder open-base-info --arch arm64
@@ -45,7 +48,7 @@ paeonia-builder ohos-plan --arch x86_64 --dry-run --json
 
 ### `byof-plan`
 
-Validates a device recipe and outputs the reproducible 5-step Approach B offline dry-run plan (`remote_blob_downloads: 0`, `bundled_gpl3_binaries: 0`). Supports `unpacker` (`native` or external read-only `haucet-readonly` subprocess) and `system_patch_mode` (`bind-mount` without repacking `system.img`, or `repack` / `hybrid` 16-worker EROFS fallback). External read-only firmware unpacking uses [`ljlVink/haucet`](https://github.com/ljlVink/haucet) (`GPL-3.0-only`, external process only, never bundled).
+Validates a device recipe and outputs the reproducible 5-step **Route B (Local BYOF)** offline dry-run plan (`remote_blob_downloads: 0`, `bundled_gpl3_binaries: 0`). Supports `unpacker` (`native` or external read-only `haucet-readonly` subprocess) and `system_patch_mode` (`bind-mount` without repacking `system.img`, or `repack` / `hybrid` 16-worker EROFS fallback). External read-only firmware unpacking uses [`ljlVink/haucet`](https://github.com/ljlVink/haucet) (`GPL-3.0-only`, external process only, never bundled).
 
 ```bash
 paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run
@@ -59,14 +62,14 @@ paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run --jso
 | `ohos-plan` | *(none)* | `--device <device_yaml>`, `--arch arm64\|x86_64` (default `arm64`), `--dry-run`, `--json` |
 | `byof-plan` | `--device <device_yaml>` | `--schema <path>`, `--dry-run` (default true), `--json` |
 
-## Storage Tooling (`fs-tools/`) & Hotbind Harness (`harness/`)
+## Storage Tooling (`fs-tools/`) & `MS_BIND` Hot-Mount Debug Tool (`harness/`)
 
 | Path | Role |
 | :--- | :--- |
 | `fs-tools/tools/` | Unified 16-worker EROFS packer (`mkfs.erofs --workers=16 -b4096 -C65536 --MZ=id -zlz4hc,level=12:zstd,level=9 -Eztailpacking`, no `-Ededupe`, `system_b <= 4.0 GiB`, `MIN_SUPER_HEADROOM_MIB = 2200.0`), dual-pass deterministic `R1 == R2` checks, and `fsck.erofs` verification. |
 | `fs-tools/tools/hmfs_ioctl_compat.h` | Userspace `HMFS` `ioctl` UAPI header matching the kernel's native F2FS compatibility layer. |
 | `fs-tools/configs/` | Generic `erofs_tier_rules_super_v21.json` and `erofs_compress_hints_super_v21.txt` templates. |
-| `harness/hotbind_test_harness.sh` | Single-file `MS_BIND` inner-loop testing harness; see [Inner-Loop Hotbind Testing](/guide/hotbind-iteration). |
+| `harness/hotbind_test_harness.sh` | Single-file `MS_BIND` hot-mount debug tool for rapid inner-loop testing; see [Inner-Loop Hotbind Testing](/guide/hotbind-iteration). |
 
 ## Tests & Hygiene Checks
 

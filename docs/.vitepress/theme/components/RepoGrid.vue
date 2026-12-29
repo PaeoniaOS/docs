@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import StageBadge from './StageBadge.vue'
 
 interface RepoItem {
@@ -50,16 +50,16 @@ const coreRepos: RepoItem[] = [
     name: 'core',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'Cross-silicon runtime: early-bringup, sidecar-runtime, TPIDR_EL0 hybris-bridge, android-container, device-parts.',
-    zhDesc: '跨芯片运行态：early-bringup、sidecar-runtime、hybris-bridge、android-container 与 device-parts。'
+    enDesc: 'Cross-silicon runtime: early-bringup, sidecar-runtime, GPU cross-ABI bridge, Android container runtime, and device-parts.',
+    zhDesc: '跨芯片运行时：early-bringup、sidecar-runtime、GPU 跨 ABI 桥接层、Android 容器运行时与 device-parts。'
   },
   {
     org: 'PaeoniaOS',
     name: 'builder',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'device.yaml validator, Route A/B BYOF planner CLI, fs-tools, and hotbind harness.',
-    zhDesc: 'device.yaml 校验器、路线 A/B BYOF 规划器、fs-tools 与单文件热挂载工装。'
+    enDesc: 'device.yaml validator, Route A/B BYOF planner CLI, fs-tools, and MS_BIND hot-mount debug tool.',
+    zhDesc: 'device.yaml 校验器、路线 A/B BYOF 规划器、fs-tools 与 MS_BIND 热挂载调试工具。'
   },
   {
     org: 'PaeoniaOS',
@@ -74,8 +74,8 @@ const coreRepos: RepoItem[] = [
     name: 'recovery',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'Cross-silicon LVGL v9.2 graphical recovery engine, HDC Sideload, streaming Fastbootd, and liblp.',
-    zhDesc: '跨芯片 LVGL v9.2 图形恢复引擎，含 HDC Sideload、流式 Fastbootd 与 liblp 分区工具。'
+    enDesc: 'Cross-silicon graphical recovery (PaeoniaOS Recovery) with LVGL v9.2 UI, HDC Sideload, streaming Fastbootd, and liblp.',
+    zhDesc: '跨芯片图形恢复环境（PaeoniaOS Recovery），内置 LVGL v9.2 界面、HDC Sideload、流式 Fastbootd 与 liblp。'
   },
   {
     org: 'PaeoniaOS',
@@ -99,15 +99,15 @@ const coreRepos: RepoItem[] = [
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
     enDesc: 'Device manifests under devices/<vendor>/<codename>/ and PORTING-MATRIX.md (9 SoCs / 13 devices).',
-    zhDesc: '机型清单 devices/<厂商>/<代号>/ 与全员矩阵 PORTING-MATRIX.zh-CN.md（9 芯片系 / 13 机型）。'
+    zhDesc: '机型清单 devices/<厂商>/<代号>/ 与全员矩阵 PORTING-MATRIX.zh-CN.md（9 芯片平台 / 13 机型）。'
   },
   {
     org: 'PaeoniaOS',
     name: 'plugin',
     licenseType: 'multi',
     licenseText: 'Multi-license',
-    enDesc: 'Optional standalone plugins under per-plugin license isolation (such as GPL-2.0-or-later cb1-hdr).',
-    zhDesc: '按子目录隔离协议的可选独立插件（如 GPL-2.0-or-later 的 cb1-hdr）。'
+    enDesc: 'Optional standalone plugins isolated per directory without static linking into core (such as cb1-hdr).',
+    zhDesc: '按插件目录独立隔离（不与核心层静态链接）的可选扩展插件（如 GPL-2.0-or-later 的 cb1-hdr）。'
   }
 ]
 
@@ -127,7 +127,7 @@ const siliconRepos: RepoItem[] = [
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
     enDesc: 'Shared XRING O1 HALs (12 subsystems) and board profiles for dijun (shared by jinghu and violin overlays).',
-    zhDesc: '玄戒 XRING O1 共享 HAL（12 子系统）与 dijun 板级档案（jinghu、violin 共享此芯片底座）。'
+    zhDesc: '玄戒 XRING O1 共享 HAL（12 子系统）与 dijun 板级档案，供 jinghu、violin 等机型共享。'
   },
   {
     org: 'PaeoniaOS-Devices',
@@ -163,6 +163,7 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
   <div class="repo-groups">
     <div v-if="showCore" class="repo-group">
       <div class="repo-group-head">
+        <img :src="withBase('/icons/plugin-cube.svg')" alt="" class="repo-group-icon" />
         <a href="https://github.com/PaeoniaOS" target="_blank" rel="noopener noreferrer" class="repo-org-link">
           PaeoniaOS
         </a>
@@ -190,6 +191,7 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
 
     <div v-if="showDevices" class="repo-group">
       <div class="repo-group-head">
+        <img :src="withBase('/icons/chip-soc.svg')" alt="" class="repo-group-icon" />
         <a href="https://github.com/PaeoniaOS-Devices" target="_blank" rel="noopener noreferrer" class="repo-org-link">
           PaeoniaOS-Devices
         </a>
@@ -246,9 +248,19 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
 .repo-group-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 8px 10px;
   margin-bottom: 12px;
+}
+
+.repo-group-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.dark .repo-group-icon {
+  filter: brightness(1.22) saturate(1.1);
 }
 
 .repo-org-link {

@@ -4,11 +4,18 @@
 
 ::: info 前置条件
 - 动手改写镜像前先规划 `super` 逻辑分区与物理启动分区，见 [存储布局与 `super` 分区编排](/zh/guide/storage-and-partitions)。
-- 进入用户态前确认 `persist`、`modem_*`、`nvram`、`nvdata`、`nvcfg`、`protect1`、`protect2`（若存在）严格按 `ro,norecovery` 只读挂载。
+- 进入用户态前确认 `persist`、`modem_*`、`nvram`、`nvdata`、`nvcfg`、`protect1`、`protect2`（若存在）已启用 `ro,norecovery` 只读挂载保护。
 - OLED 屏幕在无人值守息屏测试时确保 `BRI=0` 并关闭面板供电；长时间自动化回归建议开启温控限流或 `80%` 旁路供电（若硬件支持）。
 :::
 
 ## 工作区初始化与 `2+2` 仓库分层
+
+<div class="paeonia-diagram-wrap">
+  <img src="/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 移植架构与工作区同步流程" class="vp-diagram-light" />
+  <img src="/diagrams/porting-2plus2-dark.svg" alt="PaeoniaOS 2+2 移植架构与工作区同步流程" class="vp-diagram-dark" />
+</div>
+
+<p class="paeonia-diagram-caption"><a href="/diagrams/porting-2plus2-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/porting-2plus2-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
 
 从 [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) 拉取单机工作区（或用 Google `repo` 同步全部公开仓）：
 
@@ -33,7 +40,7 @@ repo sync -j$(nproc)
 1. 在 Git 仓库外的本地目录离线备份当前槽位的 `boot`、`init_boot`、`vendor_boot`、`dtbo` 与 `vbmeta`。
 2. 基于 `PaeoniaOS/core/early-bringup` 定制带仪表的 `init_boot`：
    - 将早期 `/dev/kmsg` 与 PID1 检查点写入 `misc+0x1000` 持久化环形日志区；即使发生硬重启或看门狗复位，切回原厂系统或 fastboot 仍能读出最后检查点。
-   - 在 PID1 早期通过 `usb-udc-guard` 拉起 ConfigFS `USB ACM`（`/dev/ttyACM0`，可与 `hdc` 共存），无需拆机焊线即可实时看日志。
+   - 在 PID1 早期通过 USB 复合通道监控（`usb-udc-guard`）拉起 ConfigFS `USB ACM`（`/dev/ttyACM0`，可与 `hdc` 共存），无需拆机焊线即可实时看日志。
    - 带网口或实体串口的笔记本/单板机（如华为擎云 L420x）直接使用网口 SSH/SCP 或 UART 作为 Stage 0/1 调试通道。
 
 ::: warning 自建第一阶段 PID1 常见 3 个坑
@@ -78,7 +85,7 @@ Stage 1 验收判据：USB `hdc shell`（或以太网 `hdc`）稳定登录、`hi
    - Imagination PowerVR（如 Apple A9）：实验性 Mesa `pvr` + `Zink`。
    - x86_64 / PC / VirtIO：Mesa `RADV`、`ANV`、`Iris`、`Venus` 或软件 `llvmpipe`。
 3. 检查 `/dev/input/event*` 上报的 `ABS_MT_POSITION_{X,Y}` 坐标范围（或笔记本键鼠事件），配置物理 DPI 并对接 `multimodalinput`。真机参考：`xiaomi/jinghu`（小米平板 7 Ultra）已在 Slot-A 离电点亮 `3200x2136@120Hz` SceneBoard 桌面与 `120Hz` Goodix GT7997F THP 触控，`hdcd` 正常在线。
-4. 调试单个 VDI 动态库或守护进程时，用 [`hotbind_test_harness.sh`](/zh/guide/hotbind-iteration) 做单文件 `MS_BIND` 热替换，验证通过后再合入 `super`。
+4. 调试单个 VDI 动态库或守护进程时，使用 `MS_BIND` 热挂载调试工具（[`hotbind_test_harness.sh`](/zh/guide/hotbind-iteration)）直接热替换，验证通过后再合入 `super`。
 
 Stage 2 验收判据：原生 DRM/KMS 正常送显、触控或键鼠输入准确、基础网络连通、开源 Mesa 或软件渲染稳定运行。
 
@@ -91,7 +98,7 @@ Stage 2 验收判据：原生 DRM/KMS 正常送显、触控或键鼠输入准确
    - 多摄 ISP 守护进程、帧/元数据通道与 NPU RPC 桥接。
    - 音频路由（扬声器/听筒/蓝牙/USB DAC）与 `HRil` 调制解调器适配层。
    - 每个子系统隔离在独立 IPC/VDI 边界后，后续有开源驱动时可逐项替换。
-2. 本地存在闭源 GPU 驱动库时通过 `PaeoniaOS/core/hybris-bridge` 加载。ARM64 闭源 GPU 驱动会内联 `mrs xN, tpidr_el0` 按 Bionic TCB 偏移读写 TLS；`hybris-bridge` 用静态 ARM64 `bti c` 跳板（`.text` + `.data.rel.ro`，零 `TEXTREL`，兼容 PAC/BTI）在入口切至配对 Bionic TCB、返回时恢复 Musl `TPIDR_EL0`，无闭源 GPU 库时自动回退至 Stage 2 开源 Mesa。
+2. 本地存在闭源 GPU 驱动库时通过 `PaeoniaOS/core/hybris-bridge` 加载。ARM64 闭源 GPU 驱动会内联 `mrs xN, tpidr_el0` 按 Bionic TCB 偏移读写 TLS；`hybris-bridge` 通过 GPU 跨 ABI 桥接层（`TPIDR_EL0` 双 TLS 切换，静态 ARM64 `bti c` 入口置于 `.text` + `.data.rel.ro`，零 `TEXTREL`，兼容 PAC/BTI）在入口切至配对 Bionic TCB、返回时恢复 Musl `TPIDR_EL0`，无闭源 GPU 库时自动回退至 Stage 2 开源 Mesa。
 3. 在 `PaeoniaOS/devices` 编写 `devices/<vendor>/<codename>/`（`device.yaml`、`capabilities.json`、`tier0-preload.txt` 与双语 README），对照 [设备清单规范](/zh/devices/manifest-schema) 执行离线校验：
    ```bash
    paeonia-builder validate-device devices/xiaomi/dijun/device.yaml
@@ -105,7 +112,7 @@ Stage 3 验收判据：核心硬件子系统可用、`device.yaml` 通过 Schema
 
 <StageBadge type="stage-4" />
 
-1. 所有增量 `.cil` 策略保持 `neverallow == 0`。Stage 3 在 `Permissive`（`Enforcing=0`）下收齐并消解 AVC 拒绝项、核对 `/data` 安全上下文，随后切入 Day-0 `Enforcing=1`（`t=0.0s` 起强控，已在小米 15S Pro `dijun` 实机验证冷启运行态可行动 AVC 为 0）。
+1. 所有增量 `.cil` 策略保持 `neverallow == 0`。Stage 3 在 `Permissive`（`Enforcing=0`）下收齐并消解 AVC 拒绝项、核对 `/data` 安全上下文，随后切入 Day-0 `Enforcing=1`（`t=0.0s` 起强控，已在小米 15S Pro `dijun` 实机验证冷启运行时可行动 AVC 为 0）。
 2. 将自定义守护进程轮询改为 `epoll` / `netlink` / `uevent` 事件驱动，息屏时对后台容器执行 `cgroup.freeze`，将深睡（`mem` 或 `s2idle`）后台守护 CPU 占比压至 `< 1%`。
 3. 在统一 16 核单档 EROFS 配置下通过 `PaeoniaOS/builder/fs-tools` 保留 `>= 64 KiB` 热代码免压（无空洞填充），并完成多轮冷启与子系统回归验证。
 

@@ -32,7 +32,7 @@ All 14 top-level keys are required by `device.schema.json`:
 | `selinux` | `target_mode`, `zero_neverallow` | `target_mode` (`enforcing`/`permissive`), **`zero_neverallow` MUST be `true`**; optional `enforcement_model` (`day-0`/`two-stage`/`permissive`) and `two_stage_boot_done`. |
 | `power` | `standby_cpu_budget_pct` | Max `5.0` percent; optional `charge_bypass_percent` (`50` to `100`). |
 | `safety` | *(object)* | Optional `oled_bri_zero_guard`, `untouched_bootchain_partitions`, and `ufs_readonly_partitions`. |
-| `byof_inputs` | `zero_remote_blobs`, `local_partitions` | **`zero_remote_blobs` MUST be `true`**; `local_partitions` lists user-owned read-only partitions required locally (empty `[]` allowed for Approach A). |
+| `byof_inputs` | `zero_remote_blobs`, `local_partitions` | **`zero_remote_blobs` MUST be `true`**; `local_partitions` lists user-owned read-only partitions required locally (empty `[]` allowed for **Route A (Pure OSS)**). |
 
 ### Optional One-Base-Two-Tops & Light-Invasive Fields (Backward-Compatible)
 

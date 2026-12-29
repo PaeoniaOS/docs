@@ -30,7 +30,7 @@ description: 华为 MatePad Air 2024 柔光版（huawei/bky-w20n / 海思麒麟 
 
 | 层级 | 仓库 | 可见性与职责 |
 | :--- | :--- | :--- |
-| 跨芯片运行态与工具链 | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | 公开；复用通用 PID1、图形恢复环境、清单校验与日志采集工具 |
+| 跨芯片运行时与工具链 | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | 公开；复用通用 PID1、图形恢复环境（PaeoniaOS Recovery）、清单校验与日志采集工具 |
 | 芯片用户态 BSP | [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | 公开（`Apache-2.0`）；`common/` 存放 `hisilicon,charlotte` 共享适配，`profiles/huawei/` 存放板级差异 |
 | 芯片内核轨 | [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | 公开（`GPL-2.0-only`）；纯源码补丁序列、设备树/ACPI 资产与树外 `.ko` 源码 |
 | 板级覆盖层与固件仓 | `huawei-bky-w20n-overlay`、`huawei-bky-w20n-firmware` | `PaeoniaOS-Devices` 下私有孵化覆盖层与永久私有固件仓 |

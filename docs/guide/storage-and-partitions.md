@@ -32,12 +32,12 @@ Pick a slot layout based on free `super` capacity:
 
 ## Logical Partition Composition Inside `super`
 
-Both Approach A (pure open-source OpenHarmony build) and Approach B (local BYOF synthesis) share the same logical partition structure:
+Both **Route A (Pure OSS)** and **Route B (Local BYOF)** share the same logical partition structure:
 
 | Logical Partition (Target Slot) | Base Source | Composition & Required Adjustments |
 | :--- | :--- | :--- |
-| `system` (`system_b`) | OpenHarmony / target system rootfs (Approach A open-source build, or Approach B local user-owned system image; not stock Android `system`) | Post-`switch_root` root and `/system`. Overlay cross-silicon `PaeoniaOS/core` runtime components (`sidecar-runtime`, `hybris-bridge`, `device-parts`) and incremental `.cil` SELinux deltas, then repack as read-only EROFS (unified 16-worker profile, `64 KiB` cluster, hot code `>= 64 KiB` uncompressed). |
-| `vendor` (`vendor_b`) | Target device stock `vendor` (or open-source OpenHarmony `vendor` in Approach A) | Under Approach B, keep stock `vendor` firmware, HAL libraries, and hardware configs read-only (mounted in isolated `Bionic Sidecar` and accessed by the GPU bridge), while injecting/binding SoC adapters (`composer_vdi`, `buffer_vdi`, audio/camera/RIL/power VDIs) and OpenHarmony `init` configs. Repack as read-only EROFS. |
+| `system` (`system_b`) | OpenHarmony / target system rootfs (Route A open-source build, or Route B local user-owned system image; not stock Android `system`) | Post-`switch_root` root and `/system`. Overlay cross-silicon `PaeoniaOS/core` runtime components (`sidecar-runtime`, `hybris-bridge`, `device-parts`) and incremental `.cil` SELinux deltas, then repack as read-only EROFS (unified 16-worker profile, `64 KiB` cluster, hot code `>= 64 KiB` uncompressed). |
+| `vendor` (`vendor_b`) | Target device stock `vendor` (or open-source OpenHarmony `vendor` in Route A) | Under Route B, keep stock `vendor` firmware, HAL libraries, and hardware configs read-only (mounted in isolated `Bionic Sidecar` and accessed by the GPU cross-ABI bridge), while injecting/binding SoC adapters (`composer_vdi`, `buffer_vdi`, audio/camera/RIL/power VDIs) and OpenHarmony `init` configs. Repack as read-only EROFS. |
 | `sys_prod` (`sys_prod_b`) | OpenHarmony system product config layer | Strip conflicting reference-device triggers or policies and tune resolution, DPI, display, power, and peripheral properties for the target board. |
 | `chip_prod` (`chip_prod_b`) | SoC & board product layer (`PaeoniaOS-Devices/<vendor>-<soc>-bsp/common/` + `profiles/<vendor>/<codename>/` or `<brand>-<codename>-overlay`) | Holds silicon `HDF`/`HDI` configs, audio mixer topology, charging/thermal configs, and board panel/sensor/modem profiles so `system` stays device-independent. |
 | `odm` (`odm_b`) | Target device stock `odm` (conditional) | Keep read-only if stock `odm` holds board-specific firmware, camera calibration, speaker amp configs, or NFC/sensor assets (as a logical partition or mapped for Sidecar); otherwise trim or omit. |

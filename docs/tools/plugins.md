@@ -2,11 +2,11 @@
 
 [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) collects optional standalone plugins whose upstream licenses (such as `GPL-2.0-or-later`) differ from the pure `Apache-2.0` license of `PaeoniaOS/core` and `PaeoniaOS-Devices/*-bsp`.
 
-## Repository Aggregation vs Runtime Licensing
+## Directory Isolation vs Runtime Licensing
 
-License rules apply separately to static repository storage and runtime combination:
+License rules apply separately to static repository layout and runtime combination:
 
-### Repository-Level Mere Aggregation (`GPLv2 Section 2`)
+### Isolated Per Plugin Directory (`GPLv2 Section 2`)
 
 Top-level scaffolding (`Makefile`, `scripts/`, `registry/plugins.json`) is `Apache-2.0`. Each plugin lives in its own `plugins/<id>/` directory with separate `LICENSE`, `NOTICE`, `plugin.json`, and tests, and is never statically linked into `PaeoniaOS/core` or `*-bsp`.
 

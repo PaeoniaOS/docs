@@ -80,7 +80,7 @@ description: 小米 15S Pro（dijun / 玄戒 XRING O1）硬件与驱动状态矩
 - 只读保护（`ro,norecovery`）基带与校准分区：`persist`、`modem_a`、`modem_b`、`nvram`、`nvdata`、`nvcfg`、`protect1`、`protect2`。
 - 保持原厂不动的底层引导链分区：`xloader_{a,b}`、`bl2_{a,b}`、`uefi_{a,b}`、`tee_{a,b}` 与物理 `gpt`。严禁对移植槽回锁（禁止执行 `flash_all_lock`），保留 Fastboot 救砖回退口。
 - 双槽刷写顺序：先连续两次确认 `fastboot getvar product` 返回 `dijun`，先刷入目标槽小体积启动分区（`boot_b`、`init_boot_b`、`vendor_boot_b`、`dtbo_b`、`recovery_b`、`vbmeta`），最后刷入 Sparse 格式 `super` 镜像；刷完 `super` 后立刻执行 `fastboot reboot-bootloader` 冲刷 UFS 写缓存，再连续两次确认 `getvar product` 返回 `dijun` 后才执行 `set_active` 与 `reboot`。不要跨双槽改写 `boot_logo_{a,b}`。
-- 方式 B 本地自有固件输入（仅存个人电脑本地，不上传 Git）：`vendor_a`、`odm_a`、`vendor_boot_a`、`dtbo_a`。
+- **路线 B（本地 BYOF）** 本地自有固件输入（仅存个人电脑本地，不上传 Git）：`vendor_a`、`odm_a`、`vendor_boot_a`、`dtbo_a`。
 
 ## 玄戒 `XRING O1` 开源 `K/U/F` 伴生轨
 

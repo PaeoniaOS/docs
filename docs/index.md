@@ -29,12 +29,12 @@ features:
     details: "11 public core, driver, Mesa, recovery, and manifest repos under PaeoniaOS (with ./paeonia bootstrap), 5 public SoC repos plus 47 private 2+2 incubation repos under PaeoniaOS-Devices, and 6 open K/U/F companion repos."
   - icon:
       src: /icons/split-branch.svg
-    title: "Approach A & Local BYOF"
-    details: "Boot pure open-source OpenHarmony with zero vendor binaries (Approach A), or synthesize images locally from read-only partitions dumped off your own unlocked device (Approach B)."
+    title: "Route A & Route B (Local BYOF)"
+    details: "Boot pure open-source OpenHarmony with zero vendor binaries under Route A (Pure OSS), or synthesize images locally from read-only partitions pulled off your own unlocked device under Route B (Local BYOF)."
   - icon:
       src: /icons/gpu-bridge.svg
-    title: "TPIDR_EL0 GPU Bridge & Mesa"
-    details: "Static ARM64 bti c trampolines invoke Bionic GPU drivers from Musl threads without TEXTREL, falling back to open-source Mesa (PanVK, Turnip, Freedreno, PowerVR) when vendor libs are absent."
+    title: "GPU Cross-ABI Bridge & Mesa 3D"
+    details: "In-process ARM64 bti c dual-TLS switching (TPIDR_EL0) invokes local Bionic GPU libraries from Musl threads without TEXTREL, falling back to open-source Mesa (PanVK, Turnip, Freedreno, PowerVR) when absent."
   - icon:
       src: /icons/shield-box.svg
     title: "Isolated Bionic Sidecar"
@@ -45,8 +45,8 @@ features:
     details: "Zero-dependency Python tools check EXTENDED_MODVERSIONS CRCs, ARM64 GOT/KCFI invariants, BTF struct layouts, module dependency closures, and DTBO overlays before you flash."
   - icon:
       src: /icons/recovery-gear.svg
-    title: "Cross-Silicon Recovery"
-    details: "Pure-C11 LVGL v9.2 UI, HDC Sideload, streaming Fastbootd, and liblp partition tools sit above a thin per-SoC platform interface in PaeoniaOS/recovery."
+    title: "PaeoniaOS Recovery"
+    details: "Pure-C11 LVGL v9.2 UI, HDC Sideload, streaming Fastbootd, and liblp partition tools sit above a decoupled per-SoC platform interface in PaeoniaOS/recovery."
 ---
 
 <HomeShowcase />

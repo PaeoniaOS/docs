@@ -1,13 +1,20 @@
 # CI 自编译与本地构建
 
-公开仓库的 GitHub Actions CI 只编译和测试纯开源代码；本地 BYOF 合成（方式 B）只在设备持有人自己的电脑上于 Git 目录外执行，公开仓不托管任何闭源二进制。
+公开仓库的 GitHub Actions CI 只编译和测试纯开源代码；**路线 B（本地 BYOF）**合成仅在设备持有人本机的 Git 目录外执行，公开仓不托管任何闭源二进制。
+
+<div class="paeonia-diagram-wrap">
+  <img src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-light" />
+  <img src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-dark" />
+</div>
+
+<p class="paeonia-diagram-caption"><a href="/diagrams/byof-build-flow-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/byof-build-flow-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
 
 ## 两类构建域边界
 
 | 构建域 | 执行位置 | 允许的输入 | 产出与托管规则 |
 | :--- | :--- | :--- | :--- |
 | 纯开源仓库 CI | GitHub Actions（`ubuntu-latest` / Ubuntu 24.04） | 公开 UTF-8 源码、开源头文件、纯文本 `.dts` 叠加层与合成测试夹具 | 宿主机单测、`ASan`/`UBSan`/`TSan` 检查、静态文档站（`paeoniaos.com`）与纯源码产物 |
-| 本地 BYOF 合成（方式 B） | 设备持有人自己的 Linux 工作站（Git 目录之外） | PaeoniaOS 开源仓库 + 本人已解锁设备的本地只读分区备份 | 仅限本机自测刷写；不得上传至 GitHub 或任何公共镜像 |
+| 路线 B（本地 BYOF）合成 | 设备持有人本机 Linux 工作站（Git 目录之外） | PaeoniaOS 开源仓库 + 本人已解锁设备的本地只读分区备份 | 仅限本机自测刷写；不得上传至 GitHub 或任何公共镜像 |
 
 ## 公开仓库 CI 流水线
 
@@ -26,7 +33,7 @@
 
 ## 本地 BYOF 构建步骤
 
-在个人电脑上为本人已解锁设备本地合成镜像（方式 B）时：
+在个人电脑上为本人已解锁设备执行 **路线 B（本地 BYOF）** 本地合成时：
 
 1. 将设备只读分区（`vendor_a`、`odm_a`、`vendor_boot_a`、`dtbo_a`）保存在所有 Git 仓库之外的私有目录（`PAEONIA_WORK_DIR`）。
 2. 刷机前跑通离线校验门禁：

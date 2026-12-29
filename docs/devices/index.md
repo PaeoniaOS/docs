@@ -4,6 +4,9 @@ Active ports tracked in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devic
 
 Each confirmed target uses a `2+2` repository set: `<vendor>-<soc>-{bsp,kernel}` plus private `<brand>-<codename>-overlay` and permanently private `*-firmware`. Private incubation repositories are shown in code font until clean-history public export.
 
+<img class="vp-diagram-light" src="/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 Device Porting Architecture (Light)" />
+<img class="vp-diagram-dark" src="/diagrams/porting-2plus2-dark.svg" alt="PaeoniaOS 2+2 Device Porting Architecture (Dark)" />
+
 ## Active Devices (9 Chipsets / 13 Confirmed Targets)
 
 | Device | Platform & Form | Stage & Current Status | Maintainers | Profile & Repositories |
@@ -29,7 +32,7 @@ All Qualcomm targets (`SDM660`, `SM8250`, `SM8250-AC`, `SM8550`, `SM8850`) share
 | Stage | Milestone | Typical Verification Criteria | Primary Tooling |
 | :--- | :--- | :--- | :--- |
 | <StageBadge type="stage-0" /> | First kernel + early PID1 log captured; rollback verified. | Persistent `misc` ring buffer, UART/Ethernet console, or ConfigFS `USB ACM` log plus verified rollback. | `PaeoniaOS/core` (`early-bringup`) |
-| <StageBadge type="stage-1" /> | Kernel boots OpenHarmony IPC, mounts rootfs (`switch_root`), and exposes stable shell or `hdc`. | GKI kernel/module ABI check passes where applicable; calibration partitions stay `ro,norecovery`. | `PaeoniaOS/gki-sdk` + Approach A base |
+| <StageBadge type="stage-1" /> | Kernel boots OpenHarmony IPC, mounts rootfs (`switch_root`), and exposes stable shell or `hdc`. | GKI kernel/module ABI check passes where applicable; calibration partitions stay `ro,norecovery`. | `PaeoniaOS/gki-sdk` + Route A (Pure OSS) base |
 | <StageBadge type="stage-2" /> | Native display output, touch or keyboard/touchpad input, networking, and open-source Mesa or CPU rendering. | DRM/KMS atomic commit works with Mesa (`PanVK`/`Turnip`/`Freedreno`/`PowerVR`/`RADV`/`ANV`) or software fallback. | Generic DRM/KMS VDI + `PaeoniaOS/mesa-ohos` |
 | <StageBadge type="stage-3" /> | Hardware GPU (`Hybris` or open-source driver), video codec, audio, connectivity, and peripherals working; `device.yaml` validated. | `paeonia-builder validate-device` passes and Git history contains zero proprietary binaries. | `PaeoniaOS/core` + `PaeoniaOS/builder` + `PaeoniaOS-Devices/*` |
 | <StageBadge type="stage-4" /> | `SELinux Enforcing=1` (Day-0 or two-stage) with `neverallow == 0`, deep sleep (`mem` or `s2idle`) `< 1% CPU` idle, and repeated cold boots green. | `getenforce == Enforcing`, `neverallow == 0`, verified deep sleep and multi-subsystem regression. | `enforcing-boot-guard` + `perf_daemon` + `bench-suite` |

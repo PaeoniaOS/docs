@@ -1,14 +1,11 @@
 # PaeoniaOS Graphical Recovery (`PaeoniaOS/recovery`)
 
-[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) (`Apache-2.0` core + upstream `MIT` LVGL v9.2.2 subset, with unused `lv_font_simsun_{14,16}_cjk.c` pruned) is a chipset-agnostic graphical recovery engine for OpenHarmony / HarmonyOS porting.
+[`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) (`Apache-2.0` core + upstream `MIT` LVGL v9.2.2 subset, with unused `lv_font_simsun_{14,16}_cjk.c` pruned) is a chipset-agnostic graphical recovery environment (`PaeoniaOS Recovery`) for OpenHarmony / HarmonyOS porting.
 
-<div class="paeonia-diagram-wrap">
+<img class="vp-diagram-light" src="/diagrams/recovery-architecture-light.svg" alt="PaeoniaOS Recovery Architecture (Light)" />
+<img class="vp-diagram-dark" src="/diagrams/recovery-architecture-dark.svg" alt="PaeoniaOS Recovery Architecture (Dark)" />
 
-![PaeoniaOS Graphical Recovery 20 Modules and Dynamic A/B Slot FSM](/diagrams/recovery-architecture.svg)
-
-</div>
-
-<p class="paeonia-diagram-caption"><a href="/diagrams/recovery-architecture.svg" target="_blank" rel="noopener">View full-size SVG diagram</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/recovery-architecture-light.svg" target="_blank" rel="noopener">View full-size light SVG</a> / <a href="/diagrams/recovery-architecture-dark.svg" target="_blank" rel="noopener">dark SVG</a></p>
 
 ## Modules & Capabilities
 

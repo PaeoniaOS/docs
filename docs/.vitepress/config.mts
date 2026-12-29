@@ -139,8 +139,8 @@ export default defineConfig({
               { text: 'CI Builds & Local Compilation', link: '/guide/ci-and-building' },
               { text: 'Storage & super Partitions', link: '/guide/storage-and-partitions' },
               { text: 'Device Porting Guide (Stage 0-4)', link: '/guide/porting-guide' },
-              { text: 'Approach A vs Approach B (BYOF)', link: '/guide/byof-workflow' },
-              { text: 'Inner-Loop Hotbind Testing', link: '/guide/hotbind-iteration' }
+              { text: 'Route A vs Route B (Local BYOF)', link: '/guide/byof-workflow' },
+              { text: 'MS_BIND Hot-Mount Debugging', link: '/guide/hotbind-iteration' }
             ]
           },
           {
@@ -182,7 +182,7 @@ export default defineConfig({
               { text: 'Core Runtime (PaeoniaOS/core)', link: '/tools/core' },
               { text: 'Builder CLI & fs-tools (paeonia-builder)', link: '/tools/builder' },
               { text: 'GKI 6.x Verification SDK', link: '/tools/gki-sdk' },
-              { text: 'PaeoniaOS Graphical Recovery', link: '/tools/recovery' },
+              { text: 'PaeoniaOS Recovery', link: '/tools/recovery' },
               { text: 'Optional Plugins (PaeoniaOS/plugin)', link: '/tools/plugins' }
             ]
           },
@@ -270,8 +270,8 @@ export default defineConfig({
               { text: 'CI 自编译与本地构建', link: '/zh/guide/ci-and-building' },
               { text: '存储布局与 super 分区编排', link: '/zh/guide/storage-and-partitions' },
               { text: '设备移植指南（Stage 0-4）', link: '/zh/guide/porting-guide' },
-              { text: '方式 A 与方式 B（BYOF）工作流', link: '/zh/guide/byof-workflow' },
-              { text: '单文件热挂载调试（MS_BIND）', link: '/zh/guide/hotbind-iteration' }
+              { text: '路线 A 与路线 B（本地 BYOF）工作流', link: '/zh/guide/byof-workflow' },
+              { text: 'MS_BIND 热挂载调试工具', link: '/zh/guide/hotbind-iteration' }
             ]
           },
           {
@@ -310,10 +310,10 @@ export default defineConfig({
             text: '工具链、SDK 与恢复环境',
             collapsed: false,
             items: [
-              { text: '核心运行态（PaeoniaOS/core）', link: '/zh/tools/core' },
+              { text: '核心运行时（PaeoniaOS/core）', link: '/zh/tools/core' },
               { text: 'Builder 工具链与 fs-tools', link: '/zh/tools/builder' },
               { text: 'GKI 6.x 内核验证工具包', link: '/zh/tools/gki-sdk' },
-              { text: 'PaeoniaOS 跨芯片图形恢复', link: '/zh/tools/recovery' },
+              { text: '图形恢复环境（PaeoniaOS Recovery）', link: '/zh/tools/recovery' },
               { text: '可选扩展插件（PaeoniaOS/plugin）', link: '/zh/tools/plugins' }
             ]
           },

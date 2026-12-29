@@ -1,26 +1,33 @@
-# Approach A vs Approach B (Local BYOF Workflow)
+# Route A (Pure OSS) vs Route B (Local BYOF)
 
-All public PaeoniaOS repositories hold 0 bytes of proprietary vendor binaries. Builds target either upstream open-source `OpenHarmony` (Approach A) or local BYOF synthesis from read-only partitions pulled off the owner's own unlocked device (Approach B).
+All public PaeoniaOS repositories hold 0 bytes of proprietary vendor binaries. Builds follow either **Route A (Pure OSS)** against upstream `OpenHarmony` + `Mesa 3D`, or **Route B (Local BYOF)** combining open adaptation layers with read-only partitions pulled locally off the owner's own unlocked device.
+
+<div class="paeonia-diagram-wrap">
+  <img src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS Dual-Route Build and Offline Verification Flow" class="vp-diagram-light" />
+  <img src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS Dual-Route Build and Offline Verification Flow" class="vp-diagram-dark" />
+</div>
+
+<p class="paeonia-diagram-caption"><a href="/diagrams/byof-build-flow-light.svg" target="_blank" rel="noopener">Open Light SVG</a> | <a href="/diagrams/byof-build-flow-dark.svg" target="_blank" rel="noopener">Open Dark SVG</a></p>
 
 ## Route Comparison
 
-| Dimension | Approach A: Pure Open-Source OpenHarmony Base | Approach B: Local BYOF Firmware Synthesis |
+| Dimension | Route A (Pure OSS) | Route B (Local BYOF) |
 | :--- | :--- | :--- |
 | Target OS rootfs source | Upstream open-source `OpenHarmony` (`Apache-2.0`) | Synthesized locally on the owner's computer from user-owned read-only partitions (**BYOF**, Bring Your Own Firmware) + PaeoniaOS adaptation layers |
 | Proprietary blobs hosted by PaeoniaOS | `0` bytes | `0` bytes (only open-source code, schemas, and `device.yaml` recipes are published) |
-| Graphics stack | Open-source Mesa (`PanVK` / `Turnip` / `Freedreno` / `PowerVR` / `RADV` / `ANV` / `Venus` / `llvmpipe`) via `PaeoniaOS/mesa-ohos` | Dual-engine router: local GPU via `hybris-bridge` with automatic Mesa fallback |
+| Graphics stack | Open-source Mesa (`PanVK` / `Turnip` / `Freedreno` / `PowerVR` / `RADV` / `ANV` / `Venus` / `llvmpipe`) via `PaeoniaOS/mesa-ohos` | Dual-engine router: GPU cross-ABI bridge (`hybris-bridge`) with automatic Mesa fallback |
 | Non-GPU hardware | Open-source kernel & native VDI drivers | Isolated `Bionic Sidecar` mounting local `/vendor` read-only, incrementally replaceable by open drivers |
 | Primary use case | Stage 0-2 bring-up, kernel/ABI testing, open driver & firmware development | Stage 3-4 hardware enablement (`OpenHarmony / HarmonyOS`) on user-owned unlocked devices |
 | Builder support (`Release v0.2.0` / Python pkg `0.2.0` / Schema `v1.0`) | `paeonia-builder open-base-info` + `ohos-plan --dry-run` (compat alias `uniohos-builder`) | `paeonia-builder validate-device` + `byof-plan --dry-run` + `fs-tools` |
 
 ## Shared Southbound Contract (`southbound-oss`)
 
-Both routes sit on one shared `southbound-oss` base while keeping donor-only coupling isolated:
+Both routes sit on one shared `southbound-oss` layer while keeping donor-only coupling isolated:
 
-| Contract Surface | Approach A: Pure OSS `ohos-oss` | Approach B: Local BYOF `hmos-donor` |
+| Contract Surface | Route A (Pure OSS, `ohos-oss`) | Route B (Local BYOF, `hmos-donor`) |
 | :--- | :--- | :--- |
-| `HDI / VDI` interfaces | Standard OpenHarmony `HDI/VDI` + open-source Mesa (`PanVK/Turnip/Freedreno/PowerVR/RADV/llvmpipe`); zero donor `sidecar`. | Same `HDI/VDI` layer; optional isolated `Bionic Sidecar` and dual-TLS GPU bridge only when local donor libs exist. |
-| `fstab` & read-only guards | `ro,norecovery` on modem/calibration partitions; `byof_inputs.local_partitions: []`. | Same `ro,norecovery` guards; `/vendor` and `/odm` mounted `MS_RDONLY`. |
+| `HDI / VDI` interfaces | Standard OpenHarmony `HDI/VDI` + open-source Mesa (`PanVK/Turnip/Freedreno/PowerVR/RADV/llvmpipe`); zero donor `sidecar`. | Same `HDI/VDI` layer; optional isolated `Bionic Sidecar` and GPU cross-ABI bridge (`TPIDR_EL0` dual-TLS switch) only when local vendor libs exist. |
+| `fstab` & read-only mount protection | `ro,norecovery` read-only mount protection on modem/calibration partitions; `byof_inputs.local_partitions: []`. | Same `ro,norecovery` read-only mount protection; `/vendor` and `/odm` mounted `MS_RDONLY`. |
 | `init` two-stage boot | `stage1-init` -> `switch_root /usr /bin/init --second-stage` (`paeonia-ohos-open-base-<arch>.erofs`). | Shared `stage1-init` and two-stage root switch; zero bootchain modification. |
 | `SELinux` enforcement | `Day-0 Enforcing=1`, `neverallow == 0`. | `Day-0 Enforcing=1` (or two-stage), `neverallow == 0`. |
 | `system_patch_mode` | `bind-mount` or direct OSS build of `paeonia-ohos-open-base-<arch>.erofs` (zero donor `system.img` repack). | `bind-mount` preferred (runtime overlay without repacking `system.img`); fall back to `repack` / `hybrid` 16-worker EROFS only when static layout changes require it. |
@@ -33,14 +40,14 @@ When choosing `unpacker: "haucet-readonly"`, install [`ljlVink/haucet`](https://
 
 ## Ecosystem Limits & Pure-OSS Pivot Criteria
 
-- Commercial closed-source HarmonyOS HAPs and closed-source HMS Core do not run directly on the pure open-source `ohos-oss` top layer (Approach A).
-- Approach B (`hmos-donor`) runs on an unlocked bootloader and remains subject to server/TEE attestation gates including `OUCS 631008` and `DCM 12000012`; PaeoniaOS does not provide bypasses.
+- Commercial closed-source HarmonyOS HAPs and closed-source HMS Core do not run directly on the pure open-source `ohos-oss` top layer (**Route A (Pure OSS)**).
+- **Route B (Local BYOF)** (`hmos-donor`) runs on an unlocked bootloader and remains subject to server/TEE attestation gates including `OUCS 631008` and `DCM 12000012`; PaeoniaOS does not provide bypasses.
 - Major engineering effort pivots to pure-OSS `ohos-oss` once at least 2 of 3 objective criteria (`>= 2/3`) hold:
   1. Open-source compatibility layers run mainstream daily apps stably.
   2. Open-source `window_scene_board` and core system apps are maintainable by the community.
   3. Local BYOF synthesis stops being viable due to upstream changes, or the open-source stack reaches daily-driver parity.
 
-## Approach A: Pure Open-Source Base Spec & Dry-Run Plan
+## Route A (Pure OSS): Spec & Dry-Run Plan
 
 Query the `Apache-2.0` OpenHarmony base target specification and generate a dry-run `southbound-oss` plan for `arm64` or `x86_64` via `PaeoniaOS/builder`:
 
@@ -55,11 +62,11 @@ The `arm64` spec targets `paeonia-ohos-open-base-arm64.erofs` (compat alias: `un
 - OpenHarmony Musl libc, `init`, `samgr`, `hilog`, `hdf_devmgr`, and `hdc`
 - `PaeoniaOS/core` `early-bringup` plus generic DRM/KMS `composer_vdi` and `buffer_vdi`
 - Open-source Mesa 3D (`PanVK` for Arm Mali/Immortalis, `Turnip`/`Freedreno` for Qualcomm Adreno, `PowerVR` + `Zink`, `llvmpipe` fallback)
-- `ro,norecovery` mount guards on critical modem and calibration partitions
+- `ro,norecovery` read-only mount protection on critical modem and calibration partitions
 
-## Approach B: Local BYOF Synthesis Steps
+## Route B (Local BYOF): Local Synthesis Steps
 
-Under Approach B, device-specific proprietary partitions stay on the owner's local workstation outside every Git directory.
+Under **Route B (Local BYOF)**, device-specific proprietary partitions stay on the owner's local workstation outside every Git directory.
 
 ### Step 1: Dump Local Read-Only Partitions Outside Git
 

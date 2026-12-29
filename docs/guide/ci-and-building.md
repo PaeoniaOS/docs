@@ -1,13 +1,20 @@
 # CI Builds & Local Compilation
 
-Public GitHub Actions CI only compiles and tests open-source repositories. Local BYOF synthesis (Approach B) runs on the device owner's workstation outside Git so public repos hold 0 bytes of proprietary binaries.
+Public GitHub Actions CI only compiles and tests open-source repositories. Local BYOF synthesis (**Route B (Local BYOF)**) runs on the device owner's workstation outside Git so public repos hold 0 bytes of proprietary binaries.
+
+<div class="paeonia-diagram-wrap">
+  <img src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS Dual-Route Build and Offline Verification Flow" class="vp-diagram-light" />
+  <img src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS Dual-Route Build and Offline Verification Flow" class="vp-diagram-dark" />
+</div>
+
+<p class="paeonia-diagram-caption"><a href="/diagrams/byof-build-flow-light.svg" target="_blank" rel="noopener">Open Light SVG</a> | <a href="/diagrams/byof-build-flow-dark.svg" target="_blank" rel="noopener">Open Dark SVG</a></p>
 
 ## Build Domains
 
 | Build Domain | Execution Host | Allowed Inputs | Outputs & Hosting |
 | :--- | :--- | :--- | :--- |
 | Pure open-source repository CI | GitHub Actions (`ubuntu-latest` / Ubuntu 24.04) | Public UTF-8 source, open headers, pure-text `.dts` overlays, synthetic test fixtures | Host unit tests, sanitizers (`ASan`/`UBSan`/`TSan`), static docs site (`paeoniaos.com`), source-provenance artifacts |
-| Local BYOF synthesis (Approach B) | Device owner's Linux workstation (outside Git) | Open-source PaeoniaOS repos plus local read-only partitions dumped from the owner's unlocked device | Local test images flashed only by the owner; never uploaded to GitHub or public mirrors |
+| Route B (Local BYOF) synthesis | Device owner's Linux workstation (outside Git) | Open-source PaeoniaOS repos plus local read-only partitions dumped from the owner's unlocked device | Local test images flashed only by the owner; never uploaded to GitHub or public mirrors |
 
 ## Public Repository CI Workflows
 
@@ -26,7 +33,7 @@ Every published repository validates pull requests with open toolchains (`clang`
 
 ## Local BYOF Build Steps
 
-When assembling images locally for your own unlocked device (Approach B):
+When assembling images locally for your own unlocked device (**Route B (Local BYOF)**):
 
 1. Keep dumped device partitions (`vendor_a`, `odm_a`, `vendor_boot_a`, `dtbo_a`) in a private directory outside every Git checkout (`PAEONIA_WORK_DIR`).
 2. Run offline verification gates before flashing:

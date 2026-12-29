@@ -154,8 +154,63 @@ html[lang="zh-CN"] body {
   height: 22px !important;
 }
 
+.dark .VPFeature .icon {
+  background-color: rgba(243, 143, 163, 0.14) !important;
+  border-color: rgba(243, 143, 163, 0.28);
+}
+
+.dark .VPFeature .icon img {
+  filter: brightness(1.22) saturate(1.1);
+}
+
 .VPFeature .title {
   font-weight: 650;
+}
+
+/* Crisp inline icons for showcase & repo sections */
+.paeonia-inline-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  vertical-align: -4px;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.dark .paeonia-inline-icon {
+  filter: brightness(1.25) saturate(1.12);
+}
+
+/* Dual-theme SVG architecture diagram switching (follows html.dark automatically) */
+.vp-diagram-dark {
+  display: none !important;
+}
+
+.dark .vp-diagram-light {
+  display: none !important;
+}
+
+.dark .vp-diagram-dark {
+  display: block !important;
+}
+
+.vp-doc .vp-diagram-light,
+.vp-doc .vp-diagram-dark {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--paeonia-border);
+  box-shadow: var(--paeonia-shadow-sm);
+  margin: 0 auto;
+}
+
+/* Improved code block breathing room & subtle border */
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--paeonia-border);
+  border-radius: 12px;
+  margin: 20px 0;
+  box-shadow: var(--paeonia-shadow-sm);
 }
 
 /* Responsive rounded markdown tables (zero desktop or mobile overflow) */
@@ -196,7 +251,7 @@ html[lang="zh-CN"] body {
   letter-spacing: 0.01em;
   border: none;
   border-bottom: 1px solid var(--paeonia-border);
-  padding: 11px 13px;
+  padding: 12px 15px;
   text-align: left;
   vertical-align: middle;
 }
@@ -204,9 +259,9 @@ html[lang="zh-CN"] body {
 .vp-doc tbody td {
   border: none;
   border-bottom: 1px solid var(--paeonia-border);
-  padding: 10px 13px;
+  padding: 11px 15px;
   vertical-align: top;
-  line-height: 1.55;
+  line-height: 1.62;
 }
 
 .vp-doc tbody tr:last-child td {

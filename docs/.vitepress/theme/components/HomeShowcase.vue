@@ -21,13 +21,13 @@ function docUrl(path: string): string {
       <div class="paeonia-section-head">
         <div>
           <h2 class="paeonia-section-title">
-            {{ isZh ? '硬件适配进度速览' : 'Hardware Bring-up Snapshot' }}
+            <img :src="withBase('/icons/device-tablet.svg')" alt="" class="paeonia-inline-icon" />{{ isZh ? '硬件适配进度速览' : 'Hardware Bring-up Snapshot' }}
           </h2>
           <p class="paeonia-section-sub">
             {{
               isZh
-                ? '当前共跟踪 9 个芯片系、13 台在研机型；下表列出重点真机验证与筹备机型，其余机型见完整设备矩阵。'
-                : '9 SoCs and 13 active devices are tracked across PaeoniaOS-Devices; highlights below, full roster in the Device Matrix.'
+                ? '当前共跟踪 9 个芯片平台、13 台在研机型；下表列出重点真机验证与筹备机型，完整列表见设备矩阵。'
+                : '9 SoC platforms and 13 active devices are tracked across PaeoniaOS-Devices; highlights below, full roster in the Device Matrix.'
             }}
           </p>
         </div>
@@ -95,12 +95,12 @@ function docUrl(path: string): string {
       <div class="paeonia-section-head">
         <div>
           <h2 class="paeonia-section-title">
-            {{ isZh ? '双组织仓库速查' : 'Dual-Org Repository Map' }}
+            <img :src="withBase('/icons/chip-soc.svg')" alt="" class="paeonia-inline-icon" />{{ isZh ? '双组织仓库速查' : 'Dual-Org Repository Map' }}
           </h2>
           <p class="paeonia-section-sub">
             {{
               isZh
-                ? '跨芯片核心与工具（PaeoniaOS 11 座公开仓）和芯片移植仓（PaeoniaOS-Devices 5 座公开仓 + 2+2 私有孵化区）物理分离，加上 6 座 Hi-Jiajun 开源 K/U/F 与伴生仓共 22 座活跃公开仓。'
+                ? '跨芯片核心与工具（PaeoniaOS 11 座公开仓）和芯片平台移植仓（PaeoniaOS-Devices 5 座公开仓 + 2+2 私有孵化区）物理分离，加上 6 座 Hi-Jiajun 开源 K/U/F 与伴生仓共 22 座活跃公开仓。'
                 : 'Cross-silicon core/tooling (11 public PaeoniaOS repos) and silicon repos (5 public + 2+2 incubating under PaeoniaOS-Devices) stay separate alongside 6 Hi-Jiajun K/U/F companion repos (22 active public repos).'
             }}
           </p>
@@ -137,7 +137,7 @@ function docUrl(path: string): string {
       <div class="paeonia-section-head">
         <div>
           <h2 class="paeonia-section-title">
-            {{ isZh ? '两条构建路线' : 'Two Build Routes' }}
+            <img :src="withBase('/icons/kernel-gear.svg')" alt="" class="paeonia-inline-icon" />{{ isZh ? '两条构建路线' : 'Two Build Routes' }}
           </h2>
           <p class="paeonia-section-sub">
             {{
@@ -159,7 +159,7 @@ function docUrl(path: string): string {
             <StageBadge type="apache" text="100% Apache-2.0" />
           </div>
           <h3 class="track-title">
-            {{ isZh ? '纯开源 OpenHarmony 基座' : 'Pure Open-Source OpenHarmony Base' }}
+            {{ isZh ? '路线 A（纯开源）' : 'Route A (Pure OSS)' }}
           </h3>
           <p class="track-desc">
             {{
@@ -177,7 +177,7 @@ function docUrl(path: string): string {
             <StageBadge type="working" :text="isZh ? '本地零托管合成' : 'Zero Remote Blobs'" />
           </div>
           <h3 class="track-title">
-            {{ isZh ? '本地自有固件合成（BYOF）' : 'Local BYOF Synthesis' }}
+            {{ isZh ? '路线 B（本地 BYOF）' : 'Route B (Local BYOF)' }}
           </h3>
           <p class="track-desc">
             {{
@@ -196,26 +196,32 @@ function docUrl(path: string): string {
       <div class="paeonia-section-head">
         <div>
           <h2 class="paeonia-section-title">
-            {{ isZh ? '文档入口' : 'Entry Points' }}
+            <img :src="withBase('/icons/book-docs.svg')" alt="" class="paeonia-inline-icon" />{{ isZh ? '文档入口' : 'Entry Points' }}
           </h2>
         </div>
       </div>
 
       <div class="paeonia-grid-3">
         <a :href="docUrl('/guide/ci-and-building')" class="paeonia-card paeonia-card-link entry-card">
-          <div class="entry-kicker">01</div>
+          <div class="entry-head">
+            <img :src="withBase('/icons/kernel-gear.svg')" alt="" class="entry-icon" />
+            <div class="entry-kicker">01</div>
+          </div>
           <h3 class="entry-title">{{ isZh ? '构建与新机移植' : 'Building & Porting' }}</h3>
           <p class="entry-desc">
             {{
               isZh
-                ? '开源仓 GitHub Actions 构建边界、BYOF 本地合成，以及 Stage 0-4 移植检查步骤。'
-                : 'GitHub Actions build boundaries, local BYOF synthesis, and Stage 0-4 porting steps.'
+                ? '开源仓 GitHub Actions 构建边界、路线 B 本地合成，以及 Stage 0-4 移植检查步骤。'
+                : 'GitHub Actions build boundaries, Route B local BYOF synthesis, and Stage 0-4 porting steps.'
             }}
           </p>
         </a>
 
         <a :href="docUrl('/ops/')" class="paeonia-card paeonia-card-link entry-card">
-          <div class="entry-kicker">02</div>
+          <div class="entry-head">
+            <img :src="withBase('/icons/plugin-cube.svg')" alt="" class="entry-icon" />
+            <div class="entry-kicker">02</div>
+          </div>
           <h3 class="entry-title">{{ isZh ? '刷机防砖与抓日志' : 'Flashing & Logs' }}</h3>
           <p class="entry-desc">
             {{
@@ -227,13 +233,16 @@ function docUrl(path: string): string {
         </a>
 
         <a :href="docUrl('/legal/compliance')" class="paeonia-card paeonia-card-link entry-card">
-          <div class="entry-kicker">03</div>
+          <div class="entry-head">
+            <img :src="withBase('/icons/community-users.svg')" alt="" class="entry-icon" />
+            <div class="entry-kicker">03</div>
+          </div>
           <h3 class="entry-title">{{ isZh ? '合规与参与贡献' : 'Compliance & Contributing' }}</h3>
           <p class="entry-desc">
             {{
               isZh
-                ? '零闭源托管边界、Apache-2.0 / GPL-2.0-only / 多协议插件隔离、DCO 1.1 签名与芯片团队入驻。'
-                : 'Zero-blob boundaries, Apache-2.0 / GPL-2.0-only / multi-license plugin isolation, DCO 1.1, and silicon teams.'
+                ? '零闭源托管边界、Apache-2.0 / GPL-2.0-only 与按插件目录独立隔离规则、DCO 1.1 签名与芯片团队入驻。'
+                : 'Zero-blob boundaries, Apache-2.0 / GPL-2.0-only & per-directory plugin isolation, DCO 1.1, and silicon teams.'
             }}
           </p>
         </a>
@@ -402,12 +411,27 @@ function docUrl(path: string): string {
   white-space: nowrap;
 }
 
+.entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.entry-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.dark .entry-icon {
+  filter: brightness(1.22) saturate(1.1);
+}
+
 .entry-kicker {
   font-family: var(--vp-font-family-mono);
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--vp-c-brand-1);
-  margin-bottom: 6px;
 }
 
 .entry-title {

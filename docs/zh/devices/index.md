@@ -4,6 +4,9 @@
 
 每台确认在研机型均采用 `2+2` 仓库结构（`<芯片厂商>-<芯片>-{bsp,kernel}` 搭配私有 `<品牌>-<代号>-overlay` 与永久私有 `*-firmware`）；私有孵化仓在完成零二进制干净历史导出前以行内代码标注，不直接给出外网 404 链接。
 
+<img class="vp-diagram-light" src="/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 多芯片多机型移植架构图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/porting-2plus2-dark.svg" alt="PaeoniaOS 2+2 多芯片多机型移植架构图（深色）" />
+
 ## 在研设备总览（9 芯片系 / 13 台确认机型）
 
 | 机型与代号 | 芯片平台与形态 | 阶段与实测现状 | 维护者 | 详细页与相关仓库 |
@@ -12,7 +15,7 @@
 | **小米平板 7 Ultra**<br>`xiaomi/jinghu` | 小米玄戒 `XRING O1`<br>`tablet` / `arm64` | <StageBadge type="stage-0" text="私有孵化" /><br><small>Slot-A 真机已验离电启动、`3200x2136@120Hz` SceneBoard 桌面、`120Hz` Goodix GT7997F THP 触控、`hdcd` 与持久化 `4512 MiB` `o80_data_a`；Wi-Fi（`MT6639`）、八扬声器音频与 Enforcing 待适配</small> | `@wfqefwqf`、`@ayyy7128`、`@Lw5959` | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)、[`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)<br>`xiaomi-jinghu-overlay`（私有） |
 | **华为擎云 L420x**<br>`huawei/qingyun-l420x` | 海思麒麟 `Kirin 9000C`<br>`laptop` / `arm64` | <StageBadge type="stage-1" text="Stage 1 基础启动" /><br><small>未改原厂 UOS `5.10.97-arm64-desktop-full` 内核、CPU/DRM 实时帧、SSH/SCP、`/dev/sdd7`；原生 OHOS 桌面卡在 `SA10`，GPU/HVGR 未开始</small> | `@echx9` | [硬件矩阵](/zh/devices/huawei-qingyun-l420x)<br>[`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp)、[`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) |
 | **Apple iPhone 6s / 6s Plus**<br>`apple/snowcastle` | `Apple A9`<br>`phone` / `arm64` | <StageBadge type="stage-2" text="Stage 1-2" /><br><small>16 KiB 页主线 Linux 真机点亮 OHOS 桌面；实验性 Mesa PowerVR（`pvr` + Zink）Vulkan 加速</small> | `@NanoTurtle1145` | `apple-a9-{bsp,kernel}`（私有）<br>`apple-snowcastle-overlay`（私有） |
-| **OPPO R11s**<br>`oppo/r11s` | 高通骁龙 `SDM660`<br>`phone` / `arm64` | <StageBadge type="stage-0" text="私有孵化" /><br><small>主线 Linux + `edk2-msm` UEFI 底座就绪；OHOS 适配与 Mesa Freedreno `FD5xx` 进行中</small> | `@NanoTurtle1145` | `qualcomm-common`（私有）<br>`qualcomm-sdm660-{bsp,kernel}`（私有） |
+| **OPPO R11s**<br>`oppo/r11s` | 高通骁龙 `SDM660`<br>`phone` / `arm64` | <StageBadge type="stage-0" text="私有孵化" /><br><small>主线 Linux + `edk2-msm` UEFI 启动基础就绪；OHOS 适配与 Mesa Freedreno `FD5xx` 进行中</small> | `@NanoTurtle1145` | `qualcomm-common`（私有）<br>`qualcomm-sdm660-{bsp,kernel}`（私有） |
 | **小米平板 7S Pro 12.5**<br>`xiaomi/violin` | 小米玄戒 `XRING O1`<br>`tablet` / `arm64` | <StageBadge type="stage-0" text="私有孵化" /><br><small>`2+2` 工作区就绪</small> | `@ChaYeWuu` | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp)、[`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)<br>`xiaomi-violin-overlay`（私有） |
 | **华为 MatePad Air 2024 柔光版**<br>`huawei/bky-w20n` | 海思麒麟 `Kirin T90`<br>`tablet` / `arm64` | <StageBadge type="stage-0" text="私有孵化" /><br><small>`2+2` 工作区就绪</small> | `@ljlVink`、`@Hi-Jiajun` | [专题页](/zh/devices/huawei-bky-w20n)<br>[`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp)、[`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) |
 | **一加平板 3 Pro**<br>`oneplus/opd2513` | 高通骁龙 `SM8850`<br>`tablet` / `arm64` | <StageBadge type="stage-0" text="私有孵化" /><br><small>`2+2` 工作区就绪</small> | `@ljlVink` | `qualcomm-common`（私有）<br>`qualcomm-sm8850-{bsp,kernel}`（私有） |
@@ -29,7 +32,7 @@
 | 工程阶段 | 里程碑目标 | 典型验证判据 | 对应工具 |
 | :--- | :--- | :--- | :--- |
 | <StageBadge type="stage-0" /> | 捕获内核与 PID1 早期日志，确认可靠回退路径。 | `misc` 环形日志、UART/网口串口或 ConfigFS `USB ACM` 日志可用且可退回原系统。 | `PaeoniaOS/core`（`early-bringup`） |
-| <StageBadge type="stage-1" /> | 内核拉起 OpenHarmony IPC、完成 `switch_root` 并提供稳定 Shell 或 `hdc`。 | 适用机型的 GKI 内核与模块 ABI 校验通过，基带/校准分区保持 `ro,norecovery`。 | `PaeoniaOS/gki-sdk` + 方式 A 基座 |
+| <StageBadge type="stage-1" /> | 内核拉起 OpenHarmony IPC、完成 `switch_root` 并提供稳定 Shell 或 `hdc`。 | 适用机型的 GKI 内核与模块 ABI 校验通过，基带/校准分区保持 `ro,norecovery` 只读挂载保护。 | `PaeoniaOS/gki-sdk` + 路线 A（纯开源）基础镜像 |
 | <StageBadge type="stage-2" /> | 原生显示输出、触控或键鼠输入、基础联网与开源 Mesa 或软件渲染可用。 | DRM/KMS 原子送显在 Mesa（`PanVK`/`Turnip`/`Freedreno`/`PowerVR`/`RADV`/`ANV`）或软件回退下稳定工作。 | 通用 DRM/KMS VDI + `PaeoniaOS/mesa-ohos` |
 | <StageBadge type="stage-3" /> | 硬件 GPU（`Hybris` 或开源驱动）、视频硬解、音频、通信与外设可用；`device.yaml` 通过校验。 | `paeonia-builder validate-device` 通过，且 Git 历史零闭源二进制。 | `PaeoniaOS/core` + `PaeoniaOS/builder` + `PaeoniaOS-Devices/*` |
 | <StageBadge type="stage-4" /> | 达成 `SELinux Enforcing=1`（Day-0 或两段式切换、`neverallow == 0`）、低功耗深睡后台 CPU `< 1%` 且连续冷启通过。 | `getenforce == Enforcing`、`neverallow == 0`，深睡待机与多子系统回归全绿。 | `enforcing-boot-guard` + `perf_daemon` + `bench-suite` |

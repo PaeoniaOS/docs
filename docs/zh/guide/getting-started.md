@@ -2,7 +2,7 @@
 
 **PaeoniaOS** 不是独立操作系统或发行版，而是将 **HarmonyOS 与 OpenHarmony** 移植到非原生 ARM64 和 x86_64 硬件（手机、平板、笔记本电脑与单板机）的开源工程集合，提供硬件适配层（BSP）、内核校验工具、图形恢复与工作区清单。
 
-所有公开仓库的闭源固件托管量恒为 0 字节。构建分两条路线：**方式 A** 直接基于上游开源 `OpenHarmony`（`Apache-2.0`）与 `Mesa 3D` 构建；**方式 B（BYOF）** 在设备持有人本地电脑上，将开源适配层与从本人已解锁设备提取的只读分区组合。详细边界见 [方式 A 与方式 B（BYOF）工作流](/zh/guide/byof-workflow)。
+所有公开仓库的闭源固件托管量恒为 0 字节。构建分两条路线：**路线 A（纯开源）**直接基于上游开源 `OpenHarmony`（`Apache-2.0`）与 `Mesa 3D` 构建；**路线 B（本地 BYOF）**在设备持有人本机上，将开源适配层与从本人已解锁设备提取的只读分区组合。详细边界见 [路线 A 与路线 B（本地 BYOF）工作流](/zh/guide/byof-workflow)。
 
 ## 拉取代码与工作区初始化
 
@@ -28,7 +28,7 @@ repo sync -j$(nproc)
 `https://github.com/PaeoniaOS` 与 `https://github.com/PaeoniaOS-Devices` 是 GitHub 组织主页，不是 Git 仓库。请克隆 [`PaeoniaOS/PaeoniaOS.git`](https://github.com/PaeoniaOS/PaeoniaOS.git) 或具体子仓：
 ```bash
 git clone https://github.com/PaeoniaOS/PaeoniaOS.git # 工作区脚本与清单
-git clone https://github.com/PaeoniaOS/core.git      # 跨芯片运行态
+git clone https://github.com/PaeoniaOS/core.git      # 跨芯片运行时
 git clone https://github.com/PaeoniaOS/builder.git   # 清单校验与 BYOF 规划器
 git clone https://github.com/PaeoniaOS/recovery.git  # 跨芯片图形恢复
 ```
@@ -41,12 +41,11 @@ git clone https://github.com/PaeoniaOS/recovery.git  # 跨芯片图形恢复
 `PaeoniaOS-Devices` 下的芯片与机型仓采用 **`2+2` 分层**：芯片级共享 `<vendor>-<soc>-bsp`（`Apache-2.0`）与 `<vendor>-<soc>-kernel`（`GPL-2.0-only`），单机配套 `<brand>-<codename>-overlay`（`Apache-2.0`）与永久私有的 `<brand>-<codename>-firmware`。高通机型（`SM8850`、`SM8550`、`SM8250`、`SDM660`）还共享私有孵化中的 [`PaeoniaOS-Devices/qualcomm-common`](https://github.com/PaeoniaOS-Devices/qualcomm-common)。目前合计覆盖 **9 个芯片系、13 台确认在研机型**，其中 `xiaomi/dijun` 处于 Stage 3、`xiaomi/jinghu` 已在 Slot-A 真机点亮 `3200x2136@120Hz` SceneBoard 桌面与 120Hz 触控，另有 `huawei/qingyun-l420x` 与 `huawei/bky-w20n`（华为 MatePad Air 2024 柔光版）等在研目标。
 
 <div class="paeonia-diagram-wrap">
-
-![PaeoniaOS 双组织仓库拓扑图](/diagrams/ecosystem-map.svg)
-
+  <img src="/diagrams/ecosystem-map-light.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" class="vp-diagram-light" />
+  <img src="/diagrams/ecosystem-map-dark.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" class="vp-diagram-dark" />
 </div>
 
-<p class="paeonia-diagram-caption"><a href="/diagrams/ecosystem-map.svg" target="_blank" rel="noopener">查看原图 SVG</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/ecosystem-map-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/ecosystem-map-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
 
 下方卡片列出双组织内的 `16` 座公开仓（`PaeoniaOS` `11` 座 + `PaeoniaOS-Devices` `5` 座）；含 `6` 座 `Hi-Jiajun` K/U/F 与伴生仓在内的全部 `22` 座公开仓见后方归仓路由表：
 
@@ -63,13 +62,13 @@ git clone https://github.com/PaeoniaOS/recovery.git  # 跨芯片图形恢复
 | 修改 `./paeonia` 脚本、`repo` 清单或全局机型/组件索引 | [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) | `Apache-2.0` | `paeonia`、`manifests/{default.xml,components.toml,devices.toml}`、`Documentation/` |
 | 修改组织主页、合规准则、可复用 CI 或品牌资产 | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | `profile/README.*`、`LEGAL*`、`DEVICE-GUIDELINES*`、`.github/workflows/reusable-*` |
 | 修订双语文档、架构图或 `llms.txt` | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | `docs/`（英文）、`docs/zh/`（中文）、`docs/public/` |
-| 修改跨芯片 PID1、Sidecar、GPU 跳板、容器或开机动画 | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` | `early-bringup/`、`sidecar-runtime/`、`hybris-bridge/`、`android-container/`、`device-parts/` |
-| 更新 `paeonia-builder` CLI、Schema、`fs-tools` 或热挂载工装 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | `uniohos_builder/`、`schemas/device.schema.json`、`fs-tools/`、`harness/` |
+| 修改跨芯片 PID1、Sidecar、GPU 跨 ABI 桥接层、Android 容器运行时或开机动画 | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` | `early-bringup/`、`sidecar-runtime/`、`hybris-bridge/`、`android-container/`、`device-parts/` |
+| 更新 `paeonia-builder` CLI、Schema、`fs-tools` 或 `MS_BIND` 热挂载调试工具 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | `uniohos_builder/`、`schemas/device.schema.json`、`fs-tools/`、`harness/` |
 | 改进纯 Python GKI 6.x ABI/KMI/KCFI/BTF/DTBO 校验工具 | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | `gki_porting_sdk/tools/`（9 个 CLI 工具 + `_elfmod.py`） |
 | 维护跨芯片 OHOS 通用内核驱动与 LTS Kconfig 片段 | [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | `GPL-2.0-only` | `accesstokenid/`、`ashmem/`、`ion-compat/`、`configs/{5.10,6.6,6.12,6.18}/` |
 | 维护 OpenHarmony Mesa 3D WSI、Vulkan ICD 模板与 GPU 配方 | [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | `MIT` | `wsi-ohos/`、`turnip/`、`panvk/`、`venus/`、`icd/`、`scripts/` |
 | 登记新机型清单（`device.yaml`）或更新移植矩阵 | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | `devices/<vendor>/<codename>/`（`device.yaml`、`capabilities.json`、`tier0-preload.txt`）、`PORTING-MATRIX.*` |
-| 改进跨芯片图形恢复核心（`20` 个纯 C11 模块） | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` | `core/`（`rec_ui`、`rec_charger`、`rec_boot_ctrl`、`rec_log_export`、`paeonia_vec_raster`、`Fastbootd`、`HDC`） |
+| 改进图形恢复环境（PaeoniaOS Recovery，`20` 个纯 C11 模块） | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` | `core/`（`rec_ui`、`rec_charger`、`rec_boot_ctrl`、`rec_log_export`、`paeonia_vec_raster`、`Fastbootd`、`HDC`） |
 | 提交可选强著佐权或混合协议扩展插件 | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | 多协议独立授权 | `plugins/<plugin-id>/`、`registry/plugins.json`（如 `cb1-hdr`） |
 | 修订芯片分组织规则、`2+2` 可见性规范或团队治理 | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | `TEAM-GOVERNANCE*` 与芯片移植团队准入规范 |
 | 适配玄戒 XRING O1 HAL、`recovery-platform` 或 `dijun` 板级配置 | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | `common/`（12 个硬件适配 + 10 个宿主联测恢复绑定源文件 / 目录共 25 文件）、`profiles/xiaomi/dijun/` |
@@ -127,10 +126,10 @@ pip install -e .
 # 校验参考机型（小米 15S Pro / dijun）清单
 paeonia-builder validate-device examples/dijun-reference.yaml
 
-# 查看方式 A 纯开源 OpenHarmony 基座规格
+# 查看路线 A（纯开源）OpenHarmony 根文件系统规格
 paeonia-builder open-base-info --arch arm64
 
-# 离线预演方式 B 五步本地合成规划（零远端闭源下载）
+# 离线预演路线 B（本地 BYOF）五步合成规划（零远端闭源下载）
 paeonia-builder byof-plan --device examples/dijun-reference.yaml --dry-run
 
 # 运行单元测试与仓库卫生检查
