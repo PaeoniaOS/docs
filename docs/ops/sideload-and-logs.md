@@ -68,7 +68,7 @@ hdc shell "ls -lt /data/log/faultlog/faultlogger/ | head -n 30" > faultlog_list.
 
 When reporting intermittent crashes or display glitches, include the device codename, kernel release (`uname -r`), exact reproduction steps, cold-boot vs resume context, and the timestamp window in `hilog.txt` and `dmesg.txt`.
 
-For early-boot hangs before `hdc` comes up, use `rec_log_export` in [`PaeoniaOS/recovery`](/tools/recovery) or the `misc+0x1000` / USB ACM logs documented in [Device Porting Guide (Stage 0)](/guide/porting-guide).
+For early-boot hangs before `hdc` comes up, use `rec_log_export` in [`PaeoniaOS/recovery`](/tools/recovery) or the `misc+0x1000` / USB ACM logs documented in [Stage 0 Porting Workflow](/porting/stages).
 
 ## Pre-Submission Privacy Redaction Checklist
 

@@ -1,40 +1,42 @@
-# Open-Source Compliance & Local BYOF Policy
+---
+title: Compliance & BYOF Policy
+description: Single authoritative PaeoniaOS legal scope, zero-blob Git and Releases boundary, license isolation matrix, and DCO 1.1 policy.
+---
 
-PaeoniaOS is an open-source porting project (BSP layers, kernel verification, recovery, and tooling) for running HarmonyOS and OpenHarmony on non-native hardware, not a standalone operating system. It is independent of and unaffiliated with Huawei, HiSilicon, the OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, Apple, OPPO, Arm, or any hardware vendor; trademarked names are used only to identify hardware compatibility.
+# Compliance & BYOF Policy
 
-## Git Repositories and GitHub Releases
+PaeoniaOS is an independent open-source porting project (BSP adaptation layers, kernel verifiers, graphical recovery, and workspace tooling) bringing HarmonyOS and OpenHarmony to non-native hardware; it is **not a standalone operating system**. PaeoniaOS is unaffiliated with Huawei, HiSilicon, the OpenAtom Foundation, Xiaomi, Qualcomm, MediaTek, Apple, OPPO, Arm, or any OEM.
 
-Tracked files across public `PaeoniaOS` and `PaeoniaOS-Devices` repositories are restricted to UTF-8 source text, YAML/JSON recipes, documentation, SVG vectors, documentation images under `docs/`, `brand/`, or `assets/`, and valid relative symlinks. Compiled binaries, vendor firmware, commercial packages, and non-OFL font binaries or outlines (`.so`, `.ko`, `.img`, `.erofs`, `.hap`, `.apk`, `.ta`, `.bin`, `.fw`, `.dtb`, `.dtbo`, `.aml`, `.o`, `.a`, `.pyc`, `.ttf`, `.otf`, `.sdf`) are rejected from Git history.
+## Git & Releases Zero-Blob Boundary
 
-GitHub Releases follow the same zero-vendor-blob rule. Release assets may contain only open-source artifacts built transparently from public source under the repository's OSI-approved license (`Apache-2.0`, `MIT`, or `GPL-2.0-only` / `GPL-2.0-or-later`), accompanied by checksums and source provenance.
+Public repositories under `PaeoniaOS` and `PaeoniaOS-Devices` accept UTF-8 source, declarative manifests, docs, `.svg` vectors, allowed docs images (`docs/`/`brand/`/`assets/`), and in-repo symlinks only. Compiled binaries, vendor blobs, commercial apps, and non-OFL fonts (`.so`, `.ko`, `.img`, `.erofs`, `.hap`, `.apk`, `.ta`, `.bin`, `.fw`, `.dtb`, `.dtbo`, `.ttf`, `.otf`, `.sdf`) are rejected by CI.
 
-## License Boundaries
+GitHub Releases obey the same zero-blob rule and may only publish transparent open-source builds with checksums and source provenance.
 
-| Repository / Scope | License | Scope & Isolation Rule |
+## License Isolation Matrix
+
+| Scope | License | Isolation Rule |
 | :--- | :--- | :--- |
-| `PaeoniaOS/.github`, `PaeoniaOS-Devices/.github`, `PaeoniaOS/gki-sdk`, `PaeoniaOS/mesa-ohos` | `MIT` | Governance docs, CI workflows, pure-Python offline GKI tools, and Mesa OpenHarmony WSI patches / ICD templates. |
-| `PaeoniaOS/docs` | `CC-BY-4.0` + `Apache-2.0` | Documentation text under `CC-BY-4.0` (`LICENSE`); `scripts/check_hygiene.py` and VitePress theme code under `Apache-2.0` (`LICENSE-APACHE`). |
-| `PaeoniaOS/PaeoniaOS`, `PaeoniaOS/core`, `PaeoniaOS/builder`, `PaeoniaOS/devices`, `PaeoniaOS-Devices/*-bsp` | `Apache-2.0` | Workspace bootstrapper (`./paeonia`, `manifests/`), runtime bridges, build CLI, device manifests, and SoC userland adapters communicating with the kernel only across `Linux-syscall-note` UAPI. |
-| `PaeoniaOS/recovery` | `Apache-2.0` + `MIT` | Pure-C11 core (`Apache-2.0`), upstream LVGL v9.2.2 (`MIT`, with unused `lv_font_simsun_{14,16}_cjk.c` pruned), SIL OFL 1.1 `Noto Sans Medium` SDF data; `GPL-2.0-only` `f2fs-tools` fetched externally at build time. |
-| `PaeoniaOS/ohos-kernel-drivers`, `PaeoniaOS-Devices/*-kernel` | `GPL-2.0-only` | Cross-silicon and per-SoC Linux kernel drivers, patch series, `.dts`/`.dtsi`/`.asl` overlays, Kconfig fragments, and out-of-tree `.ko` C sources with upstream copyrights intact. |
-| `PaeoniaOS/plugin` | Multi-license | Isolated per plugin directory (no static linking into core, per `GPLv2 Section 2`). Loading a `GPL-2.0-or-later` plugin (`cb1-hdr`) in-process into an `Apache-2.0` host operates under `GPL-3.0-or-later`; invoke via out-of-process CLI/IPC to keep the host `Apache-2.0`. |
+| `.github`, `gki-sdk`, `mesa-ohos` | `MIT` | Org governance, CI, offline tools, Mesa WSI |
+| `PaeoniaOS/docs` | `CC-BY-4.0` + `Apache-2.0` | Prose `CC-BY-4.0`; scripts/theme `Apache-2.0` |
+| `PaeoniaOS`, `core`, `builder`, `devices`, `*-bsp` | `Apache-2.0` | Userland only; Linux UAPI boundary |
+| `PaeoniaOS/recovery` | `Apache-2.0` + `MIT` | C11 core + LVGL; `f2fs-tools` fetched externally |
+| `ohos-kernel-drivers`, `*-kernel` | `GPL-2.0-only` | Kernel patches, `.dts`, out-of-tree `.ko` source |
+| `PaeoniaOS/plugin` | Multi-license | Per-directory isolated (`plugins/<id>/`) |
 
 ## Route A (Pure OSS) vs Route B (Local BYOF)
 
-- **Route A (Pure OSS)** (`ohos-oss`) builds on upstream OpenHarmony with zero proprietary bytes. Inspect the `paeonia-ohos-open-base-<arch>.erofs` target with `paeonia-builder open-base-info` and `ohos-plan --dry-run` (compat alias `uniohos-builder`). Closed-source HarmonyOS HAPs and HMS Core do not run directly on Route A (Pure OSS).
-- **Route B (Local BYOF)** (`hmos-donor`) runs strictly on the device owner's local machine outside Git. Dump read-only partitions (`vendor`, `odm`, `vendor_boot`, `dtbo`) from your own legally unlocked device, then validate with `paeonia-builder validate-device` and `byof-plan --dry-run` (still subject to unlocked bootloader and `OUCS 631008` / `DCM 12000012` platform limits). PaeoniaOS never hosts, mirrors, or redistributes extracted vendor images.
-- If you use the optional third-party read-only unpacker [`ljlVink/haucet`](https://github.com/ljlVink/haucet) (`GPL-3.0-only`), install it separately and call its read-only subcommands (`online`, `unpack`, `partition-info`, `oeminfo`, `entropy`) out-of-process. PaeoniaOS (`Apache-2.0`) does not embed, redistribute, or relicense any `GPL-3.0-only` code or binaries.
+- **Route A (`ohos-oss`)**: Built solely from upstream OpenHarmony and Mesa 3D (`0` bytes proprietary blobs). Commercial HarmonyOS HAPs and closed HMS Core do not run on Route A.
+- **Route B (`hmos-donor`)**: Runs strictly on the device owner's workstation outside Git using read-only backups (`vendor`, `odm`, `vendor_boot`, `dtbo`) from their own unlocked device. Public repos never host or redistribute retail images.
+- **Optional external unpacker**: If a user opts into `haucet-readonly`, they install [`ljlVink/haucet`][haucet] (`GPL-3.0-only`) independently and invoke read-only subcommands only; PaeoniaOS never bundles or redistributes it.
 
-## Security, Trademarks, and DCO 1.1
+## Security, Trademarks, DCO & Contact
 
-PaeoniaOS targets hardware legally owned and unlocked by the user. Bypassing cloud activation locks, spoofing commercial attestation, or extracting DRM private keys is out of scope and prohibited. Biometric and keystore paths enforce `Fail-Closed` behavior, and official branches carry no kernel root frameworks or mount-hiding / anti-detection patches.
+- Target legally owned, user-unlocked hardware only; never bypass cloud activation locks, forge attestation, or extract DRM keys. Biometrics and keystore fail closed; official branches omit kernel root or hiding patches.
+- All non-merge commits across all 16 dual-org public repos require DCO 1.1 (`Signed-off-by: Name <user@domain.tld>`, see [`LEGAL.md`][legal]).
+- Rights holders or security reporters: open an [Issue][issues] or submit a [Private Security Advisory][sec]. Unmaintained targets (6+ months with unresolved boot/SELinux regressions) are marked `Archived / Seeking Maintainer`.
 
-Keep unauthorized third-party trademarks out of source code, scripts, filenames, and public docs; use neutral technical descriptors instead.
-
-Every non-merge commit across both organizations must include a dotted-domain `Signed-off-by: Name <user@domain.tld>` trailer (`git commit -s`). All 16 public dual-org repositories (11 under `PaeoniaOS`, 5 under `PaeoniaOS-Devices`) enforce `reusable-hygiene-gate.yml` or the `.github` self-check workflow; full commit-range semantics live in [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md). Default `.github/CODEOWNERS` on public `PaeoniaOS` repos is `* @Hi-Jiajun` (`team-core-maintainers` retains `maintain` rights and can be `@`-mentioned when review is needed).
-
-## Rightsholder Notices and Port Archival
-
-For copyright, attribution, or wording concerns, open an issue in [`PaeoniaOS/.github/issues`](https://github.com/PaeoniaOS/.github/issues) or file a private report via [`PaeoniaOS/.github/security/advisories/new`](https://github.com/PaeoniaOS/.github/security/advisories/new) with the repository name, file path, and requested action.
-
-Device ports inactive for 6+ months with unresolved boot or stability regressions are marked `Archived / Seeking Maintainer` under [`DEVICE-GUIDELINES.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md).
+[haucet]: https://github.com/ljlVink/haucet
+[legal]: https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md
+[issues]: https://github.com/PaeoniaOS/.github/issues
+[sec]: https://github.com/PaeoniaOS/.github/security/advisories/new

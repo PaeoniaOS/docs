@@ -2,11 +2,11 @@
 
 Operational runbooks for flashing unlocked hardware, sideloading apps, collecting redacted logs, and tracking public known issues.
 
-| Page | Route | Coverage |
-| :--- | :--- | :--- |
-| Flashing & Anti-Brick Guide | This page (`/ops/`) | Partition flash order, `set_active` reboot barrier, Windows `.bat` ASCII rules, and Recovery rollback |
-| App Sideloading & Diagnostic Logs | [`/ops/sideload-and-logs`](/ops/sideload-and-logs) | `hdc` sideload, local self-signing, `hilog`/`dmesg`/`faultlogger` capture, and redaction checklist |
-| Public Known Issues & FAQ | [`/ops/known-issues`](/ops/known-issues) | Per-device public status, bring-up limitations, and links to [`/community/faq`](/community/faq) |
+| Page | Scope |
+| :--- | :--- |
+| Flashing & Anti-Brick (this page) | Slot order, UFS flush barrier, ASCII `.bat` rules |
+| [Sideload & Diagnostic Logs](/ops/sideload-and-logs) | `hdc` sideload, self-signing, log redaction |
+| [Troubleshooting & FAQ](/guide/faq) | Active device limits, boot/ABI/flashing FAQ |
 
 ## A/B Dynamic Partition Flashing
 

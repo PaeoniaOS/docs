@@ -19,55 +19,41 @@
 <p align="center">
   <a href="https://paeoniaos.com/">English Portal</a> |
   <a href="https://paeoniaos.com/zh/">简体中文文档站</a> |
-  <a href="https://paeoniaos.com/guide/getting-started">Quickstart</a> |
-  <a href="https://paeoniaos.com/devices/">Device Matrix</a> |
-  <a href="https://github.com/PaeoniaOS/PaeoniaOS">Hub Repo</a>
+  <a href="https://paeoniaos.com/porting/">Port a Device</a> |
+  <a href="https://paeoniaos.com/devices/">Devices</a> |
+  <a href="https://paeoniaos.com/reference/">Reference</a>
 </p>
 
 > [!NOTE]
-> PaeoniaOS is **not a standalone operating system** or distribution. This repository holds bilingual Markdown docs, VitePress theme components, SVG 1.1 diagrams, and `device.schema.json` only (zero vendor firmware or commercial images). See [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+> PaeoniaOS is **not a standalone operating system** or distribution. This repository holds bilingual Markdown docs, VitePress theme components, SVG 1.1 diagrams, and `device.schema.json` only (zero vendor firmware or commercial images). See [`PaeoniaOS/.github/LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
-## Dual-Organization Ecosystem
+## Four-Route Documentation Architecture
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/public/diagrams/ecosystem-map-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/public/diagrams/ecosystem-map-light.svg" />
-    <img src="docs/public/diagrams/ecosystem-map-light.svg" alt="PaeoniaOS 22-Repository Dual-Organization Ecosystem" width="100%" />
-  </picture>
-</p>
-
-## Repository Layout
-
-| Section / Path | Pages | Scope |
+| Route | Directory | Scope |
 | :--- | :--- | :--- |
-| `docs/guide/`, `docs/zh/guide/` | 6 pairs | Quickstart, CI vs local compilation, `super` partitions, Stage 0-4 porting, Route A/B BYOF, and `MS_BIND` hot-mount debugging. |
-| `docs/ops/`, `docs/zh/ops/` | 3 pairs | Flashing and anti-brick guide, `hdc` sideload and redacted log capture, and known issues. |
-| `docs/architecture/`, `docs/zh/architecture/` | 6 pairs | Dual-org boundaries, boot and storage, GPU cross-ABI bridge and Sidecar, SELinux, recovery and plugins, and open-silicon K/U/F tracks. |
-| `docs/devices/`, `docs/zh/devices/` | 4 pairs | Stage 0-4 matrix, Xiaomi 15S Pro (`dijun`), Huawei Qingyun L420x, and `device.yaml` schema. |
-| `docs/tools/`, `docs/zh/tools/` | 5 pairs | `core`, `builder`, 9 `gki-sdk` commands, `PaeoniaOS Recovery`, and `plugin`. |
-| `docs/legal/`, `docs/community/`, home | 8 pairs | Home page, compliance policy, changelog, engineering roadmap, contributing, FAQ, acknowledgements, and upstream references. |
-| `docs/public/` | Assets | `CNAME` (`paeoniaos.com`), `robots.txt`, brand marks, 5 dual-theme SVG diagram sets, 12 linear module icons, `llms.txt`, and `device.schema.json`. |
+| `/guide/` & `/ops/` | `docs/{,zh/}{guide,ops}/` | Setup, Route A/B, storage, flashing, unified FAQ |
+| `/porting/` | `docs/{,zh/}porting/` | Intake, Stage 0-4, `device.yaml`, subsystems |
+| `/devices/` | `docs/{,zh/}devices/` | 9-SoC / 13-dev catalog & maintained profiles |
+| `/reference/` | `docs/{,zh/}{reference,tools,community,legal}/` | Lookup hub, concepts, CLI tools, 52 upstream refs |
+| `/public/` | `docs/public/` | `CNAME`, `robots.txt`, SVGs, `llms.txt`, schema |
+
+Legacy routes (`/architecture/*`, `/ops/known-issues`, `/community/faq`, `/guide/porting-guide`, `/devices/manifest-schema`) remain as lightweight pointers for zero-404 compatibility.
 
 ## Local Preview & Checks
-
-Every English route under `docs/` has a 1:1 Chinese peer under `docs/zh/` (`32 == 32`), and `docs:build` fails on any dead internal link:
 
 ```bash
 npm install
 npm run docs:dev                  # Local bilingual preview server
-npm run docs:build                # Build static site, sitemap.xml, and verify zero dead links
-python3 scripts/check_hygiene.py  # Check zero secrets, zero forbidden blobs, and DCO 1.1
+npm run docs:build                # Build static site & verify zero dead links
+python3 scripts/check_hygiene.py  # Check zero secrets, zero forbidden blobs, DCO 1.1
 ```
 
 ## References & Credits
 
-- [VitePress](https://vitepress.dev/) (`MIT`) static documentation site generator
-- [OpenHarmony](https://www.openharmony.cn/) (`Apache-2.0`) and [Linux Kernel Documentation](https://docs.kernel.org/) (`GPL-2.0-only`)
-- [Android Open Source Project (AOSP)](https://source.android.com/) (`Apache-2.0`) and [SPDX License List](https://spdx.org/licenses/)
-- Full categorized upstream catalog (52 verified links): [paeoniaos.com/community/references](https://paeoniaos.com/community/references)
+- [VitePress](https://vitepress.dev/) (`MIT`), [OpenHarmony](https://www.openharmony.cn/) (`Apache-2.0`), [Linux Kernel Docs](https://docs.kernel.org/) (`GPL-2.0-only`), [AOSP](https://source.android.com/) (`Apache-2.0`), [SPDX](https://spdx.org/licenses/)
+- Full 52-link upstream catalog: [paeoniaos.com/community/references](https://paeoniaos.com/community/references)
 
 ## License & Contributing
 
-- Documentation prose is licensed under [`CC-BY-4.0`](LICENSE); `scripts/check_hygiene.py` and VitePress theme code are licensed under [`Apache-2.0`](LICENSE-APACHE).
-- Commits require DCO 1.1 sign-off (`git commit -s`). See [`CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md). Independent open-source project, unaffiliated with any hardware vendor.
+- Docs prose: [`CC-BY-4.0`](LICENSE); scripts and theme code: [`Apache-2.0`](LICENSE-APACHE).
+- Commits require DCO 1.1 (`git commit -s`); see [`PaeoniaOS/.github/CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md). Independent open-source project, unaffiliated with any OEM.

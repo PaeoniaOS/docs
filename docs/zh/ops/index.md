@@ -2,11 +2,11 @@
 
 本节整理已解锁设备的安全刷机顺序、应用侧载与日志脱敏步骤，以及各机型公开已知问题。
 
-| 页面 | 路径 | 涵盖内容 |
-| :--- | :--- | :--- |
-| 通用刷机与防砖指南 | 当前页面（`/zh/ops/`） | 分区刷写顺序、`set_active` 重启刷盘屏障、Windows `.bat` 纯 ASCII 规则与 Recovery 回退 |
-| 应用侧载与诊断日志采集 | [`/zh/ops/sideload-and-logs`](/zh/ops/sideload-and-logs) | `hdc` 侧载、本地自签名、`hilog`/`dmesg`/`faultlogger` 抓取与脱敏检查单 |
-| 公开版已知问题与 FAQ | [`/zh/ops/known-issues`](/zh/ops/known-issues) | 机型公开状态、当前已知限制以及 [`/zh/community/faq`](/zh/community/faq) 入口 |
+| 页面 | 覆盖内容 |
+| :--- | :--- |
+| 通用刷机与防砖指南（当前页） | 分区顺序、重启刷盘屏障、纯 ASCII `.bat` 与恢复回退 |
+| [应用侧载与诊断日志](/zh/ops/sideload-and-logs) | `hdc` 侧载、本地自签名、日志抓取与脱敏清单 |
+| [常见问题与排障](/zh/guide/faq) | 主力机型已知限制、启动/ABI/刷机权威 FAQ |
 
 ## A/B 动态分区刷写顺序
 
