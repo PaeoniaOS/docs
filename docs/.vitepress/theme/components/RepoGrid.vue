@@ -23,19 +23,27 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
 const coreRepos: RepoItem[] = [
   {
     org: 'PaeoniaOS',
+    name: 'PaeoniaOS',
+    licenseType: 'apache',
+    licenseText: 'Apache-2.0',
+    enDesc: 'Main entry repo: ./paeonia workspace CLI, manifests/{components,devices}.toml, default.xml, Discussions.',
+    zhDesc: '主入口仓：./paeonia 工作区脚本、manifests/{components,devices}.toml、default.xml 与讨论区。'
+  },
+  {
+    org: 'PaeoniaOS',
     name: '.github',
     licenseType: 'mit',
     licenseText: 'MIT',
-    enDesc: 'Organization profile, compliance policy, porting guidelines, brand assets, and reusable hygiene CI.',
-    zhDesc: '组织主页、开源合规政策、设备移植准则、品牌视觉资产与复用 CI 门禁。'
+    enDesc: 'Org profile, legal and device guidelines, brand kit, issue templates, and shared hygiene CI.',
+    zhDesc: '组织主页、合规与移植规范、品牌资产、Issue 模板与跨仓 CI 门禁。'
   },
   {
     org: 'PaeoniaOS',
     name: 'docs',
     licenseType: 'cc',
     licenseText: 'CC-BY-4.0',
-    enDesc: 'Bilingual VitePress documentation portal, architecture guides, and published device JSON Schema.',
-    zhDesc: '中英双语 VitePress 文档站、系统架构详解与公开设备 JSON Schema。'
+    enDesc: 'Bilingual VitePress docs site (paeoniaos.com), architecture notes, and device JSON Schema.',
+    zhDesc: '中英双语 VitePress 文档站（paeoniaos.com）、架构文档与设备 JSON Schema。'
   },
   {
     org: 'PaeoniaOS',
@@ -43,47 +51,63 @@ const coreRepos: RepoItem[] = [
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
     enDesc: 'Cross-silicon runtime: early-bringup, sidecar-runtime, TPIDR_EL0 hybris-bridge, android-container, device-parts.',
-    zhDesc: '跨芯片核心运行态：early-bringup、sidecar-runtime、hybris-bridge、android-container 与 device-parts。'
+    zhDesc: '跨芯片运行态：early-bringup、sidecar-runtime、hybris-bridge、android-container 与 device-parts。'
   },
   {
     org: 'PaeoniaOS',
     name: 'builder',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'Declarative device.yaml validator, Approach A/B BYOF planner CLI, fs-tools, and hotbind harness.',
-    zhDesc: '声明式 device.yaml 校验器、方式 A/B 本地规划 CLI、fs-tools 与单文件热挂载工装。'
+    enDesc: 'device.yaml validator, Route A/B BYOF planner CLI, fs-tools, and hotbind harness.',
+    zhDesc: 'device.yaml 校验器、路线 A/B BYOF 规划器、fs-tools 与单文件热挂载工装。'
   },
   {
     org: 'PaeoniaOS',
     name: 'gki-sdk',
     licenseType: 'mit',
     licenseText: 'MIT',
-    enDesc: 'Pure-Python zero-dependency GKI 6.x ABI, KMI, KCFI, BTF, module closure, and DeviceTree toolkit.',
-    zhDesc: '零外部依赖纯 Python GKI 6.x ABI、KMI、KCFI、BTF、模块拓扑与设备树验证工具包。'
-  },
-  {
-    org: 'PaeoniaOS',
-    name: 'devices',
-    licenseType: 'apache',
-    licenseText: 'Apache-2.0',
-    enDesc: 'Official device registry and declarative manifests organized under devices/<vendor>/<codename>/.',
-    zhDesc: '官方设备注册表与声明式机型清单，按 devices/<厂商>/<代号>/ 二级目录归档。'
+    enDesc: 'Pure-Python offline verifier for Linux GKI 6.x ABI, KMI, KCFI, BTF, module closure, and DTBO.',
+    zhDesc: '纯 Python 离线 GKI 6.x ABI、KMI、KCFI、BTF、模块依赖与设备树校验工具。'
   },
   {
     org: 'PaeoniaOS',
     name: 'recovery',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'Chipset-agnostic LVGL v9.2 graphical recovery engine, HDC Sideload, streaming Fastbootd, and liblp.',
-    zhDesc: '跨芯片 LVGL v9.2 图形恢复核心，集成 HDC Sideload、流式 Fastbootd 与 liblp 分区工具。'
+    enDesc: 'Cross-silicon LVGL v9.2 graphical recovery engine, HDC Sideload, streaming Fastbootd, and liblp.',
+    zhDesc: '跨芯片 LVGL v9.2 图形恢复引擎，含 HDC Sideload、流式 Fastbootd 与 liblp 分区工具。'
+  },
+  {
+    org: 'PaeoniaOS',
+    name: 'ohos-kernel-drivers',
+    licenseType: 'gpl',
+    licenseText: 'GPL-2.0-only',
+    enDesc: 'Shared OHOS kernel drivers (accesstokenid, ashmem, ion-compat) and LTS Kconfig fragments.',
+    zhDesc: '跨芯片 OHOS 通用内核驱动（accesstokenid、ashmem、ion-compat）与 LTS Kconfig 片段。'
+  },
+  {
+    org: 'PaeoniaOS',
+    name: 'mesa-ohos',
+    licenseType: 'mit',
+    licenseText: 'MIT',
+    enDesc: 'OpenHarmony Mesa 3D WSI, Vulkan ICD templates, and Turnip/Freedreno/PowerVR/PanVK/Venus recipes.',
+    zhDesc: 'OpenHarmony Mesa 3D WSI、Vulkan ICD 模板与 Turnip/Freedreno/PowerVR/PanVK/Venus 配方。'
+  },
+  {
+    org: 'PaeoniaOS',
+    name: 'devices',
+    licenseType: 'apache',
+    licenseText: 'Apache-2.0',
+    enDesc: 'Device manifests under devices/<vendor>/<codename>/ and PORTING-MATRIX.md (9 SoCs / 13 devices).',
+    zhDesc: '机型清单 devices/<厂商>/<代号>/ 与全员矩阵 PORTING-MATRIX.zh-CN.md（9 芯片系 / 13 机型）。'
   },
   {
     org: 'PaeoniaOS',
     name: 'plugin',
     licenseType: 'multi',
     licenseText: 'Multi-license',
-    enDesc: 'Optional standalone plugins under mere aggregation (e.g. cb1-hdr dynamic HDR under GPL-2.0-or-later).',
-    zhDesc: '采用仓库级单纯聚合的可选独立插件集（如 GPL-2.0-or-later 的 cb1-hdr 动态 HDR 插件）。'
+    enDesc: 'Optional standalone plugins under per-plugin license isolation (such as GPL-2.0-or-later cb1-hdr).',
+    zhDesc: '按子目录隔离协议的可选独立插件（如 GPL-2.0-or-later 的 cb1-hdr）。'
   }
 ]
 
@@ -92,8 +116,8 @@ const deviceOrgMeta: RepoItem = {
   name: '.github',
   licenseType: 'mit',
   licenseText: 'MIT',
-  enDesc: 'Silicon porting organization profile, repository naming convention, and per-SoC team governance policy.',
-  zhDesc: '芯片移植分组织主页、仓库命名规范与按芯片族划分的维护团队治理机制。'
+  enDesc: 'Silicon org profile, 2+2 repository layout, visibility fuse, and per-SoC team governance.',
+  zhDesc: '芯片移植分组织主页、2+2 仓库分层、可见性保险丝与芯片团队治理规范。'
 }
 
 const siliconRepos: RepoItem[] = [
@@ -102,32 +126,32 @@ const siliconRepos: RepoItem[] = [
     name: 'xiaomi-xring-o1-bsp',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'Shared XRING O1 userspace hardware adaptation (12 subsystems) + Xiaomi 15S Pro (dijun) board profile.',
-    zhDesc: '玄戒 XRING O1 共享用户态硬件适配层（12 子系统）与小米 15S Pro（dijun）板级档案。'
+    enDesc: 'Shared XRING O1 HALs (12 subsystems) and board profiles for dijun (shared by jinghu and violin overlays).',
+    zhDesc: '玄戒 XRING O1 共享 HAL（12 子系统）与 dijun 板级档案（jinghu、violin 共享此芯片底座）。'
   },
   {
     org: 'PaeoniaOS-Devices',
     name: 'xiaomi-xring-o1-kernel',
     licenseType: 'gpl',
     licenseText: 'GPL-2.0-only',
-    enDesc: 'Linux 6.18 OpenHarmony / HarmonyOS patch stack, USB Type-C overlays, and custom .ko sources for XRING O1.',
-    zhDesc: '玄戒 XRING O1 的 Linux 6.18 补丁栈、设备树叠加层与开源树外 .ko 模块源码。'
+    enDesc: 'Linux 6.18 patch stack, USB Type-C overlays, and out-of-tree .ko sources for XRING O1.',
+    zhDesc: '玄戒 XRING O1 Linux 6.18 补丁栈、设备树叠加层与树外 .ko 模块源码。'
   },
   {
     org: 'PaeoniaOS-Devices',
     name: 'hisilicon-charlotte-bsp',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'HiSilicon Kirin 9000C userspace BSP (Qingyun L420x): DRM/KMS & CPU software desktop live frames; native OHOS desktop blocked at SA10; GPL-3.0 HDI VDI excluded.',
-    zhDesc: '海思麒麟 9000C 用户态 BSP（擎云 L420x）：DRM/KMS 与 CPU 软件桌面已出实时帧；原生桌面受阻于 SA10；已按许可排除 GPL-3.0 衍生 HDI VDI。'
+    enDesc: 'HiSilicon Kirin 9000C BSP (Qingyun L420x): CPU/DRM live frames; native OHOS desktop blocked at SA10; GPL-3.0 HDI VDI excluded.',
+    zhDesc: '海思麒麟 9000C BSP（擎云 L420x）：CPU/DRM 已出实时帧；原生桌面卡在 SA10；已排除 GPL-3.0 衍生 HDI VDI。'
   },
   {
     org: 'PaeoniaOS-Devices',
     name: 'hisilicon-charlotte-kernel',
     licenseType: 'gpl',
     licenseText: 'GPL-2.0-only',
-    enDesc: 'HiSilicon Kirin 9000C kernel track: stock unmodified UOS 5.10.97-arm64-desktop-full baseline (empty patch series), config fragment & optional ion_compat.c; GPU/HVGR not started.',
-    zhDesc: '海思麒麟 9000C 内核轨：原厂 UOS 5.10.97-arm64-desktop-full 未改内核基线（空补丁序列）、配置片段与可选 ion_compat.c；GPU/HVGR 未开始。'
+    enDesc: 'HiSilicon Kirin 9000C kernel track: unmodified UOS 5.10.97-arm64-desktop-full baseline, config fragment & optional ion_compat.c; GPU/HVGR not started.',
+    zhDesc: '海思麒麟 9000C 内核轨：原厂 UOS 5.10.97 未改基线、配置片段与可选 ion_compat.c；GPU/HVGR 未开始。'
   }
 ]
 
@@ -143,7 +167,7 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
           PaeoniaOS
         </a>
         <span class="repo-group-meta">
-          {{ isZh ? '核心适配与工具链组织（8 个跨平台仓库，非独立 OS）' : 'Porting Core & Tooling Organization (8 Cross-Platform Repos, Not a Standalone OS)' }}
+          {{ isZh ? '核心适配、工具链与共享驱动池（11 座公开仓，非独立 OS）' : 'Core Adaptation, Tooling & Shared Driver Pools (11 Public Repos, Not a Standalone OS)' }}
         </span>
       </div>
       <div class="paeonia-grid-3">
@@ -170,7 +194,7 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
           PaeoniaOS-Devices
         </a>
         <span class="repo-group-meta">
-          {{ isZh ? 'HarmonyOS / OpenHarmony 芯片与设备移植分组织（治理仓库 + 按芯片族成对维护 bsp 与 kernel）' : 'HarmonyOS & OpenHarmony Silicon Porting Org (Governance + Paired per-SoC bsp & kernel)' }}
+          {{ isZh ? '2+2 芯片与机型移植组织（5 座公开仓 + 47 座私有孵化/固件仓，含 qualcomm-common）' : '2+2 Silicon & Device Porting Org (5 Public + 47 Private Incubation/Firmware Repos, incl. qualcomm-common)' }}
         </span>
       </div>
 

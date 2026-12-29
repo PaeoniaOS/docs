@@ -1,37 +1,35 @@
 # Security Model, SELinux & Standby Power Architecture
 
-PaeoniaOS enforces platform security and standby power budgets from early bring-up.
+Platform security gates and standby power budgets are enforced starting from early bring-up rather than retrofitted after desktop boot.
 
-## 1. Kernel Hardening & Zero Root / Stealth Policy
+## Kernel Hardening & Zero Root / Stealth Policy
 
-- **Hardware & Kernel Protections Preserved**: Official PaeoniaOS branches retain ARM64 `KCFI`, `PAC/BTI`, and `PAN` memory protections. Every out-of-tree kernel module is checked offline by `gki-kcfi-ko-gate` to enforce zero GOT (`311/312`) relocations and matching `.gnu.linkonce.this_module` sizing.
-- **No Root or Anti-Detection Frameworks**: Public `PaeoniaOS` and `PaeoniaOS-Devices` repositories do not include kernel root frameworks, mount-hiding patches, or attestation-spoofing mechanisms.
-- **EL2 Hypervisor Boundaries**: On retail devices where an OEM EL2 hypervisor occupies EL2 (for example `xhee` on Xiaomi `XRING O1`), `/dev/kvm` hardware virtualization is documented as `Unsupported` rather than bypassed.
+- Official PaeoniaOS branches keep ARM64 `KCFI`, `PAC/BTI`, and `PAN` enabled. Out-of-tree `.ko` modules are checked offline by `gki-kcfi-ko-gate` for zero GOT (`311/312`) relocations and matching `.gnu.linkonce.this_module` size.
+- Public `PaeoniaOS` and `PaeoniaOS-Devices` repositories exclude kernel root frameworks, mount-hiding patches, and attestation-spoofing hooks.
+- On retail devices where an OEM hypervisor occupies EL2 (such as `xhee` on Xiaomi `XRING O1`), `/dev/kvm` is documented as `Unsupported` instead of bypassed.
 
-## 2. Two-Phase `SELinux` Enforcement Roadmap
+## Two-Phase `SELinux` Enforcement
 
-Transitioning a multi-subsystem port to `SELinux Enforcing=1` without silent policy blind spots uses a two-phase transition:
+Moving a multi-subsystem port to `SELinux Enforcing=1` without silent `dontaudit` blind spots follows two phases:
 
-| Phase | Enforcement State | Engineering Goal |
+| Phase | Enforcement State | Goal |
 | :--- | :--- | :--- |
-| **Phase 1 (General Stage 0 to Stage 3 Porting Guideline)** | `Permissive (Enforcing=0)` + full AVC collection | Keep `neverallow == 0` across every incremental `.cil` delta; collect complete kernel AVC and `hilog` audit logs across all subsystems (eliminating `dontaudit` blind spots before lock-down). |
-| **Phase 2 (Stage 4 Requirement — Early-Verified on `dijun`)** | **Day-0 `Enforcing=1`** (active from `t=0.0s`) | Lock SELinux into `Enforcing=1` from early boot (`t=0.0s`) with verified `/data` xattr security contexts (`el1`/`bundle`), `neverallow == 0`, and zero unresolved actionable AVC denials on cold boot (verified across multi-boot runs on Xiaomi 15S Pro `dijun`). |
+| Phase 1 (Stage 0-3 Porting Guideline) | `Permissive (Enforcing=0)` + full AVC collection | Keep `neverallow == 0` across every `.cil` delta; collect full kernel AVC and `hilog` audit logs across subsystems and strip `dontaudit` blind spots before lock-down. |
+| Phase 2 (Stage 4 Requirement — Verified on `dijun`) | Day-0 `Enforcing=1` (from `t=0.0s`) | Lock `Enforcing=1` from cold boot (`t=0.0s`) with verified `/data` xattr contexts (`el1`/`bundle`), `neverallow == 0`, and zero unresolved actionable AVC denials (verified across multi-boot runs on Xiaomi 15S Pro `dijun`). |
 
-::: info General Porting Stage Rule vs Xiaomi 15S Pro (`dijun`) Verified State
-Under PaeoniaOS's general engineering scale ([Device Porting Guide](/guide/porting-guide)), new device ports may remain in **`Permissive`** during Stage 0-3 while gathering complete AVC traces, whereas **`SELinux Enforcing=1` is mandatory at Stage 4**. On reference device **Xiaomi 15S Pro (`dijun`)**, the overall board stage remains listed conservatively as **`Stage 3`** while minor non-security peripheral tail items (such as full SCP sub-sensor catalog recovery) finish closing, yet its SELinux policy has **already passed Phase 2 on real hardware (`Day-0 Enforcing=1` from `t=0.0s`, `neverallow == 0`, zero actionable runtime AVC)**.
+::: info Porting Stage Rule vs Xiaomi 15S Pro (`dijun`) Status
+Per the [Device Porting Guide](/guide/porting-guide), new ports may stay in `Permissive` through Stage 0-3 while converging AVC logs, and must reach `SELinux Enforcing=1` by Stage 4. Xiaomi 15S Pro (`dijun`) remains listed at `Stage 3` because minor non-security peripheral items (such as full SCP sub-sensor catalog recovery) are still closing, while its SELinux baseline has already passed Phase 2 on real hardware (Day-0 `Enforcing=1` at `t=0.0s`, `neverallow == 0`, zero actionable runtime AVC).
 :::
 
-## 3. Hardware `Fail-Closed` Guarantee
+## Hardware `Fail-Closed` Paths
 
-Security-sensitive hardware interfaces enforce strict **`Fail-Closed`** semantics:
+Security-sensitive hardware interfaces reject requests rather than falling back to software stubs:
 
-- **Biometrics (`UserAuth` / Ultrasonic Fingerprint)**: If the hardware sensor or TEE verification channel is unavailable, authentication fails closed. No software fallback or synthetic pass token is ever returned.
-- **Keystore (`HUKS`) & NFC/eSE**: Hardware-backed key operations and secure element transactions propagate errors explicitly when the underlying TEE or eSE path cannot be verified.
+- Biometrics (`UserAuth` / ultrasonic fingerprint) fail closed whenever the sensor or TEE channel is unavailable; no software fallback or synthetic pass token is returned.
+- Keystore (`HUKS`) and NFC/eSE propagate errors directly when TEE or secure-element verification fails.
 
-## 4. Event-Driven Power Management & Deep Sleep
+## Event-Driven Power Management & Deep Sleep
 
-- **Event-Driven Daemons (`epoll` / `netlink` / `uevent`)**: Custom platform daemons (such as `perf_daemon` and `usb-udc-guard`) avoid tight polling loops, reacting to kernel uevents, display power states, and `l3_devfreq` / thermal transitions on demand.
-- **Deep Sleep (`mem` or `s2idle`)**: Target platforms use the SoC's native suspend state (`mem` deep sleep with `syscore_ops` on mobile SoCs like `XRING O1`, or `s2idle` where hardware supports it), paired with `cgroup.freeze` on idle background containers to target **`< 1% CPU`** combined daemon idle overhead.
-- **Hardware Protection Recommendations**:
-  - **OLED Panels**: Ensure `BRI=0` and panel power-off during unattended screen-off test runs to prevent burn-in.
-  - **Battery Longevity**: Enable thermal current limits or `80%` charge bypass (where supported by the fuel gauge/charger) during extended bench or CI soak tests.
+- Platform daemons (`perf_daemon`, `usb-udc-guard`) use `epoll` / `netlink` / `uevent` loops instead of periodic polling, reacting on demand to kernel uevents, display state changes, and `l3_devfreq` / thermal transitions.
+- Devices use native suspend states (`mem` deep sleep with `syscore_ops` on mobile SoCs like `XRING O1`, or `s2idle` where supported), paired with `cgroup.freeze` on idle background containers to keep combined daemon idle CPU under `1%`.
+- For unattended screen-off soak tests on OLED panels, enforce `BRI=0` with panel power-off to prevent burn-in; on extended bench or CI runs, enable thermal current limits or `80%` charge bypass where supported by the fuel gauge/charger.

@@ -1,11 +1,8 @@
 # Device Manifest Schema (`device.yaml`)
 
-Every device officially registered in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) lives under `devices/<vendor>/<codename>/` and is validated mechanically against the published JSON Schema:
+Devices registered in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) live under `devices/<vendor>/<codename>/` and are validated against [`/schemas/device.schema.json`](/schemas/device.schema.json) (JSON Schema Draft 2020-12, `schema_version: "1.0"`, identical to [`PaeoniaOS/builder/schemas/device.schema.json`](https://github.com/PaeoniaOS/builder/blob/main/schemas/device.schema.json)).
 
-- **Published Schema URL**: [`/schemas/device.schema.json`](/schemas/device.schema.json) (byte-for-byte identical to [`PaeoniaOS/builder/schemas/device.schema.json`](https://github.com/PaeoniaOS/builder/blob/main/schemas/device.schema.json))
-- **Schema Draft**: JSON Schema Draft 2020-12 (`schema_version: "1.0"`)
-
-## 1. Required Directory Layout
+## Required Directory Layout
 
 ```text
 devices/<vendor>/<codename>/
@@ -16,15 +13,15 @@ devices/<vendor>/<codename>/
 └── README.zh-CN.md      # Simplified Chinese companion summary
 ```
 
-## 2. Top-Level Fields in `device.yaml`
+## Top-Level Fields in `device.yaml`
 
-All 14 top-level keys below are **required** by `device.schema.json`:
+All 14 top-level keys are required by `device.schema.json`:
 
 | Key | Required Sub-Fields | Constraints & Meaning |
 | :--- | :--- | :--- |
 | `schema_version` | string | Constant `"1.0"`. |
 | `device` | `vendor`, `model`, `codename`, `form_factor`, `arch` | `codename` matches `^[a-z0-9_-]+$`; `form_factor` in `phone`, `tablet`, `sbc`, `laptop`; `arch` in `arm64`, `x86_64`. Optional `model_number`. |
-| `soc` | `family`, `bsp_repo`, `kernel_repo` | Points to `PaeoniaOS-Devices/<vendor>-<soc>-{bsp,kernel}`. Optional `cpu_clusters`, `bsp_profile` (e.g., `xiaomi/dijun`), and `device_overlay_repo` for sibling devices. |
+| `soc` | `family`, `bsp_repo`, `kernel_repo` | Points to `PaeoniaOS-Devices/<vendor>-<soc>-{bsp,kernel}`. Optional `cpu_clusters`, `bsp_profile` (e.g., `xiaomi/dijun`), and `device_overlay_repo`. |
 | `compatibility` | `core_min_version`, `builder_min_version` | Minimum compatible versions of `PaeoniaOS/core` and `PaeoniaOS/builder`. |
 | `engineering_stage` | string | One of `stage-0`, `stage-1`, `stage-2`, `stage-3`, `stage-4`. |
 | `bootloader` | `ab_slots` | Boolean `ab_slots`; optional `target_slot` (`"a"` or `"b"`) and `official_unlock_required`. |
@@ -35,19 +32,19 @@ All 14 top-level keys below are **required** by `device.schema.json`:
 | `selinux` | `target_mode`, `zero_neverallow` | `target_mode` (`enforcing`/`permissive`), **`zero_neverallow` MUST be `true`**; optional `enforcement_model` (`day-0`/`two-stage`/`permissive`) and `two_stage_boot_done`. |
 | `power` | `standby_cpu_budget_pct` | Max `5.0` percent; optional `charge_bypass_percent` (`50` to `100`). |
 | `safety` | *(object)* | Optional `oled_bri_zero_guard`, `untouched_bootchain_partitions`, and `ufs_readonly_partitions`. |
-| `byof_inputs` | `zero_remote_blobs`, `local_partitions` | **`zero_remote_blobs` MUST be `true`**; `local_partitions` lists user-owned read-only partitions required locally (may be empty `[]` for pure Approach A). |
+| `byof_inputs` | `zero_remote_blobs`, `local_partitions` | **`zero_remote_blobs` MUST be `true`**; `local_partitions` lists user-owned read-only partitions required locally (empty `[]` allowed for Approach A). |
 
-### Optional One-Base-Two-Tops & Light-Invasive Extension Fields (Backward-Compatible)
+### Optional One-Base-Two-Tops & Light-Invasive Fields (Backward-Compatible)
 
 | Optional Key | Allowed Values (Enum) | Constraints & Mutual-Exclusion Rules |
 | :--- | :--- | :--- |
 | `top_layer` | `ohos-oss`, `hmos-donor` | Selects target top layer; `ohos-oss` allows zero-donor `sidecar.enabled: false` and `byof_inputs.local_partitions: []`. |
-| `system_patch_mode` | `bind-mount`, `repack`, `hybrid` | `bind-mount` prefers runtime overlays without repacking `system.img`; `repack` / `hybrid` fall back to 16-worker EROFS. |
+| `system_patch_mode` | `bind-mount`, `repack`, `hybrid` | `bind-mount` avoids repacking `system.img`; `repack` / `hybrid` fall back to 16-worker EROFS. |
 | `unpacker` | `native`, `haucet-readonly` | `top_layer == "ohos-oss"` forbids forcing `haucet-readonly`; zero GPL-3.0 binaries bundled. |
 | `unpacker_subcommands` | string array | When `unpacker == "haucet-readonly"`, restricted to `online`, `unpack`, `partition-info`, `oeminfo`, `entropy` (rejects `erofs repack` and `fastboot`). |
 | `container_backend` | `donor-android-container`, `waydroid-lepton-oss`, `none` | `top_layer == "ohos-oss"` forbids `donor-android-container` (only `waydroid-lepton-oss` or `none`). |
 
-## 3. Reference Manifest Examples (`Xiaomi 15S Pro / dijun`)
+## Reference Examples (`Xiaomi 15S Pro / dijun`)
 
 ::: code-group
 
@@ -191,12 +188,12 @@ byof_inputs:
 
 :::
 
-> Note: `dijun` stays at `stage-3` while keeping `enforcement_model: "day-0"` verified on hardware; see [Security, SELinux & Standby](/architecture/security-and-power) for the general Stage 0-3 vs Stage 4 policy rule.
+`dijun` stays at `stage-3` while keeping `enforcement_model: "day-0"` verified on hardware; see [Security, SELinux & Standby](/architecture/security-and-power) for the Stage 0-3 vs Stage 4 SELinux rule.
 
-## 4. Validating Locally
+## Local Validation
 
 ```bash
-# Validate a single device manifest (replace with your own devices/<vendor>/<codename>/device.yaml)
+# Validate a single device manifest
 paeonia-builder validate-device devices/xiaomi/dijun/device.yaml --json
 
 # Validate the entire PaeoniaOS/devices registry

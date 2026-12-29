@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "PaeoniaOS"
   text: "Bringing HarmonyOS to more devices"
-  tagline: "Not a standalone operating system or distribution: open-source BSP adaptation layers, GKI 6.x verification, graphical recovery, and testing tooling for HarmonyOS & OpenHarmony across ARM64 and x86_64 hardware. Zero proprietary binary hosting."
+  tagline: "Open-source BSP adaptation, GKI 6.x verification, graphical recovery, and bring-up tooling for running HarmonyOS and OpenHarmony on non-native ARM64 and x86_64 hardware. Not a standalone OS; zero vendor blobs hosted."
   image:
     src: /logo.svg
     alt: PaeoniaOS Emblem
@@ -25,28 +25,28 @@ hero:
 features:
   - icon:
       src: /icons/layers.svg
-    title: "Dual-Org Modular Topology"
-    details: "PaeoniaOS hosts 8 cross-platform porting core, recovery, tooling, and plugin repositories while PaeoniaOS-Devices isolates per-silicon Apache-2.0 BSP and GPL-2.0-only kernel teams."
+    title: "Dual-Org Repo Layout"
+    details: "11 public core, driver, Mesa, recovery, and manifest repos under PaeoniaOS (with ./paeonia bootstrap), 5 public SoC repos plus 47 private 2+2 incubation repos under PaeoniaOS-Devices, and 6 open K/U/F companion repos."
   - icon:
       src: /icons/split-branch.svg
-    title: "Approach A & Approach B (BYOF)"
-    details: "Build on upstream open-source OpenHarmony with zero blobs (Approach A), or synthesize locally on your own computer using read-only partitions from your own unlocked device (Approach B)."
+    title: "Approach A & Local BYOF"
+    details: "Boot pure open-source OpenHarmony with zero vendor binaries (Approach A), or synthesize images locally from read-only partitions dumped off your own unlocked device (Approach B)."
   - icon:
       src: /icons/gpu-bridge.svg
-    title: "Dual-Engine Graphics & TPIDR_EL0"
-    details: "In-process ARM64 static bti c trampolines bridge Bionic GPU drivers safely from Musl threads with zero TEXTREL, paired with automatic open-source Mesa (PanVK / Turnip) fallback."
+    title: "TPIDR_EL0 GPU Bridge & Mesa"
+    details: "Static ARM64 bti c trampolines invoke Bionic GPU drivers from Musl threads without TEXTREL, falling back to open-source Mesa (PanVK, Turnip, Freedreno, PowerVR) when vendor libs are absent."
   - icon:
       src: /icons/shield-box.svg
     title: "Isolated Bionic Sidecar"
-    details: "Keep non-GPU hardware stacks (VPU, NPU, ISP, Audio, RIL) in an isolated mount/linker namespace over typed SOCK_SEQPACKET, SO_PEERCRED, and zero-copy SCM_RIGHTS DMA-BUF IPC."
+    details: "Runs non-GPU HALs (VPU, NPU, ISP, audio, RIL) in a separate mount and linker namespace over typed SOCK_SEQPACKET IPC with SO_PEERCRED checks and zero-copy DMA-BUF FD passing."
   - icon:
       src: /icons/terminal-check.svg
-    title: "Pure-Python GKI 6.x SDK"
-    details: "Verify EXTENDED_MODVERSIONS symbol CRCs, ARM64 GOT/KCFI invariants, BTF struct layouts, module closures, and DeviceTree overlays offline before flashing a kernel."
+    title: "Offline GKI 6.x Verification"
+    details: "Zero-dependency Python tools check EXTENDED_MODVERSIONS CRCs, ARM64 GOT/KCFI invariants, BTF struct layouts, module dependency closures, and DTBO overlays before you flash."
   - icon:
       src: /icons/recovery-gear.svg
-    title: "Cross-Silicon Graphical Recovery"
-    details: "PaeoniaOS/recovery separates pure-C11 LVGL v9.2 UI, HDC Sideload, streaming Fastbootd, and liblp tooling from per-silicon hardware platform layers."
+    title: "Cross-Silicon Recovery"
+    details: "Pure-C11 LVGL v9.2 UI, HDC Sideload, streaming Fastbootd, and liblp partition tools sit above a thin per-SoC platform interface in PaeoniaOS/recovery."
 ---
 
 <HomeShowcase />

@@ -1,38 +1,43 @@
 # 系统架构总览
 
-**PaeoniaOS** 并非独立操作系统或新发行版；它采用模块化、跨平台的四层移植架构，使 HarmonyOS 与 OpenHarmony 用户态能够稳定运行在 ARM64 与 x86_64 硬件之上，同时保持严格的许可证物理边界、零闭源二进制托管，并兼容纯开源驱动（方式 A）与本地只读固件复用（方式 B）两条路线。
+PaeoniaOS 是面向 ARM64 与 x86_64 硬件的 HarmonyOS / OpenHarmony 移植适配层，并非独立操作系统或发行版。仓内不托管闭源二进制，保持明确的许可证物理边界，同时支持纯开源驱动（方式 A）与本地只读固件复用（方式 B）。
 
-## 1. 整体分层与双组织边界
+## 分层结构与组织边界
 
 <ArchitectureDiagram diagram="layered-stack" />
 
-### 为什么拆分双组织与四层架构
+当前公开仓共 22 座，分为 `PaeoniaOS`（11 座）、`PaeoniaOS-Devices`（5 座）与 `Hi-Jiajun`（6 座开源 K/U/F 及伴生仓）。将跨芯片运行态与芯片专属代码拆仓，可把 `Apache-2.0` 用户态与 `GPL-2.0-only` 内核源码物理隔离，同时让同芯片多款机型复用同一套适配层。
 
-1. **跨芯片核心适配与工具链（`PaeoniaOS/core`、`recovery`、`builder`、`gki-sdk`、`devices`）**：
-   - 统一承载与具体芯片无关的 C/C++/ArkTS 运行态、图形恢复核心、声明式 Schema 与 GKI 离线验证工具。
-   - 各设备仓库绝不拷贝 `PaeoniaOS/*` 中的公共模块，仅在 `device.yaml` 中通过 `compatibility` 声明最低兼容版本。
-2. **芯片专属硬件适配层（`PaeoniaOS-Devices/<厂商>-<芯片>-bsp`，`Apache-2.0`）**：
-   - 同款芯片共享 `common/` 下的 12 个硬件适配模块（`display-vdi`、`gpu-hdr-opencl`、`vpu-bridge`、`npu-bridge`、`camera-daemon`、`ril-bridge`、`audio-bt-dac`、`power-typec`、`peripherals`、`security-fingerprint`、`perf-standby`、`recovery-platform`）。
-   - 具体机型的板级差异（屏幕几何、功放配置、有无基带、传感器列表）独立收敛在 `profiles/<厂商>/<代号>/` 下，共享 `main` 分支而不切分叉分支。
-3. **Linux 内核 UAPI 边界（`Linux-syscall-note`）**：
-   - 所有用户态代码（`Apache-2.0` / `MIT`）均严格经由标准 Linux 系统调用边界（`ioctl`、DRM/KMS、`DMA-BUF`、`sysfs`、`procfs`、`netlink`）与 `GPL-2.0-only` 内核交互。
-4. **纯源码内核与设备树层（`PaeoniaOS-Devices/<厂商>-<芯片>-kernel`，`GPL-2.0-only`）**：
-   - 仅存放 OpenHarmony / HarmonyOS 内核补丁栈、纯文本 `.dts`/`.dtsi`/`.asl` 叠加层、配置片段与开源树外 `.ko` 模块源码；并由跨操作系统中立的 `K/U/F` 伴生仓库（针对 `XRING O1` 为 `Hi-Jiajun/xiaomi-xring-o1-*` 与 `xiaomi-dijun-devicetree`）补充芯片级纯开源替代路线。
-5. **可选多协议插件仓（`PaeoniaOS/plugin`）**：
-   - 涉及强著佐权或混合上游协议的可选插件（例如 `GPL-2.0-or-later` 的 `cb1-hdr`）独立归口在 `plugins/<id>/` 做仓库级单纯聚合（`GPLv2 Section 2`），不静态链接进 `PaeoniaOS/core` 或 `*-bsp`。
+### 跨芯片核心与公共栈（`PaeoniaOS/*`，11 座公开仓）
 
-## 2. 架构专题详解
+- `PaeoniaOS/PaeoniaOS` 作为项目主入口仓，`.github` 与 `docs` 存放组织规范、CI 门禁和文档站。
+- `core`、`recovery`、`builder`、`gki-sdk` 与 `devices` 存放芯片无关的 C/C++/ArkTS 运行态、图形恢复核心、构建 Schema、GKI ABI/KMI 检查工具与设备清单。设备仓不拷贝 `PaeoniaOS/*` 源码，仅在 `device.yaml` 中通过 `compatibility.core_min_version` 和 `builder_min_version` 声明最低版本。
+- `mesa-ohos` 维护面向 OpenHarmony 的 Mesa 3D 驱动，覆盖 `Turnip`、`Freedreno FD5xx`、`PowerVR`（`pvr` + Zink）、`PanVK` 与 `Venus`。
+- `ohos-kernel-drivers`（`GPL-2.0-only`）归集公共鸿蒙内核子系统（`accesstokenid`、`ashmem`、`ion-compat`）与多 LTS 版本 Kconfig 片段。
+- `plugin` 按仓库级单纯聚合（`GPLv2 Section 2`）存放强著佐权或混合协议的可选插件（如 `GPL-2.0-or-later` 的 `cb1-hdr`），位于 `plugins/<id>/`，不静态链接进 `core` 或 `*-bsp`。
 
-按模块深入阅读各子系统设计细节：
+### 芯片适配层与内核（`PaeoniaOS-Devices/*`，5 座公开仓）
 
-| 架构专题 | 涵盖核心内容 | 详情页面 |
+`PaeoniaOS-Devices` 采用标准 `2+2` 架构：芯片级共享层为 `<vendor>-<soc>-{bsp,kernel}`，机型层为 `<brand>-<codename>-{overlay,firmware}`，并设跨代高通共享池 `qualcomm-common`。组织当前覆盖 9 个芯片系、13 台在研机型，公开仓为 `.github`、`xiaomi-xring-o1-{bsp,kernel}` 与 `hisilicon-charlotte-{bsp,kernel}`。
+
+- 用户态硬件适配（`<vendor>-<soc>-bsp`，`Apache-2.0`）集中在 `common/` 下的 12 个子系统：`display-vdi`、`gpu-hdr-opencl`、`vpu-bridge`、`npu-bridge`、`camera-daemon`、`ril-bridge`、`audio-bt-dac`、`power-typec`、`peripherals`、`security-fingerprint`、`perf-standby` 与 `recovery-platform`。板级差异（屏幕几何、功放、基带、传感器清单）放进 `main` 分支下的 `profiles/<厂商>/<代号>/`，不按机型开分叉分支。
+- 所有 `Apache-2.0` / `MIT` 用户态代码仅通过标准 Linux UAPI（`Linux-syscall-note`：`ioctl`、DRM/KMS、`DMA-BUF`、`sysfs`、`procfs`、`netlink`）调用 `GPL-2.0-only` 内核。
+- 内核仓（`<vendor>-<soc>-kernel`，`GPL-2.0-only`）仅保存 OpenHarmony / HarmonyOS 补丁栈、纯文本 `.dts`/`.dtsi`/`.asl` 叠加层、defconfig 片段与开源树外 `.ko` 源码。
+
+### 跨 OS 芯片开源替代轨（`Hi-Jiajun/*`，6 座公开仓）
+
+6 座伴生仓（`xiaomi-xring-o1-kernel-modules`、`xiaomi-xring-o1-user-drivers`、`xiaomi-xring-o1-firmware`、`xiaomi-dijun-devicetree`、`mt6639-wifi7-dijun` 与 `OmniSU`）提供操作系统中立的内核模块、用户态驱动、固件安全校验器、纯文本设备树与策略工具，供下游移植仓消费。
+
+## 子系统架构
+
+| 专题 | 覆盖组件 | 页面 |
 | :--- | :--- | :--- |
-| **启动链、动态分区与存储** | 第一阶段三路路由（`early-bringup` / 恢复 / 关机充电）、`misc+0x1000`、`usb-udc-guard`、双槽刷写屏障、`super`/`dm-linear`、`switch_root`、统一 16 核单档 EROFS、F2FS `HMFS ioctl` | [启动链、动态分区与存储](/zh/architecture/boot-and-storage) |
-| **双引擎图形桥接与 Sidecar** | ARM64 `TPIDR_EL0` 静态 `bti c` GPU 跳板、Mesa `PanVK`/`Turnip` 回退、`composer_vdi`/`buffer_vdi`、隔离 `Bionic Sidecar` IPC、安卓方案（安卓容器方案）原生融合、芯片级 `K/U/F` 开源替代路线 | [双引擎图形桥接与 Sidecar](/zh/architecture/graphics-and-sidecar) |
-| **安全模型、SELinux 与低功耗** | 已验证 Day-0 `SELinux Enforcing=1`（`dijun`）、`neverallow == 0`、硬件 `Fail-Closed`、`epoll`/`netlink` 守护、`cgroup.freeze`、深睡待机 | [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power) |
-| **跨芯片恢复与插件隔离** | 拆分跨芯片图形恢复（`20` 项纯 C11 模块：LVGL v9.2、`rec_charger`、`rec_boot_ctrl`、`rec_log_export`、`paeonia_vec_raster`）与 `recovery-platform` 边界、外部拉取 `f2fs-tools`、`PaeoniaOS/plugin` 许可隔离 | [跨芯片恢复与插件隔离](/zh/architecture/recovery-and-plugins) |
-| **芯片级纯开源 K/U/F 替代轨** | 操作系统中立的芯片开源替代三轨：K 轨内核模块、U 轨用户态驱动（IPC 隔离 `modem-gpl2/`）、F 轨零原厂二进制固件工具（`F-1`/`F-2`/`F-3`）与设备树分层边界 | [芯片级纯开源 K/U/F 替代轨](/zh/architecture/open-silicon-tracks) |
+| 启动链与存储 | Stage-1 三路路由（`early-bringup` / 恢复 / 关机充电）、`misc+0x1000`、`usb-udc-guard`、双槽刷写屏障、`super`/`dm-linear`、`switch_root`、16 核 EROFS、F2FS `HMFS ioctl` | [启动链、动态分区与存储](/zh/architecture/boot-and-storage) |
+| 图形桥接与 Sidecar | ARM64 `TPIDR_EL0` 静态 `bti c` GPU 跳板、`mesa-ohos`（`Turnip`/`FD5xx`/`PowerVR`/`PanVK`/`Venus`）、`composer_vdi`/`buffer_vdi`、隔离 `Bionic Sidecar` IPC、安卓容器、`K/U/F` 替代路径 | [双引擎图形桥接与 Sidecar](/zh/architecture/graphics-and-sidecar) |
+| 安全与待机功耗 | Day-0 `SELinux Enforcing=1`（`dijun`）、`neverallow == 0`、硬件 `Fail-Closed`、`epoll`/`netlink` 守护、`cgroup.freeze`、深睡待机 | [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power) |
+| 恢复与插件隔离 | `PaeoniaOS/recovery`（20 项 C11 模块：LVGL v9.2、`rec_charger`、`rec_boot_ctrl`、`rec_log_export`、`paeonia_vec_raster`）与 `recovery-platform` 分层、外部拉取 `f2fs-tools`、`PaeoniaOS/plugin` 许可边界 | [跨芯片恢复与插件隔离](/zh/architecture/recovery-and-plugins) |
+| 芯片级 K/U/F 替代轨 | 跨 OS 芯片替代栈：K 轨内核模块、U 轨用户态驱动（IPC 隔离 `modem-gpl2/`）、F 轨零二进制固件工具（`F-1`/`F-2`/`F-3`）与设备树 | [芯片级纯开源 K/U/F 替代轨](/zh/architecture/open-silicon-tracks) |
 
-## 3. 当前实机验证范围
+## 当前实机验证范围
 
-目前实机验证主要在 **小米 15S Pro（`dijun` / 小米玄戒 `XRING O1`，Stage 3，已验证 Day-0 `SELinux Enforcing=1` 零可行动 AVC）** 上完成，并配套 K/U/F 三轨及独立设备树仓（共四仓）；首个笔记本形态目标 **华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`，Stage 1）** 已发布基于原厂未改 UOS `5.10.97` 内核与可选 `ion_compat.c` 的 CPU/DRM 实时帧源码（原生桌面受阻于 `SA10`，`GPU/HVGR` 未开始）。跨芯片参数化改造与其他平台的真机测试报告统一在 [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) 与 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 追踪。
+完整栈实机验证主要在小米 15S Pro（`dijun` / 小米玄戒 `XRING O1`，Stage 3，已验证 Day-0 `SELinux Enforcing=1` 零可行动 AVC）上完成，配套 K/U/F 三轨与 `xiaomi-dijun-devicetree`。华为擎云 L420x（`qingyun-l420x` / 海思麒麟 `Kirin 9000C`，Stage 1）已发布基于原厂未改 UOS `5.10.97` 内核及可选 `ion_compat.c` 的 CPU/DRM 实时帧源码（原生桌面受阻于 `SA10`，`GPU/HVGR` 未开始）。跨平台适配与其他芯片实测记录在 [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) 和 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 追踪。
