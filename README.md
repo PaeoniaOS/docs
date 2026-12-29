@@ -35,7 +35,7 @@
 | `/porting/` | `docs/{,zh/}porting/` | Intake, Stage 0-4, `device.yaml`, subsystems |
 | `/devices/` | `docs/{,zh/}devices/` | 9-SoC / 13-dev catalog & maintained profiles |
 | `/reference/` | `docs/{,zh/}{reference,tools,community,legal}/` | Lookup hub, concepts, CLI tools, 52 upstream refs |
-| `/public/` | `docs/public/` | `CNAME`, `robots.txt`, SVGs, `llms.txt`, schema |
+| `/public/` | `docs/public/` | `CNAME`, `robots.txt`, SVGs, schema (`llms*.txt` built at `buildEnd`) |
 
 Legacy routes (`/architecture/*`, `/ops/known-issues`, `/community/faq`, `/guide/porting-guide`, `/devices/manifest-schema`) remain as lightweight pointers for zero-404 compatibility.
 
@@ -43,10 +43,14 @@ Legacy routes (`/architecture/*`, `/ops/known-issues`, `/community/faq`, `/guide
 
 ```bash
 npm install
-npm run docs:dev                  # Local bilingual preview server
-npm run docs:build                # Build static site & verify zero dead links
-python3 scripts/check_hygiene.py  # Check zero secrets, zero forbidden blobs, DCO 1.1
+npm run docs:dev                                    # Local bilingual preview server
+npm run docs:build                                  # Build site + auto-generate llms*.txt & dist/<route>.md
+node scripts/verify_llms_artifacts.mjs              # Verify llms*.txt, .md mirrors, zero Vue tags & zero 404s
+python3 scripts/check_markdown_tables.py --strict-p2 # Enforce <=4-col tables & bilingual symmetry
+python3 scripts/check_hygiene.py                    # Check zero secrets, zero forbidden blobs, DCO 1.1
 ```
+
+> **CI Scope**: Public GitHub Actions workflows verify DCO 1.1, hygiene, Markdown table symmetry (`--strict-p2`), VitePress dead-link builds, `CNAME`/`robots.txt`, and generated `llms*.txt` / `.md` artifacts. CI does **not** verify external third-party URLs, browser rendering, or hardware builds.
 
 ## References & Credits
 

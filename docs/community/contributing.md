@@ -43,7 +43,7 @@ No feature, CLI, stage, or device milestone is complete until linked documentati
 
 ### 6-Point Device, BSP & Kernel Release Checklist
 
-1. **Docs portal (`PaeoniaOS/docs`)**: Update bilingual device page, [Devices](/devices/), and `docs/public/llms.txt`.
+1. **Docs portal (`PaeoniaOS/docs`)**: Update bilingual device page and [Devices](/devices/); `llms*.txt` and `.md` mirrors regenerate on `npm run docs:build`.
 2. **Flagship hub (`PaeoniaOS/PaeoniaOS`)**: Sync `manifests/devices.toml` and bilingual `README*.md`.
 3. **Device registry (`PaeoniaOS/devices`)**: Sync `PORTING-MATRIX*.md` and `devices/<vendor>/<codename>/device.yaml`.
 4. **Org profiles (`PaeoniaOS-Devices/.github`)**: Update `profile/README*.md` (and `PaeoniaOS/.github` if dual-org topology changes).

@@ -26,11 +26,11 @@ All active public repos run `reusable-hygiene-gate.yml` (DCO 1.1, zero-blob, vis
 | Repository | CI Coverage | Evidence Tier |
 | :--- | :--- | :--- |
 | [`PaeoniaOS/PaeoniaOS`][hub] | Manifest/CLI unit tests + hygiene | `host-verified` |
-| [`PaeoniaOS/docs`][docs] | VitePress dead-link build + hygiene | `host-verified` |
+| [`PaeoniaOS/docs`][docs] | VitePress build, `llms*.txt`, tables, hygiene | `host-verified` |
 | [`PaeoniaOS/core`][core] | `bootanimation` CPU test + hygiene | `host-verified` |
 | [`PaeoniaOS/recovery`][rec] | 3-mode sanitizer (`clang`) + hygiene | `host-verified` |
 | [`PaeoniaOS/builder`][builder] | Schema/CLI tests + hygiene | `host-verified` |
-| [`PaeoniaOS/gki-sdk`][gki] | Pure-Python unit tests + hygiene | `host-verified` |
+| [`PaeoniaOS/gki-sdk`][gki] | 9-tool synthetic fixture tests + hygiene | `host-verified` |
 | [`PaeoniaOS/plugin`][plug] | `generic`/`xring-o1` build + sanitizers | `host-verified` |
 | [`xiaomi-xring-o1-kernel`][x-kern] | `dtc` overlay build, `dtbo.img`, KMI | `host-verified` |
 | [`ohos-kernel-drivers`][kdrv], [`mesa-ohos`][mesa] | Docs & hygiene only (`RFC scaffold`) | `planned` |

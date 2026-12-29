@@ -25,6 +25,7 @@ Use the three tables below to find which repository and file to edit, which spec
 
 | Subject | Reference Pages |
 | :--- | :--- |
+| Contracts & limits | [ABI Contracts][r-ctr], [Negative Results][r-neg] |
 | Architecture | [Overview][c-ov], [Open-Silicon K/U/F][c-kuf] |
 | Boot & storage | [Boot & Storage][c-boot], [Storage Layout][g-stor] |
 | Graphics & IPC | [Graphics & Sidecar][c-gfx], [Core Runtime][t-core] |
@@ -47,6 +48,8 @@ Use the three tables below to find which repository and file to edit, which spec
 | Docs site & links | `npm run docs:build` + `check_hygiene.py` | Zero dead links, PASS |
 | Any public repo PR | `python3 scripts/check_hygiene.py` | `HYGIENE_GATE=PASS` |
 
+[r-ctr]: /reference/contracts
+[r-neg]: /reference/negative-results
 [c-ov]: /reference/concepts/overview
 [c-kuf]: /reference/concepts/open-silicon-tracks
 [c-boot]: /reference/concepts/boot-and-storage
