@@ -2,8 +2,8 @@
 
 [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)（`Apache-2.0`，包名 `paeonia-builder`，兼容别名 `uniohos-builder`）用于 HarmonyOS / OpenHarmony 移植（非独立操作系统），包含 `device.yaml` 校验器、**路线 A（纯开源）** OpenHarmony 规格查询 CLI、**路线 B（本地 BYOF）** 离线规划器、16 核单档 EROFS 存储工具（`fs-tools/`）以及单文件 `MS_BIND` 热挂载调试工具（`harness/`）。
 
-<img class="vp-diagram-light" src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS 双轨构建与本地 BYOF 流程图（浅色）" />
-<img class="vp-diagram-dark" src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS 双轨构建与本地 BYOF 流程图（深色）" />
+<img class="vp-diagram-light" src="/diagrams/byof-build-flow-zh-light.svg" alt="PaeoniaOS 双轨构建与本地 BYOF 流程图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/byof-build-flow-zh-dark.svg" alt="PaeoniaOS 双轨构建与本地 BYOF 流程图（深色）" />
 
 ## 安装
 

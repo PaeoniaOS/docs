@@ -2,8 +2,8 @@
 
 [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)（`MIT`，纯 Python `>= 3.9`，零第三方依赖）在主机端离线校验 Android GKI 6.6 / 6.18 内核 ABI、KMI 符号覆盖、KCFI/GOT 模块结构、BTF 结构体布局、模块依赖闭包与设备树叠加层，适用于 `PaeoniaOS-Devices/*-kernel` 构建产物及 [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) 树外 `.ko` 模块。
 
-<img class="vp-diagram-light" src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS GKI 离线校验与构建流程图（浅色）" />
-<img class="vp-diagram-dark" src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS GKI 离线校验与构建流程图（深色）" />
+<img class="vp-diagram-light" src="/diagrams/byof-build-flow-zh-light.svg" alt="PaeoniaOS GKI 离线校验与构建流程图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/byof-build-flow-zh-dark.svg" alt="PaeoniaOS GKI 离线校验与构建流程图（深色）" />
 
 ## 安装
 

@@ -4,8 +4,8 @@
 
 每台确认在研机型均采用 `2+2` 仓库结构（`<芯片厂商>-<芯片>-{bsp,kernel}` 搭配私有 `<品牌>-<代号>-overlay` 与永久私有 `*-firmware`）；私有孵化仓在完成零二进制干净历史导出前以行内代码标注，不直接给出外网 404 链接。
 
-<img class="vp-diagram-light" src="/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 多芯片多机型移植架构图（浅色）" />
-<img class="vp-diagram-dark" src="/diagrams/porting-2plus2-dark.svg" alt="PaeoniaOS 2+2 多芯片多机型移植架构图（深色）" />
+<img class="vp-diagram-light" src="/diagrams/porting-2plus2-zh-light.svg" alt="PaeoniaOS 2+2 多芯片多机型移植架构图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/porting-2plus2-zh-dark.svg" alt="PaeoniaOS 2+2 多芯片多机型移植架构图（深色）" />
 
 ## 在研设备总览（9 芯片系 / 13 台确认机型）
 

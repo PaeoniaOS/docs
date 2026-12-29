@@ -2,8 +2,8 @@
 
 在 ARM64 硬件上，HarmonyOS 与 OpenHarmony 用户态链接 Musl libc，而 Android BSP 的 GPU 驱动及硬件 HAL 动态库依赖 Bionic libc。PaeoniaOS 按负载特征分两条路径处理：延迟敏感的图形调用走进程内 GPU 跨 ABI 桥接层（`TPIDR_EL0` 双 TLS 切换），非 GPU 硬件子系统放进独立挂载/链接命名空间的 `Bionic Sidecar`。
 
-<img class="vp-diagram-light" src="/diagrams/core-runtime-stack-light.svg" alt="PaeoniaOS 核心运行时全景图（浅色）" />
-<img class="vp-diagram-dark" src="/diagrams/core-runtime-stack-dark.svg" alt="PaeoniaOS 核心运行时全景图（深色）" />
+<img class="vp-diagram-light" src="/diagrams/core-runtime-stack-zh-light.svg" alt="PaeoniaOS 核心运行时全景图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/core-runtime-stack-zh-dark.svg" alt="PaeoniaOS 核心运行时全景图（深色）" />
 
 ## 双引擎图形路由与 GPU 跨 ABI 桥接层（`TPIDR_EL0` 双 TLS 切换）
 

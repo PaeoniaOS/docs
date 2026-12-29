@@ -3,11 +3,11 @@
 公开仓库的 GitHub Actions CI 只编译和测试纯开源代码；**路线 B（本地 BYOF）**合成仅在设备持有人本机的 Git 目录外执行，公开仓不托管任何闭源二进制。
 
 <div class="paeonia-diagram-wrap">
-  <img src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-light" />
-  <img src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-dark" />
+  <img src="/diagrams/byof-build-flow-zh-light.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-light" />
+  <img src="/diagrams/byof-build-flow-zh-dark.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-dark" />
 </div>
 
-<p class="paeonia-diagram-caption"><a href="/diagrams/byof-build-flow-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/byof-build-flow-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/byof-build-flow-zh-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/byof-build-flow-zh-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
 
 ## 两类构建域边界
 

@@ -11,11 +11,11 @@
 ## 工作区初始化与 `2+2` 仓库分层
 
 <div class="paeonia-diagram-wrap">
-  <img src="/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 移植架构与工作区同步流程" class="vp-diagram-light" />
-  <img src="/diagrams/porting-2plus2-dark.svg" alt="PaeoniaOS 2+2 移植架构与工作区同步流程" class="vp-diagram-dark" />
+  <img src="/diagrams/porting-2plus2-zh-light.svg" alt="PaeoniaOS 2+2 移植架构与工作区同步流程" class="vp-diagram-light" />
+  <img src="/diagrams/porting-2plus2-zh-dark.svg" alt="PaeoniaOS 2+2 移植架构与工作区同步流程" class="vp-diagram-dark" />
 </div>
 
-<p class="paeonia-diagram-caption"><a href="/diagrams/porting-2plus2-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/porting-2plus2-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/porting-2plus2-zh-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/porting-2plus2-zh-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
 
 从 [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) 拉取单机工作区（或用 Google `repo` 同步全部公开仓）：
 
