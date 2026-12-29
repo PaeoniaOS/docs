@@ -41,7 +41,7 @@ git clone https://github.com/PaeoniaOS/recovery.git  # 跨芯片图形恢复
 > [!NOTE]
 > `PaeoniaOS/ohos-kernel-drivers` 与 `PaeoniaOS/mesa-ohos` 当前处于 **RFC 与目录骨架（源码待合入）** 阶段，CI 仅运行文档与仓库卫生校验，待首批真实代码合入后再开启编译门禁。
 
-`PaeoniaOS-Devices` 下的芯片与机型仓采用 **`2+2` 分层**：芯片级共享 `<vendor>-<soc>-bsp`（`Apache-2.0`）与 `<vendor>-<soc>-kernel`（`GPL-2.0-only`），单机配套 `<brand>-<codename>-overlay`（`Apache-2.0`）与永久私有的 `<brand>-<codename>-firmware`。高通机型（`SM8850`、`SM8550`、`SM8250`、`SDM660`）还共享私有孵化中的 `PaeoniaOS-Devices/qualcomm-common`。目前合计覆盖 **9 个芯片平台、13 台确认在研机型**，其中 `xiaomi/dijun` 与 `huawei/bky-w20n`（华为 MatePad Air 2024 柔光版）处于 Stage 3、`xiaomi/jinghu` 已在 Slot-A 真机点亮 `3200x2136@120Hz` SceneBoard 桌面与 120Hz 触控，`huawei/qingyun-l420x` 处于 Stage 1。
+`PaeoniaOS-Devices` 下的芯片与机型仓采用 **`2+2` 分层**：芯片级共享 `<vendor>-<soc>-bsp`（`Apache-2.0`）与 `<vendor>-<soc>-kernel`（`GPL-2.0-only`），单机配套 `<brand>-<codename>-overlay`（`Apache-2.0`）与永久私有的 `<brand>-<codename>-firmware`。高通机型（`SM8850`、`SM8550`、`SM8250`、`SDM660`）还共享私有孵化中的 `PaeoniaOS-Devices/qualcomm-common`。目前合计覆盖 **8 个芯片平台、12 台确认在研机型**，其中 `xiaomi/dijun` 处于 Stage 3、`xiaomi/jinghu` 已在 Slot-A 真机点亮 `3200x2136@120Hz` SceneBoard 桌面与 120Hz 触控，`huawei/qingyun-l420x` 处于 Stage 1。
 
 <div class="paeonia-diagram-wrap">
   <img src="/diagrams/ecosystem-map-zh-light.svg" alt="PaeoniaOS 双组织与伴生仓生态全景图" class="vp-diagram-light" />
@@ -179,5 +179,5 @@ make hygiene && make all && make test
 - 新设备开荒：先读 [存储布局与 `super` 分区编排](/zh/guide/storage-and-partitions)，再按 [设备移植指南（Stage 0-4）](/zh/guide/porting-guide) 推进。
 - 架构细节：查看 [系统架构总览](/zh/architecture/overview)、[启动链与存储](/zh/architecture/boot-and-storage) 及 [双引擎图形桥接与 Sidecar](/zh/architecture/graphics-and-sidecar)。
 - 构建与刷机：阅读 [CI 自编译与本地构建](/zh/guide/ci-and-building) 与 [排障与实操](/zh/ops/)。
-- 真机进展：查阅 [设备支持矩阵](/zh/devices/)、[小米 15S Pro（dijun）](/zh/devices/xiaomi-dijun)、[华为 MatePad Air 2024 柔光版（BKY-W20N）](/zh/devices/huawei-bky-w20n) 与 [华为擎云 L420x](/zh/devices/huawei-qingyun-l420x)。
+- 真机进展：查阅 [设备支持矩阵](/zh/devices/)、[小米 15S Pro（dijun）](/zh/devices/xiaomi-dijun) 与 [华为擎云 L420x](/zh/devices/huawei-qingyun-l420x)。
 - 上游资料与合规：查阅 [公共上游参考资料](/zh/community/references)、[开源合规与 BYOF 政策](/zh/legal/compliance) 和 [参与贡献、DCO 与治理](/zh/community/contributing)。

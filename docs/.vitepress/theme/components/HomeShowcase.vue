@@ -26,8 +26,8 @@ function docUrl(path: string): string {
           <p class="paeonia-section-sub">
             {{
               isZh
-                ? '当前共跟踪 9 个芯片平台、13 台在研机型；下表列出重点真机验证与筹备机型，完整列表见设备矩阵。'
-                : '9 SoC platforms and 13 active devices are tracked across PaeoniaOS-Devices; highlights below, full roster in the Device Matrix.'
+                ? '当前共跟踪 8 个芯片平台、12 台在研机型；下表列出重点真机验证与筹备机型，完整列表见设备矩阵。'
+                : '8 SoC platforms and 12 active devices are tracked across PaeoniaOS-Devices; highlights below, full roster in the Device Matrix.'
             }}
           </p>
         </div>
@@ -76,13 +76,6 @@ function docUrl(path: string): string {
                 <td><StageBadge type="stage-2" :text="isZh ? 'Stage 1-2 点亮' : 'Stage 1-2'" /></td>
                 <td>{{ isZh ? '16 KiB 页主线 Linux 真机点亮 OHOS 桌面，实验性 Mesa PowerVR（pvr + Zink）Vulkan 加速进行中' : '16 KiB-page mainline Linux boots OHOS desktop on hardware; experimental Mesa PowerVR (pvr + Zink) Vulkan in progress' }}</td>
                 <td><a :href="docUrl('/devices/')">{{ isZh ? '矩阵' : 'Matrix' }}</a></td>
-              </tr>
-              <tr>
-                <td><strong>{{ isZh ? '华为 MatePad Air 2024 柔光版' : 'Huawei MatePad Air 2024 (Soft Light Edition)' }}</strong><br><code>bky-w20n</code></td>
-                <td><code>HiSilicon Kirin T90</code><br><small>tablet / arm64</small></td>
-                <td><StageBadge type="stage-0" :text="isZh ? '私有孵化' : 'Incubating'" /></td>
-                <td>{{ isZh ? '2+2 工作区就绪，共享 hisilicon-charlotte-{bsp,kernel}；安全定位与规划进行中' : '2+2 workspace ready sharing hisilicon-charlotte-{bsp,kernel}; security baseline & board bring-up planned' }}</td>
-                <td><a :href="docUrl('/devices/huawei-bky-w20n')">{{ isZh ? '专题' : 'Topic' }}</a></td>
               </tr>
             </tbody>
           </table>

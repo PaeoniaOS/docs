@@ -75,7 +75,7 @@
   <rect x="1030.0" y="216.0" width="78.0" height="18.0" rx="9.0" fill="#471622"/>
   <text x="1069.0" y="228.2" fill="#F7B8C5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Apache-2.0</text>
   <text x="870.0" y="250.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Declarative device registry</text>
-  <text x="870.0" y="266.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5">Authoritative 9-SoC / 13-device list</text>
+  <text x="870.0" y="266.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5">Authoritative 8-SoC / 12-device list</text>
   <rect x="42.0" y="290.0" width="350.6" height="72.0" rx="9" fill="#161B24" stroke="#8C5815" stroke-width="1.15"/>
   <text x="54.0" y="313.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" style="font-variant-ligatures:none">ohos-kernel-drivers</text>
   <rect x="291.8" y="300.0" width="90.8" height="18.0" rx="9.0" fill="#45280B"/>
@@ -98,7 +98,7 @@
   <rect x="148" y="382" width="864" height="28" rx="14" fill="#181E29" stroke="#475569" stroke-width="1.2"/>
   <text x="580.0" y="400.0" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" text-anchor="middle" style="font-variant-ligatures:none">License &amp; UAPI Firewall: device.yaml pins | Linux-syscall-note (ioctl / DRM-KMS / DMA-BUF) | Apache-2.0 / MIT  vs  GPL-2.0-only</text>
   <rect x="24" y="422" width="1112" height="196" rx="14" fill="#0F1B17" stroke="#256E53" stroke-width="1.5"/>
-  <text x="42.0" y="448.0" fill="#52D1A0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">Layer 2: PaeoniaOS-Devices (5 Public Repos + 47 Private 2+2 Repos | 8 Silicon Teams / 9 SoCs / 13 Devices)</text>
+  <text x="42.0" y="448.0" fill="#52D1A0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">Layer 2: PaeoniaOS-Devices (5 Public Repos + 47 Private 2+2 Repos | 8 Silicon Teams / 8 SoCs / 12 Devices)</text>
   <text x="1118.0" y="448.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" style="font-variant-ligatures:none">2+2 split + CI visibility fuse</text>
   <rect x="42.0" y="462.0" width="205.6" height="104" rx="9" fill="#161B24" stroke="#23644C" stroke-width="1.2"/>
   <text x="53.0" y="484.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" style="font-variant-ligatures:none">.github</text>
@@ -130,8 +130,8 @@
   <text x="742.3" y="505.2" fill="#F7B8C5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Apache-2.0</text>
   <rect x="784.8" y="493.0" width="56.0" height="18.0" rx="9.0" fill="#242C3A"/>
   <text x="812.8" y="505.2" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Stage 1</text>
-  <text x="705.8" y="533.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.6">Kirin 9000C / T90 display BSP</text>
-  <text x="705.8" y="551.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.2">qingyun-l420x &amp; bky-w20n</text>
+  <text x="705.8" y="533.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.6">Kirin 9000C display BSP</text>
+  <text x="705.8" y="551.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.2">qingyun-l420x</text>
   <rect x="912.4" y="462.0" width="205.6" height="104" rx="9" fill="#161B24" stroke="#8C5815" stroke-width="1.2"/>
   <text x="923.4" y="484.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" style="font-variant-ligatures:none">hisilicon-charlotte-kernel</text>
   <rect x="923.4" y="493.0" width="85.2" height="18.0" rx="9.0" fill="#45280B"/>

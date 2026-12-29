@@ -23,7 +23,7 @@ Public development spans 22 active repositories: 11 under `PaeoniaOS`, 5 under `
 
 ### Per-Silicon Adaptation and Kernel (`PaeoniaOS-Devices/*`, 5 public repos)
 
-`PaeoniaOS-Devices` follows a `2+2` repository layout: `<vendor>-<soc>-{bsp,kernel}` for shared silicon layers and `<brand>-<codename>-{overlay,firmware}` for board-specific layers, plus the cross-generation Qualcomm pool `qualcomm-common`. The organization tracks 9 SoC families and 13 active devices, with `.github`, `xiaomi-xring-o1-{bsp,kernel}`, and `hisilicon-charlotte-{bsp,kernel}` published publicly.
+`PaeoniaOS-Devices` follows a `2+2` repository layout: `<vendor>-<soc>-{bsp,kernel}` for shared silicon layers and `<brand>-<codename>-{overlay,firmware}` for board-specific layers, plus the cross-generation Qualcomm pool `qualcomm-common`. The organization tracks 8 SoC families and 12 active devices, with `.github`, `xiaomi-xring-o1-{bsp,kernel}`, and `hisilicon-charlotte-{bsp,kernel}` published publicly.
 
 - Userland hardware adapters (`<vendor>-<soc>-bsp`, `Apache-2.0`) live once under `common/` across 12 subsystems: `display-vdi`, `gpu-hdr-opencl`, `vpu-bridge`, `npu-bridge`, `camera-daemon`, `ril-bridge`, `audio-bt-dac`, `power-typec`, `peripherals`, `security-fingerprint`, `perf-standby`, and `recovery-platform`. Board differences (panel geometry, speaker amps, modem presence, sensors) live under `profiles/<vendor>/<codename>/` on `main` without per-device branches.
 - All userland code (`Apache-2.0` / `MIT`) crosses into the `GPL-2.0-only` kernel solely through Linux UAPI (`Linux-syscall-note`: `ioctl`, DRM/KMS, `DMA-BUF`, `sysfs`, `procfs`, `netlink`).

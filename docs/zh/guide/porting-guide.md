@@ -29,7 +29,7 @@ repo init -u https://github.com/PaeoniaOS/PaeoniaOS.git -b main -m manifests/def
 repo sync -j$(nproc)
 ```
 
-`PaeoniaOS-Devices` 按 `2+2` 分层组织当前 9 个芯片系、13 台确认在研机型（与 `PaeoniaOS`、`PaeoniaOS-Devices`、`Hi-Jiajun` 共 22 座活跃公开仓配套）：芯片级共享 `<vendor>-<soc>-bsp`（`Apache-2.0`）与 `<vendor>-<soc>-kernel`（`GPL-2.0-only`），单机配套 `<brand>-<codename>-overlay`（`Apache-2.0`）与永久私有的 `<brand>-<codename>-firmware`。高通机型（`SM8850`、`SM8550`、`SM8250`、`SDM660`）另共享 `PaeoniaOS-Devices/qualcomm-common`。
+`PaeoniaOS-Devices` 按 `2+2` 分层组织当前 8 个芯片系、12 台确认在研机型（与 `PaeoniaOS`、`PaeoniaOS-Devices`、`Hi-Jiajun` 共 22 座活跃公开仓配套）：芯片级共享 `<vendor>-<soc>-bsp`（`Apache-2.0`）与 `<vendor>-<soc>-kernel`（`GPL-2.0-only`），单机配套 `<brand>-<codename>-overlay`（`Apache-2.0`）与永久私有的 `<brand>-<codename>-firmware`。高通机型（`SM8850`、`SM8550`、`SM8250`、`SDM660`）另共享 `PaeoniaOS-Devices/qualcomm-common`。
 
 ## Stage 0：早期调试与第一阶段 PID1
 
@@ -104,7 +104,7 @@ Stage 2 验收判据：原生 DRM/KMS 正常送显、触控或键鼠输入准确
    paeonia-builder validate-device devices/xiaomi/dijun/device.yaml
    paeonia-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
    ```
-   同芯片机型共享 `PaeoniaOS-Devices/<vendor>-<soc>-{bsp,kernel}`（高通芯片另共享 `qualcomm-common`），通过 `profiles/<vendor>/<codename>/` 或 `<brand>-<codename>-overlay` 与独立 `dtbo_target` 区分板级差异；例如 `xiaomi/jinghu`、`xiaomi/violin` 共享 `xiaomi-xring-o1-{bsp,kernel}`，`huawei/bky-w20n`（华为 MatePad Air 2024 柔光版）共享 `hisilicon-charlotte-{bsp,kernel}`。
+   同芯片机型共享 `PaeoniaOS-Devices/<vendor>-<soc>-{bsp,kernel}`（高通芯片另共享 `qualcomm-common`），通过 `profiles/<vendor>/<codename>/` 或 `<brand>-<codename>-overlay` 与独立 `dtbo_target` 区分板级差异；例如 `xiaomi/jinghu`、`xiaomi/violin` 共享 `xiaomi-xring-o1-{bsp,kernel}`。
 
 Stage 3 验收判据：核心硬件子系统可用、`device.yaml` 通过 Schema 校验，且公开毕业前导出零二进制干净 Git 历史并通过公开 CI。
 

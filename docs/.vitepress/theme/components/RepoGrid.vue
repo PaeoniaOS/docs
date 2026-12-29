@@ -98,8 +98,8 @@ const coreRepos: RepoItem[] = [
     name: 'devices',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'Device manifests under devices/<vendor>/<codename>/ and PORTING-MATRIX.md (9 SoCs / 13 devices).',
-    zhDesc: '机型清单 devices/<厂商>/<代号>/ 与全员矩阵 PORTING-MATRIX.zh-CN.md（9 芯片平台 / 13 机型）。'
+    enDesc: 'Device manifests under devices/<vendor>/<codename>/ and PORTING-MATRIX.md (8 SoCs / 12 devices).',
+    zhDesc: '机型清单 devices/<厂商>/<代号>/ 与全员矩阵 PORTING-MATRIX.zh-CN.md（8 芯片平台 / 12 机型）。'
   },
   {
     org: 'PaeoniaOS',

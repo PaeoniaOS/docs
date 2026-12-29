@@ -26,7 +26,7 @@ features:
   - icon:
       src: /icons/layers.svg
     title: "双组织分仓架构"
-    details: "PaeoniaOS 维护 11 座核心、驱动、Mesa、恢复与清单公开仓（含 ./paeonia 引导）；PaeoniaOS-Devices 按芯片平台隔离 5 座公开仓与 47 座 2+2 私有孵化仓，覆盖 9 大芯片平台与 13 台在研机型。"
+    details: "PaeoniaOS 维护 11 座核心、驱动、Mesa、恢复与清单公开仓（含 ./paeonia 引导）；PaeoniaOS-Devices 按芯片平台隔离 5 座公开仓与 47 座 2+2 私有孵化仓，覆盖 8 大芯片平台与 12 台在研机型。"
   - icon:
       src: /icons/split-branch.svg
     title: "路线 A（纯开源）与路线 B（本地 BYOF）"
