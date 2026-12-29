@@ -1,41 +1,39 @@
 ---
-title: HUAWEI MatePad Air 2024 (BKY-W20N)
-description: Public preparation topic for HUAWEI MatePad Air 2024 (BKY-W20N / hisilicon,charlotte), covering open security positioning and multi-repo convergence direction.
+title: Huawei MatePad Air 2024 (Soft Light Edition) (bky-w20n)
+description: Public status, compliance boundary, and 2+2 repository layout for Huawei MatePad Air 2024 (Soft Light Edition) (huawei/bky-w20n / HiSilicon Kirin T90).
 ---
 
-# HUAWEI MatePad Air 2024 (`BKY-W20N`)
+# Huawei MatePad Air 2024 (Soft Light Edition) (`bky-w20n`)
 
-::: info Public Preparation Topic
-This page tracks the public **security architecture positioning** and **multi-repository convergence direction** for **HUAWEI MatePad Air 2024 (`BKY-W20N` / `hisilicon,charlotte`)**. It is **not** a finished installation guide, and no device manifest (`device.yaml`) or user-facing flashing package is publicly released yet.
-:::
+This target is in private incubation with its `2+2` workspace provisioned under `PaeoniaOS-Devices`. No public `device.yaml` manifest or user-facing flashing package is released yet.
 
-## 1. Platform Overview & Maintainer Scope
+## Platform & Workspace
 
-| Field | Public Value |
+| Field | Value |
 | :--- | :--- |
-| **Device** | HUAWEI MatePad Air 2024 |
-| **Model / Codename** | `BKY-W20N` |
-| **Platform Family** | `hisilicon,charlotte` (`tablet` / `arm64`) |
-| **Maintainer Hardware** | Held by project maintainer for baseline verification |
-| **Current Public Status** | Preparation topic (architecture positioning & repo convergence) |
+| Device | Huawei MatePad Air 2024 (Soft Light Edition) |
+| Device ID / Codename | `huawei/bky-w20n` (`bky-w20n`) |
+| SoC / Family | `HiSilicon Kirin T90 (charlotte)` (`tablet` / `arm64`) |
+| Maintainers | `@ljlVink`, `@Hi-Jiajun` |
+| Status | <StageBadge type="stage-0" text="Incubating" /> (`2+2` private incubation workspace ready) |
+| Shared Public Silicon Repos | [`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp), [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) |
 
-## 2. Public Security Architecture Positioning
+## Security & Compliance Boundary
 
-In alignment with the [Compliance & BYOF Policy](/legal/compliance), all future public work targeting `hisilicon,charlotte` follows strict open-source boundaries:
+Work targeting `hisilicon,charlotte` follows the [Compliance & BYOF Policy](/legal/compliance):
 
-- **Authorized Hardware Research Only**: Any public code targets legally owned hardware only; PaeoniaOS does not publish activation-lock bypasses, DRM key extraction, stealth/root patches, or undisclosed platform privilege-escalation details.
-- **Zero Proprietary Binary Hosting**: Public repositories contain only pure UTF-8 source code, declarative configs, text DeviceTree/overlay assets, and documentation. Commercial firmware or extracted vendor blobs are never committed to Git or GitHub Releases.
-- **Standardized Security Verification**: Future adaptation milestones adopt the same `Fail-Closed` security boundary, `neverallow == 0` SELinux policy rules, and read-only critical calibration partition protections (`ro,norecovery`) documented across PaeoniaOS.
+- Public code covers legally owned hardware only; activation-lock bypasses, DRM key extraction, stealth root patches, and undisclosed privilege-escalation details are out of scope.
+- Public repositories store only pure UTF-8 source, declarative configs, text DeviceTree/overlay files, and docs; commercial firmware and extracted vendor binaries stay out of Git and GitHub Releases.
+- Future milestones use the same `Fail-Closed` boundary, `neverallow == 0` SELinux rule, and `ro,norecovery` protection for calibration partitions used across PaeoniaOS.
 
-## 3. Multi-Repository Convergence Direction
+## Repository Layout (`2+2`)
 
-Rather than creating fragmented single-device forks, public work on `BKY-W20N` converges into the existing dual-organization layout:
-
-| Layer | Target Repository | Convergence Role |
+| Layer | Repository | Visibility & Role |
 | :--- | :--- | :--- |
-| **Cross-Silicon Runtime & Tooling** | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core), [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder), [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | Reuse generic PID1, recovery UI, manifest validation, and logging tooling without duplicating code |
-| **Silicon Userspace BSP** | [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | Shared `hisilicon,charlotte` userspace adapters under `common/` with board deltas isolated under `profiles/huawei/` |
-| **Silicon Kernel Track** | [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | Pure-source kernel patch series, DeviceTree/ACPI assets, and out-of-tree `.ko` sources (`GPL-2.0-only`) |
-| **Device Manifest Registry** | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | Standardized `device.yaml` and `capabilities.json` registration once Stage 0/1 public milestones stabilize |
+| Cross-silicon runtime & tooling | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core), [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder), [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | Public; shared PID1, graphical recovery, manifest validation, and log tooling |
+| Silicon userspace BSP | [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | Public (`Apache-2.0`); shared `hisilicon,charlotte` adapters under `common/` and board profiles under `profiles/huawei/` |
+| Silicon kernel track | [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | Public (`GPL-2.0-only`); pure-source patch series, DeviceTree/ACPI files, and out-of-tree `.ko` sources |
+| Board overlay & firmware | `huawei-bky-w20n-overlay`, `huawei-bky-w20n-firmware` | Private incubation overlay + permanently private firmware repo under `PaeoniaOS-Devices` |
+| Device manifest registry | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | Public; `device.yaml` and `capabilities.json` registered after Stage 0/1 public milestones stabilize |
 
-For current public operational guidance and known boundaries, see [Ops & Support](/ops/), [Public Known Issues & FAQ](/ops/known-issues), and the [Device Support Matrix](/devices/).
+For flashing discipline, known caveats, and active targets, see [Ops & Support](/ops/), [Public Known Issues & FAQ](/ops/known-issues), and the [Device Support Matrix](/devices/).

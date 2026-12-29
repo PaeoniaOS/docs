@@ -1,94 +1,85 @@
 # App Sideloading & Diagnostic Log Capture
 
-This guide covers standard OpenHarmony `hdc` app sideloading, generic self-signing concepts (strictly for your own open-source or authorized apps), and clean diagnostic log collection with privacy redaction before sharing logs in Issues or Discussions.
+OpenHarmony `hdc` app sideloading, local debug self-signing, and diagnostic log collection (`hilog`, `dmesg`, `faultlogger`). Sideload only open-source apps, your own builds, or packages you are legally authorized to install; PaeoniaOS does not link to or support piracy sites, signature-bypass patches, or unauthorized commercial packages.
 
-::: info Scope & Integrity Boundary
-Use sideloading strictly for **open-source applications, your own builds, or packages you are legally authorized to install**. PaeoniaOS does not link to, endorse, or assist with third-party piracy sites, signature-bypass patches, or unauthorized commercial packages.
-:::
+## Verify `hdc` Connectivity
 
----
-
-## 1. Verify `hdc` Connectivity
-
-Confirm the OpenHarmony host daemon detects your target device over USB (or Ethernet debug transport on laptops/SBCs):
+Confirm the host `hdc` daemon detects the target over USB (or Ethernet on laptops and SBCs):
 
 ```bash
 hdc list targets
-# Verify basic shell responsiveness
 hdc shell "uname -a; getenforce"
 ```
 
 If `hdc list targets` returns empty:
 
-- Check your USB cable (data-capable, not charge-only) and plug directly into a rear host port.
-- Restart the host server: `hdc kill && hdc start && hdc list targets`.
-- On Linux, verify `udev` rules allow non-root access to the device's USB VID/PID.
+- Switch to a data-capable USB cable plugged directly into a rear motherboard port.
+- Restart the host daemon: `hdc kill && hdc start && hdc list targets`.
+- On Linux hosts, check `udev` rules for non-root access to the device's USB VID/PID.
 
----
+## Local Self-Signing and `hdc` Sideload
 
-## 2. Generic `hdc` Sideload & Self-Signing Flow
+Standard OpenHarmony signature verification rejects unsigned `.hap` and `.hsp` bundles. For your own open-source builds:
 
-Unsigned `.hap` / `.hsp` bundles are rejected by standard OpenHarmony signature verification. When testing your own open-source app builds:
-
-1. **Generate Your Own Local Keystore & Certificate (Never Commit Keys)**:
-   - Use the official OpenHarmony **DevEco Studio** or command-line `hap-sign-tool` to create a local development keystore (`.p12`), CSR, and debug signing profile (`.p7b`) for your own test device UDID/certificate.
-   - Store keystores and passwords strictly outside Git repositories.
-2. **Sign Your Built Package Locally**:
+1. Generate a local development keystore (`.p12`), CSR, and debug signing profile (`.p7b`) for your test device UDID using OpenHarmony DevEco Studio or `hap-sign-tool`. Keep keystores and passwords outside Git repositories.
+2. Sign the package locally (supply keystore passwords interactively or via local environment variables, never hardcoded in scripts or Issues):
    ```bash
-   java -jar hap-sign-tool.jar sign-app      -keyAlias "your-debug-key"      -signAlg "SHA256withECDSA"      -mode "localSign"      -appCertFile "local-dev-cert.cer"      -profileFile "local-dev-profile.p7b"      -inFile "entry-default-unsigned.hap"      -keystoreFile "local-dev.p12"      -outFile "entry-default-signed.hap"
+   java -jar hap-sign-tool.jar sign-app \
+     -keyAlias "your-debug-key" \
+     -signAlg "SHA256withECDSA" \
+     -mode "localSign" \
+     -appCertFile "local-dev-cert.cer" \
+     -profileFile "local-dev-profile.p7b" \
+     -inFile "entry-default-unsigned.hap" \
+     -keystoreFile "local-dev.p12" \
+     -outFile "entry-default-signed.hap"
    ```
-   *(Enter keystore passwords interactively or via local environment prompts; never paste them into scripts or Issues.)*
-3. **Install via `hdc`**:
+3. Install over `hdc`:
    ```bash
    hdc install -r entry-default-signed.hap
    ```
-4. **Common Install Errors**:
-   - `error: failed to install bundle`: Check signature validity, target API version compatibility, and free space on `/data` (`hdc shell df -h /data`).
-   - `signature verification failed`: Confirm the `.p7b` profile matches your build's bundle name, signing certificate, and device identifier.
-   - `parse bundle failed`: Rebuild with matching `module.json5` metadata and confirm the `.hap` file was transferred intact.
 
----
+Common install failures:
 
-## 3. Standard Diagnostic Log Capture (`hilog`, `dmesg`, `faultlogger`)
+- `error: failed to install bundle`: Check signature validity, target API level compatibility, and free space on `/data` (`hdc shell df -h /data`).
+- `signature verification failed`: Verify the `.p7b` profile matches your bundle name, signing certificate, and test device UDID.
+- `parse bundle failed`: Check `module.json5` metadata and confirm the `.hap` was not corrupted in transit.
 
-Collect focused, bounded logs right after reproducing the issue (redirect large logs to a local disk folder rather than terminal paste):
+## Diagnostic Log Capture (`hilog`, `dmesg`, `faultlogger`)
+
+Capture bounded read-only logs right after reproducing the bug and redirect them to a local directory instead of pasting from terminal scrollback:
 
 ```bash
 mkdir -p ./paeonia-diag && cd ./paeonia-diag
 
-# 1. Basic system & kernel snapshot (non-destructive, read-only)
+# System and kernel snapshot (read-only)
 hdc shell "uname -a; cat /proc/cmdline; getenforce; df -h" > sysinfo.txt
 
-# 2. Kernel ring buffer (driver probe, DRM/KMS, USB, SELinux AVCs)
+# Kernel ring buffer (driver probe, DRM/KMS, USB, SELinux AVCs)
 hdc shell "dmesg" > dmesg.txt
 
-# 3. OpenHarmony HiLog snapshot (press Ctrl+C after reproducing if streaming)
+# OpenHarmony HiLog stream (press Ctrl+C after reproducing)
 hdc hilog > hilog.txt
 
-# 4. List recent crash / watchdog dumps in faultlogger (copy only relevant files)
+# Recent crash / watchdog dumps (pull only matching files)
 hdc shell "ls -lt /data/log/faultlog/faultlogger/ | head -n 30" > faultlog_list.txt
-# Pull one specific crash log once identified:
 # hdc file recv /data/log/faultlog/faultlogger/<crash-file-name> .
 ```
 
-::: tip Reproduce Cleanly
-For intermittent crashes or display glitches, note: (1) device codename and kernel version (`uname -r`), (2) exact reproduction steps, (3) whether the issue happens on cold boot or resume, and (4) the timestamp window matching `hilog.txt` and `dmesg.txt`.
-:::
+When reporting intermittent crashes or display glitches, include the device codename, kernel release (`uname -r`), exact reproduction steps, cold-boot vs resume context, and the timestamp window in `hilog.txt` and `dmesg.txt`.
 
-For early-boot hangs before `hdc` starts, check [`PaeoniaOS/recovery`](/tools/recovery) (`rec_log_export`) or persistent `misc+0x1000` / USB ACM logs described in [Device Porting Guide (Stage 0)](/guide/porting-guide).
+For early-boot hangs before `hdc` comes up, use `rec_log_export` in [`PaeoniaOS/recovery`](/tools/recovery) or the `misc+0x1000` / USB ACM logs documented in [Device Porting Guide (Stage 0)](/guide/porting-guide).
 
----
+## Pre-Submission Privacy Redaction Checklist
 
-## 4. Mandatory Pre-Submission Privacy Redaction Checklist
+Scrub every item below before uploading logs to GitHub Issues, Discussions, or public chats:
 
-Before attaching any log to GitHub Issues, Discussions, or public chats, inspect and scrub **every** item below:
+- [ ] Replace USB, fastboot, and `ro.serialno` device serial numbers with `<SERIAL>`.
+- [ ] Strip cellular and hardware identifiers (`IMEI`, `IMSI`, `ICCID`, `MEID`, `UDID`) with `<IMEI>` / `<UDID>`.
+- [ ] Remove Wi-Fi SSIDs, PSKs, hotspot credentials, and private auth tokens.
+- [ ] Replace real MAC addresses with `02:00:00:00:00:00` and non-loopback IPv4/IPv6 addresses with `<IP>`.
+- [ ] Strip host usernames (`/home/<user>/`, `/Users/<user>/`), email addresses, and phone numbers.
+- [ ] Never upload `.p12`, `.pem`, `.key`, `.cer`, `ghp_*` tokens, or signing profile secrets.
+- [ ] Remove GPS coordinates, SMS/call/contact entries, and screenshots showing personal accounts or notifications.
 
-- [ ] **Device Serial Numbers**: Replace real USB/fastboot/ro.serialno values with `<SERIAL>`.
-- [ ] **IMEI / IMSI / ICCID / MEID / UDID**: Remove cellular and hardware identifiers (`<IMEI>`, `<UDID>`).
-- [ ] **Wi-Fi SSID & PSK / Passwords**: Scrub network names, passphrases, hotspot credentials, and private tokens.
-- [ ] **MAC Addresses & Public/WAN IPv4/IPv6**: Replace real MACs with `02:00:00:00:00:00` and non-loopback IPs with `<IP>`.
-- [ ] **Personal Paths, Emails & Phone Numbers**: Strip local host usernames (`/home/<user>/`, `/Users/<user>/`), emails, and phone numbers.
-- [ ] **Signing Keys & API Tokens**: Never upload `.p12`, `.pem`, `.key`, `.cer`, `ghp_*`, or debug profile secrets.
-- [ ] **Location & Personal Content**: Scrub GPS coordinates, SMS/call logs, contact data, and screenshots containing personal notifications or accounts.
-
-See [Compliance & BYOF Policy](/legal/compliance) for public repository hygiene standards.
+Repository hygiene rules are listed in [Compliance & BYOF Policy](/legal/compliance).
