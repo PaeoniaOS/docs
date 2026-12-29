@@ -4,8 +4,8 @@ PaeoniaOS 是面向 ARM64 与 x86_64 硬件的 HarmonyOS / OpenHarmony 移植适
 
 ## 生态仓库全景图
 
-<img class="vp-diagram-light" src="/diagrams/ecosystem-map-light.svg" alt="PaeoniaOS 22 座活跃公开仓生态全景图（浅色）" />
-<img class="vp-diagram-dark" src="/diagrams/ecosystem-map-dark.svg" alt="PaeoniaOS 22 座活跃公开仓生态全景图（深色）" />
+<img class="vp-diagram-light" src="/diagrams/ecosystem-map-zh-light.svg" alt="PaeoniaOS 22 座活跃公开仓生态全景图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/ecosystem-map-zh-dark.svg" alt="PaeoniaOS 22 座活跃公开仓生态全景图（深色）" />
 
 ## 分层结构与组织边界
 

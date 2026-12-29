@@ -3,11 +3,11 @@
 所有公开 PaeoniaOS 仓库不托管任何闭源二进制。构建分两条路线：**路线 A（纯开源）**直接基于上游开源 `OpenHarmony` 与 `Mesa 3D` 构建；**路线 B（本地 BYOF）**在设备持有人本机上结合本人已解锁设备的只读分区合成。
 
 <div class="paeonia-diagram-wrap">
-  <img src="/diagrams/byof-build-flow-light.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-light" />
-  <img src="/diagrams/byof-build-flow-dark.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-dark" />
+  <img src="/diagrams/byof-build-flow-zh-light.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-light" />
+  <img src="/diagrams/byof-build-flow-zh-dark.svg" alt="PaeoniaOS 双轨构建与离线校验流程" class="vp-diagram-dark" />
 </div>
 
-<p class="paeonia-diagram-caption"><a href="/diagrams/byof-build-flow-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/byof-build-flow-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/byof-build-flow-zh-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/byof-build-flow-zh-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
 
 ## 两条移植路线对比
 

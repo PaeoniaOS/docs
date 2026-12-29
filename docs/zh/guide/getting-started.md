@@ -41,11 +41,11 @@ git clone https://github.com/PaeoniaOS/recovery.git  # 跨芯片图形恢复
 `PaeoniaOS-Devices` 下的芯片与机型仓采用 **`2+2` 分层**：芯片级共享 `<vendor>-<soc>-bsp`（`Apache-2.0`）与 `<vendor>-<soc>-kernel`（`GPL-2.0-only`），单机配套 `<brand>-<codename>-overlay`（`Apache-2.0`）与永久私有的 `<brand>-<codename>-firmware`。高通机型（`SM8850`、`SM8550`、`SM8250`、`SDM660`）还共享私有孵化中的 [`PaeoniaOS-Devices/qualcomm-common`](https://github.com/PaeoniaOS-Devices/qualcomm-common)。目前合计覆盖 **9 个芯片系、13 台确认在研机型**，其中 `xiaomi/dijun` 处于 Stage 3、`xiaomi/jinghu` 已在 Slot-A 真机点亮 `3200x2136@120Hz` SceneBoard 桌面与 120Hz 触控，另有 `huawei/qingyun-l420x` 与 `huawei/bky-w20n`（华为 MatePad Air 2024 柔光版）等在研目标。
 
 <div class="paeonia-diagram-wrap">
-  <img src="/diagrams/ecosystem-map-light.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" class="vp-diagram-light" />
-  <img src="/diagrams/ecosystem-map-dark.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" class="vp-diagram-dark" />
+  <img src="/diagrams/ecosystem-map-zh-light.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" class="vp-diagram-light" />
+  <img src="/diagrams/ecosystem-map-zh-dark.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" class="vp-diagram-dark" />
 </div>
 
-<p class="paeonia-diagram-caption"><a href="/diagrams/ecosystem-map-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/ecosystem-map-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/ecosystem-map-zh-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> | <a href="/diagrams/ecosystem-map-zh-dark.svg" target="_blank" rel="noopener">查看深色原图 SVG</a></p>
 
 下方卡片列出双组织内的 `16` 座公开仓（`PaeoniaOS` `11` 座 + `PaeoniaOS-Devices` `5` 座）；含 `6` 座 `Hi-Jiajun` K/U/F 与伴生仓在内的全部 `22` 座公开仓见后方归仓路由表：
 

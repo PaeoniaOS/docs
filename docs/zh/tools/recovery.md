@@ -2,10 +2,10 @@
 
 [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)（`Apache-2.0` 核心 + 上游 LVGL v9.2.2 `MIT` 子集，已裁剪未启用的 `lv_font_simsun_{14,16}_cjk.c`）是面向 OpenHarmony / HarmonyOS 移植的跨芯片图形恢复环境（PaeoniaOS Recovery）。
 
-<img class="vp-diagram-light" src="/diagrams/recovery-architecture-light.svg" alt="PaeoniaOS 图形恢复环境架构图（浅色）" />
-<img class="vp-diagram-dark" src="/diagrams/recovery-architecture-dark.svg" alt="PaeoniaOS 图形恢复环境架构图（深色）" />
+<img class="vp-diagram-light" src="/diagrams/recovery-architecture-zh-light.svg" alt="PaeoniaOS 图形恢复环境架构图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/recovery-architecture-zh-dark.svg" alt="PaeoniaOS 图形恢复环境架构图（深色）" />
 
-<p class="paeonia-diagram-caption"><a href="/diagrams/recovery-architecture-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> / <a href="/diagrams/recovery-architecture-dark.svg" target="_blank" rel="noopener">深色原图 SVG</a></p>
+<p class="paeonia-diagram-caption"><a href="/diagrams/recovery-architecture-zh-light.svg" target="_blank" rel="noopener">查看浅色原图 SVG</a> / <a href="/diagrams/recovery-architecture-zh-dark.svg" target="_blank" rel="noopener">深色原图 SVG</a></p>
 
 ## 模块与能力
 

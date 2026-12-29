@@ -4,8 +4,8 @@
 
 ## 两层跨芯片图形恢复（`PaeoniaOS/recovery`）
 
-<img class="vp-diagram-light" src="/diagrams/recovery-architecture-light.svg" alt="PaeoniaOS 图形恢复环境两层架构图（浅色）" />
-<img class="vp-diagram-dark" src="/diagrams/recovery-architecture-dark.svg" alt="PaeoniaOS 图形恢复环境两层架构图（深色）" />
+<img class="vp-diagram-light" src="/diagrams/recovery-architecture-zh-light.svg" alt="PaeoniaOS 图形恢复环境两层架构图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/recovery-architecture-zh-dark.svg" alt="PaeoniaOS 图形恢复环境两层架构图（深色）" />
 
 <ArchitectureDiagram diagram="recovery-layers" />
 

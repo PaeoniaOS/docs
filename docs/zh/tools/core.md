@@ -2,8 +2,8 @@
 
 [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)（`Apache-2.0`）收录 5 个面向 HarmonyOS / OpenHarmony 移植（非独立操作系统）的跨芯片用户态子系统，将共享 IPC 协议头、GPU 跨 ABI 桥接层与早期引导基础设施集中在单仓维护，避免设备仓重复拷贝。
 
-<img class="vp-diagram-light" src="/diagrams/core-runtime-stack-light.svg" alt="PaeoniaOS 核心运行时全景图（浅色）" />
-<img class="vp-diagram-dark" src="/diagrams/core-runtime-stack-dark.svg" alt="PaeoniaOS 核心运行时全景图（深色）" />
+<img class="vp-diagram-light" src="/diagrams/core-runtime-stack-zh-light.svg" alt="PaeoniaOS 核心运行时全景图（浅色）" />
+<img class="vp-diagram-dark" src="/diagrams/core-runtime-stack-zh-dark.svg" alt="PaeoniaOS 核心运行时全景图（深色）" />
 
 ## 运行时子系统
 
