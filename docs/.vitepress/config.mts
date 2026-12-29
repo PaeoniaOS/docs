@@ -171,7 +171,6 @@ export default defineConfig({
             items: [
               { text: 'Device Support Matrix', link: '/devices/' },
               { text: 'Xiaomi 15S Pro (dijun)', link: '/devices/xiaomi-dijun' },
-              { text: 'Huawei MatePad Air 2024 (Soft Light Edition)', link: '/devices/huawei-bky-w20n' },
               { text: 'Huawei Qingyun L420x', link: '/devices/huawei-qingyun-l420x' },
               { text: 'Device Manifest Schema', link: '/devices/manifest-schema' }
             ]
@@ -304,7 +303,6 @@ export default defineConfig({
             items: [
               { text: '活跃设备支持矩阵', link: '/zh/devices/' },
               { text: '小米 15S Pro（dijun）', link: '/zh/devices/xiaomi-dijun' },
-              { text: '华为 MatePad Air 2024 柔光版（BKY-W20N）', link: '/zh/devices/huawei-bky-w20n' },
               { text: '华为擎云 L420x（PC）', link: '/zh/devices/huawei-qingyun-l420x' },
               { text: '设备清单规范（device.yaml）', link: '/zh/devices/manifest-schema' }
             ]

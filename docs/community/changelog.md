@@ -1,6 +1,6 @@
 # Release Changelog (`v0.1.0 -> v0.2.0` & `2026-12`)
 
-The active public layout spans 22 repositories across `PaeoniaOS` (11), `PaeoniaOS-Devices` (5), and `Hi-Jiajun` (6), paired with `2+2` device workspaces covering 9 silicon families and 13 confirmed active devices.
+The active public layout spans 22 repositories across `PaeoniaOS` (11), `PaeoniaOS-Devices` (5), and `Hi-Jiajun` (6), paired with `2+2` device workspaces covering 8 silicon families and 12 confirmed active devices.
 
 ## Public Repository Baselines
 
@@ -30,12 +30,12 @@ The active public layout spans 22 repositories across `PaeoniaOS` (11), `Paeonia
 ## `2026-12` Architecture & Governance Alignment
 
 - Launched `PaeoniaOS/PaeoniaOS`, `PaeoniaOS/ohos-kernel-drivers`, and `PaeoniaOS/mesa-ohos`, bringing `PaeoniaOS` to 11 public repositories and the full public footprint to 22 repositories.
-- Standardized `PaeoniaOS-Devices` on the `2+2` architecture (`<vendor>-<soc>-{bsp,kernel}` + `<brand>-<codename>-{overlay,firmware}`, plus cross-generation `qualcomm-common`), covering 9 silicon families and 13 confirmed active devices.
+- Standardized `PaeoniaOS-Devices` on the `2+2` architecture (`<vendor>-<soc>-{bsp,kernel}` + `<brand>-<codename>-{overlay,firmware}`, plus cross-generation `qualcomm-common`), covering 8 silicon families and 12 confirmed active devices.
 - Deployed `.github/CODEOWNERS` and shared hygiene/DCO automation across all 16 public dual-org repositories (`PaeoniaOS` 11, `PaeoniaOS-Devices` 5). Public `PaeoniaOS` repositories default `.github/CODEOWNERS` to `* @Hi-Jiajun`; `team-core-maintainers` keeps `maintain` access without automatic org-wide PR email notifications and can be `@`-mentioned when review is needed.
 
 ## Hardware & Portal Milestones
 
 - Xiaomi 15S Pro (`dijun`, Stage 3) passed hardware Day-0 `SELinux Enforcing=1` from `t=0.0s` (`neverallow == 0`) on `Linux 6.18.67-4k LTS`; see [Security, SELinux & Standby](/architecture/security-and-power).
 - Xiaomi Pad 7 Ultra (`jinghu`, `XRING O1`) verified Slot-A unplugged boot on hardware with `3200x2136@120Hz` SceneBoard desktop, `120Hz` THP touch, `hdcd`, and persistent `o80_data_a`; sibling `violin` reached `2+2` repository readiness.
-- `qingyun-l420x` (`Kirin 9000C`) published Stage 1 CPU/DRM live frames; `snowcastle` reached Stage 1-2; `r11s` brought up mainline Linux with `edk2-msm` UEFI and Freedreno `FD5xx`; Huawei MatePad Air 2024 (Soft Light Edition) (`bky-w20n`) entered `2+2` incubation under `hisilicon,charlotte`.
-- `PaeoniaOS/docs` switched GitHub Pages root to [`https://paeoniaos.com/`](https://paeoniaos.com/) (`CNAME`, `robots.txt`, `sitemap.xml`, per-page `canonical`/`og:url`, zero `/docs/` prefix), added [Ops & Support](/ops/), [CI Builds & Local Compilation](/guide/ci-and-building), and [Huawei MatePad Air 2024 (Soft Light Edition) (`BKY-W20N`)](/devices/huawei-bky-w20n), reaching 32 paired EN/ZH topics (64 routes).
+- `qingyun-l420x` (`Kirin 9000C`) published Stage 1 CPU/DRM live frames; `snowcastle` reached Stage 1-2; `r11s` brought up mainline Linux with `edk2-msm` UEFI and Freedreno `FD5xx`.
+- `PaeoniaOS/docs` switched GitHub Pages root to [`https://paeoniaos.com/`](https://paeoniaos.com/) (`CNAME`, `robots.txt`, `sitemap.xml`, per-page `canonical`/`og:url`, zero `/docs/` prefix), added [Ops & Support](/ops/) and [CI Builds & Local Compilation](/guide/ci-and-building), reaching 32 paired EN/ZH topics (64 routes).

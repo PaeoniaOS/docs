@@ -44,14 +44,14 @@
 | `docs/guide/`、`docs/zh/guide/` | 6 组 | 快速开始、CI 与本地构建、`super` 分区、Stage 0-4 移植、路线 A/B BYOF 与 `MS_BIND` 热挂载调试工具。 |
 | `docs/ops/`、`docs/zh/ops/` | 3 组 | 刷机与防砖指南、`hdc` 侧载与脱敏日志采集、公开已知问题。 |
 | `docs/architecture/`、`docs/zh/architecture/` | 6 组 | 双组织边界、启动与存储、GPU 跨 ABI 桥接层与 Sidecar、SELinux、图形恢复与插件隔离、芯片级开源 K/U/F 轨。 |
-| `docs/devices/`、`docs/zh/devices/` | 5 组 | Stage 0-4 机型矩阵、小米 15S Pro（`dijun`）、华为 MatePad Air 2024 柔光版、华为擎云 L420x 与 `device.yaml` 规范。 |
+| `docs/devices/`、`docs/zh/devices/` | 4 组 | Stage 0-4 机型矩阵、小米 15S Pro（`dijun`）、华为擎云 L420x 与 `device.yaml` 规范。 |
 | `docs/tools/`、`docs/zh/tools/` | 5 组 | `core`、`builder`、9 个 `gki-sdk` 工具、图形恢复环境（PaeoniaOS Recovery）与 `plugin`。 |
 | `docs/legal/`、`docs/community/`、首页 | 8 组 | 双语首页、合规政策、更新日志、工程路线图、参与贡献、FAQ、致谢与上游参考资料。 |
 | `docs/public/` | 静态资产 | `CNAME`（`paeoniaos.com`）、`robots.txt`、品牌标识、5 套明暗双主题 SVG 图、12 枚线性图标、`llms.txt` 与 `device.schema.json`。 |
 
 ## 本地预览与检查
 
-`docs/` 下每篇英文页在 `docs/zh/` 均有 1:1 对应中文页（`33 == 33`），`npm run docs:build` 会自动校验站内零死链：
+`docs/` 下每篇英文页在 `docs/zh/` 均有 1:1 对应中文页（`32 == 32`），`npm run docs:build` 会自动校验站内零死链：
 
 ```bash
 npm install

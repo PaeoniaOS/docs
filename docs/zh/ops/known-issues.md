@@ -16,18 +16,6 @@
 
 完整硬件状态见 [小米 15S Pro（`dijun`）](/zh/devices/xiaomi-dijun)。
 
-### 华为 MatePad Air 2024 柔光版（`bky-w20n` / `Kirin T90`，Stage 3）
-
-| 子系统 | 状态 | 现状与后续计划 |
-| :--- | :--- | :--- |
-| 相机阶段 2（`5.10.43 #22 R3`） | `部分正常` | `0x1005 target_map bit 17 (0x20000)` 返回 `-E2BIG`。永久禁止直载 7.0 `isp_fw.elf`。 |
-| `6.18.67-lts` 物理 `sdd87` | `NO-GO` | 维持 fail-closed，默认强制 `bky70.data=tmpfs`，待专项窗口刷验。 |
-| 原生 V2.5 `ThermalHdi` | `部分正常` | 7 条后置 `getattr` AVC 待 V2.6 补齐。 |
-| `4.2` 应用市场 `634001` | `限制` | 受 `4.2` 底座云端校验拒绝，该轨仅走离线侧载 HAP。 |
-| `4.2` `SELinux Enforcing=1` | `待收敛` | 9 条上游 `neverallow` 冲突暂隔离于离线清单（`enforcing_42_delta.cil` 已离线预编译）。 |
-
-完整硬件状态见 [华为 MatePad Air 2024 柔光版（`bky-w20n`）](/zh/devices/huawei-bky-w20n)。
-
 ### 华为擎云 L420x（`qingyun-l420x` / `Kirin 9000C`，Stage 1）
 
 - 运行未修改的原厂 UOS `5.10.97-arm64-desktop-full` 内核（空补丁序列 + 可选 `ion_compat.c`），以网口 SSH/SCP 为主要调试通道（`HDC` 主机侧会话可能陈旧需重连），OpenHarmony 数据盘使用 `/dev/sdd7`，保留原厂 UOS 根、`/data`、GPT 与 ESP 不动。

@@ -13,7 +13,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
 
 <template>
   <div class="paeonia-diagram-wrap">
-    <!-- 1. Layered Stack & Dual-Org Boundary (22 Public Repos / 9 SoCs / 13 Devices) -->
+    <!-- 1. Layered Stack & Dual-Org Boundary (22 Public Repos / 8 SoCs / 12 Devices) -->
     <svg v-if="diagram === 'layered-stack'" viewBox="0 0 960 476" role="img" :aria-label="isZh ? 'PaeoniaOS 分层架构与双组织 22 仓边界图' : 'PaeoniaOS Layered Architecture and 22-Repo Dual-Org Boundary'">
       <!-- Layer 1: OpenHarmony Userland -->
       <rect x="24" y="16" width="912" height="60" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border)" stroke-width="1.5" />
@@ -64,7 +64,7 @@ const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
       <!-- Layer 3: PaeoniaOS-Devices 2+2 Architecture -->
       <rect x="24" y="210" width="912" height="106" rx="10" fill="var(--paeonia-svg-card)" stroke="var(--paeonia-svg-border-brand)" stroke-width="1.5" />
       <text x="44" y="234" fill="var(--paeonia-svg-text)" font-size="13.5" font-weight="700">
-        {{ isZh ? 'PaeoniaOS-Devices 2+2 芯片与机型层（5 座公开仓 + 47 座私仓 | 9 芯片平台 / 13 台机型）' : 'PaeoniaOS-Devices 2+2 Silicon &amp; Device Layer (5 Public + 47 Private | 9 SoCs / 13 Devices)' }}
+        {{ isZh ? 'PaeoniaOS-Devices 2+2 芯片与机型层（5 座公开仓 + 47 座私仓 | 8 芯片平台 / 12 台机型）' : 'PaeoniaOS-Devices 2+2 Silicon &amp; Device Layer (5 Public + 47 Private | 8 SoCs / 12 Devices)' }}
       </text>
       <text x="44" y="256" fill="var(--paeonia-svg-muted)" font-size="11.5">
         {{ isZh ? '<vendor>-<soc>-bsp（Apache-2.0）：显示 VDI、GPU/HDR、VPU/NPU、相机、蜂窝、音频、电源与恢复平台 HAL' : '<vendor>-<soc>-bsp (Apache-2.0): display-vdi, gpu-hdr-opencl, vpu/npu-bridge, camera, ril, audio-bt-dac, power-typec, recovery-platform' }}

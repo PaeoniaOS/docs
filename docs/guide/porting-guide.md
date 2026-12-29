@@ -29,7 +29,7 @@ repo init -u https://github.com/PaeoniaOS/PaeoniaOS.git -b main -m manifests/def
 repo sync -j$(nproc)
 ```
 
-Device adaptation under `PaeoniaOS-Devices` follows a `2+2` split across the active 9 chipsets and 13 confirmed devices (alongside the 22 active public repositories across `PaeoniaOS`, `PaeoniaOS-Devices`, and `Hi-Jiajun`): shared `<vendor>-<soc>-bsp` (`Apache-2.0`) and `<vendor>-<soc>-kernel` (`GPL-2.0-only`), plus per-device `<brand>-<codename>-overlay` (`Apache-2.0`) and permanent-private `<brand>-<codename>-firmware`. Qualcomm targets (`SM8850`, `SM8550`, `SM8250`, `SDM660`) also share `PaeoniaOS-Devices/qualcomm-common`.
+Device adaptation under `PaeoniaOS-Devices` follows a `2+2` split across the active 8 chipsets and 12 confirmed devices (alongside the 22 active public repositories across `PaeoniaOS`, `PaeoniaOS-Devices`, and `Hi-Jiajun`): shared `<vendor>-<soc>-bsp` (`Apache-2.0`) and `<vendor>-<soc>-kernel` (`GPL-2.0-only`), plus per-device `<brand>-<codename>-overlay` (`Apache-2.0`) and permanent-private `<brand>-<codename>-firmware`. Qualcomm targets (`SM8850`, `SM8550`, `SM8250`, `SDM660`) also share `PaeoniaOS-Devices/qualcomm-common`.
 
 ## Stage 0: Early Bring-up (Solderless Logging & First-Stage PID1)
 
@@ -104,7 +104,7 @@ Stage 2 exit criterion: native DRM/KMS display output, working touch or keyboard
    paeonia-builder validate-device devices/xiaomi/dijun/device.yaml
    paeonia-builder byof-plan --device devices/xiaomi/dijun/device.yaml --dry-run
    ```
-   Sibling devices sharing an existing SoC reuse `PaeoniaOS-Devices/<vendor>-<soc>-{bsp,kernel}` (plus `qualcomm-common` for Qualcomm chips) via `profiles/<vendor>/<codename>/` or `<brand>-<codename>-overlay` with a distinct `dtbo_target` — for example `xiaomi/jinghu` and `xiaomi/violin` share `xiaomi-xring-o1-{bsp,kernel}`, and `huawei/bky-w20n` (Huawei MatePad Air 2024 (Soft Light Edition)) shares `hisilicon-charlotte-{bsp,kernel}`.
+   Sibling devices sharing an existing SoC reuse `PaeoniaOS-Devices/<vendor>-<soc>-{bsp,kernel}` (plus `qualcomm-common` for Qualcomm chips) via `profiles/<vendor>/<codename>/` or `<brand>-<codename>-overlay` with a distinct `dtbo_target` — for example `xiaomi/jinghu` and `xiaomi/violin` share `xiaomi-xring-o1-{bsp,kernel}`.
 
 Stage 3 exit criterion: core hardware subsystems operational, `device.yaml` passing schema validation, and a clean zero-binary Git export passing public CI before graduation.
 

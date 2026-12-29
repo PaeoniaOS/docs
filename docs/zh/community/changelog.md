@@ -1,6 +1,6 @@
 # 版本演进与更新日志（`v0.1.0 -> v0.2.0` 及 `2026-12`）
 
-当前活跃公开仓库共 22 座，分布在 `PaeoniaOS`（11 座）、`PaeoniaOS-Devices`（5 座）与 `Hi-Jiajun`（6 座），配套 `2+2` 设备工作区覆盖 9 个芯片系与 13 台确认在研机型。
+当前活跃公开仓库共 22 座，分布在 `PaeoniaOS`（11 座）、`PaeoniaOS-Devices`（5 座）与 `Hi-Jiajun`（6 座），配套 `2+2` 设备工作区覆盖 8 个芯片系与 12 台确认在研机型。
 
 ## 公开仓库发布基线
 
@@ -30,12 +30,12 @@
 ## `2026-12` 架构与治理对齐
 
 - 新增公开仓 `PaeoniaOS/PaeoniaOS`、`PaeoniaOS/ohos-kernel-drivers` 与 `PaeoniaOS/mesa-ohos`，`PaeoniaOS` 公开仓增至 11 座，全生态活跃公开仓合计 22 座。
-- `PaeoniaOS-Devices` 统一按 `2+2` 架构组织（`<厂商>-<芯片>-{bsp,kernel}` 搭配 `<品牌>-<代号>-{overlay,firmware}` 及跨代共享 `qualcomm-common`），覆盖 9 个芯片系与 13 台确认在研机型。
+- `PaeoniaOS-Devices` 统一按 `2+2` 架构组织（`<厂商>-<芯片>-{bsp,kernel}` 搭配 `<品牌>-<代号>-{overlay,firmware}` 及跨代共享 `qualcomm-common`），覆盖 8 个芯片系与 12 台确认在研机型。
 - 双组织全部 16 座公开仓（`PaeoniaOS` 11 座、`PaeoniaOS-Devices` 5 座）完成 `.github/CODEOWNERS` 与共享卫生/DCO 门禁接入。`PaeoniaOS` 公开仓默认 `.github/CODEOWNERS` 为 `* @Hi-Jiajun`，`team-core-maintainers` 保留 `maintain` 协作权但不触发全仓 PR 自动邮件通知，需要审阅时直接 `@` 即可。
 
 ## 实机与文档站里程碑
 
 - 小米 15S Pro（`dijun`，Stage 3）在 `Linux 6.18.67-4k LTS` 真机验证冷启 `t=0.0s` Day-0 `SELinux Enforcing=1`（`neverallow == 0`），详见 [安全模型、SELinux 与低功耗](/zh/architecture/security-and-power)。
 - 小米平板 7 Ultra（`jinghu`，`XRING O1`）Slot-A 真机已验证离电启动、`3200x2136@120Hz` SceneBoard 桌面、`120Hz` THP 触控、`hdcd` 与持久化 `o80_data_a`；同芯机型 `violin` 完成 `2+2` 仓库就绪。
-- `qingyun-l420x`（`Kirin 9000C`）发布 Stage 1 CPU/DRM 实时帧源码；`snowcastle` 进入 Stage 1-2；`r11s` 跑通主线 Linux、`edk2-msm` UEFI 与 Freedreno `FD5xx`；华为 MatePad Air 2024 柔光版（`bky-w20n`）在 `hisilicon,charlotte` 下开展 `2+2` 孵化。
-- `PaeoniaOS/docs` 将 GitHub Pages 根域名切换至 [`https://paeoniaos.com/`](https://paeoniaos.com/)（含 `CNAME`、`robots.txt`、`sitemap.xml`、逐页 `canonical`/`og:url`，去除 `/docs/` 前缀），上线 [排障与实操](/zh/ops/)、[CI 自编译与本地构建](/zh/guide/ci-and-building) 与 [华为 MatePad Air 2024 柔光版（`BKY-W20N`）](/zh/devices/huawei-bky-w20n)，合计 32 组双语专题（64 条路由）。
+- `qingyun-l420x`（`Kirin 9000C`）发布 Stage 1 CPU/DRM 实时帧源码；`snowcastle` 进入 Stage 1-2；`r11s` 跑通主线 Linux、`edk2-msm` UEFI 与 Freedreno `FD5xx`。
+- `PaeoniaOS/docs` 将 GitHub Pages 根域名切换至 [`https://paeoniaos.com/`](https://paeoniaos.com/)（含 `CNAME`、`robots.txt`、`sitemap.xml`、逐页 `canonical`/`og:url`，去除 `/docs/` 前缀），上线 [排障与实操](/zh/ops/) 与 [CI 自编译与本地构建](/zh/guide/ci-and-building)，合计 32 组双语专题（64 条路由）。

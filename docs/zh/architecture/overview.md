@@ -23,7 +23,7 @@ PaeoniaOS 是面向 ARM64 与 x86_64 硬件的 HarmonyOS / OpenHarmony 移植适
 
 ### 芯片适配层与内核（`PaeoniaOS-Devices/*`，5 座公开仓）
 
-`PaeoniaOS-Devices` 采用标准 `2+2` 架构：芯片级共享层为 `<vendor>-<soc>-{bsp,kernel}`，机型层为 `<brand>-<codename>-{overlay,firmware}`，并设跨代高通共享池 `qualcomm-common`。组织当前覆盖 9 个芯片系、13 台在研机型，公开仓为 `.github`、`xiaomi-xring-o1-{bsp,kernel}` 与 `hisilicon-charlotte-{bsp,kernel}`。
+`PaeoniaOS-Devices` 采用标准 `2+2` 架构：芯片级共享层为 `<vendor>-<soc>-{bsp,kernel}`，机型层为 `<brand>-<codename>-{overlay,firmware}`，并设跨代高通共享池 `qualcomm-common`。组织当前覆盖 8 个芯片系、12 台在研机型，公开仓为 `.github`、`xiaomi-xring-o1-{bsp,kernel}` 与 `hisilicon-charlotte-{bsp,kernel}`。
 
 - 用户态硬件适配（`<vendor>-<soc>-bsp`，`Apache-2.0`）集中在 `common/` 下的 12 个子系统：`display-vdi`、`gpu-hdr-opencl`、`vpu-bridge`、`npu-bridge`、`camera-daemon`、`ril-bridge`、`audio-bt-dac`、`power-typec`、`peripherals`、`security-fingerprint`、`perf-standby` 与 `recovery-platform`。板级差异（屏幕几何、功放、基带、传感器清单）放进 `main` 分支下的 `profiles/<厂商>/<代号>/`，不按机型开分叉分支。
 - 所有 `Apache-2.0` / `MIT` 用户态代码仅通过标准 Linux UAPI（`Linux-syscall-note`：`ioctl`、DRM/KMS、`DMA-BUF`、`sysfs`、`procfs`、`netlink`）调用 `GPL-2.0-only` 内核。

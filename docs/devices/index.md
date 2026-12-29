@@ -7,7 +7,7 @@ Each confirmed target uses a `2+2` repository set: `<vendor>-<soc>-{bsp,kernel}`
 <img class="vp-diagram-light" src="/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 Device Porting Architecture (Light)" />
 <img class="vp-diagram-dark" src="/diagrams/porting-2plus2-dark.svg" alt="PaeoniaOS 2+2 Device Porting Architecture (Dark)" />
 
-## Active Devices (9 Chipsets / 13 Confirmed Targets)
+## Active Devices (8 Chipsets / 12 Confirmed Targets)
 
 | Device | Platform & Form | Stage & Current Status | Maintainers | Profile & Repositories |
 | :--- | :--- | :--- | :--- | :--- |
@@ -17,7 +17,6 @@ Each confirmed target uses a `2+2` repository set: `<vendor>-<soc>-{bsp,kernel}`
 | **Apple iPhone 6s / 6s Plus**<br>`apple/snowcastle` | `Apple A9`<br>`phone` / `arm64` | <StageBadge type="stage-2" text="Stage 1-2" /><br><small>16 KiB-page mainline Linux boots OHOS desktop on hardware; experimental Mesa PowerVR (`pvr` + Zink) Vulkan acceleration</small> | `@NanoTurtle1145` | `apple-a9-{bsp,kernel}` (private)<br>`apple-snowcastle-overlay` (private) |
 | **OPPO R11s**<br>`oppo/r11s` | Qualcomm `SDM660`<br>`phone` / `arm64` | <StageBadge type="stage-0" text="Incubating" /><br><small>Mainline Linux + `edk2-msm` UEFI base ready; OHOS adaptation & Mesa Freedreno `FD5xx` in progress</small> | `@NanoTurtle1145` | `qualcomm-common` (private)<br>`qualcomm-sdm660-{bsp,kernel}` (private) |
 | **Xiaomi Pad 7S Pro 12.5**<br>`xiaomi/violin` | Xiaomi `XRING O1`<br>`tablet` / `arm64` | <StageBadge type="stage-0" text="Incubating" /><br><small>`2+2` workspace ready</small> | `@ChaYeWuu` | [`xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp), [`xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel)<br>`xiaomi-violin-overlay` (private) |
-| **Huawei MatePad Air 2024 (Soft Light Edition)**<br>`huawei/bky-w20n` | HiSilicon `Kirin T90`<br>`tablet` / `arm64` | <StageBadge type="stage-3" /><br><small>`Linux 6.18.67-lts` Fix 4-P2 (`sdd87` `NO-GO`, `tmpfs`) + `5.10.43 #20` H1-B2 TEEOS; Native `SLG .130` V2.5 `Enforcing=1`</small> | `@ljlVink`, `@Hi-Jiajun` | [Profile](/devices/huawei-bky-w20n)<br>[`devices/huawei/bky-w20n`](https://github.com/PaeoniaOS/devices/tree/main/devices/huawei/bky-w20n)<br>[`hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp), [`hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) |
 | **OnePlus Pad 3 Pro**<br>`oneplus/opd2513` | Qualcomm `SM8850`<br>`tablet` / `arm64` | <StageBadge type="stage-0" text="Incubating" /><br><small>`2+2` workspace ready</small> | `@ljlVink` | `qualcomm-common` (private)<br>`qualcomm-sm8850-{bsp,kernel}` (private) |
 | **Honor WIN**<br>`honor/aap-an00` | Qualcomm `SM8850`<br>`phone` / `arm64` | <StageBadge type="stage-0" text="Incubating" /><br><small>`2+2` workspace ready</small> | `@Moss37` | `qualcomm-common` (private)<br>`qualcomm-sm8850-{bsp,kernel}` (private) |
 | **Xiaomi Pad 6S Pro 12.4**<br>`xiaomi/sheng` | Qualcomm `SM8550`<br>`tablet` / `arm64` | <StageBadge type="stage-0" text="Incubating" /><br><small>`2+2` workspace ready</small> | `@Mark8924` | `qualcomm-common` (private)<br>`qualcomm-sm8550-{bsp,kernel}` (private) |

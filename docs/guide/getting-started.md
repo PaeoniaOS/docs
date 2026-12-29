@@ -41,7 +41,7 @@ Repositories are split across two GitHub organizations so cross-silicon platform
 > [!NOTE]
 > `PaeoniaOS/ohos-kernel-drivers` and `PaeoniaOS/mesa-ohos` are currently **Status: RFC / Directory Scaffold (No Source Code Yet)**. Their CI workflows currently run documentation and hygiene checks only until initial code lands.
 
-Device bring-up under `PaeoniaOS-Devices` uses a **`2+2` split**: shared `<vendor>-<soc>-bsp` (`Apache-2.0`) and `<vendor>-<soc>-kernel` (`GPL-2.0-only`), paired with per-device `<brand>-<codename>-overlay` (`Apache-2.0`) and permanent-private `<brand>-<codename>-firmware`. Qualcomm targets (`SM8850`, `SM8550`, `SM8250`, `SDM660`) also share `PaeoniaOS-Devices/qualcomm-common` (private incubation). Together these tracks cover **9 chipsets and 13 confirmed active devices** — including `xiaomi/dijun` at Stage 3, `huawei/bky-w20n` (Huawei MatePad Air 2024 (Soft Light Edition)) at Stage 3, `xiaomi/jinghu` running Slot-A `3200x2136@120Hz` SceneBoard desktop and 120Hz touch, and `huawei/qingyun-l420x` at Stage 1.
+Device bring-up under `PaeoniaOS-Devices` uses a **`2+2` split**: shared `<vendor>-<soc>-bsp` (`Apache-2.0`) and `<vendor>-<soc>-kernel` (`GPL-2.0-only`), paired with per-device `<brand>-<codename>-overlay` (`Apache-2.0`) and permanent-private `<brand>-<codename>-firmware`. Qualcomm targets (`SM8850`, `SM8550`, `SM8250`, `SDM660`) also share `PaeoniaOS-Devices/qualcomm-common` (private incubation). Together these tracks cover **8 chipsets and 12 confirmed active devices** — including `xiaomi/dijun` at Stage 3, `xiaomi/jinghu` running Slot-A `3200x2136@120Hz` SceneBoard desktop and 120Hz touch, and `huawei/qingyun-l420x` at Stage 1.
 
 <div class="paeonia-diagram-wrap">
   <img src="/diagrams/ecosystem-map-light.svg" alt="PaeoniaOS Dual-Organization Ecosystem Map" class="vp-diagram-light" />
@@ -179,5 +179,5 @@ make hygiene && make all && make test
 - Bringing up a board: read [Storage Layout & `super` Orchestration](/guide/storage-and-partitions), then work through [Device Porting Guide (Stage 0-4)](/guide/porting-guide).
 - Architecture internals: see [Architecture Overview](/architecture/overview), [Boot & Storage](/architecture/boot-and-storage), and [Graphics & Sidecar](/architecture/graphics-and-sidecar).
 - Builds & flashing: check [CI Builds & Local Compilation](/guide/ci-and-building) and [Ops & Support](/ops/).
-- Device status: browse [Device Support Matrix](/devices/), [Xiaomi 15S Pro (`dijun`)](/devices/xiaomi-dijun), [Huawei MatePad Air 2024 (Soft Light Edition) (`BKY-W20N`)](/devices/huawei-bky-w20n), and [Huawei Qingyun L420x](/devices/huawei-qingyun-l420x).
+- Device status: browse [Device Support Matrix](/devices/), [Xiaomi 15S Pro (`dijun`)](/devices/xiaomi-dijun), and [Huawei Qingyun L420x](/devices/huawei-qingyun-l420x).
 - Upstream links & compliance: review [Upstream References](/community/references), [Compliance & BYOF Policy](/legal/compliance), and [Contributing, DCO & Governance](/community/contributing).
