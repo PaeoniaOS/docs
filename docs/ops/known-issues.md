@@ -16,9 +16,17 @@ Device-level known limitations and operational troubleshooting steps. For archit
 
 Full hardware table: [Xiaomi 15S Pro (`dijun`)](/devices/xiaomi-dijun).
 
-### Huawei MatePad Air 2024 (Soft Light Edition, `BKY-W20N` / `hisilicon,charlotte`, Prep)
+### Huawei MatePad Air 2024 (Soft Light Edition, `bky-w20n` / `Kirin T90`, Stage 3)
 
-Public documentation currently covers only security architecture boundaries and multi-repo convergence direction. Board manifests, installation guides, and peripheral verification tables are not publicly released yet; see [Huawei MatePad Air 2024 (Soft Light Edition, `BKY-W20N`)](/devices/huawei-bky-w20n).
+| Area | Status | Notes / Next Step |
+| :--- | :--- | :--- |
+| Camera Stage 2 (`5.10.43 #22 R3`) | `Partial` | `0x1005 target_map bit 17 (0x20000)` returns `-E2BIG`. Direct loading of 7.0 `isp_fw.elf` is permanently prohibited. |
+| `6.18.67-lts` physical `sdd87` | `NO-GO` | Kept fail-closed on `bky70.data=tmpfs` pending dedicated live window verification. |
+| Native V2.5 `ThermalHdi` | `Partial` | 7 trailing post-read `getattr` AVC denials queued for V2.6. |
+| `4.2` AppGallery `634001` | `Limitation` | Cloud-rejected on the `4.2` base; use offline HAP sideloading on that track. |
+| `4.2` `SELinux Enforcing=1` | `Pending` | 9 upstream `neverallow` conflicts remain isolated offline pending resolution (`enforcing_42_delta.cil` precompiled). |
+
+Full hardware table: [Huawei MatePad Air 2024 (Soft Light Edition, `bky-w20n`)](/devices/huawei-bky-w20n).
 
 ### Huawei Qingyun L420x (`qingyun-l420x` / `Kirin 9000C`, Stage 1)
 

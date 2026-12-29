@@ -38,7 +38,7 @@ git clone https://github.com/PaeoniaOS/recovery.git  # 跨芯片图形恢复
 
 仓库按两个 GitHub 组织拆开：跨芯片通用代码不复制到机型仓里，`Apache-2.0` 用户态与 `GPL-2.0-only` 内核补丁树按仓库物理隔离。当前活跃公开仓共 **22 座**：`PaeoniaOS` **11 座**（含 `PaeoniaOS/PaeoniaOS`、`ohos-kernel-drivers`、`mesa-ohos`）、`PaeoniaOS-Devices` **5 座**，以及 `Hi-Jiajun` **6 座** K/U/F 与伴生仓。
 
-`PaeoniaOS-Devices` 下的芯片与机型仓采用 **`2+2` 分层**：芯片级共享 `<vendor>-<soc>-bsp`（`Apache-2.0`）与 `<vendor>-<soc>-kernel`（`GPL-2.0-only`），单机配套 `<brand>-<codename>-overlay`（`Apache-2.0`）与永久私有的 `<brand>-<codename>-firmware`。高通机型（`SM8850`、`SM8550`、`SM8250`、`SDM660`）还共享私有孵化中的 [`PaeoniaOS-Devices/qualcomm-common`](https://github.com/PaeoniaOS-Devices/qualcomm-common)。目前合计覆盖 **9 个芯片系、13 台确认在研机型**，其中 `xiaomi/dijun` 处于 Stage 3、`xiaomi/jinghu` 已在 Slot-A 真机点亮 `3200x2136@120Hz` SceneBoard 桌面与 120Hz 触控，另有 `huawei/qingyun-l420x` 与 `huawei/bky-w20n`（华为 MatePad Air 2024 柔光版）等在研目标。
+`PaeoniaOS-Devices` 下的芯片与机型仓采用 **`2+2` 分层**：芯片级共享 `<vendor>-<soc>-bsp`（`Apache-2.0`）与 `<vendor>-<soc>-kernel`（`GPL-2.0-only`），单机配套 `<brand>-<codename>-overlay`（`Apache-2.0`）与永久私有的 `<brand>-<codename>-firmware`。高通机型（`SM8850`、`SM8550`、`SM8250`、`SDM660`）还共享私有孵化中的 [`PaeoniaOS-Devices/qualcomm-common`](https://github.com/PaeoniaOS-Devices/qualcomm-common)。目前合计覆盖 **9 个芯片系、13 台确认在研机型**，其中 `xiaomi/dijun` 与 `huawei/bky-w20n`（华为 MatePad Air 2024 柔光版）处于 Stage 3、`xiaomi/jinghu` 已在 Slot-A 真机点亮 `3200x2136@120Hz` SceneBoard 桌面与 120Hz 触控，`huawei/qingyun-l420x` 处于 Stage 1。
 
 <div class="paeonia-diagram-wrap">
   <img src="/diagrams/ecosystem-map-zh-light.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" class="vp-diagram-light" />
