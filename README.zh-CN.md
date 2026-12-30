@@ -33,7 +33,7 @@
 | :--- | :--- | :--- |
 | `/zh/guide/` 与 `/zh/ops/` | `docs/{,zh/}{guide,ops}/` | 上手、路线 A/B、存储、刷机、统一 FAQ |
 | `/zh/porting/` | `docs/{,zh/}porting/` | 准入、Stage 0-4、`device.yaml`、子系统 |
-| `/zh/devices/` | `docs/{,zh/}devices/` | 9 芯片 / 13 机型总览与主力实机页 |
+| `/zh/devices/` | `docs/{,zh/}devices/` | 10 芯片 / 14 机型总览与主力实机页 |
 | `/zh/reference/` | `docs/{,zh/}{reference,tools,community,legal}/` | 反查枢纽、原理、工具、52 条上游参考 |
 | `/public/` | `docs/public/` | `CNAME`、`robots.txt`、SVG、Schema（`llms*.txt` 构建期自动生成） |
 

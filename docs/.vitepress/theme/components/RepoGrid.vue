@@ -98,8 +98,8 @@ const coreRepos: RepoItem[] = [
     name: 'devices',
     licenseType: 'apache',
     licenseText: 'Apache-2.0',
-    enDesc: 'Device manifests under devices/<vendor>/<codename>/ and PORTING-MATRIX.md (9 SoCs / 13 devices).',
-    zhDesc: '机型清单 devices/<厂商>/<代号>/ 与全员矩阵 PORTING-MATRIX.zh-CN.md（9 芯片平台 / 13 机型）。'
+    enDesc: 'Device manifests under devices/<vendor>/<codename>/ and PORTING-MATRIX.md (10 SoCs / 14 devices).',
+    zhDesc: '机型清单 devices/<厂商>/<代号>/ 与全员矩阵 PORTING-MATRIX.zh-CN.md（10 芯片平台 / 14 机型）。'
   },
   {
     org: 'PaeoniaOS',
@@ -196,7 +196,7 @@ const showDevices = computed(() => !props.scope || props.scope === 'all' || prop
           PaeoniaOS-Devices
         </a>
         <span class="repo-group-meta">
-          {{ isZh ? '2+2 芯片与机型移植组织（5 座公开仓 + 47 座私有孵化/固件仓，含 qualcomm-common）' : '2+2 Silicon & Device Porting Org (5 Public + 47 Private Incubation/Firmware Repos, incl. qualcomm-common)' }}
+          {{ isZh ? '2+2 芯片与机型移植组织（5 座公开仓 + 51 座私有孵化/固件仓，含 qualcomm-common）' : '2+2 Silicon & Device Porting Org (5 Public + 51 Private Incubation/Firmware Repos, incl. qualcomm-common)' }}
         </span>
       </div>
 

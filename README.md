@@ -33,7 +33,7 @@
 | :--- | :--- | :--- |
 | `/guide/` & `/ops/` | `docs/{,zh/}{guide,ops}/` | Setup, Route A/B, storage, flashing, unified FAQ |
 | `/porting/` | `docs/{,zh/}porting/` | Intake, Stage 0-4, `device.yaml`, subsystems |
-| `/devices/` | `docs/{,zh/}devices/` | 9-SoC / 13-dev catalog & maintained profiles |
+| `/devices/` | `docs/{,zh/}devices/` | 10-SoC / 14-dev catalog & maintained profiles |
 | `/reference/` | `docs/{,zh/}{reference,tools,community,legal}/` | Lookup hub, concepts, CLI tools, 52 upstream refs |
 | `/public/` | `docs/public/` | `CNAME`, `robots.txt`, SVGs, schema (`llms*.txt` built at `buildEnd`) |
 

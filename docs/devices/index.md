@@ -1,11 +1,11 @@
 ---
 title: Supported & Incubating Devices
-description: Active PaeoniaOS device catalog across 9 chipsets and 13 devices, split into actively maintained hardware and community incubating targets.
+description: Active PaeoniaOS device catalog across 10 chipsets and 14 devices, split into actively maintained hardware and community incubating targets.
 ---
 
 # Supported & Incubating Devices
 
-Tracked across **9 SoCs and 13 devices**, synchronized with [`manifests/devices.toml`][devices-toml] and [`PORTING-MATRIX.md`][porting-matrix]. Private incubation and firmware repositories are shown in inline code only (zero public 404 links).
+Tracked across **10 SoCs and 14 devices**, synchronized with [`manifests/devices.toml`][devices-toml] and [`PORTING-MATRIX.md`][porting-matrix]. Private incubation and firmware repositories are shown in inline code only (zero public 404 links).
 
 <img class="vp-diagram-light" src="/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 multi-silicon porting layout (light)" />
 <img class="vp-diagram-dark" src="/diagrams/porting-2plus2-dark.svg" alt="PaeoniaOS 2+2 multi-silicon porting layout (dark)" />
@@ -31,6 +31,7 @@ Devices currently incubating under the `2+2` repository layout before clean-hist
 | Xiaomi Pad 7S Pro (`violin`) | `XRING O1` | `Incubating` | [xring-o1][xring-bsp], `xiaomi-violin-*` |
 | OnePlus Pad 3 Pro (`opd2513`) | `SM8850` | `Incubating` | `qualcomm-sm8850-*` |
 | Honor WIN (`aap-an00`) | `SM8850` | `Incubating` | `qualcomm-sm8850-*` |
+| Xiaomi 15 (`dada`) | `SM8750` | `Incubating` | `qualcomm-sm8750-*`, [note](#note-dada) |
 | Xiaomi Pad 6S Pro (`sheng`) | `SM8550` | `Incubating` | `qualcomm-sm8550-*` |
 | Huawei MatePad 11 (`dby-w09`) | `SM8250` | `Incubating` | `qualcomm-sm8250-*` |
 | Xiaomi Pad 5 Pro (`elish`) | `SM8250-AC` | `Incubating` | `qualcomm-sm8250-*` |
@@ -42,8 +43,9 @@ Devices currently incubating under the `2+2` repository layout before clean-hist
 - <a id="note-jinghu"></a>**`xiaomi/jinghu` (Xiaomi Pad 7 Ultra)**: Hardware-verified on Slot-A for standalone boot, `3200x2136@120Hz` SceneBoard desktop, `120Hz` Goodix GT7997F THP touch, `hdcd`, and persistent `4512 MiB` `o80_data_a`. Wi-Fi (`MT6639`), 8-speaker audio, and SELinux Enforcing are pending. Shares public [`xiaomi-xring-o1-bsp`][xring-bsp] and [`xiaomi-xring-o1-kernel`][xring-kern] with private `xiaomi-jinghu-overlay`.
 - <a id="note-snowcastle"></a>**`apple/snowcastle` (iPhone 6s / 6s Plus)**: Boots OpenHarmony desktop on real hardware using a 16 KiB-page mainline Linux kernel with experimental Mesa PowerVR (`pvr` + Zink) Vulkan acceleration; private `apple-a9-{bsp,kernel}` and `apple-snowcastle-overlay`.
 - <a id="note-r11s"></a>**`oppo/r11s` (OPPO R11s)**: Mainline Linux and `edk2-msm` UEFI boot foundation ready; OHOS adaptation and Mesa Freedreno `FD5xx` work in progress.
+- <a id="note-dada"></a>**`xiaomi/dada` (Xiaomi 15)**: Qualcomm `SM8750` (Snapdragon 8 Elite) phone target in private incubation (`qualcomm-sm8750-{bsp,kernel}`, `xiaomi-dada-{overlay,firmware}`, sharing `PaeoniaOS-Devices/qualcomm-common`).
 - <a id="note-tschick"></a>**`xiaomi/tschick` (Xiaomi Mi TV Master 77 OLED, `L77M7-Z1`)**: TV form-factor Stage 0 incubation on MediaTek `MT5895` (`Mali-G52 Bifrost v7`), targeting HarmonyOS 7.0 / OpenHarmony over Linux 6.18 LTS, mainline `drm/panfrost`, and Mesa PanVK / ANGLE-on-PanVK (`mediatek-mt5895-{bsp,kernel}`, `xiaomi-tschick-{overlay,firmware}`).
-- **Shared pools**: Qualcomm targets (`SDM660`, `SM8250`, `SM8250-AC`, `SM8550`, `SM8850`) share private `PaeoniaOS-Devices/qualcomm-common`. Public [`PaeoniaOS/ohos-kernel-drivers`][ohos-drv] and [`PaeoniaOS/mesa-ohos`][mesa-ohos] are currently **RFC / directory scaffolds (no source code yet)**.
+- **Shared pools**: Qualcomm targets (`SDM660`, `SM8250`, `SM8250-AC`, `SM8550`, `SM8750`, `SM8850`) share private `PaeoniaOS-Devices/qualcomm-common`. Public [`PaeoniaOS/ohos-kernel-drivers`][ohos-drv] and [`PaeoniaOS/mesa-ohos`][mesa-ohos] are currently **RFC / directory scaffolds (no source code yet)**.
 
 ## Engineering Stages
 

@@ -1,6 +1,6 @@
 ---
 title: 公开工程路线图
-description: 按严格技术优先级与依赖队列编排的核心运行时、9 芯片 / 13 机型、开源 K/U/F 与新手贡献路线图。
+description: 按严格技术优先级与依赖队列编排的核心运行时、10 芯片 / 14 机型、开源 K/U/F 与新手贡献路线图。
 ---
 
 # 公开工程路线图
@@ -16,14 +16,14 @@ description: 按严格技术优先级与依赖队列编排的核心运行时、9
 | `P1` | 推动 `byof-plan` 从干跑演进至本地打包执行 | `fs-tools`、`gki-sdk` | [`builder`][builder]、[`gki-sdk`][gki] |
 | `P1` | 向公共内核驱动池与 Mesa 池合入首批源码 | 目标内核 / DRM | [`ohos-kernel-drivers`][kdrv]、[`mesa-ohos`][mesa] |
 
-## 多芯片 `2+2` 设备扩展（9 芯片 / 13 机型）
+## 多芯片 `2+2` 设备扩展（10 芯片 / 14 机型）
 
 | 优先级 | 目标机型 | 下一里程碑 | 归口仓库 |
 | :---: | :--- | :--- | :--- |
 | `P0` | `huawei/qingyun-l420x` | 解除 `SA10` 阻断、补齐输入/Wi-Fi、登记清单 | [`charlotte-bsp`][h-bsp]、[`devices`][devs] |
 | `P1` | `xiaomi/dijun` | 收口 `DP-1`/GNSS/红外/SCP 与 `< 1%` 深睡（Stage 4） | [`xring-o1-bsp`][x-bsp] |
 | `P1` | `xiaomi/jinghu`、`violin` | 补齐 `jinghu` 无线/音频/强控，推进 `violin` | [`xring-o1-bsp`][x-bsp]、[`devices`][devs] |
-| `P2` | `snowcastle`、`r11s`、`tschick` 等 | 推进主线 Linux / PanVK / Freedreno / 高通池 | `PaeoniaOS-Devices/*`、[Intake][issues] |
+| `P2` | `snowcastle`、`dada`、`tschick` 等 | 推进主线 Linux / PanVK / Freedreno / 高通池 | `PaeoniaOS-Devices/*`、[Intake][issues] |
 
 ## 开源 Mesa、K/U/F 与纯开源切换
 
