@@ -2,7 +2,7 @@
 
 ## 1. Identity & Real Status
 - **Repository**: `PaeoniaOS/docs` (bilingual English + Simplified Chinese VitePress documentation portal served at `https://paeoniaos.com/`).
-- **Project scope**: PaeoniaOS is **not a standalone OS**; it is an open-source porting project bringing HarmonyOS and OpenHarmony to non-native hardware (`9 SoCs / 13 devices`; `PaeoniaOS-Devices` holds `5 public + 47 active private` repos).
+- **Project scope**: PaeoniaOS is **not a standalone OS**; it is an open-source porting project bringing HarmonyOS and OpenHarmony to non-native hardware (`10 SoCs / 14 devices`; `PaeoniaOS-Devices` holds `5 public + 51 active private` repos).
 - **Status**: Active production docs portal (`CC-BY-4.0` prose; `Apache-2.0` scripts and VitePress theme code).
 
 ## 2. Directory Ownership & Key Symbols

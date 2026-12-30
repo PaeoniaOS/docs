@@ -23,7 +23,7 @@ Use this section to port HarmonyOS or OpenHarmony to a new ARM64 or x86_64 board
 
 ## `2+2` Repository Layout
 
-Every active target uses four repositories under `PaeoniaOS-Devices` (currently 9 SoCs / 13 devices):
+Every active target uses four repositories under `PaeoniaOS-Devices` (currently 10 SoCs / 14 devices):
 
 | Layer | Naming Pattern | License | Visibility |
 | :--- | :--- | :--- | :--- |
