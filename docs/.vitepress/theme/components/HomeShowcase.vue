@@ -63,8 +63,8 @@ const navCards = [
     icon: '/icons/device-tablet.svg',
     titleEn: 'Supported Devices',
     titleZh: '设备支持',
-    descEn: 'Track 10 SoCs and 14 devices: 2 actively maintained targets plus 12 community and incubating boards.',
-    descZh: '跟踪 10 个芯片平台与 14 台在研机型：2 台主力实机维护与 12 台社区及孵化设备。',
+    descEn: 'Track 11 SoCs and 15 devices: 2 actively maintained targets plus 13 community and incubating boards.',
+    descZh: '跟踪 11 个芯片平台与 15 台在研机型：2 台主力实机维护与 13 台社区及孵化设备。',
     href: '/devices/'
   },
   {
@@ -91,13 +91,13 @@ const navCards = [
           <p class="paeonia-section-sub">
             {{
               isZh
-                ? '共跟踪 10 个芯片平台、14 台设备（双组织 16 座公开仓 + 6 座个人伴生仓）。'
-                : 'Tracking 10 SoCs and 14 devices across 16 dual-org public repos and 6 personal companion repos.'
+                ? '共跟踪 11 个芯片平台、15 台设备（双组织 16 座公开仓 + 6 座个人伴生仓）。'
+                : 'Tracking 11 SoCs and 15 devices across 16 dual-org public repos and 6 personal companion repos.'
             }}
           </p>
         </div>
         <a :href="docUrl('/devices/')" class="showcase-more-link">
-          {{ isZh ? '查看全部 14 台设备' : 'All 14 devices' }} &rarr;
+          {{ isZh ? '查看全部 15 台设备' : 'All 15 devices' }} &rarr;
         </a>
       </div>
 
