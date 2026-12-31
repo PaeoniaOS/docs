@@ -75,7 +75,7 @@
   <rect x="1030.0" y="216.0" width="78.0" height="18.0" rx="9.0" fill="#471622"/>
   <text x="1069.0" y="228.2" fill="#F7B8C5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Apache-2.0</text>
   <text x="870.0" y="250.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11">Declarative device registry</text>
-  <text x="870.0" y="266.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5">Authoritative 10-SoC / 14-device list</text>
+  <text x="870.0" y="266.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.5">Authoritative 11-SoC / 15-device list</text>
   <rect x="42.0" y="290.0" width="350.6" height="72.0" rx="9" fill="#161B24" stroke="#8C5815" stroke-width="1.15"/>
   <text x="54.0" y="313.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" style="font-variant-ligatures:none">ohos-kernel-drivers</text>
   <rect x="291.8" y="300.0" width="90.8" height="18.0" rx="9.0" fill="#45280B"/>
@@ -98,7 +98,7 @@
   <rect x="148" y="382" width="864" height="28" rx="14" fill="#181E29" stroke="#475569" stroke-width="1.2"/>
   <text x="580.0" y="400.0" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" text-anchor="middle" style="font-variant-ligatures:none">License &amp; UAPI Firewall: device.yaml pins | Linux-syscall-note (ioctl / DRM-KMS / DMA-BUF) | Apache-2.0 / MIT  vs  GPL-2.0-only</text>
   <rect x="24" y="422" width="1112" height="196" rx="14" fill="#0F1B17" stroke="#256E53" stroke-width="1.5"/>
-  <text x="42.0" y="448.0" fill="#52D1A0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">Layer 2: PaeoniaOS-Devices (5 Public Repos + 51 Private 2+2 Repos | 10 Silicon Teams / 10 SoCs / 14 Devices)</text>
+  <text x="42.0" y="448.0" fill="#52D1A0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">Layer 2: PaeoniaOS-Devices (5 Public Repos + 55 Private 2+2 Repos | 11 Silicon Teams / 11 SoCs / 15 Devices)</text>
   <text x="1118.0" y="448.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" style="font-variant-ligatures:none">2+2 split + CI visibility fuse</text>
   <rect x="42.0" y="462.0" width="205.6" height="104" rx="9" fill="#161B24" stroke="#23644C" stroke-width="1.2"/>
   <text x="53.0" y="484.0" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700" style="font-variant-ligatures:none">.github</text>
@@ -141,7 +141,7 @@
   <text x="923.4" y="533.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.6">Stock UOS baseline &amp; Kconfig</text>
   <text x="923.4" y="551.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.2">Optional ion_compat.c source</text>
   <rect x="42" y="576" width="1076" height="30" rx="8" fill="#121720" stroke="#256E53" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="56.0" y="595.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.2">Private 2+2 Fleet (51 Repos): Qualcomm SM8850 / SM8750 / SM8550 / SM8250 / SDM660 (+ qualcomm-common), MediaTek MT6855 / MT5895, Apple A9, per-device -overlay &amp; permanent-private -firmware</text>
+  <text x="56.0" y="595.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.7">Private 2+2 Fleet (55 Repos): Qualcomm SM8850 / SM8750 / SM8550 / SM8250 / SDM660 (+ qualcomm-common), MediaTek MT6891 / MT6855 / MT5895, Apple A9, per-device -overlay &amp; permanent-private -firmware</text>
   <rect x="24" y="632" width="1112" height="172" rx="14" fill="#1A160F" stroke="#8A5612" stroke-width="1.5"/>
   <text x="42.0" y="658.0" fill="#FBBF24" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="13.5" font-weight="700">Layer 3: Hi-Jiajun Neutral Open-Silicon K/U/F &amp; Companion Public Repositories (6 Public Repos)</text>
   <text x="1118.0" y="658.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end" style="font-variant-ligatures:none">OS-neutral upstream drivers, DT &amp; tooling</text>

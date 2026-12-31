@@ -1,11 +1,11 @@
 ---
 title: Supported & Incubating Devices
-description: Active PaeoniaOS device catalog across 10 chipsets and 14 devices, split into actively maintained hardware and community incubating targets.
+description: Active PaeoniaOS device catalog across 11 chipsets and 15 devices, split into actively maintained hardware and community incubating targets.
 ---
 
 # Supported & Incubating Devices
 
-Tracked across **10 SoCs and 14 devices**, synchronized with [`manifests/devices.toml`][devices-toml] and [`PORTING-MATRIX.md`][porting-matrix]. Private incubation and firmware repositories are shown in inline code only (zero public 404 links).
+Tracked across **11 SoCs and 15 devices**, synchronized with [`manifests/devices.toml`][devices-toml] and [`PORTING-MATRIX.md`][porting-matrix]. Private incubation and firmware repositories are shown in inline code only (zero public 404 links).
 
 <img class="vp-diagram-light" src="/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 multi-silicon porting layout (light)" />
 <img class="vp-diagram-dark" src="/diagrams/porting-2plus2-dark.svg" alt="PaeoniaOS 2+2 multi-silicon porting layout (dark)" />
@@ -35,6 +35,7 @@ Devices currently incubating under the `2+2` repository layout before clean-hist
 | Xiaomi Pad 6S Pro (`sheng`) | `SM8550` | `Incubating` | `qualcomm-sm8550-*` |
 | Huawei MatePad 11 (`dby-w09`) | `SM8250` | `Incubating` | `qualcomm-sm8250-*` |
 | Xiaomi Pad 5 Pro (`elish`) | `SM8250-AC` | `Incubating` | `qualcomm-sm8250-*` |
+| Redmi Note 10 Pro 5G (`chopin`) | `MT6891` | `Incubating` | `mediatek-mt6891-*`, [note](#note-chopin) |
 | Moto G54 5G (`cancunf`) | `MT6855` | `Incubating` | `mediatek-mt6855-*` |
 | Mi TV Master 77 (`tschick`) | `MT5895` | `Stage 0` | `mediatek-mt5895-*`, [note](#note-tschick) |
 
@@ -44,6 +45,7 @@ Devices currently incubating under the `2+2` repository layout before clean-hist
 - <a id="note-snowcastle"></a>**`apple/snowcastle` (iPhone 6s / 6s Plus)**: Boots OpenHarmony desktop on real hardware using a 16 KiB-page mainline Linux kernel with experimental Mesa PowerVR (`pvr` + Zink) Vulkan acceleration; private `apple-a9-{bsp,kernel}` and `apple-snowcastle-overlay`.
 - <a id="note-r11s"></a>**`oppo/r11s` (OPPO R11s)**: Mainline Linux and `edk2-msm` UEFI boot foundation ready; OHOS adaptation and Mesa Freedreno `FD5xx` work in progress.
 - <a id="note-dada"></a>**`xiaomi/dada` (Xiaomi 15)**: Qualcomm `SM8750` (Snapdragon 8 Elite) phone target in private incubation (`qualcomm-sm8750-{bsp,kernel}`, `xiaomi-dada-{overlay,firmware}`, sharing `PaeoniaOS-Devices/qualcomm-common`).
+- <a id="note-chopin"></a>**`xiaomi/chopin` (Redmi Note 10 Pro 5G)**: MediaTek `MT6891` (Dimensity 1100, China 5G edition) phone target in private incubation (`mediatek-mt6891-{bsp,kernel}`, `xiaomi-chopin-{overlay,firmware}`).
 - <a id="note-tschick"></a>**`xiaomi/tschick` (Xiaomi Mi TV Master 77 OLED, `L77M7-Z1`)**: TV form-factor Stage 0 incubation on MediaTek `MT5895` (`Mali-G52 Bifrost v7`), targeting HarmonyOS 7.0 / OpenHarmony over Linux 6.18 LTS, mainline `drm/panfrost`, and Mesa PanVK / ANGLE-on-PanVK (`mediatek-mt5895-{bsp,kernel}`, `xiaomi-tschick-{overlay,firmware}`).
 - **Shared pools**: Qualcomm targets (`SDM660`, `SM8250`, `SM8250-AC`, `SM8550`, `SM8750`, `SM8850`) share private `PaeoniaOS-Devices/qualcomm-common`. Public [`PaeoniaOS/ohos-kernel-drivers`][ohos-drv] and [`PaeoniaOS/mesa-ohos`][mesa-ohos] are currently **RFC / directory scaffolds (no source code yet)**.
 

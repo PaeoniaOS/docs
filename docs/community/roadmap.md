@@ -1,6 +1,6 @@
 ---
 title: Engineering Roadmap
-description: Priority and dependency-ordered engineering queues across core runtime, 10-SoC / 14-device bring-up, open K/U/F tracks, and Good First Contributions.
+description: Priority and dependency-ordered engineering queues across core runtime, 11-SoC / 15-device bring-up, open K/U/F tracks, and Good First Contributions.
 ---
 
 # Engineering Roadmap
@@ -16,14 +16,14 @@ Work items are ordered strictly by technical priority and dependencies (zero cal
 | `P1` | Evolve `byof-plan` from dry-run to local packer | `fs-tools`, `gki-sdk` | [`builder`][builder], [`gki-sdk`][gki] |
 | `P1` | Land initial source in shared driver/Mesa pools | Target kernel / DRM | [`ohos-kernel-drivers`][kdrv], [`mesa-ohos`][mesa] |
 
-## Multi-Silicon `2+2` Device Bring-up (10 SoCs / 14 Devices)
+## Multi-Silicon `2+2` Device Bring-up (11 SoCs / 15 Devices)
 
 | Priority | Target | Next Milestone | Repos |
 | :---: | :--- | :--- | :--- |
 | `P0` | `qingyun-l420x` | Unblock `SA10`, add input/Wi-Fi, register | [`charlotte-bsp`][h-bsp], [`devices`][devs] |
 | `P1` | `xiaomi/dijun` | Close `DP-1`/GNSS/IR/SCP & `< 1%` sleep | [`xring-o1-bsp`][x-bsp] |
 | `P1` | `jinghu`, `violin` | Finish Wi-Fi/audio/Enforcing & `violin` | [`xring-o1-bsp`][x-bsp], [`devices`][devs] |
-| `P2` | Other 10 boards | Mainline / PanVK / Freedreno / QCOM pool | `PaeoniaOS-Devices/*`, [Intake][issues] |
+| `P2` | Other 11 boards | Mainline / PanVK / Freedreno / QCOM pool | `PaeoniaOS-Devices/*`, [Intake][issues] |
 
 ## Open Mesa, K/U/F & Route A Switchover
 

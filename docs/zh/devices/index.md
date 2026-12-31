@@ -1,11 +1,11 @@
 ---
 title: 已支持与孵化设备总览
-description: 覆盖 10 个芯片平台与 14 台机型的 PaeoniaOS 设备目录，拆分为主力实机维护与社区孵化设备两张短词简表。
+description: 覆盖 11 个芯片平台与 15 台机型的 PaeoniaOS 设备目录，拆分为主力实机维护与社区孵化设备两张短词简表。
 ---
 
 # 已支持与孵化设备总览
 
-当前共跟踪 **10 个芯片平台、14 台设备**，与 [`manifests/devices.toml`][devices-toml] 及 [`PORTING-MATRIX.zh-CN.md`][porting-matrix] 同步。私有孵化仓与固件仓一律以行内代码标注，零外网 404 链接。
+当前共跟踪 **11 个芯片平台、15 台设备**，与 [`manifests/devices.toml`][devices-toml] 及 [`PORTING-MATRIX.zh-CN.md`][porting-matrix] 同步。私有孵化仓与固件仓一律以行内代码标注，零外网 404 链接。
 
 <img class="vp-diagram-light" src="/diagrams/porting-2plus2-zh-light.svg" alt="PaeoniaOS 2+2 多芯片多机型移植架构图（浅色）" />
 <img class="vp-diagram-dark" src="/diagrams/porting-2plus2-zh-dark.svg" alt="PaeoniaOS 2+2 多芯片多机型移植架构图（深色）" />
@@ -35,6 +35,7 @@ description: 覆盖 10 个芯片平台与 14 台机型的 PaeoniaOS 设备目录
 | 小米平板 6S Pro（`sheng`） | `SM8550` | `私有孵化` | `qualcomm-sm8550-*` |
 | 华为 MatePad 11（`dby-w09`） | `SM8250` | `私有孵化` | `qualcomm-sm8250-*` |
 | 小米平板 5 Pro（`elish`） | `SM8250-AC` | `私有孵化` | `qualcomm-sm8250-*` |
+| 红米 Note 10 Pro 5G（`chopin`） | `MT6891` | `私有孵化` | `mediatek-mt6891-*`，[注](#note-chopin) |
 | 摩托罗拉 Moto G54（`cancunf`） | `MT6855` | `私有孵化` | `mediatek-mt6855-*` |
 | 小米电视大师 77（`tschick`） | `MT5895` | `Stage 0` | `mediatek-mt5895-*`，[注](#note-tschick) |
 
@@ -44,6 +45,7 @@ description: 覆盖 10 个芯片平台与 14 台机型的 PaeoniaOS 设备目录
 - <a id="note-snowcastle"></a>**`apple/snowcastle`（Apple iPhone 6s / 6s Plus）**：16 KiB 页主线 Linux 内核已真机点亮 OpenHarmony 桌面，实验性 Mesa PowerVR（`pvr` + Zink）Vulkan 加速推进中；仓库为私有 `apple-a9-{bsp,kernel}` 与 `apple-snowcastle-overlay`。
 - <a id="note-r11s"></a>**`oppo/r11s`（OPPO R11s）**：主线 Linux 与 `edk2-msm` UEFI 启动基础就绪，OHOS 适配与 Mesa Freedreno `FD5xx` 协同推进中。
 - <a id="note-dada"></a>**`xiaomi/dada`（小米 15）**：高通 `SM8750`（骁龙 8 至尊版）手机形态私有孵化机型（私有 `qualcomm-sm8750-{bsp,kernel}`、`xiaomi-dada-{overlay,firmware}`，共享 `PaeoniaOS-Devices/qualcomm-common`）。
+- <a id="note-chopin"></a>**`xiaomi/chopin`（红米 Note 10 Pro 5G）**：联发科 `MT6891`（天玑 1100，国行 5G 版）手机形态私有孵化机型（私有 `mediatek-mt6891-{bsp,kernel}`、`xiaomi-chopin-{overlay,firmware}`）。
 - <a id="note-tschick"></a>**`xiaomi/tschick`（小米电视大师 77 英寸 OLED / `L77M7-Z1`）**：TV 形态 Stage 0 私有孵化起步，芯片平台为联发科 `MT5895`（`Mali-G52 Bifrost v7`），面向 HarmonyOS 7.0 / OpenHarmony，采用 Linux 6.18 LTS、主线 `drm/panfrost` 与 Mesa PanVK / ANGLE-on-PanVK 路线（私有 `mediatek-mt5895-{bsp,kernel}`、`xiaomi-tschick-{overlay,firmware}`）。
 - **公共复用池**：高通系机型（`SDM660`、`SM8250`、`SM8250-AC`、`SM8550`、`SM8750`、`SM8850`）共享私有 `PaeoniaOS-Devices/qualcomm-common`；公开仓 [`PaeoniaOS/ohos-kernel-drivers`][ohos-drv] 与 [`PaeoniaOS/mesa-ohos`][mesa-ohos] 当前处于 **RFC 与目录骨架（源码待合入）** 阶段。
 

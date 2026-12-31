@@ -429,7 +429,7 @@ function buildIndexMarkdown(pages, isZh, siteOrigin) {
         'Builds use upstream OpenHarmony + Mesa 3D (Route A) or local BYOF synthesis from read-only partitions pulled off the user\'s own unlocked device (Route B).'
     )
     lines.push('')
-    lines.push('## Ecosystem Topology (16 Dual-Org Public + 6 Personal Companion Repos; 10 SoCs / 14 Devices)')
+    lines.push('## Ecosystem Topology (16 Dual-Org Public + 6 Personal Companion Repos; 11 SoCs / 15 Devices)')
     lines.push('')
     lines.push(
       '- **PaeoniaOS (11 Public Repos)**: `PaeoniaOS` (Apache-2.0, `./paeonia` CLI & `manifests/`), `.github` (MIT), `docs` (CC-BY-4.0 / Apache-2.0), ' +
@@ -440,10 +440,10 @@ function buildIndexMarkdown(pages, isZh, siteOrigin) {
         '`devices` (Apache-2.0), `plugin` (per-directory isolated multi-license plugins).'
     )
     lines.push(
-      '- **PaeoniaOS-Devices (5 Public + 51 Private 2+2 Incubation/Firmware Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp`, `xiaomi-xring-o1-kernel`, ' +
-        '`hisilicon-charlotte-bsp`, `hisilicon-charlotte-kernel`. Covers **10 SoCs and 14 confirmed devices** ' +
-        '(2 maintained: `xiaomi/dijun` Stage 3, `huawei/qingyun-l420x` Stage 1; 12 incubating: `xiaomi/jinghu`, `xiaomi/violin`, `apple/snowcastle`, ' +
-        '`oppo/r11s`, `oneplus/opd2513`, `honor/aap-an00`, `xiaomi/dada` on Qualcomm `SM8750`, `xiaomi/sheng`, `huawei/dby-w09`, `xiaomi/elish`, `motorola/cancunf`, and `xiaomi/tschick` on MediaTek `MT5895`).'
+      '- **PaeoniaOS-Devices (5 Public + 55 Private 2+2 Incubation/Firmware Repos)**: `.github` (MIT), `xiaomi-xring-o1-bsp`, `xiaomi-xring-o1-kernel`, ' +
+        '`hisilicon-charlotte-bsp`, `hisilicon-charlotte-kernel`. Covers **11 SoCs and 15 confirmed devices** ' +
+        '(2 maintained: `xiaomi/dijun` Stage 3, `huawei/qingyun-l420x` Stage 1; 13 incubating: `xiaomi/jinghu`, `xiaomi/violin`, `apple/snowcastle`, ' +
+        '`oppo/r11s`, `oneplus/opd2513`, `honor/aap-an00`, `xiaomi/dada` on Qualcomm `SM8750`, `xiaomi/sheng`, `huawei/dby-w09`, `xiaomi/elish`, `xiaomi/chopin` on MediaTek `MT6891`, `motorola/cancunf`, and `xiaomi/tschick` on MediaTek `MT5895`).'
     )
     lines.push(
       '- **Hi-Jiajun Personal Companion Repos (6 Public Repos Outside Dual Orgs)**: `xiaomi-xring-o1-kernel-modules` (K), `xiaomi-xring-o1-user-drivers` (U), ' +
@@ -458,7 +458,7 @@ function buildIndexMarkdown(pages, isZh, siteOrigin) {
         '构建采用路线 A（上游 OpenHarmony 与 Mesa 3D 纯开源方案）或路线 B（在机主本机基于自有已解锁设备只读分区执行本地 BYOF 合成）。'
     )
     lines.push('')
-    lines.push('## 生态拓扑（双组织 16 座公仓 + 6 座个人伴生仓；10 芯片 / 14 机型）')
+    lines.push('## 生态拓扑（双组织 16 座公仓 + 6 座个人伴生仓；11 芯片 / 15 机型）')
     lines.push('')
     lines.push(
       '- **PaeoniaOS（11 座公开仓）**：`PaeoniaOS`（Apache-2.0，`./paeonia` CLI 与 `manifests/`）、`.github`（MIT）、`docs`（CC-BY-4.0 / Apache-2.0）、' +
@@ -469,10 +469,10 @@ function buildIndexMarkdown(pages, isZh, siteOrigin) {
         '`devices`（Apache-2.0）、`plugin`（按目录隔离的多协议可选插件）。'
     )
     lines.push(
-      '- **PaeoniaOS-Devices（5 座公仓 + 51 座私有 2+2 孵化与固件隔离仓）**：`.github`（MIT）、`xiaomi-xring-o1-bsp`、`xiaomi-xring-o1-kernel`、' +
-        '`hisilicon-charlotte-bsp`、`hisilicon-charlotte-kernel`。覆盖 **10 芯片 / 14 台确认机型**' +
-        '（主力 2 台：`xiaomi/dijun` Stage 3、`huawei/qingyun-l420x` Stage 1；孵化 12 台：`xiaomi/jinghu`、`xiaomi/violin`、`apple/snowcastle`、' +
-        '`oppo/r11s`、`oneplus/opd2513`、`honor/aap-an00`、高通 `SM8750` 平台 `xiaomi/dada`、`xiaomi/sheng`、`huawei/dby-w09`、`xiaomi/elish`、`motorola/cancunf` 及联发科 `MT5895` 平台 `xiaomi/tschick`）。'
+      '- **PaeoniaOS-Devices（5 座公仓 + 55 座私有 2+2 孵化与固件隔离仓）**：`.github`（MIT）、`xiaomi-xring-o1-bsp`、`xiaomi-xring-o1-kernel`、' +
+        '`hisilicon-charlotte-bsp`、`hisilicon-charlotte-kernel`。覆盖 **11 芯片 / 15 台确认机型**' +
+        '（主力 2 台：`xiaomi/dijun` Stage 3、`huawei/qingyun-l420x` Stage 1；孵化 13 台：`xiaomi/jinghu`、`xiaomi/violin`、`apple/snowcastle`、' +
+        '`oppo/r11s`、`oneplus/opd2513`、`honor/aap-an00`、高通 `SM8750` 平台 `xiaomi/dada`、`xiaomi/sheng`、`huawei/dby-w09`、`xiaomi/elish`、联发科 `MT6891` 平台 `xiaomi/chopin`、`motorola/cancunf` 及联发科 `MT5895` 平台 `xiaomi/tschick`）。'
     )
     lines.push(
       '- **Hi-Jiajun 个人公开伴生仓（双组织外 6 仓）**：`xiaomi-xring-o1-kernel-modules`（K）、`xiaomi-xring-o1-user-drivers`（U）、' +
