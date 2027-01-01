@@ -5,9 +5,11 @@
  * Emits into VitePress outDir (default: docs/.vitepress/dist):
  *   - /llms.txt and /zh/llms.txt (structured bilingual indexes pointing to .md routes)
  *   - /llms-full.txt and /zh/llms-full.txt (clean full-site Markdown bundles)
+ *   - /mcp-docs-index.json and /zh/mcp-docs-index.json (deterministic RAG/MCP chunk indexes)
  *   - 1:1 clean Markdown mirrors at dist/<route>.md for every docs/<route>.md page
  */
 
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -92,6 +94,207 @@ const ROUTE_TAGS_ZH = {
   'guide/byof-workflow.md': '[PLAN_ONLY：ohos-plan / byof-plan 仅为离线演练规划器]',
   'tools/builder.md': '[PLAN_ONLY：ohos-plan / byof-plan 仅为离线演练规划器]',
   'reference/concepts/overview.md': '[SCAFFOLD_ONLY：mesa-ohos 与 ohos-kernel-drivers 尚无源码]'
+}
+
+const HONESTY_TAG_RE = /\b(?:SCAFFOLD_ONLY|PLAN_ONLY|POC_ONLY|RFC_ONLY|DRAFT_ONLY|STUB_ONLY|MOCK_ONLY|PREVIEW_ONLY|WIP_ONLY|PARTIAL_ONLY)\b/g
+const NR_ID_RE = /\bNR-\d{2}\b/g
+const CONTRACT_ID_RE =
+  /\b(?:device\.yaml|capabilities\.json|device\.schema\.json|stage1_router\.h|dijun_boot_ctrl\.h|rec_boot_ctrl\.h|dijun_sidecar_protocol\.h|djbc_block_t|dijun_sc_hdr|dijun_bionic_tcb_t|stage1_slot_t|stage1_route_t|stage1_prepare_early_devfs|stage1_load_early_modules|stage1_decide_route|djbc_consume_oneshot|gki-abi-gate|gki-kmi-check|gki-kcfi-ko-gate|gki-btf-diff|gki-module-inventory|gki-mkdtboimg|gki-fdtdiff|validate_registry\.py|(?:CONTRACT|ABI)-[A-Z0-9][A-Z0-9_-]*)\b/g
+
+function extractSortedMatches(text, re) {
+  const found = new Set()
+  const rx = new RegExp(re.source, re.flags)
+  let m
+  while ((m = rx.exec(text)) !== null) {
+    found.add(m[0])
+  }
+  return [...found].sort()
+}
+
+export function extractHonestyTags(text, routeTag = '') {
+  const found = new Set(extractSortedMatches(text, HONESTY_TAG_RE))
+  if (routeTag) {
+    for (const tag of extractSortedMatches(routeTag, HONESTY_TAG_RE)) {
+      found.add(tag)
+    }
+  }
+  return [...found].sort()
+}
+
+export function extractContractIds(text) {
+  return extractSortedMatches(text, CONTRACT_ID_RE)
+}
+
+export function extractNrIds(text) {
+  return extractSortedMatches(text, NR_ID_RE)
+}
+
+export function computeChunkSha256(chunk) {
+  const canonical = JSON.stringify({
+    chunk_id: chunk.chunk_id,
+    heading: chunk.heading,
+    body: chunk.body,
+    honesty_tags: chunk.honesty_tags,
+    contract_ids: chunk.contract_ids,
+    nr_ids: chunk.nr_ids,
+    md_url: chunk.md_url
+  })
+  return crypto.createHash('sha256').update(canonical, 'utf8').digest('hex')
+}
+
+export function splitMarkdownChunks(markdown, fallbackHeading = '') {
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n')
+  const chunks = []
+  let inCode = false
+  let fenceChar = ''
+  let fenceLen = 0
+  let currentHeading = (fallbackHeading || '').trim()
+  let currentLines = []
+  let hasHeadingLine = false
+
+  const flush = () => {
+    const body = currentLines.join('\n').trim()
+    if (!body) {
+      currentLines = []
+      hasHeadingLine = false
+      return
+    }
+    // Skip bare ##/### wrapper headings that contain no prose/table/code before the next heading
+    if (hasHeadingLine) {
+      const nonHeading = currentLines.slice(1).join('\n').trim()
+      if (!nonHeading) {
+        currentLines = []
+        hasHeadingLine = false
+        return
+      }
+    }
+    const heading = currentHeading || (fallbackHeading || '').trim()
+    chunks.push({ heading, body })
+    currentLines = []
+    hasHeadingLine = false
+  }
+
+  for (const line of lines) {
+    const fenceMatch = line.match(/^\s*(`{3,}|~{3,})(.*)$/)
+    if (fenceMatch) {
+      const token = fenceMatch[1]
+      if (!inCode) {
+        inCode = true
+        fenceChar = token[0]
+        fenceLen = token.length
+        currentLines.push(line)
+        continue
+      }
+      if (token[0] === fenceChar && token.length >= fenceLen && fenceMatch[2].trim() === '') {
+        inCode = false
+        currentLines.push(line)
+        continue
+      }
+    }
+
+    if (!inCode) {
+      const h23Match = line.match(/^#{2,3}\s+(.+?)\s*$/)
+      if (h23Match) {
+        flush()
+        currentHeading = h23Match[1].replace(/`/g, '').trim()
+        currentLines = [line]
+        hasHeadingLine = true
+        continue
+      }
+      if (!hasHeadingLine && currentLines.length === 0) {
+        const h1Match = line.match(/^#\s+(.+?)\s*$/)
+        if (h1Match) {
+          currentHeading = h1Match[1].replace(/`/g, '').trim()
+        }
+      }
+    }
+    currentLines.push(line)
+  }
+  flush()
+
+  if (chunks.length === 0) {
+    const fallbackBody = markdown.replace(/\r\n/g, '\n').trim()
+    if (fallbackBody) {
+      chunks.push({
+        heading: (fallbackHeading || extractH1(fallbackBody) || 'Document').trim(),
+        body: fallbackBody
+      })
+    }
+  }
+  return chunks
+}
+
+function collectOrderedPages(pages, isZh) {
+  const byLocalRoute = new Map()
+  for (const p of pages) {
+    if (p.searchDisabled) continue
+    const localKey = isZh ? p.relPath.replace(/^zh\//, '') : p.relPath
+    byLocalRoute.set(localKey, p)
+  }
+
+  const ordered = []
+  const seen = new Set()
+  for (const sec of SECTION_ORDER) {
+    const sectionTitle = isZh ? sec.zhTitle : sec.enTitle
+    for (const localRoute of sec.routes) {
+      const p = byLocalRoute.get(localRoute)
+      if (p) {
+        ordered.push({ page: p, localRoute, section: sectionTitle })
+        seen.add(localRoute)
+      }
+    }
+  }
+  const extraSection = isZh ? '其他页面' : 'Additional Pages'
+  for (const [localRoute, p] of [...byLocalRoute.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    if (!seen.has(localRoute)) {
+      ordered.push({ page: p, localRoute, section: extraSection })
+    }
+  }
+  return ordered
+}
+
+export function buildMcpDocsIndex(pages, isZh, siteOrigin = DEFAULT_SITE_ORIGIN) {
+  const cleanOrigin = siteOrigin.replace(/\/+$/, '')
+  const lang = isZh ? 'zh' : 'en'
+  const tagsMap = isZh ? ROUTE_TAGS_ZH : ROUTE_TAGS
+  const ordered = collectOrderedPages(pages, isZh)
+  const chunks = []
+
+  for (const { page, localRoute, section } of ordered) {
+    const route = `/${page.relPath}`
+    const mdUrl = `${cleanOrigin}${route}`
+    const routeTag = tagsMap[localRoute] || ''
+    const parts = splitMarkdownChunks(page.markdown, page.title)
+
+    for (let i = 0; i < parts.length; i += 1) {
+      const { heading, body } = parts[i]
+      const combined = `${heading}\n${body}`
+      const chunk = {
+        chunk_id: `${route}#${i}`,
+        lang,
+        route,
+        md_url: mdUrl,
+        section,
+        heading,
+        body,
+        honesty_tags: extractHonestyTags(combined, routeTag),
+        contract_ids: extractContractIds(combined),
+        nr_ids: extractNrIds(combined)
+      }
+      chunk.sha256 = computeChunkSha256(chunk)
+      chunks.push(chunk)
+    }
+  }
+
+  return {
+    schema_version: 1,
+    lang,
+    site_url: cleanOrigin,
+    generated_by: 'gen_llms_artifacts.mjs',
+    source_pages: ordered.length,
+    chunk_count: chunks.length,
+    chunks
+  }
 }
 
 function unquoteYaml(raw) {
@@ -601,12 +804,18 @@ export async function generateLlmsArtifacts({
   const zhIndex = buildIndexMarkdown(zhPages, true, cleanOrigin)
   const enFull = buildFullBundle(enPages, false, cleanOrigin)
   const zhFull = buildFullBundle(zhPages, true, cleanOrigin)
+  const enMcpIndex = buildMcpDocsIndex(enPages, false, cleanOrigin)
+  const zhMcpIndex = buildMcpDocsIndex(zhPages, true, cleanOrigin)
+  const enMcpJson = `${JSON.stringify(enMcpIndex, null, 2)}\n`
+  const zhMcpJson = `${JSON.stringify(zhMcpIndex, null, 2)}\n`
 
   fs.writeFileSync(path.join(resolvedOutDir, 'llms.txt'), enIndex, 'utf8')
   fs.writeFileSync(path.join(resolvedOutDir, 'llms-full.txt'), enFull, 'utf8')
+  fs.writeFileSync(path.join(resolvedOutDir, 'mcp-docs-index.json'), enMcpJson, 'utf8')
   fs.mkdirSync(path.join(resolvedOutDir, 'zh'), { recursive: true })
   fs.writeFileSync(path.join(resolvedOutDir, 'zh', 'llms.txt'), zhIndex, 'utf8')
   fs.writeFileSync(path.join(resolvedOutDir, 'zh', 'llms-full.txt'), zhFull, 'utf8')
+  fs.writeFileSync(path.join(resolvedOutDir, 'zh', 'mcp-docs-index.json'), zhMcpJson, 'utf8')
 
   const stats = {
     totalMarkdownRoutes: files.length,
@@ -615,12 +824,18 @@ export async function generateLlmsArtifacts({
     llmsBytes: Buffer.byteLength(enIndex, 'utf8'),
     zhLlmsBytes: Buffer.byteLength(zhIndex, 'utf8'),
     llmsFullBytes: Buffer.byteLength(enFull, 'utf8'),
-    zhLlmsFullBytes: Buffer.byteLength(zhFull, 'utf8')
+    zhLlmsFullBytes: Buffer.byteLength(zhFull, 'utf8'),
+    mcpDocsIndexBytes: Buffer.byteLength(enMcpJson, 'utf8'),
+    zhMcpDocsIndexBytes: Buffer.byteLength(zhMcpJson, 'utf8'),
+    enChunks: enMcpIndex.chunk_count,
+    zhChunks: zhMcpIndex.chunk_count
   }
   console.log(
     `[gen_llms_artifacts] routes=${stats.totalMarkdownRoutes} (en=${stats.enPages}, zh=${stats.zhPages}) ` +
       `llms.txt=${stats.llmsBytes}B zh/llms.txt=${stats.zhLlmsBytes}B ` +
-      `llms-full.txt=${stats.llmsFullBytes}B zh/llms-full.txt=${stats.zhLlmsFullBytes}B`
+      `llms-full.txt=${stats.llmsFullBytes}B zh/llms-full.txt=${stats.zhLlmsFullBytes}B ` +
+      `mcp-docs-index.json=${stats.mcpDocsIndexBytes}B(${stats.enChunks}) ` +
+      `zh/mcp-docs-index.json=${stats.zhMcpDocsIndexBytes}B(${stats.zhChunks})`
   )
   return stats
 }
