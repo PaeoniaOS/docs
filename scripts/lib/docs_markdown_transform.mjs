@@ -22,7 +22,9 @@ import {
 } from './device_yaml_header.mjs'
 import {
   escapeHtmlAttr,
+  isHtmlBlockParagraph,
   isStrictFenceClose,
+  matchPersistentHtmlBlockOpen,
   parseStrictFenceOpen,
   splitInlineCodeSpans,
   transformOutsideInlineCode
@@ -52,21 +54,32 @@ function splitFencedSegments(markdown) {
   const lines = markdown.replace(/\r\n/g, '\n').split('\n')
   const segments = []
   let buf = []
+  let paraLines = []
   let inCode = false
   let fenceChar = ''
   let fenceLen = 0
+  let htmlBlockCloseRe = null
 
   for (const line of lines) {
     if (!inCode) {
-      const open = parseStrictFenceOpen(line)
+      const inType67 = paraLines.length > 0 && isHtmlBlockParagraph(paraLines.join('\n'))
+      const open = !htmlBlockCloseRe && !inType67 ? parseStrictFenceOpen(line) : null
       if (open) {
         if (buf.length > 0) segments.push({ code: false, text: buf.join('\n') })
         buf = [line]
+        paraLines = []
         inCode = true
         fenceChar = open.char
         fenceLen = open.len
         continue
       }
+      if (!htmlBlockCloseRe) {
+        const closeRe = matchPersistentHtmlBlockOpen(line)
+        if (closeRe && !closeRe.test(line)) htmlBlockCloseRe = closeRe
+      } else if (htmlBlockCloseRe.test(line)) {
+        htmlBlockCloseRe = null
+      }
+      paraLines = line.trim() === '' ? [] : [...paraLines, line]
       buf.push(line)
       continue
     }

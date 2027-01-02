@@ -860,3 +860,63 @@ test('security R5: zero backtick-differential fail-closed guard defeats NBSP, co
     true
   )
 })
+
+test('security R6: blocks HTML-block swallowed fences, list fence polarity inversion, HTML5 non-hyphen tag names, and slash-separated base tags', () => {
+  // P1-6A: HTML block swallowing fences (Type 2 comment & Type 6 div)
+  const htmlBlockCommentFence = [
+    '# T',
+    '',
+    '<!--',
+    '```',
+    '-->',
+    '<script>alert(1)</script>',
+    '<img src="x" onerror="alert(1)">',
+    '```',
+    ''
+  ].join('\n')
+  assert.throws(() => validateUpstreamMarkdown(htmlBlockCommentFence, 'p16a-comment.md'), /forbidden_html_tag/)
+
+  const htmlBlockDivFence = [
+    '# T',
+    '',
+    '<div>',
+    '```',
+    '<img src="x" onerror="alert(1)">',
+    '<div @click="alert(1)">x</div>',
+    '```',
+    '</div>',
+    ''
+  ].join('\n')
+  assert.throws(() => validateUpstreamMarkdown(htmlBlockDivFence, 'p16a-div.md'), /forbidden_event_handler/)
+
+  // P1-6B: List-embedded fenced code polarity inversion (2-space indented closing fence must NOT open inCode)
+  const listInversion = [
+    '# T',
+    '',
+    '- ```',
+    '  a',
+    '  ```',
+    '<script>alert(1)</script>',
+    '- ```',
+    '  b',
+    '  ```',
+    ''
+  ].join('\n')
+  assert.throws(() => validateUpstreamMarkdown(listInversion, 'p16b-list.md'), /forbidden_html_tag/)
+
+  // P1-6C: HTML5/Vue-3 non-hyphen tag names (underscore/dot) carrying :is / :title bindings
+  for (const tagPayload of [
+    '<div>\n<a_b :is="constructor.constructor(\'alert(1)\')()">x</a_b>\n</div>',
+    '<div>\n<a.b :title="alert(1)">x</a.b>\n</div>',
+    '<div>\n<a_b/id="x" :href="alert(1)">x</a_b>\n</div>'
+  ]) {
+    assert.throws(() => validateUpstreamMarkdown(`# T\n\n${tagPayload}\n`, 'p16c.md'), /forbidden_vue_directive/)
+  }
+
+  // P1-6D: Slash-separated <base/href="..."> must be rejected while bare <base> git placeholder remains allowed
+  assert.throws(
+    () => validateUpstreamMarkdown('# T\n\n<div>\n<base/href="https://evil.example/">\n</div>\n', 'p16d.md'),
+    /forbidden_html_tag/
+  )
+  assert.equal(validateUpstreamMarkdown('# T\n\nFallback `origin/<base>..HEAD`.\n', 'p16d-ok.md').ok, true)
+})
