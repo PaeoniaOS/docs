@@ -22,7 +22,7 @@ import { DEFAULT_SITE_ORIGIN, stripFencedCode } from './lib/markdown_cleaner.mjs
 
 const MIDDLE_DOT_RE = /[\u00b7\u30fb]/
 const PRIVATE_URL_RE =
-  /https?:\/\/(?:www\.)?(?:github\.com|raw\.githubusercontent\.com)\/(?:PaeoniaOS|PaeoniaOS-Devices)\/(?:qualcomm-common|[A-Za-z0-9._-]+-(?:overlay|firmware|dev|private)|qualcomm-sm\d+|qualcomm-sdm\d+|mediatek-mt\d+|apple-a9-)(?![A-Za-z0-9._-])/i
+  /https?:\/\/(?:www\.)?(?:github\.com|raw\.githubusercontent\.com)\/(?:PaeoniaOS|PaeoniaOS-Devices)\/(?:(?:qualcomm-common|[A-Za-z0-9._-]+-(?:overlay|firmware|dev|private))(?:\.git)?(?![A-Za-z0-9._-])|(?:qualcomm-sm\d+|qualcomm-sdm\d+|mediatek-mt\d+|apple-a9)-[A-Za-z0-9._-]+(?:\.git)?(?![A-Za-z0-9._-]))/i
 const LEGACY_DOCS_URL_RE = new RegExp('paeoniaos\\.github' + '\\.io/docs(?![A-Za-z0-9_-])', 'i')
 const HOST_USER_HOME_RE = new RegExp(
   '(?<![A-Za-z0-9_./-])/' +

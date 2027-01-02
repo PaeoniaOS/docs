@@ -668,6 +668,12 @@ test('negative: verifier and cleaner handle residual Vue tags, middle dots, priv
     { text: 'bad\u00b7dot', expect: 'middle_dot_char:' },
     { text: 'bad\u30fbkatakana', expect: 'middle_dot_char:' },
     { text: `See ${privateUrl}`, expect: 'private_404_url:' },
+    { text: 'See https://github.com/PaeoniaOS-Devices/xiaomi-dijun-overlay.git', expect: 'private_404_url:' },
+    { text: 'See https://github.com/PaeoniaOS-Devices/qualcomm-common.git', expect: 'private_404_url:' },
+    { text: 'See https://github.com/PaeoniaOS-Devices/qualcomm-sm8550-bsp', expect: 'private_404_url:' },
+    { text: 'See https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-kernel.git', expect: 'private_404_url:' },
+    { text: 'See https://github.com/PaeoniaOS-Devices/mediatek-mt6891-bsp', expect: 'private_404_url:' },
+    { text: 'See https://github.com/PaeoniaOS-Devices/apple-a9-bsp', expect: 'private_404_url:' },
     { text: `See ${legacyUrl}`, expect: 'legacy_github_io_url:' },
     { text: `Path ${hostPath}`, expect: 'host_absolute_path:' },
     { text: 'Leak <DeviceCatalog /> here', expect: 'residual_vue_or_html_tag:' },
@@ -677,6 +683,17 @@ test('negative: verifier and cleaner handle residual Vue tags, middle dots, priv
     const failures = []
     scanCleanText('sample.md', tc.text, failures)
     assert.ok(failures.some((f) => f.startsWith(tc.expect)), `Expected ${tc.expect}, got ${failures.join(',')}`)
+  }
+
+  // Legitimate public repo URLs must NOT trigger private_404_url
+  for (const pubUrl of [
+    'https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp',
+    'https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel',
+    'https://github.com/PaeoniaOS/core'
+  ]) {
+    const pubFailures = []
+    scanCleanText('public.md', `See ${pubUrl}`, pubFailures)
+    assert.deepEqual(pubFailures, [])
   }
 
   // Fenced code blocks containing HTML/Vue examples must NOT trigger false positives
