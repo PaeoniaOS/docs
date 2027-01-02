@@ -60,13 +60,18 @@ function extractRawUrlPath(rawUrl) {
 }
 
 export function isForbiddenPrivateRepoSegment(segment) {
-  let clean = segment.trim().toLowerCase()
-  while (clean.endsWith('.git')) {
-    clean = clean.slice(0, -4)
+  let clean = String(segment ?? '').trim().toLowerCase()
+  let prev = ''
+  while (clean !== prev) {
+    prev = clean
+    clean = clean.replace(/\.+$/, '')
+    if (clean.endsWith('.git')) {
+      clean = clean.slice(0, -4)
+    }
   }
   if (!clean) return false
   if (PRIVATE_REPO_NAMES.has(clean)) return true
-  if (/^(?:qualcomm-sm\d+|qualcomm-sdm\d+|mediatek-mt\d+|apple-a9)-/.test(clean)) return true
+  if (/^(?:qualcomm-sm\d+|qualcomm-sdm\d+|mediatek-mt\d+)(?:-|$)|^apple-a9-/.test(clean)) return true
   return PRIVATE_REPO_SUFFIXES.some((suffix) => clean.endsWith(suffix))
 }
 

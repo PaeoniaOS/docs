@@ -15,6 +15,8 @@ import { syncSsot } from './lib/ssot_sync_core.mjs'
 export function parseSyncCliArgs(argv, env = process.env) {
   const scriptDir = path.dirname(fileURLToPath(import.meta.url))
   const defaultRepoRoot = path.resolve(scriptDir, '..')
+  const envRef = (env.PAEONIA_SSOT_REF || '').trim()
+  const strictEnv = String(env.PAEONIA_STRICT_UPSTREAM || '').trim().toLowerCase()
   const opts = {
     repoRoot: defaultRepoRoot,
     localOrgRoot: (env.PAEONIA_SSOT_LOCAL_ROOT || '').trim(),
@@ -24,8 +26,9 @@ export function parseSyncCliArgs(argv, env = process.env) {
     offline: false,
     checkOnly: false,
     skipDocs: false,
-    strictUpstream: false,
-    ref: (env.PAEONIA_SSOT_REF || 'main').trim() || 'main'
+    strictUpstream: strictEnv === '1' || strictEnv === 'true' || strictEnv === 'yes',
+    ref: envRef || 'main',
+    refExplicit: Boolean(envRef)
   }
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -38,6 +41,7 @@ export function parseSyncCliArgs(argv, env = process.env) {
       opts.repoRoot = argv[++i]
     } else if (arg === '--ref' && argv[i + 1]) {
       opts.ref = argv[++i]
+      opts.refExplicit = true
     } else if (arg === '--releases-file' && argv[i + 1]) {
       opts.releasesFile = argv[++i]
     } else if (arg === '--offline') {
@@ -68,7 +72,7 @@ function printHelp() {
       '  --offline               Skip network fetch and read from cache directory\n' +
       '  --check                 Verify synced files match upstream without modifying disk\n' +
       '  --skip-docs             Sync Batch 1 assets only (skip multi-repo docs aggregation)\n' +
-      '  --strict-upstream       Fail closed on any upstream doc or release fetch/validation error'
+      '  --strict-upstream       Fail closed on any upstream doc/release error (or PAEONIA_STRICT_UPSTREAM=1)'
   )
 }
 
@@ -98,7 +102,7 @@ export async function runCli(argv = process.argv.slice(2), env = process.env) {
         offline: opts.offline,
         checkOnly: opts.checkOnly,
         strictUpstream: opts.strictUpstream,
-        ref: opts.ref,
+        ref: opts.refExplicit ? opts.ref : '',
         githubToken: opts.githubToken
       })
 

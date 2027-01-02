@@ -20,6 +20,11 @@ import {
   renderDeviceHeaderTag,
   renderDeviceYamlSummary
 } from './device_yaml_header.mjs'
+import {
+  escapeHtmlAttr,
+  splitInlineCodeSpans,
+  transformOutsideInlineCode
+} from './markdown_security.mjs'
 
 export { parseSimpleDeviceYaml, renderDeviceHeaderTag, renderDeviceYamlSummary }
 
@@ -31,8 +36,7 @@ const ALLOWED_HTML_TAGS = new Set([
   'a', 'abbr', 'b', 'blockquote', 'br', 'code', 'details', 'div', 'em',
   'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'i', 'img', 'kbd', 'li', 'ol',
   'p', 'picture', 'pre', 's', 'small', 'source', 'span', 'strong', 'sub',
-  'summary', 'sup', 'table', 'tbody', 'td', 'th', 'thead', 'tr', 'ul',
-  'DeviceHeader', 'DeviceCatalog', 'StageBadge', 'HomeShowcase', 'RepoGrid', 'ArchitectureDiagram'
+  'summary', 'sup', 'table', 'tbody', 'td', 'th', 'thead', 'tr', 'ul'
 ])
 
 function yamlQuote(str) {
@@ -79,14 +83,6 @@ function splitFencedSegments(markdown) {
   return segments
 }
 
-function transformOutsideInlineCode(text, fn) {
-  const parts = text.split(/(`+[^`]*`+)/g)
-  for (let i = 0; i < parts.length; i += 2) {
-    parts[i] = fn(parts[i])
-  }
-  return parts.join('')
-}
-
 export function resolveRepoRelativeUrl(rawHref, source, { isImage = false } = {}) {
   const trimmed = String(rawHref ?? '').trim()
   if (!trimmed || /^(?:https?:|mailto:|tel:|data:|#|\/)/i.test(trimmed)) {
@@ -126,7 +122,7 @@ function convertGithubPictureDiagrams(text) {
     )
     const altMatch = inner.match(/\balt="([^"]*)"/i)
     if (!darkMatch || !lightMatch) return whole
-    const alt = altMatch ? altMatch[1] : 'PaeoniaOS architecture diagram'
+    const alt = escapeHtmlAttr(altMatch ? altMatch[1] : 'PaeoniaOS architecture diagram')
     return [
       '<div class="paeonia-diagram-wrap">',
       `  <img src="/diagrams/${lightMatch[1]}" alt="${alt}" class="vp-diagram-light" />`,
@@ -136,8 +132,11 @@ function convertGithubPictureDiagrams(text) {
   })
 }
 
+const SAFE_DETAILS_OPEN_RE =
+  /<details(?:\s+(?:open(?:=(?:"[^"]*"|'[^']*'|[^\s>]+))?|class=(?:"[^"]*"|'[^']*')|id=(?:"[^"]*"|'[^']*')))*\s*>\s*<summary\s*>([\s\S]*?)<\/summary>/gi
+
 function convertDetailsBlocks(text) {
-  let out = text.replace(/<details>\s*<summary>([\s\S]*?)<\/summary>/gi, (_whole, rawSummary) => {
+  let out = text.replace(SAFE_DETAILS_OPEN_RE, (_whole, rawSummary) => {
     const title = rawSummary.replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
     return `::: details ${title}\n`
   })
@@ -184,43 +183,89 @@ function stripReadmeTopChrome(text, transforms) {
 function escapeVueInSegment(text) {
   return transformOutsideInlineCode(text, (chunk) => {
     let res = chunk.replace(/\{\{([\s\S]*?)\}\}/g, '&#123;&#123;$1&#125;&#125;')
-    res = res.replace(/<(\/?)([A-Za-z\u4e00-\u9fff][A-Za-z0-9\u4e00-\u9fff._-]*)([^>]*)>/g, (m, slash, tag, rest) => {
-      if (ALLOWED_HTML_TAGS.has(tag) || /^https?:/i.test(tag + rest) || rest.includes('://')) return m
-      return `&lt;${slash}${tag}${rest}&gt;`
-    })
+    res = res.replace(
+      /<(\/?)([A-Za-z\u4e00-\u9fff][A-Za-z0-9\u4e00-\u9fff._-]*)([^>]*)>/g,
+      (m, slash, tag, rest) => {
+        if (ALLOWED_HTML_TAGS.has(tag) || (!slash && /^https?:\/\/[^\s"'<>]+$/i.test(tag + rest))) return m
+        return `&lt;${slash}${tag}${rest}&gt;`
+      }
+    )
     return res
   })
 }
 
 const LINE_LINK_TOKEN_RE =
-  /(`+[^`]*`+)|(<img\b[^>]*?\bsrc="[^"]+"[^>]*?>)|(!?)\[((?:`[^`]*`|[^\]])+)\]\(([^)\s]+)(\s+"[^"]*")?\)/gi
+  /(<img\b[^>]*?\bsrc=(?:"[^"]+"|'[^']+')[^>]*?>)|(!?)\[((?:`+[^`]*`+|[^\]])+)\]\(([^)\s]+)(\s+(?:"[^"]*"|'[^']*'))?\)/gi
 
-function rewriteLinkToken(isTableRow, source, refDefs, codeSpan, imgTag, bang, label, href, title = '') {
-  if (codeSpan) return codeSpan
+function buildInlineCodeRanges(line) {
+  const ranges = []
+  let pos = 0
+  for (const seg of splitInlineCodeSpans(line)) {
+    const end = pos + seg.text.length
+    if (seg.code) ranges.push([pos, end])
+    pos = end
+  }
+  return ranges
+}
+
+function isInsideRanges(offset, ranges) {
+  return ranges.some(([start, end]) => offset >= start && offset < end)
+}
+
+function collectUsedRefIds(segments) {
+  const used = new Set()
+  for (const seg of segments) {
+    if (seg.code) continue
+    for (const m of seg.text.matchAll(/^\s*\[([^\]]+)\]:/gm)) used.add(m[1].trim().toLowerCase())
+    for (const m of seg.text.matchAll(/\]\[([^\]]+)\]/g)) used.add(m[1].trim().toLowerCase())
+  }
+  return used
+}
+
+function allocateRefId(refState) {
+  let id = `up-${refState.counter}`
+  while (refState.usedIds.has(id)) {
+    refState.counter += 1
+    id = `up-${refState.counter}`
+  }
+  refState.usedIds.add(id)
+  refState.counter += 1
+  return id
+}
+
+function rewriteLinkToken(isTableRow, source, refState, imgTag, bang, label, href, title = '') {
   if (imgTag) {
-    return imgTag.replace(/\bsrc="([^"]+)"/i, (_im, srcUrl) => {
-      return `src="${resolveRepoRelativeUrl(srcUrl, source, { isImage: true })}"`
+    return imgTag.replace(/\bsrc=(["'])([^"']+)\1/i, (_im, quote, srcUrl) => {
+      return `src=${quote}${resolveRepoRelativeUrl(srcUrl, source, { isImage: true })}${quote}`
     })
   }
   const resolved = resolveRepoRelativeUrl(href, source, { isImage: bang === '!' })
   if (isTableRow && !bang && (resolved !== href || resolved.length >= 50)) {
-    const refId = `up-${refDefs.length + 1}`
-    refDefs.push(`[${refId}]: ${resolved}`)
+    const refId = allocateRefId(refState)
+    refState.defs.push(`[${refId}]: ${resolved}`)
     return `[${label}][${refId}]`
   }
   return `${bang}[${label}](${resolved}${title})`
 }
 
-function rewriteLinksInSegment(text, source, refDefs) {
+function rewriteLinksInSegment(text, source, refState) {
   return text
     .split('\n')
     .map((line) => {
+      const angleDef = line.match(/^(\s*\[[^\]]+\]:\s*)<([^>\r\n]+)>(.*)$/)
+      if (angleDef) return `${angleDef[1]}<${resolveRepoRelativeUrl(angleDef[2], source)}>${angleDef[3]}`
       const defMatch = line.match(/^(\s*\[[^\]]+\]:\s*)(\S+)(.*)$/)
       if (defMatch) return `${defMatch[1]}${resolveRepoRelativeUrl(defMatch[2], source)}${defMatch[3]}`
+      const codeRanges = buildInlineCodeRanges(line)
       const isTableRow = line.trim().startsWith('|') && line.includes('|')
-      return line.replace(LINE_LINK_TOKEN_RE, (_m, codeSpan, imgTag, bang, label, href, title) =>
-        rewriteLinkToken(isTableRow, source, refDefs, codeSpan, imgTag, bang, label, href, title)
-      )
+      return line.replace(LINE_LINK_TOKEN_RE, (match, imgTag, bang, label, href, title, offset) => {
+        if (isInsideRanges(offset, codeRanges)) return match
+        if (!imgTag) {
+          const closeIdx = offset + (bang ? 1 : 0) + 1 + label.length
+          if (isInsideRanges(closeIdx, codeRanges)) return match
+        }
+        return rewriteLinkToken(isTableRow, source, refState, imgTag, bang, label, href, title)
+      })
     })
     .join('\n')
 }
@@ -229,9 +274,9 @@ export function transformUpstreamMarkdown(rawMarkdown, entry, { deviceYamlText =
   const isZh = entry.lang === 'zh'
   const transforms = entry.transforms || {}
   const source = entry.source
-  const refDefs = []
-
   const segments = splitFencedSegments(rawMarkdown)
+  const refState = { defs: [], usedIds: collectUsedRefIds(segments), counter: 1 }
+
   let isFirstNonCode = true
   const processed = segments.map((seg) => {
     if (seg.code) return seg.text
@@ -242,7 +287,7 @@ export function transformUpstreamMarkdown(rawMarkdown, entry, { deviceYamlText =
     }
     if (transforms.convert_github_diagrams !== false) text = convertGithubPictureDiagrams(text)
     if (transforms.convert_details !== false) text = convertDetailsBlocks(text)
-    if (transforms.rewrite_relative_links !== false) text = rewriteLinksInSegment(text, source, refDefs)
+    if (transforms.rewrite_relative_links !== false) text = rewriteLinksInSegment(text, source, refState)
     if (transforms.escape_vue_syntax !== false) text = escapeVueInSegment(text)
     return text
   })
@@ -281,7 +326,7 @@ export function transformUpstreamMarkdown(rawMarkdown, entry, { deviceYamlText =
   const yamlSummary = renderDeviceYamlSummary(yamlData, isZh)
   if (yamlSummary) parts.push('', yamlSummary)
 
-  if (refDefs.length > 0) parts.push('', refDefs.join('\n'))
+  if (refState.defs.length > 0) parts.push('', refState.defs.join('\n'))
 
   return `${parts.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`
 }

@@ -31,7 +31,7 @@ jobs:
           fetch-depth: 0
 
       - name: Run Markdown Table Symmetry Check
-        run: python3 scripts/check_markdown_tables.py --strict-p2
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/check_markdown_tables.py --strict-p2
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v7
@@ -41,11 +41,12 @@ jobs:
       - name: Install dependencies, sync SSOT & build VitePress site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAEONIA_STRICT_UPSTREAM: "1"
         run: |
           npm install
           npm test
           npm run docs:build
-          python3 scripts/check_markdown_tables.py --strict-p2
+          PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/check_markdown_tables.py --strict-p2
           node scripts/verify_llms_artifacts.mjs
           python3 -c "import os, stat, sys; p = 'docs/.vitepress/dist/CNAME'; st = os.lstat(p); ok = (not os.path.islink(p)) and os.path.isfile(p) and stat.S_ISREG(st.st_mode) and open(p, 'rb').read() == b'paeoniaos.com\n'; sys.exit(0 if ok else 1)"
           python3 -c "import os, stat, sys; r = 'docs/.vitepress/dist/robots.txt'; rst = os.lstat(r); dirs = [ln for ln in (l.split('#', 1)[0].strip() for l in open(r, 'r', encoding='utf-8').read().splitlines()) if ln]; kv = [(d.partition(':')[0].strip().lower(), d.partition(':')[2].strip()) for d in dirs if ':' in d]; rok = (not os.path.islink(r)) and os.path.isfile(r) and stat.S_ISREG(rst.st_mode) and len(kv) == len(dirs) and all(k != 'disallow' for k, _ in kv) and any(k == 'user-agent' and v == '*' for k, v in kv) and any(k == 'allow' and v == '/' for k, v in kv) and any(k == 'sitemap' and v == 'https://paeoniaos.com/sitemap.xml' for k, v in kv); sys.exit(0 if rok else 1)"

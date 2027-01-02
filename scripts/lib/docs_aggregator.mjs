@@ -22,6 +22,7 @@ import {
   writeCacheBuffer
 } from './fs_safe.mjs'
 import { DEFAULT_GITHUB_RAW_BASE } from './ssot_sync_core.mjs'
+import { TRUSTED_GITHUB_RAW_HOSTS, isTrustedGithubTokenHost } from './markdown_security.mjs'
 import { decodeStrictUtf8, validateGitRef, validateRawBase } from './ssot_validators.mjs'
 import { transformUpstreamMarkdown } from './docs_markdown_transform.mjs'
 import {
@@ -62,7 +63,9 @@ async function fetchUpstreamFile(ctx, source) {
   if (!ctx.offline) {
     const url = `${ctx.rawBase}/${source.org}/${source.repo}/${effectiveRef}/${safeRel}`
     const headers = { 'User-Agent': 'PaeoniaOS-Docs-SSOT-Sync' }
-    if (ctx.githubToken) headers.Authorization = `Bearer ${ctx.githubToken}`
+    if (ctx.githubToken && isTrustedGithubTokenHost(ctx.rawBase, TRUSTED_GITHUB_RAW_HOSTS)) {
+      headers.Authorization = `Bearer ${ctx.githubToken}`
+    }
     try {
       const resp = await ctx.fetchImpl(url, { headers, signal: AbortSignal.timeout(15000) })
       if (!resp || !resp.ok) throw new Error(`http_${resp ? resp.status : 'no_response'}:${url}`)
@@ -168,17 +171,38 @@ async function buildReleasesEntry(ctx, entry, state, sources, cacheUpdates, warn
       }
       state.total = Object.values(state.snapshotRes.snapshot.repos).reduce((acc, list) => acc + list.length, 0)
     }
+
+    const isEmptyFallback = state.snapshotRes.source === 'empty-fallback'
+    if (isEmptyFallback) {
+      try {
+        const fallbackBuf = loadHealthyPageFallback(ctx.cacheDir, entry.target)
+        sources.add('cache-fallback')
+        const msg = `fallback_used:${entry.target}:releases_empty_fallback_reused_healthy_cache`
+        warnings.push(msg)
+        console.warn(`::warning::${msg}`)
+        return fallbackBuf
+      } catch {
+        const msg = `empty_baseline_rendered:${entry.target}:no_healthy_cache_available`
+        warnings.push(msg)
+        console.warn(`::warning::${msg}`)
+      }
+    }
+
     const rendered = renderReleasesChangelog(state.snapshotRes.snapshot, entry)
     validateUpstreamMarkdown(rendered, entry.target, { strictP2: true })
     const outBuf = Buffer.from(rendered, 'utf8')
-    cacheUpdates.push({ key: validKey, buf: outBuf })
+    if (!isEmptyFallback) {
+      cacheUpdates.push({ key: validKey, buf: outBuf })
+    }
     return outBuf
   } catch (err) {
     if (ctx.strictUpstream) throw err
     try {
       const fallbackBuf = loadHealthyPageFallback(ctx.cacheDir, entry.target)
       sources.add('cache-fallback')
-      warnings.push(`fallback_used:${entry.target}:${err.message}`)
+      const msg = `fallback_used:${entry.target}:${err.message}`
+      warnings.push(msg)
+      console.warn(`::warning::${msg}`)
       return fallbackBuf
     } catch (fbErr) {
       throw new Error(`releases_failed_without_healthy_cache:${entry.target}:${err.message} (fallback=${fbErr.message})`)

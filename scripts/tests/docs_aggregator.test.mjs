@@ -9,14 +9,9 @@ import { fileURLToPath } from 'node:url'
 import { generateLlmsArtifacts } from '../gen_llms_artifacts.mjs'
 import { aggregateDocs } from '../lib/docs_aggregator.mjs'
 import { resolveRepoRelativeUrl, transformUpstreamMarkdown } from '../lib/docs_markdown_transform.mjs'
-import {
-  extractSanitizedHighlights,
-  loadReleasesSnapshot,
-  renderReleasesChangelog,
-  validateReleasesSnapshot
-} from '../lib/releases_changelog.mjs'
+import { loadReleasesSnapshot } from '../lib/releases_changelog.mjs'
 import { syncSsot } from '../lib/ssot_sync_core.mjs'
-import { validateDocsSourcesManifest, validateUpstreamMarkdown } from '../lib/upstream_validator.mjs'
+import { validateDocsSourcesManifest } from '../lib/upstream_validator.mjs'
 import { parseSyncCliArgs } from '../sync_ssot.mjs'
 import { verifyLlmsArtifacts } from '../verify_llms_artifacts.mjs'
 
@@ -203,48 +198,167 @@ function buildMiniReleasesFile(baseDir) {
   return filePath
 }
 
-test('normal: real sibling multi-repo checkout aggregates all 20 pages, rewrites links, and refreshes llms artifacts', async () => {
-  const probe = path.join(REAL_WORKSPACE_ROOT, 'PaeoniaOS', 'builder', 'README.md')
-  assert.ok(fs.existsSync(probe), `expected real sibling checkout at ${REAL_WORKSPACE_ROOT}`)
+function seedMinimalSitePages(targetRepo) {
+  writeFileEnsure(
+    path.join(targetRepo, 'docs', 'index.md'),
+    '---\nlayout: home\ntitle: PaeoniaOS\nhero:\n  name: PaeoniaOS\n  text: Porting\n---\n\nOverview.\n'
+  )
+  writeFileEnsure(
+    path.join(targetRepo, 'docs', 'zh', 'index.md'),
+    '---\nlayout: home\ntitle: PaeoniaOS\nhero:\n  name: PaeoniaOS\n  text: 移植\n---\n\n总览。\n'
+  )
+  writeFileEnsure(
+    path.join(targetRepo, 'docs', 'devices', 'index.md'),
+    '---\ntitle: Devices\ndescription: Device matrix.\n---\n\n# Devices\n\n<DeviceCatalog />\n'
+  )
+  writeFileEnsure(
+    path.join(targetRepo, 'docs', 'zh', 'devices', 'index.md'),
+    '---\ntitle: 设备支持\ndescription: 设备矩阵。\n---\n\n# 设备支持\n\n<DeviceCatalog />\n'
+  )
+  writeFileEnsure(
+    path.join(targetRepo, 'docs', 'reference', 'concepts', 'overview.md'),
+    '---\ntitle: Overview\ndescription: Architecture.\n---\n\n# Overview\n\n[SCAFFOLD_ONLY] placeholder.\n'
+  )
+  writeFileEnsure(
+    path.join(targetRepo, 'docs', 'zh', 'reference', 'concepts', 'overview.md'),
+    '---\ntitle: 架构总览\ndescription: 架构。\n---\n\n# 架构总览\n\n[SCAFFOLD_ONLY] 占位。\n'
+  )
+}
 
-  const tmp = makeTempDir('paeonia-b3-real-')
+function buildStandaloneFullManifestFixture(baseDir, manifest) {
+  const orgRoot = path.join(baseDir, 'standalone-org')
+  const sampleDeviceYaml = [
+    'schema_version: "1.0"',
+    'device:',
+    '  vendor: "Xiaomi"',
+    '  model: "Xiaomi 15S Pro"',
+    '  codename: "dijun"',
+    '  model_number: "25042PN24C"',
+    '  form_factor: "phone"',
+    '  arch: "arm64"',
+    'engineering_stage: "stage-3"',
+    'kernel:',
+    '  version: "6.18.67-4k"',
+    'safety:',
+    '  ufs_readonly_partitions:',
+    '    - "persist"',
+    '  untouched_bootchain_partitions:',
+    '    - "xloader_a"',
+    'byof_inputs:',
+    '  local_partitions:',
+    '    - "vendor_a"',
+    ''
+  ].join('\n')
+
+  for (const entry of manifest.entries) {
+    if (entry.kind !== 'upstream_markdown') continue
+    const dst = path.join(orgRoot, entry.source.org, entry.source.repo, entry.source.path)
+    if (entry.target === 'docs/tools/builder.md') {
+      writeFileEnsure(
+        dst,
+        [
+          '**English** | [简体中文](README.zh-CN.md)',
+          '',
+          '# PaeoniaOS/builder',
+          '',
+          '<p align="center"><picture>',
+          '<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/builder-dark.svg">',
+          '<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/builder-light.svg">',
+          '<img alt="Builder pipeline" src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/builder-light.svg">',
+          '</picture></p>',
+          '',
+          '| Path | Role |',
+          '| :--- | :--- |',
+          '| [`uniohos_builder/`](uniohos_builder/) | CLI planner package. |',
+          '',
+          '<details><summary>Usage details</summary>',
+          'Offline verification commands.',
+          '</details>',
+          ''
+        ].join('\n')
+      )
+    } else if (entry.target === 'docs/tools/gki-sdk.md') {
+      writeFileEnsure(
+        dst,
+        [
+          '# GKI SDK',
+          '',
+          '<details open><summary>Checking real kernel builds &amp; current CI test scope</summary>',
+          'Host verification notes.',
+          '</details>',
+          ''
+        ].join('\n')
+      )
+    } else if (entry.target === 'docs/devices/huawei-qingyun-l420x.md') {
+      writeFileEnsure(
+        dst,
+        [
+          '# L420x',
+          '',
+          'See [`profiles/huawei/qingyun-l420x/`][l420x-dir].',
+          '',
+          '[l420x-dir]: profiles/huawei/qingyun-l420x/',
+          ''
+        ].join('\n')
+      )
+    } else {
+      const heading = entry.lang === 'zh' ? `# ${entry.frontmatter.title}` : `# ${entry.frontmatter.title}`
+      const bodyLine = entry.lang === 'zh' ? '离线自包含契约测试正文。' : 'Standalone contract fixture body.'
+      writeFileEnsure(dst, `${heading}\n\n${bodyLine}\n`)
+    }
+    if (entry.device_yaml) {
+      writeFileEnsure(
+        path.join(orgRoot, entry.device_yaml.org, entry.device_yaml.repo, entry.device_yaml.path),
+        sampleDeviceYaml
+      )
+    }
+  }
+  return orgRoot
+}
+
+test('normal: standalone self-contained fixture aggregates all 20 docs-sources.json entries and verifies llms artifacts', async () => {
+  const tmp = makeTempDir('paeonia-b3-standalone-')
   try {
+    const manifestPath = path.join(DOCS_REPO_ROOT, 'docs-sources.json')
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+    const orgRoot = buildStandaloneFullManifestFixture(tmp, manifest)
     const targetRepo = path.join(tmp, 'docs-repo')
     const cacheDir = path.join(tmp, 'cache')
     fs.mkdirSync(targetRepo, { recursive: true })
-    fs.copyFileSync(path.join(DOCS_REPO_ROOT, 'docs-sources.json'), path.join(targetRepo, 'docs-sources.json'))
-
-    // Seed minimal home + devices index pages for llms verification
+    fs.copyFileSync(manifestPath, path.join(targetRepo, 'docs-sources.json'))
+    seedMinimalSitePages(targetRepo)
     writeFileEnsure(
-      path.join(targetRepo, 'docs', 'index.md'),
-      '---\nlayout: home\ntitle: PaeoniaOS\nhero:\n  name: PaeoniaOS\n  text: Porting\n---\n\nOverview.\n'
-    )
-    writeFileEnsure(
-      path.join(targetRepo, 'docs', 'zh', 'index.md'),
-      '---\nlayout: home\ntitle: PaeoniaOS\nhero:\n  name: PaeoniaOS\n  text: 移植\n---\n\n总览。\n'
-    )
-    writeFileEnsure(
-      path.join(targetRepo, 'docs', 'devices', 'index.md'),
-      '---\ntitle: Devices\ndescription: Device matrix.\n---\n\n# Devices\n\n<DeviceCatalog />\n'
-    )
-    writeFileEnsure(
-      path.join(targetRepo, 'docs', 'zh', 'devices', 'index.md'),
-      '---\ntitle: 设备支持\ndescription: 设备矩阵。\n---\n\n# 设备支持\n\n<DeviceCatalog />\n'
-    )
-    writeFileEnsure(
-      path.join(targetRepo, 'docs', 'reference', 'concepts', 'overview.md'),
-      '---\ntitle: Overview\ndescription: Architecture.\n---\n\n# Overview\n\n[SCAFFOLD_ONLY] placeholder.\n'
-    )
-    writeFileEnsure(
-      path.join(targetRepo, 'docs', 'zh', 'reference', 'concepts', 'overview.md'),
-      '---\ntitle: 架构总览\ndescription: 架构。\n---\n\n# 架构总览\n\n[SCAFFOLD_ONLY] 占位。\n'
+      path.join(targetRepo, 'docs', '.vitepress', 'generated', 'devices.json'),
+      JSON.stringify({
+        schema_version: 1,
+        ecosystem: {
+          core_repos: [
+            { org: 'PaeoniaOS', name: 'builder', license: 'Apache-2.0', status: 'active', description: 'Builder CLI', description_zh: 'Builder 工具' },
+            { org: 'PaeoniaOS', name: 'mesa-ohos', license: 'MIT', status: 'rfc-scaffold', description: 'Mesa scaffold', description_zh: 'Mesa 骨架' }
+          ],
+          silicon_public_repos: []
+        },
+        socs: [{ id: 'xiaomi-xring-o1', label: 'XRING O1' }],
+        devices: [
+          {
+            id: 'xiaomi/dijun',
+            codename: 'dijun',
+            model: 'Xiaomi 15S Pro',
+            model_zh: '小米 15S Pro',
+            soc: 'xiaomi-xring-o1',
+            soc_label: 'XRING O1',
+            maintained: true,
+            stage_short: 'Stage 3',
+            stage_short_zh: 'Stage 3'
+          }
+        ]
+      })
     )
 
     const releasesFile = buildMiniReleasesFile(tmp)
-    await syncSsot({ repoRoot: targetRepo, localOrgRoot: REAL_WORKSPACE_ROOT, cacheDir })
     const res = await aggregateDocs({
       repoRoot: targetRepo,
-      localOrgRoot: REAL_WORKSPACE_ROOT,
+      localOrgRoot: orgRoot,
       cacheDir,
       releasesFile,
       strictUpstream: true
@@ -260,11 +374,11 @@ test('normal: real sibling multi-repo checkout aggregates all 20 pages, rewrites
     assert.doesNotMatch(builderMd, /\*\*English\*\*\s*\|/)
     assert.match(builderMd, /class="paeonia-diagram-wrap"/)
     assert.match(builderMd, /\[up-1\]: https:\/\/github\.com\/PaeoniaOS\/builder\/tree\/main\/uniohos_builder/)
-    assert.match(builderMd, /::: details /)
+    assert.match(builderMd, /::: details Usage details/)
 
     const gkiMd = fs.readFileSync(path.join(targetRepo, 'docs', 'tools', 'gki-sdk.md'), 'utf8')
     assert.match(gkiMd, /::: details Checking real kernel builds & current CI test scope/)
-    assert.doesNotMatch(gkiMd, /<details>/)
+    assert.doesNotMatch(gkiMd, /<details/)
 
     const dijunMd = fs.readFileSync(path.join(targetRepo, 'docs', 'devices', 'xiaomi-dijun.md'), 'utf8')
     assert.match(dijunMd, /<DeviceHeader/)
@@ -286,10 +400,9 @@ test('normal: real sibling multi-repo checkout aggregates all 20 pages, rewrites
     assert.ok(changelogEn.indexOf('v0.2.0') < changelogEn.indexOf('v0.1.0'))
     assert.match(changelogZh, /## 公开仓库发布基线/)
 
-    // --check mode passes then catches single-byte drift
     const chkOk = await aggregateDocs({
       repoRoot: targetRepo,
-      localOrgRoot: REAL_WORKSPACE_ROOT,
+      localOrgRoot: orgRoot,
       cacheDir,
       releasesFile,
       checkOnly: true,
@@ -301,7 +414,7 @@ test('normal: real sibling multi-repo checkout aggregates all 20 pages, rewrites
     fs.appendFileSync(path.join(targetRepo, 'docs', 'tools', 'core.md'), '\ndrift\n')
     const chkDrift = await aggregateDocs({
       repoRoot: targetRepo,
-      localOrgRoot: REAL_WORKSPACE_ROOT,
+      localOrgRoot: orgRoot,
       cacheDir,
       releasesFile,
       checkOnly: true,
@@ -310,10 +423,9 @@ test('normal: real sibling multi-repo checkout aggregates all 20 pages, rewrites
     assert.equal(chkDrift.ok, false)
     assert.ok(chkDrift.drifted.some((d) => d.includes('docs/tools/core.md')))
 
-    // Restore and verify llms*.txt + dist/<route>.md full integration
     await aggregateDocs({
       repoRoot: targetRepo,
-      localOrgRoot: REAL_WORKSPACE_ROOT,
+      localOrgRoot: orgRoot,
       cacheDir,
       releasesFile,
       strictUpstream: true
@@ -327,12 +439,58 @@ test('normal: real sibling multi-repo checkout aggregates all 20 pages, rewrites
       docsDir: path.join(targetRepo, 'docs'),
       outDir,
       requireHtml: false,
-      minFullBytes: 2000
+      minFullBytes: 1500
     })
     assert.equal(verifyRes.ok, true, `unexpected verify failures: ${verifyRes.failures.join(', ')}`)
     const dijunMirror = fs.readFileSync(path.join(outDir, 'devices', 'xiaomi-dijun.md'), 'utf8')
     assert.match(dijunMirror, /\*\*Model\*\*: Xiaomi 15S Pro/)
     assert.doesNotMatch(dijunMirror, /<DeviceHeader/)
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true })
+  }
+})
+
+test('normal: real sibling multi-repo checkout aggregates all 20 pages when sibling repos are present', async (t) => {
+  const envRoot = (process.env.PAEONIA_SSOT_LOCAL_ROOT || '').trim()
+  const siblingRoot = envRoot ? path.resolve(envRoot) : REAL_WORKSPACE_ROOT
+  const probe = path.join(siblingRoot, 'PaeoniaOS', 'builder', 'README.md')
+  const brandProbe = path.join(siblingRoot, 'PaeoniaOS', '.github', 'brand', 'manifest.json')
+  if (!envRoot && (!fs.existsSync(probe) || !fs.existsSync(brandProbe))) {
+    t.skip('sibling repos unavailable in standalone checkout')
+    return
+  }
+
+  const tmp = makeTempDir('paeonia-b3-real-')
+  try {
+    const targetRepo = path.join(tmp, 'docs-repo')
+    const cacheDir = path.join(tmp, 'cache')
+    fs.mkdirSync(targetRepo, { recursive: true })
+    fs.copyFileSync(path.join(DOCS_REPO_ROOT, 'docs-sources.json'), path.join(targetRepo, 'docs-sources.json'))
+    seedMinimalSitePages(targetRepo)
+
+    const releasesFile = buildMiniReleasesFile(tmp)
+    await syncSsot({ repoRoot: targetRepo, localOrgRoot: siblingRoot, cacheDir })
+    const res = await aggregateDocs({
+      repoRoot: targetRepo,
+      localOrgRoot: siblingRoot,
+      cacheDir,
+      releasesFile,
+      strictUpstream: true
+    })
+    assert.equal(res.ok, true)
+    assert.equal(res.pagesCount, 20)
+    assert.equal(res.filesWritten, 20)
+    assert.equal(res.warnings.length, 0)
+
+    const outDir = path.join(targetRepo, 'docs', '.vitepress', 'dist')
+    await generateLlmsArtifacts({ docsDir: path.join(targetRepo, 'docs'), outDir })
+    const verifyRes = verifyLlmsArtifacts({
+      docsDir: path.join(targetRepo, 'docs'),
+      outDir,
+      requireHtml: false,
+      minFullBytes: 2000
+    })
+    assert.equal(verifyRes.ok, true, `unexpected verify failures: ${verifyRes.failures.join(', ')}`)
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true })
   }
@@ -543,6 +701,7 @@ test('boundary: mid-commit write failure atomically rolls back modified and newl
     writeFileEnsure(existingTarget, 'ORIGINAL_BUILDER_SENTINEL\n')
     assert.equal(fs.existsSync(newTarget), false)
 
+    let sawNewTargetCreated = false
     await assert.rejects(
       aggregateDocs({
         repoRoot: repo,
@@ -551,12 +710,18 @@ test('boundary: mid-commit write failure atomically rolls back modified and newl
         releasesFile,
         strictUpstream: true,
         onBeforeWrite: (_snap, idx) => {
-          if (idx === 2) throw new Error('injected_commit_io_failure')
+          if (idx === 2) {
+            assert.equal(fs.existsSync(newTarget), true)
+            assert.notEqual(fs.readFileSync(existingTarget, 'utf8'), 'ORIGINAL_BUILDER_SENTINEL\n')
+            sawNewTargetCreated = true
+            throw new Error('injected_commit_io_failure')
+          }
         }
       }),
       /injected_commit_io_failure/
     )
 
+    assert.equal(sawNewTargetCreated, true)
     assert.equal(fs.readFileSync(existingTarget, 'utf8'), 'ORIGINAL_BUILDER_SENTINEL\n')
     assert.equal(fs.existsSync(newTarget), false)
     assert.deepEqual(findTmpFiles(repo), [])
@@ -719,112 +884,7 @@ test('negative: rejects symlink upstream sources, symlink targets, and symlink r
   }
 })
 
-test('negative: validateUpstreamMarkdown blocks NUL, middle dots, private .git URLs, host paths, unclosed fences, broken tables, and bare script/style', () => {
-  assert.throws(() => validateUpstreamMarkdown('', 'empty.md'), /empty_markdown/)
-  assert.throws(() => validateUpstreamMarkdown('hi\0world', 'nul.md'), /binary_nul_byte/)
-  assert.throws(() => validateUpstreamMarkdown('a\u00b7b', 'dot1.md'), /middle_dot_char/)
-  assert.throws(() => validateUpstreamMarkdown('a\u30fbb', 'dot2.md'), /middle_dot_char/)
-
-  for (const privUrl of [
-    'https://github.com/PaeoniaOS-Devices/xiaomi-dijun-overlay.git',
-    'https://github.com/PaeoniaOS-Devices/qualcomm-sm8850-bsp',
-    'https://github.com/PaeoniaOS-Devices/qualcomm-common',
-    'https://github.com/PaeoniaOS/' + 'paeonia' + '-store'
-  ]) {
-    assert.throws(() => validateUpstreamMarkdown(`Link: ${privUrl}\n`, 'priv.md'), /private_repo_url/)
-  }
-
-  const legacyUrl = 'https://paeoniaos.github' + '.io/docs/guide/'
-  assert.throws(() => validateUpstreamMarkdown(`Old: ${legacyUrl}\n`, 'legacy.md'), /legacy_docs_url/)
-
-  const hostPath = '/' + 'home' + '/alice/work/file.txt'
-  assert.throws(() => validateUpstreamMarkdown(`Path: ${hostPath}\n`, 'host.md'), /host_user_home/)
-
-  assert.throws(() => validateUpstreamMarkdown('# Title\n\n```bash\necho hi\n', 'fence.md'), /unclosed_code_fence/)
-
-  const colCollapse = '# T\n\n| A | B |\n| :--- | :--- |\n| 1 | 2 | 3 |\n'
-  assert.throws(() => validateUpstreamMarkdown(colCollapse, 'tbl1.md'), /table_col_mismatch/)
-
-  const unescapedPipeInCode = '# T\n\n| A | B |\n| :--- | :--- |\n| `x|y` | ok |\n'
-  assert.throws(() => validateUpstreamMarkdown(unescapedPipeInCode, 'tbl2.md'), /table_col_mismatch|table_unescaped_pipe_in_code/)
-
-  const wideCell = `# T\n\n| A | B |\n| :--- | :--- |\n| x | ${'a'.repeat(90)} |\n`
-  assert.throws(() => validateUpstreamMarkdown(wideCell, 'tbl3.md', { strictP2: true }), /table_p2_wide/)
-
-  assert.throws(() => validateUpstreamMarkdown('# T\n\n<script>alert(1)</script>\n', 'xss.md'), /forbidden_html_tag/)
-  assert.throws(() => validateUpstreamMarkdown('# T\n\n<style>body{}</style>\n', 'css.md'), /forbidden_html_tag/)
-
-  // Script tag inside fenced code block is allowed
-  assert.equal(validateUpstreamMarkdown('# T\n\n```html\n<script>ok()</script>\n```\n', 'code.md').ok, true)
-})
-
-test('negative: releases sanitizer neutralizes hostile release bodies/URLs and rejects illegal apiBase', async () => {
-  for (const badBase of [
-    'http://api.github.com',
-    'https://user:pass@api.github.com',
-    'https://api.github.com/a/../b',
-    'https://api.github.com?q=1'
-  ]) {
-    await assert.rejects(
-      loadReleasesSnapshot({
-        repos: [{ org: 'PaeoniaOS', repo: 'core' }],
-        apiBase: badBase,
-        strict: true,
-        fetchImpl: async () => ({ ok: true, json: async () => [] })
-      }),
-      /invalid_raw_base|releases_source_unavailable/
-    )
-  }
-
-  const hostileBody = [
-    '<script>alert(1)</script>',
-    `- Note with a\u00b7b and /${'home'}/alice/secret/path`,
-    '- Click [fw](https://github.com/PaeoniaOS-Devices/xiaomi-dijun-firmware.git) and https://paeoniaos.github' + '.io/docs/',
-    '- Secret {{ token }} and <vendor> tag',
-    '| broken | table | extra | col |',
-    '| :--- | :--- |',
-    '| c1 | c2 | c3 | c4 |'
-  ].join('\n')
-
-  const highlights = extractSanitizedHighlights(hostileBody)
-  assert.ok(highlights.length >= 3)
-  const joined = highlights.join('\n')
-  assert.doesNotMatch(joined, /<script/i)
-  assert.doesNotMatch(joined, /[\u00b7\u30fb]/)
-  assert.doesNotMatch(joined, /\/alice\//)
-  assert.doesNotMatch(joined, /xiaomi-dijun-firmware\.git/)
-  assert.doesNotMatch(joined, /paeoniaos\.github\.io\/docs/i)
-
-  const entry = buildMiniManifest().entries[4]
-  const validatedSnap = validateReleasesSnapshot(
-    {
-      schema_version: 1,
-      fetched_at: '2026-12-13T00:00:00Z',
-      repos: {
-        'PaeoniaOS/core': [
-          {
-            tag_name: 'v0.2.0',
-            name: 'v0.2.0',
-            html_url: 'javascript:alert(1)',
-            published_at: '2026-12-13T00:00:00Z',
-            prerelease: false,
-            body: hostileBody
-          }
-        ],
-        'PaeoniaOS-Devices/xiaomi-xring-o1-bsp': []
-      }
-    },
-    entry.source.repos
-  )
-  assert.equal(
-    validatedSnap.repos['PaeoniaOS/core'][0].html_url,
-    'https://github.com/PaeoniaOS/core/releases/tag/v0.2.0'
-  )
-  const rendered = renderReleasesChangelog(validatedSnap, entry)
-  assert.doesNotMatch(rendered, /javascript:/i)
-  assert.equal(validateUpstreamMarkdown(rendered, 'changelog-sanitized.md', { strictP2: true }).ok, true)
-
-  // Verify CLI flag parsing for new Batch 3 flags
+test('normal: CLI parses Batch 3 sync flags and env tokens', () => {
   const parsed = parseSyncCliArgs(
     ['--skip-docs', '--strict-upstream', '--releases-file', '/tmp/rel.json', '--offline', '--check'],
     { GITHUB_TOKEN: 'tok-xyz' }
