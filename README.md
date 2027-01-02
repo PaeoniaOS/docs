@@ -25,7 +25,7 @@
 </p>
 
 > [!NOTE]
-> PaeoniaOS is **not a standalone operating system** or distribution. This repository holds bilingual Markdown docs, VitePress theme components, SVG 1.1 diagrams, and `device.schema.json` only (zero vendor firmware or commercial images). See [`PaeoniaOS/.github/LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+> PaeoniaOS is **not a standalone operating system** or distribution. This repository holds bilingual Markdown docs and VitePress theme code only (zero vendor firmware or commercial images). Architecture SVGs (`PaeoniaOS/.github`), `devices.json` (`PaeoniaOS/devices`), and `device.schema.json` (`PaeoniaOS/builder`) are synced at build time via `npm run sync:ssot`. See [`PaeoniaOS/.github/LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ## Four-Route Documentation Architecture
 
@@ -33,9 +33,9 @@
 | :--- | :--- | :--- |
 | `/guide/` & `/ops/` | `docs/{,zh/}{guide,ops}/` | Setup, Route A/B, storage, flashing, unified FAQ |
 | `/porting/` | `docs/{,zh/}porting/` | Intake, Stage 0-4, `device.yaml`, subsystems |
-| `/devices/` | `docs/{,zh/}devices/` | 11-SoC / 15-dev catalog & maintained profiles |
+| `/devices/` | `docs/{,zh/}devices/` | SSOT-synced device catalog & maintained profiles |
 | `/reference/` | `docs/{,zh/}{reference,tools,community,legal}/` | Lookup hub, concepts, CLI tools, 52 upstream refs |
-| `/public/` | `docs/public/` | `CNAME`, `robots.txt`, SVGs, schema (`llms*.txt` built at `buildEnd`) |
+| `/public/` | `docs/public/` | `CNAME`, `robots.txt`, brand icons; diagrams & schema synced at build |
 
 Legacy routes (`/architecture/*`, `/ops/known-issues`, `/community/faq`, `/guide/porting-guide`, `/devices/manifest-schema`) remain as lightweight pointers for zero-404 compatibility.
 
@@ -43,14 +43,16 @@ Legacy routes (`/architecture/*`, `/ops/known-issues`, `/community/faq`, `/guide
 
 ```bash
 npm install
+npm test                                            # Run SSOT sync & llms artifact unit tests
+npm run sync:ssot                                   # Sync diagrams, devices.json & device.schema.json
 npm run docs:dev                                    # Local bilingual preview server
-npm run docs:build                                  # Build site + auto-generate llms*.txt & dist/<route>.md
+npm run docs:build                                  # Sync SSOT + build site + generate llms*.txt & .md
 node scripts/verify_llms_artifacts.mjs              # Verify llms*.txt, .md mirrors, zero Vue tags & zero 404s
 python3 scripts/check_markdown_tables.py --strict-p2 # Enforce <=4-col tables & bilingual symmetry
 python3 scripts/check_hygiene.py                    # Check zero secrets, zero forbidden blobs, DCO 1.1
 ```
 
-> **CI Scope**: Public GitHub Actions workflows verify DCO 1.1, hygiene, Markdown table symmetry (`--strict-p2`), VitePress dead-link builds, `CNAME`/`robots.txt`, and generated `llms*.txt` / `.md` artifacts. CI does **not** verify external third-party URLs, browser rendering, or hardware builds.
+> **CI Scope**: Public GitHub Actions workflows verify DCO 1.1, hygiene, Markdown table symmetry (`--strict-p2`), unit tests (`npm test`), build-time SSOT sync, VitePress dead-link builds, `CNAME`/`robots.txt`, and generated `llms*.txt` / `.md` artifacts. CI does **not** verify external third-party URLs, browser rendering, or hardware builds.
 
 ## References & Credits
 

@@ -52,7 +52,7 @@ git config --global user.email "<ID>+YourGitHubHandle@users.noreply.github.com"
 
 ## 3. 仓库归口路由表
 
-公开仓库严格区分 **双组织 16 座公开仓**（`PaeoniaOS` 11 座 + `PaeoniaOS-Devices` 5 座，跟踪 **11 个芯片平台 / 15 台机型**）与 **6 座个人伴生仓**（`Hi-Jiajun/*`）。其中 `ohos-kernel-drivers` 与 `mesa-ohos` 当前为 **RFC 与目录骨架（源码待合入）**。
+公开仓库严格区分 **双组织 16 座公开仓**（`PaeoniaOS` 11 座 + `PaeoniaOS-Devices` 5 座；实时芯片与机型清单见 [设备支持](/zh/devices/) 与 [`PaeoniaOS/devices`][devs]）与 **6 座个人伴生仓**（`Hi-Jiajun/*`）。其中 `ohos-kernel-drivers` 与 `mesa-ohos` 当前为 **RFC 与目录骨架（源码待合入）**。
 
 ### 双组织 16 座公开仓
 

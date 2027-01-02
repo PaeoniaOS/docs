@@ -5,6 +5,7 @@ import './custom.css'
 import { tokenizeBilingual } from '../searchTokenizer'
 import StageBadge from './components/StageBadge.vue'
 import DeviceHeader from './components/DeviceHeader.vue'
+import DeviceCatalog from './components/DeviceCatalog.vue'
 import ArchitectureDiagram from './components/ArchitectureDiagram.vue'
 import RepoGrid from './components/RepoGrid.vue'
 import HomeShowcase from './components/HomeShowcase.vue'
@@ -25,6 +26,7 @@ export default {
 
     app.component('StageBadge', StageBadge)
     app.component('DeviceHeader', DeviceHeader)
+    app.component('DeviceCatalog', DeviceCatalog)
     app.component('ArchitectureDiagram', ArchitectureDiagram)
     app.component('RepoGrid', RepoGrid)
     app.component('HomeShowcase', HomeShowcase)

@@ -2,30 +2,34 @@
 
 ## 1. Identity & Real Status
 - **Repository**: `PaeoniaOS/docs` (bilingual English + Simplified Chinese VitePress documentation portal served at `https://paeoniaos.com/`).
-- **Project scope**: PaeoniaOS is **not a standalone OS**; it is an open-source porting project bringing HarmonyOS and OpenHarmony to non-native hardware (`11 SoCs / 15 devices`; `PaeoniaOS-Devices` holds `5 public + 55 active private` repos).
+- **Project scope**: PaeoniaOS is **not a standalone OS**; it is an open-source porting project bringing HarmonyOS and OpenHarmony to non-native hardware. Authoritative device and silicon counts are sourced at build time from `PaeoniaOS/devices` (`catalog/devices.json`), never hardcoded in prose or components.
 - **Status**: Active production docs portal (`CC-BY-4.0` prose; `Apache-2.0` scripts and VitePress theme code).
 
 ## 2. Directory Ownership & Key Symbols
-- `docs/`: English source pages (`guide/`, `ops/`, `porting/`, `devices/`, `reference/`, `tools/`, `community/`, `legal/`, plus legacy pointer pages).
+- `docs/`: English source pages (`guide/`, `ops/`, `porting/`, `devices/`, `reference/`, `tools/`, `community/`, `legal/`, plus legacy pointer stubs).
 - `docs/zh/`: Strict 1:1 Simplified Chinese mirror of every English page in `docs/`.
-- `docs/.vitepress/config.mts`: Site config, bilingual sidebars, `transformHead` (`<link rel="alternate" type="text/markdown">`), and `buildEnd` hook.
-- `docs/.vitepress/theme/`: Custom Vue components (`HomeShowcase.vue`, `DeviceHeader.vue`, `ArchitectureDiagram.vue`, `RepoGrid.vue`, `StageBadge.vue`).
-- `docs/public/`: Static assets (`CNAME`, `robots.txt`, `schemas/device.schema.json`, `diagrams/*.svg`, `icons/*.svg`). Do NOT re-add manual `docs/public/llms.txt`.
-- `scripts/gen_llms_artifacts.mjs`: Zero-dep ESM generator emitting `dist/llms.txt`, `dist/zh/llms.txt`, `dist/llms-full.txt`, `dist/zh/llms-full.txt`, and `dist/<route>.md`.
-- `scripts/verify_llms_artifacts.mjs`, `scripts/check_markdown_tables.py`, `scripts/check_hygiene.py`: Automated verification gates.
+- `docs/.vitepress/config.mts` & `docs/.vitepress/sidebar.mts`: Site config, bilingual sidebars, `transformHead` (`<link rel="alternate" type="text/markdown">`), and `buildEnd` hook.
+- `docs/.vitepress/theme/`: Data-driven Vue components (`HomeShowcase.vue`, `RepoGrid.vue`, `DeviceCatalog.vue`, `DeviceHeader.vue`, `ArchitectureDiagram.vue`, `StageBadge.vue`).
+- `docs/public/`: Tracked static assets (`CNAME`, `robots.txt`, `icons/*.svg`, core brand SVGs). Build-time synced `docs/public/diagrams/*.svg`, `docs/public/schemas/device.schema.json`, and `docs/.vitepress/generated/devices.json` are gitignored and populated by `scripts/sync_ssot.mjs`. Do NOT re-add manual `docs/public/llms.txt`.
+- `scripts/lib/`: Decoupled shared ESM modules (`fs_safe.mjs`, `ssot_sync_core.mjs`, `markdown_cleaner.mjs`, `device_catalog_md.mjs`, `llms_renderer.mjs`).
+- `scripts/sync_ssot.mjs`: Build-time SSOT sync CLI (`--local-org-root`, `--cache-dir`, `--offline`, `--check`) consuming `PaeoniaOS/.github/brand/manifest.json`, `PaeoniaOS/devices/catalog/devices.json`, and `PaeoniaOS/builder/schemas/device.schema.json`.
+- `scripts/gen_llms_artifacts.mjs`: Zero-dep ESM generator emitting `dist/llms.txt`, `dist/zh/llms.txt`, `dist/llms-full.txt`, `dist/zh/llms-full.txt`, and 1:1 `dist/<route>.md` mirrors.
+- `scripts/verify_llms_artifacts.mjs`, `scripts/tests/*.test.mjs`, `scripts/check_markdown_tables.py`, `scripts/check_hygiene.py`: Automated verification gates.
 
 ## 3. Clean-Container Verified Commands & CI Boundary
-- `npm install && npm run docs:build`: Builds static site, checks dead internal links, and generates `llms*.txt` + `dist/<route>.md`.
-- `node scripts/verify_llms_artifacts.mjs`: Verifies all 4 `llms*.txt` files, 100% cited `.md` routes, zero residual Vue tags, zero private 404 URLs, and zero middle dots.
+- `npm test`: Runs `node --test scripts/tests/*.test.mjs` covering SSOT sync, offline cache fallback, atomic rollback, and `llms*.txt` / `.md` artifact verification.
+- `npm run sync:ssot`: Syncs authoritative diagrams, `device.schema.json`, and `devices.json` (supports `PAEONIA_SSOT_LOCAL_ROOT` or `--local-org-root` for local multi-repo offline builds).
+- `npm install && npm run docs:build`: Runs `sync:ssot`, builds static site, checks dead internal links, and generates `llms*.txt` + `dist/<route>.md`.
+- `node scripts/verify_llms_artifacts.mjs`: Verifies all 4 `llms*.txt` files, 100% cited `.md` routes, rendered device tables, zero residual Vue tags, zero private 404 URLs, and zero middle dots.
 - `python3 scripts/check_markdown_tables.py --strict-p2`: Enforces `<= 4` table columns, narrow cell/row widths, zero P0/P1/P2 defects, and EN/ZH symmetry.
 - `python3 scripts/check_hygiene.py`: Verifies `CNAME`, `robots.txt`, Vue SPDX headers, zero blobs, zero secrets, and DCO 1.1.
-- **CI verifies**: Hygiene, DCO 1.1, table symmetry (`--strict-p2`), VitePress dead-link build, `llms*.txt` / `.md` artifacts, and Pages deployment.
+- **CI verifies**: Hygiene, DCO 1.1, table symmetry (`--strict-p2`), unit tests (`npm test`), SSOT sync, VitePress dead-link build, `llms*.txt` / `.md` artifacts, and Pages deployment.
 - **CI does NOT verify**: External third-party URL reachability, visual browser rendering, or any firmware/kernel builds.
 
 ## 4. Hard Invariants
 - **DCO 1.1**: Every non-merge commit requires `Signed-off-by:` (`git commit -s`).
 - **SPDX firewall**: Prose is `CC-BY-4.0`; every `.vue`, `.ts`, `.mts`, `.mjs`, `.py` file must carry `SPDX-License-Identifier: Apache-2.0`.
-- **Cross-repo sync**: Update EN + ZH pages together; sync device/stage milestones with `PaeoniaOS/PaeoniaOS`, `PaeoniaOS/devices`, and org `profile/README*.md`.
+- **Single-source sync**: Never re-commit duplicate `docs/public/diagrams/*.svg`, `docs/public/schemas/device.schema.json`, or hardcoded device arrays; edit upstream SSOT repos instead. Preserve all compatibility stub pages (`architecture/*.md`, `devices/manifest-schema.md`, `community/faq.md`, and `/zh/` mirrors).
 - **Zero-blob & hygiene**: Zero proprietary binaries, zero private-repo clickable URLs (inline code only), zero personal `/home/<user>/` paths, zero middle dots (`U+00B7`/`U+30FB`).
 
 ## 5. Anti-Hallucination & Known Limits
@@ -35,6 +39,6 @@
 - Never reference legacy GitHub Pages subpath URLs; canonical site origin is `https://paeoniaos.com/`.
 
 ## 6. PR Discipline
-- Keep PRs in `Draft` until `docs:build`, `verify_llms_artifacts.mjs`, `check_markdown_tables.py --strict-p2`, and `check_hygiene.py` all pass.
+- Keep PRs in `Draft` until `npm test`, `docs:build`, `verify_llms_artifacts.mjs`, `check_markdown_tables.py --strict-p2`, and `check_hygiene.py` all pass.
 - Never write bare GitHub user handles or org-team mentions in commits, PR bodies, or docs.
 - Preserve Scheme 1 single-maintainer `.github/CODEOWNERS`; never replace it with an org-team entry.

@@ -3,7 +3,38 @@
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import StageBadge from './StageBadge.vue'
+import rawCatalog from '../../generated/devices.json'
 
+type StageBadgeType = 'stage-0' | 'stage-1' | 'stage-2' | 'stage-3' | 'stage-4'
+
+interface CatalogDevice {
+  id: string
+  model: string
+  model_zh: string
+  soc_label: string
+  maintained?: boolean
+  flagship?: boolean
+  stage_code?: string
+  stage_short: string
+  stage_short_zh: string
+  highlight?: string
+  highlight_zh?: string
+  notes?: string
+  notes_zh?: string
+  doc_slug?: string
+}
+
+interface CatalogData {
+  ecosystem: {
+    personal_companion_repos_count?: number
+    core_repos: unknown[]
+    silicon_public_repos: unknown[]
+  }
+  socs: unknown[]
+  devices: CatalogDevice[]
+}
+
+const catalog = rawCatalog as unknown as CatalogData
 const { lang } = useData()
 const isZh = computed(() => lang.value.toLowerCase().startsWith('zh'))
 const prefix = computed(() => (isZh.value ? '/zh' : ''))
@@ -12,32 +43,36 @@ function docUrl(path: string): string {
   return withBase(`${prefix.value}${path}`)
 }
 
-const flagshipDevices = [
-  {
-    nameEn: 'Xiaomi 15S Pro',
-    nameZh: '小米 15S Pro',
-    codename: 'xiaomi/dijun',
-    soc: 'XRING O1',
-    stage: 'stage-3' as const,
-    stageEn: 'Stage 3',
-    stageZh: 'Stage 3',
-    noteEn: 'Linux 6.18 LTS, Day-0 Enforcing=1, 12 public HALs',
-    noteZh: 'Linux 6.18 LTS、Day-0 Enforcing=1、12 套公开 HAL',
-    href: '/devices/xiaomi-dijun'
-  },
-  {
-    nameEn: 'Huawei Qingyun L420x',
-    nameZh: '华为擎云 L420x',
-    codename: 'huawei/qingyun-l420x',
-    soc: 'Kirin 9000C',
-    stage: 'stage-1' as const,
-    stageEn: 'Stage 1',
-    stageZh: 'Stage 1',
-    noteEn: 'Stock UOS 5.10.97 kernel, CPU/DRM live frames, SSH',
-    noteZh: '原厂 UOS 5.10.97、CPU/DRM 实时帧与 SSH',
-    href: '/devices/huawei-qingyun-l420x'
+function toBadgeStage(code?: string): StageBadgeType {
+  if (code === 'stage-0' || code === 'stage-1' || code === 'stage-2' || code === 'stage-3' || code === 'stage-4') {
+    return code
   }
-]
+  return 'stage-1'
+}
+
+const socCount = catalog.socs.length
+const deviceCount = catalog.devices.length
+const maintainedDevices = catalog.devices.filter((d) => d.maintained)
+const maintainedCount = maintainedDevices.length
+const incubatingCount = deviceCount - maintainedCount
+const dualOrgPublicCount =
+  catalog.ecosystem.core_repos.length + 1 + catalog.ecosystem.silicon_public_repos.length
+const companionCount = catalog.ecosystem.personal_companion_repos_count ?? 6
+
+const flagshipDevices = catalog.devices
+  .filter((d) => d.flagship || d.maintained)
+  .map((d) => ({
+    nameEn: d.model,
+    nameZh: d.model_zh || d.model,
+    codename: d.id,
+    soc: d.soc_label,
+    stage: toBadgeStage(d.stage_code),
+    stageEn: d.stage_short,
+    stageZh: d.stage_short_zh || d.stage_short,
+    noteEn: d.highlight || d.notes || '',
+    noteZh: d.highlight_zh || d.notes_zh || '',
+    href: d.doc_slug ? `/devices/${d.doc_slug}` : '/devices/'
+  }))
 
 const navCards = [
   {
@@ -63,8 +98,8 @@ const navCards = [
     icon: '/icons/device-tablet.svg',
     titleEn: 'Supported Devices',
     titleZh: '设备支持',
-    descEn: 'Track 11 SoCs and 15 devices: 2 actively maintained targets plus 13 community and incubating boards.',
-    descZh: '跟踪 11 个芯片平台与 15 台在研机型：2 台主力实机维护与 13 台社区及孵化设备。',
+    descEn: `Track ${socCount} SoCs and ${deviceCount} devices: ${maintainedCount} actively maintained targets plus ${incubatingCount} community and incubating boards.`,
+    descZh: `跟踪 ${socCount} 个芯片平台与 ${deviceCount} 台在研机型：${maintainedCount} 台主力实机维护与 ${incubatingCount} 台社区及孵化设备。`,
     href: '/devices/'
   },
   {
@@ -91,13 +126,13 @@ const navCards = [
           <p class="paeonia-section-sub">
             {{
               isZh
-                ? '共跟踪 11 个芯片平台、15 台设备（双组织 16 座公开仓 + 6 座个人伴生仓）。'
-                : 'Tracking 11 SoCs and 15 devices across 16 dual-org public repos and 6 personal companion repos.'
+                ? `共跟踪 ${socCount} 个芯片平台、${deviceCount} 台设备（双组织 ${dualOrgPublicCount} 座公开仓 + ${companionCount} 座个人伴生仓）。`
+                : `Tracking ${socCount} SoCs and ${deviceCount} devices across ${dualOrgPublicCount} dual-org public repos and ${companionCount} personal companion repos.`
             }}
           </p>
         </div>
         <a :href="docUrl('/devices/')" class="showcase-more-link">
-          {{ isZh ? '查看全部 15 台设备' : 'All 15 devices' }} &rarr;
+          {{ isZh ? `查看全部 ${deviceCount} 台设备` : `All ${deviceCount} devices` }} &rarr;
         </a>
       </div>
 
