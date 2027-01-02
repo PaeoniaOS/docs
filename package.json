@@ -7,7 +7,8 @@
   "type": "module",
   "scripts": {
     "sync:ssot": "node scripts/sync_ssot.mjs",
-    "test": "node --test scripts/tests/*.test.mjs",
+    "test": "node --test scripts/tests/*.test.mjs && python3 -O -B -m unittest discover -s scripts/tests -p 'test_*.py' -v && python3 -O -B scripts/check_doc_style.py",
+    "docs:check-style": "python3 -O -B scripts/check_doc_style.py",
     "docs:dev": "node scripts/sync_ssot.mjs && vitepress dev docs",
     "docs:build": "node scripts/sync_ssot.mjs && vitepress build docs",
     "docs:preview": "vitepress preview docs",

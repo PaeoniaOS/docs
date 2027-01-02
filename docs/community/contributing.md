@@ -31,7 +31,7 @@ Additional merge requirements:
 - Zero binaries, NUL bytes, private keys, or personal `/home/<user>/` paths.
 - Matching `SPDX-License-Identifier:` at the top of new source files.
 - Test C/C++ changes with `-O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3` and repo sanitizer targets (`make CC=clang verify`, `make test-sanitizers`) to match Ubuntu 24.04 CI.
-- Keep English and Simplified Chinese docs in sync with zero dead links.
+- Keep English and Simplified Chinese docs in sync with zero dead links; follow [`CONTRIBUTING-DOCS.md`][docs-style] for the 7-section porting chapter skeleton, RFC normative tone, dual-theme `resvg` SVG QA, and `scripts/check_doc_style.py` gates.
 
 ## 3. Push / PR Cross-Repo Documentation Sync Policy
 
@@ -62,3 +62,4 @@ No feature, CLI, stage, or device milestone is complete until linked documentati
 [gov]: https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md
 [issues]: https://github.com/PaeoniaOS/.github/issues
 [brand]: https://github.com/PaeoniaOS/.github/blob/main/brand/BRAND.md
+[docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md

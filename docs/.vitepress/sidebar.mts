@@ -32,6 +32,7 @@ export const enGuideSidebar: DefaultTheme.SidebarItem[] = [
     text: '4. Troubleshooting & FAQ',
     collapsed: false,
     items: [
+      { text: 'Known Limitations Summary', link: '/ops/known-issues' },
       { text: 'Troubleshooting, Known Issues & FAQ', link: '/guide/faq' }
     ]
   }
@@ -42,7 +43,7 @@ export const enPortingSidebar: DefaultTheme.SidebarItem[] = [
     text: '1. Porting Overview',
     collapsed: false,
     items: [
-      { text: 'Port a Device (Overview & Intake)', link: '/porting/' },
+      { text: 'Port a Device (Overview & Roadmap)', link: '/porting/' },
       { text: 'Stage 0 to Stage 4 Workflow', link: '/porting/stages' }
     ]
   },
@@ -54,11 +55,11 @@ export const enPortingSidebar: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: '3. Adapt Subsystems',
+    text: '3. Adapt Subsystems & Chapters',
     collapsed: false,
     items: [
       { text: 'Cross-Device Subsystem Porting', link: '/porting/subsystems' },
-      { text: 'Userspace .para & Donor Config', link: '/porting/userspace-params' }
+      { text: 'Ch.06: Userspace .para & Donor Config', link: '/porting/userspace-params' }
     ]
   }
 ]
@@ -170,6 +171,7 @@ export const zhGuideSidebar: DefaultTheme.SidebarItem[] = [
     text: '4. 常见问题与排障',
     collapsed: false,
     items: [
+      { text: '公开已知限制摘要', link: '/zh/ops/known-issues' },
       { text: '常见问题、已知限制与排障', link: '/zh/guide/faq' }
     ]
   }
@@ -180,7 +182,7 @@ export const zhPortingSidebar: DefaultTheme.SidebarItem[] = [
     text: '1. 移植总览与准备',
     collapsed: false,
     items: [
-      { text: '移植新设备（总览与准入）', link: '/zh/porting/' },
+      { text: '移植新设备（总览与路线）', link: '/zh/porting/' },
       { text: 'Stage 0 至 Stage 4 移植流程', link: '/zh/porting/stages' }
     ]
   },
@@ -192,11 +194,11 @@ export const zhPortingSidebar: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: '3. 跨机型子系统适配',
+    text: '3. 跨机型子系统与章节',
     collapsed: false,
     items: [
       { text: '子系统移植入口', link: '/zh/porting/subsystems' },
-      { text: '用户态 .para 与供体配置适配', link: '/zh/porting/userspace-params' }
+      { text: 'Ch.06 用户态 .para 与供体配置', link: '/zh/porting/userspace-params' }
     ]
   }
 ]

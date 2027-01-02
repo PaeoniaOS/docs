@@ -1,25 +1,47 @@
 ---
 title: Port a Device (Overview & Intake)
-description: Cross-device porting handbook covering the 2+2 repository split, 4-stage workflow, and silicon intake criteria.
+description: Cross-device porting handbook featuring the 10-chapter + 2-appendix HarmonyOS porting roadmap, 2+2 repository split, and silicon intake criteria.
 ---
 
 # Port a Device
 
-Use this section to port HarmonyOS or OpenHarmony to a new ARM64 or x86_64 board without duplicating `PaeoniaOS/core` or sibling silicon code. For legal and zero-blob rules, see [Compliance & BYOF Policy](/legal/compliance).
+This section specifies how to port HarmonyOS or OpenHarmony to a new ARM64 or x86_64 board without duplicating `PaeoniaOS/core` or sibling silicon code. All public zero-blob and licensing boundaries live in [Compliance & BYOF Policy](/legal/compliance).
 
 <div class="paeonia-diagram-wrap">
   <img src="/diagrams/porting-2plus2-light.svg" alt="PaeoniaOS 2+2 porting layout" class="vp-diagram-light" />
   <img src="/diagrams/porting-2plus2-dark.svg" alt="PaeoniaOS 2+2 porting layout" class="vp-diagram-dark" />
 </div>
 
-## Four Porting Phases
+## Active Porting Entries
 
-| Phase | Goal | Guide |
+| Entry | Scope | Page |
 | :--- | :--- | :--- |
-| 1. Prepare & Intake | Bootstrap `./paeonia`, verify `2+2` split | This page |
-| 2. Stage 0 to Stage 4 | Early logs -> GKI boot -> display -> HALs -> Enforcing | [Stage 0-4 Workflow](/porting/stages) |
-| 3. Describe Hardware | Author and validate `device.yaml` & capabilities | [Device Manifest Schema](/porting/manifest-schema) |
-| 4. Adapt Subsystems | DRM/KMS, GPU, Sidecar, Recovery & `.para` | [Subsystems][sub], [.para Config][para] |
+| Stage 0-4 checklist | Hardware safety, boot, display, Enforcing | [Stage 0-4 Workflow][stages] |
+| Device manifest | `device.yaml` & `capabilities.json` schema | [Device Manifest][schema] |
+| Subsystem map | Core, kernel, Sidecar & recovery bindings | [Subsystems][sub] |
+| Userspace `.para` | Ch.06 `.para` precedence & donor pruning | [Userspace .para][para] |
+
+## Porting HarmonyOS from Zero: 10 Chapters + 2 Appendices
+
+The porting handbook follows the physical boot dependency chain from hardware recon through graduation and cross-silicon reference appendices. Every chapter adheres to the 7-section normative template, RFC tone, and `resvg` dual-theme SVG rules in [`CONTRIBUTING-DOCS.md`][docs-style].
+
+| Chapter | Scope | Stage / Route | Status |
+| :--- | :--- | :--- | :--- |
+| **Ch.00** | Route selection, recon & anti-brick | `Stage 0` `/porting/recon-and-baseline` | `Planned` |
+| **Ch.01** | Kernel, GKI/KMI & OHOS subsystems | `Stage 1A` `/porting/kernel-and-abi` | `Planned` |
+| **Ch.02** | UART-less logs & Stage-1 bring-up | `Stage 1B` `/porting/early-bringup-stage1` | `Planned` |
+| **Ch.03** | Storage, `super` & first desktop | `Stage 2A` `/porting/storage-and-first-boot` | `Planned` |
+| **Ch.04** | Display VDI & Mesa/ANGLE/Hybris | `Stage 2B` `/porting/display-and-graphics` | `Planned` |
+| **Ch.05** | Bionic Sidecar & peripheral HALs | `Stage 3` `/porting/sidecar-and-hals` | `Planned` |
+| **Ch.06** | Userspace `.para` & donor config | `Stage 3B` [userspace-params][para] | `Live` |
+| **Ch.07** | Day-0 SELinux Enforcing & security | `Stage 4A` `/porting/selinux-and-security` | `Planned` |
+| **Ch.08** | Recovery, A/B anti-brick & release | `Stage 4B` `/porting/recovery-and-release` | `Planned` |
+| **Ch.09** | Decoupling, tests & org graduation | `Graduation` `/porting/testing-and-graduation` | `Planned` |
+| **App.A** | Cross-silicon delta matrix | `Cross-Cut` `/porting/silicon-delta-matrix` | `Planned` |
+| **App.B** | Boot & runtime diagnostic tree | `Cross-Cut` `/porting/troubleshooting-tree` | `Planned` |
+
+- **Reserved routes**: Planned chapters list stable semantic target paths in inline code only until authored, maintaining zero dead links across VitePress builds and `llms.txt`.
+- **Companion references**: While planned chapters roll out, consult [Stage 0-4 Workflow][stages], [Device Manifest Schema][schema], [Subsystems][sub], and [Negative Results Ledger](/reference/negative-results).
 
 ## `2+2` Repository Layout
 
@@ -47,8 +69,11 @@ cd PaeoniaOS
 ```
 
 - **Expected result**: `check-deps` exits `0` and `init --dry-run` prints the public-only checkout plan.
-- **Next step**: Follow [Stage 0 to Stage 4 Workflow](/porting/stages), or submit Stage 0/1 logs via [New Device / Silicon Intake][intake] to request a new `2+2` quartet.
+- **Next step**: Follow [Stage 0 to Stage 4 Workflow][stages], or submit Stage 0/1 logs via [New Device / Silicon Intake][intake] to request a new `2+2` quartet.
 
 [intake]: https://github.com/PaeoniaOS/.github/issues
+[stages]: /porting/stages
+[schema]: /porting/manifest-schema
 [sub]: /porting/subsystems
 [para]: /porting/userspace-params
+[docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md

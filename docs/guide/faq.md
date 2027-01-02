@@ -5,7 +5,7 @@ description: Single authoritative reference for active device limitations, early
 
 # Troubleshooting, Known Issues & FAQ
 
-This is the single authoritative troubleshooting and known-issues page for PaeoniaOS. For scope and zero-blob rules, see [Compliance & BYOF Policy](/legal/compliance).
+This is the authoritative troubleshooting and FAQ page for PaeoniaOS. For a concise summary of current repo, toolchain, and device boundaries, see [Known Limitations Summary](/ops/known-issues); for permanently ruled-out paths, see [Negative Results Ledger](/reference/negative-results); for scope and zero-blob rules, see [Compliance & BYOF Policy](/legal/compliance).
 
 ## Active Device Known Limits
 

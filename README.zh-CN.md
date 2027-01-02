@@ -37,7 +37,7 @@
 | `/zh/reference/` | `docs/{,zh/}{reference,tools,community,legal}/` | 反查枢纽、原理、工具、52 条上游参考 |
 | `/public/` | `docs/public/` | `CNAME`、`robots.txt`、品牌图标；架构图与 Schema 构建期同步 |
 
-历史路由（`/architecture/*`、`/ops/known-issues`、`/community/faq`、`/guide/porting-guide`、`/devices/manifest-schema`）保留轻量跳转页，确保零 404。
+历史兼容路由（`/architecture/*`、`/community/faq`、`/guide/porting-guide`、`/devices/manifest-schema`）继续保留零 404 导流页；`/ops/known-issues` 已升级为与 FAQ 互补的公开已知限制摘要页。
 
 ## 本地预览与检查
 
@@ -49,10 +49,11 @@ npm run docs:dev                                    # 启动本地双语预览�
 npm run docs:build                                  # 同步 SSOT + 构建静态站点并生成 llms*.txt 与 .md
 node scripts/verify_llms_artifacts.mjs              # 校验 llms*.txt、.md 镜像、零残余 Vue 标签与零 404
 python3 scripts/check_markdown_tables.py --strict-p2 # 校验 <=4 列表格与中英页面对称
+python3 -O -B scripts/check_doc_style.py              # 校验官方语体、移植章 H2 对齐、零间隔号与 NR-04
 PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --root . --profile docs # 组织统一卫生与 DCO 1.1 门禁
 ```
 
-> **CI 校验边界**：公开 GitHub Actions 仅校验 DCO 1.1、卫生门禁、Markdown 表格与双语对称（`--strict-p2`）、自动化单测（`npm test`）、构建期 SSOT 同步、VitePress 零死链构建、`CNAME`/`robots.txt` 以及生成的 `llms*.txt` / `.md` 产物；**不**校验外部第三方链接可达性、真实浏览器渲染效果或设备固件构建。
+> **CI 校验边界**：公开 GitHub Actions 仅校验 DCO 1.1、卫生门禁、Markdown 表格与双语对称（`--strict-p2`）、文档语体与 `NR-04` 门禁（`check_doc_style.py`）、自动化单测（`npm test`）、构建期 SSOT 同步、VitePress 零死链构建、`CNAME`/`robots.txt` 以及生成的 `llms*.txt` / `.md` 产物；**不**校验外部第三方链接可达性、真实浏览器渲染效果或设备固件构建。
 
 ## 参考资料与致谢
 
@@ -62,4 +63,5 @@ PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --roo
 ## 许可证与贡献
 
 - 文档正文：[`CC-BY-4.0`](LICENSE)；脚本与主题代码：[`Apache-2.0`](LICENSE-APACHE)。
+- 官方教程撰写、语体与 SVG 规范见 [`CONTRIBUTING-DOCS.md`](CONTRIBUTING-DOCS.md)。
 - 提交须带 DCO 1.1（`git commit -s`），详见 [`PaeoniaOS/.github/CONTRIBUTING.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。独立开源项目，与任何硬件厂商无隶属关系。

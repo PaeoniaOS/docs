@@ -1,25 +1,47 @@
 ---
 title: 移植新设备（总览与准入）
-description: 跨机型可复用移植总览，涵盖 2+2 仓库分层、四阶段移植路径、工作区初始化与新芯片准入流程。
+description: 跨机型可复用移植手册总览，涵盖从零移植 HarmonyOS 10 章与 2 附录路线骨架、2+2 仓库分层与新芯片准入流程。
 ---
 
 # 移植新设备
 
-本节面向将 HarmonyOS 或 OpenHarmony 移植到新 ARM64 / x86_64 硬件的开发者，帮助复用 `PaeoniaOS/core` 与同芯片代码而避免重复造轮子。零闭源与许可红线见 [开源合规与 BYOF 政策](/zh/legal/compliance)。
+本节面向将 HarmonyOS 或 OpenHarmony 移植到新 ARM64 / x86_64 硬件的开发者，规定跨芯片公共底座复用边界并避免重复造轮子。零闭源与许可红线见 [开源合规与 BYOF 政策](/zh/legal/compliance)。
 
 <div class="paeonia-diagram-wrap">
   <img src="/diagrams/porting-2plus2-zh-light.svg" alt="PaeoniaOS 2+2 移植架构与工作区同步流程" class="vp-diagram-light" />
   <img src="/diagrams/porting-2plus2-zh-dark.svg" alt="PaeoniaOS 2+2 移植架构与工作区同步流程" class="vp-diagram-dark" />
 </div>
 
-## 移植四阶段路径
+## 现役基础入口
 
-| 阶段 | 核心任务 | 页面入口 |
+| 入口 | 覆盖范围 | 页面链接 |
 | :--- | :--- | :--- |
-| 1. 准备与准入 | 初始化 `./paeonia` 与 `2+2` 分层 | 当前页面 |
-| 2. Stage 0-4 推进 | 早期日志 -> 启动 -> 送显 -> HAL -> Enforcing | [Stage 0-4 移植流程](/zh/porting/stages) |
-| 3. 描述硬件清单 | 编写并离线校验 `device.yaml` 与能力开关 | [设备清单规范](/zh/porting/manifest-schema) |
-| 4. 子系统与用户态 | 对接 DRM/KMS、GPU、Sidecar 与 `.para` 参数 | [子系统入口][sub]、[.para 配置][para] |
+| Stage 0-4 清单 | 防砖基线、引导、送显与 Enforcing | [Stage 0-4 流程][stages] |
+| 设备清单规范 | `device.yaml` 与 `capabilities.json` | [设备清单规范][schema] |
+| 子系统映射 | 核心运行时、内核、Sidecar 与恢复层 | [子系统入口][sub] |
+| 用户态 `.para` | Ch.06 `.para` 优先级与供体裁剪 | [用户态 .para][para] |
+
+## 「从零开始移植 HarmonyOS」10 章 + 2 附录路线总览
+
+移植实战手册按物理启动依赖链从 Stage 0 逐阶推进至组织准入毕业与跨芯片附录。各章撰写须遵守 [`CONTRIBUTING-DOCS.md`][docs-style] 定义的 7 段式章节骨架、RFC 规范语体与 `resvg` 双主题 SVG 审图规范。
+
+| 章节 | 主题与范围 | 阶段与路径 | 状态 |
+| :--- | :--- | :--- | :--- |
+| **Ch.00** | 路线选型、设备摸底与防砖基线 | `Stage 0` `/zh/porting/recon-and-baseline` | `规划中` |
+| **Ch.01** | 内核移植、GKI/KMI 与 OHOS 子系统 | `Stage 1A` `/zh/porting/kernel-and-abi` | `规划中` |
+| **Ch.02** | 无串口观测与 Stage-1 早期引导 | `Stage 1B` `/zh/porting/early-bringup-stage1` | `规划中` |
+| **Ch.03** | 存储、`super` 打包与首启桌面 | `Stage 2A` `/zh/porting/storage-and-first-boot` | `规划中` |
+| **Ch.04** | 显示 VDI 与 Mesa/ANGLE/Hybris | `Stage 2B` `/zh/porting/display-and-graphics` | `规划中` |
+| **Ch.05** | Bionic Sidecar 与外设 HAL 适配 | `Stage 3` `/zh/porting/sidecar-and-hals` | `规划中` |
+| **Ch.06** | 用户态 `.para` 与供体配置适配 | `Stage 3B` [userspace-params][para] | `已上线` |
+| **Ch.07** | SELinux 首启 Enforcing 与安全闭环 | `Stage 4A` `/zh/porting/selinux-and-security` | `规划中` |
+| **Ch.08** | 图形 Recovery、双槽防砖与发布 | `Stage 4B` `/zh/porting/recovery-and-release` | `规划中` |
+| **Ch.09** | 工程解耦、自动化验收与准入 | `Graduation` `/zh/porting/testing-and-graduation` | `规划中` |
+| **App.A** | 跨芯片平台差异速查矩阵 | `Cross-Cut` `/zh/porting/silicon-delta-matrix` | `规划中` |
+| **App.B** | 启动与运行期故障诊断树 | `Cross-Cut` `/zh/porting/troubleshooting-tree` | `规划中` |
+
+- **规划路径约束**：未上线章节仅以行内代码标明稳定语义路径而不生成站内超链接，确保 VitePress 构建与 `llms.txt` 保持零死链。
+- **现役配套参考**：在规划章节分批合入前，可结合 [Stage 0-4 移植流程][stages]、[设备清单规范][schema]、[子系统入口][sub] 与 [负结果台账](/zh/reference/negative-results) 推进移植。
 
 ## `2+2` 仓库分层
 
@@ -47,8 +69,11 @@ cd PaeoniaOS
 ```
 
 - **预期结果**：`check-deps` 返回 `0`，`init --dry-run` 输出仅含公开仓的拉取计划。
-- **下一步**：进入 [Stage 0 至 Stage 4 移植流程](/zh/porting/stages)，或携带 Stage 0/1 实机日志在 [New Device / Silicon Intake][intake] 申请建立新芯片 `2+2` 仓库组。
+- **下一步**：进入 [Stage 0 至 Stage 4 移植流程][stages]，或携带 Stage 0/1 实机日志在 [New Device / Silicon Intake][intake] 申请建立新芯片 `2+2` 仓库组。
 
 [intake]: https://github.com/PaeoniaOS/.github/issues
+[stages]: /zh/porting/stages
+[schema]: /zh/porting/manifest-schema
 [sub]: /zh/porting/subsystems
 [para]: /zh/porting/userspace-params
+[docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md

@@ -37,7 +37,7 @@
 | `/reference/` | `docs/{,zh/}{reference,tools,community,legal}/` | Lookup hub, concepts, CLI tools, 52 upstream refs |
 | `/public/` | `docs/public/` | `CNAME`, `robots.txt`, brand icons; diagrams & schema synced at build |
 
-Legacy routes (`/architecture/*`, `/ops/known-issues`, `/community/faq`, `/guide/porting-guide`, `/devices/manifest-schema`) remain as lightweight pointers for zero-404 compatibility.
+Legacy pointer routes (`/architecture/*`, `/community/faq`, `/guide/porting-guide`, `/devices/manifest-schema`) remain available for zero-404 compatibility; `/ops/known-issues` serves as the complementary known-limitations summary.
 
 ## Local Preview & Checks
 
@@ -49,10 +49,11 @@ npm run docs:dev                                    # Local bilingual preview se
 npm run docs:build                                  # Sync SSOT + build site + generate llms*.txt & .md
 node scripts/verify_llms_artifacts.mjs              # Verify llms*.txt, .md mirrors, zero Vue tags & zero 404s
 python3 scripts/check_markdown_tables.py --strict-p2 # Enforce <=4-col tables & bilingual symmetry
+python3 -O -B scripts/check_doc_style.py              # Enforce normative tone, porting H2 parity & NR-04
 PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --root . --profile docs # Unified org hygiene & DCO 1.1 gate
 ```
 
-> **CI Scope**: Public GitHub Actions workflows verify DCO 1.1, hygiene, Markdown table symmetry (`--strict-p2`), unit tests (`npm test`), build-time SSOT sync, VitePress dead-link builds, `CNAME`/`robots.txt`, and generated `llms*.txt` / `.md` artifacts. CI does **not** verify external third-party URLs, browser rendering, or hardware builds.
+> **CI Scope**: Public GitHub Actions workflows verify DCO 1.1, hygiene, Markdown table symmetry (`--strict-p2`), documentation style and `NR-04` compliance (`check_doc_style.py`), unit tests (`npm test`), build-time SSOT sync, VitePress dead-link builds, `CNAME`/`robots.txt`, and generated `llms*.txt` / `.md` artifacts. CI does **not** verify external third-party URLs, browser rendering, or hardware builds.
 
 ## References & Credits
 
@@ -62,4 +63,5 @@ PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --roo
 ## License & Contributing
 
 - Docs prose: [`CC-BY-4.0`](LICENSE); scripts and theme code: [`Apache-2.0`](LICENSE-APACHE).
+- Authoring & style specification for tutorials and docs: [`CONTRIBUTING-DOCS.md`](CONTRIBUTING-DOCS.md).
 - Commits require DCO 1.1 (`git commit -s`); see [`PaeoniaOS/.github/CONTRIBUTING.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md). Independent open-source project, unaffiliated with any OEM.

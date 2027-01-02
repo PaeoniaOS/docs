@@ -15,10 +15,11 @@
 - `scripts/lib/`: Decoupled shared ESM modules (`fs_safe.mjs`, `ssot_validators.mjs`, `ssot_sync_core.mjs`, `upstream_validator.mjs`, `device_yaml_header.mjs`, `docs_markdown_transform.mjs`, `releases_changelog.mjs`, `docs_aggregator.mjs`, `markdown_cleaner.mjs`, `device_catalog_md.mjs`, `llms_renderer.mjs`).
 - `scripts/sync_ssot.mjs`: Build-time SSOT sync & multi-repo docs aggregation CLI (`--local-org-root`, `--cache-dir`, `--releases-file`, `--offline`, `--check`, `--skip-docs`, `--strict-upstream`).
 - `scripts/gen_llms_artifacts.mjs`: Zero-dep ESM generator emitting `dist/llms.txt`, `dist/zh/llms.txt`, `dist/llms-full.txt`, `dist/zh/llms-full.txt`, and 1:1 `dist/<route>.md` mirrors.
-- `scripts/verify_llms_artifacts.mjs`, `scripts/tests/*.test.mjs`, `scripts/check_markdown_tables.py`, `.paeonia-hygiene.json`: Automated verification gates (`profile: docs` enforced by `PaeoniaOS/.github/scripts/hygiene_gate.py`).
+- `scripts/verify_llms_artifacts.mjs`, `scripts/tests/*.test.mjs`, `scripts/tests/test_*.py`, `scripts/check_markdown_tables.py`, `scripts/check_doc_style.py`, `CONTRIBUTING-DOCS.md`, `.paeonia-hygiene.json`: Authoring specification and automated verification gates (`profile: docs` enforced by `PaeoniaOS/.github/scripts/hygiene_gate.py`).
 
 ## 3. Clean-Container Verified Commands & CI Boundary
-- `npm test`: Runs `node --test scripts/tests/*.test.mjs` covering SSOT sync, offline cache fallback, atomic rollback, and `llms*.txt` / `.md` artifact verification.
+- `npm test`: Runs Node SSOT/LLMs tests (`scripts/tests/*.test.mjs`), Python style-gate unit tests (`scripts/tests/test_*.py`), and `scripts/check_doc_style.py`.
+- `python3 -O -B scripts/check_doc_style.py`: Enforces zero middle dots (`docs/zh/` & `CONTRIBUTING-DOCS.md`), anti-colloquial/AI cliché rules in `porting/`, EN/ZH porting H2 symmetry, and `NR-04` private-URL blocking.
 - `npm run sync:ssot`: Syncs authoritative diagrams, `device.schema.json`, and `devices.json` (supports `PAEONIA_SSOT_LOCAL_ROOT` or `--local-org-root` for local multi-repo offline builds).
 - `npm install && npm run docs:build`: Runs `sync:ssot`, builds static site, checks dead internal links, and generates `llms*.txt` + `dist/<route>.md`.
 - `node scripts/verify_llms_artifacts.mjs`: Verifies all 4 `llms*.txt` files, 100% cited `.md` routes, rendered device tables, zero residual Vue tags, zero private 404 URLs, and zero middle dots.

@@ -5,7 +5,7 @@ description: 全站唯一的公开已知限制、刷机排障、早期启动、G
 
 # 常见问题、已知限制与排障
 
-本页合并原已知问题与技术 FAQ，作为全站唯一权威排障入口。项目定位与零闭源边界见 [开源合规与 BYOF 政策](/zh/legal/compliance)。
+本页作为 PaeoniaOS 权威症状排障与技术问答入口。当前公开仓库、工具链与主力机型能力缺口速览见 [公开已知限制摘要](/zh/ops/known-issues)，已证伪禁用路径见 [负结果台账](/zh/reference/negative-results)，项目定位与零闭源边界见 [开源合规与 BYOF 政策](/zh/legal/compliance)。
 
 ## 主力机型已知限制
 

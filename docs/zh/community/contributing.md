@@ -31,7 +31,7 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 - 零闭源二进制、零 NUL 字节、零私钥与零个人 `/home/<user>/` 路径。
 - 新增源码顶部标注与仓库一致的 `SPDX-License-Identifier:`。
 - C/C++ 改动需在本地以 `-O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3` 及仓内 Sanitizer 目标（`make CC=clang verify`、`make test-sanitizers`）跑通单测以匹配 Ubuntu 24.04 CI。
-- 中英文文档同步维护且零死链。
+- 中英文文档同步维护且零死链；撰写或修订文档与移植教程时须遵循 [`CONTRIBUTING-DOCS.md`][docs-style]（7 段章节骨架、RFC 规范语体、双主题 `resvg` 审图与 `scripts/check_doc_style.py` 门禁）。
 
 ## 3. 提交与 PR 跨仓联动文档规范
 
@@ -62,3 +62,4 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 [gov]: https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.zh-CN.md
 [issues]: https://github.com/PaeoniaOS/.github/issues
 [brand]: https://github.com/PaeoniaOS/.github/blob/main/brand/BRAND.zh-CN.md
+[docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md

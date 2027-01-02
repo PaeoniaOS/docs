@@ -6,7 +6,8 @@ Operational runbooks for flashing unlocked hardware, sideloading apps, collectin
 | :--- | :--- |
 | Flashing & Anti-Brick (this page) | Slot order, UFS flush barrier, ASCII `.bat` rules |
 | [Sideload & Diagnostic Logs](/ops/sideload-and-logs) | `hdc` sideload, self-signing, log redaction |
-| [Troubleshooting & FAQ](/guide/faq) | Active device limits, boot/ABI/flashing FAQ |
+| [Known Limitations Summary](/ops/known-issues) | Active repo, device & runtime boundaries |
+| [Troubleshooting & FAQ](/guide/faq) | Flashing, early-boot, ABI & licensing Q&A |
 
 ## A/B Dynamic Partition Flashing
 

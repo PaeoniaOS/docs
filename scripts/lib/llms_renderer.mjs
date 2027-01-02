@@ -22,6 +22,7 @@ export const SECTION_ORDER = [
       'guide/storage-and-partitions.md',
       'ops/index.md',
       'ops/sideload-and-logs.md',
+      'ops/known-issues.md',
       'guide/hotbind-iteration.md',
       'guide/faq.md'
     ]
