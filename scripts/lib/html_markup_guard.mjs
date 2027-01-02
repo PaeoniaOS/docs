@@ -21,24 +21,47 @@ const BLOCK_HTML_TAG_NAMES = new Set([
   'tr', 'track', 'ul'
 ])
 
-// Strict CommonMark 0.30 Section 6.5 (Autolinks) & Section 6.6 (Raw HTML) inline atoms
+// Strict CommonMark 0.30/0.31 Section 6.5 (Autolinks) & Section 6.6 (Raw HTML) inline atoms
+// Uses ASCII control/space [\x00-\x20] per spec (matching markdown-it exactly, allowing NBSP).
 const CM_OPEN_TAG_RE =
-  /^<[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][A-Za-z0-9_.:-]*(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?)*\s*\/?>/
-const CM_CLOSE_TAG_RE = /^<\/[A-Za-z][A-Za-z0-9-]*\s*>/
+  /^<[A-Za-z][A-Za-z0-9-]*(?:[ \t\r\n]+[A-Za-z_:][A-Za-z0-9_.:-]*(?:[ \t\r\n]*=[ \t\r\n]*(?:[^"'=<>`\x00-\x20]+|'[^']*'|"[^"]*"))?)*[ \t\r\n]*\/?>/
+const CM_CLOSE_TAG_RE = /^<\/[A-Za-z][A-Za-z0-9-]*[ \t\r\n]*>/
 const CM_COMMENT_RE = /^<!--(?:>|->|[\s\S]*?-->)/
 const CM_PI_RE = /^<\?[\s\S]*?\?>/
 const CM_DECL_RE = /^<![A-Za-z]+[\s\S]*?>/
 const CM_CDATA_RE = /^<!\[CDATA\[[\s\S]*?\]\]>/
-const CM_URI_AUTOLINK_RE = /^<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*>/
+const CM_URI_AUTOLINK_RE = /^<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^<>\x00-\x20]*>/
 const CM_EMAIL_AUTOLINK_RE =
   /^<[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*>/
 const CM_SINGLE_LINE_OPEN_TAG_RE =
-  /^ {0,3}<[A-Za-z][A-Za-z0-9-]*(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*(?:[ \t]*=[ \t]*(?:[^\s"'=<>`]+|'[^'\n]*'|"[^"\n]*"))?)*[ \t]*\/?>[ \t]*$/
+  /^ {0,3}<[A-Za-z][A-Za-z0-9-]*(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*(?:[ \t]*=[ \t]*(?:[^"'=<>`\x00-\x20]+|'[^'\n]*'|"[^"\n]*"))?)*[ \t]*\/?>[ \t]*$/
 const CM_SINGLE_LINE_CLOSE_TAG_RE = /^ {0,3}<\/[A-Za-z][A-Za-z0-9-]*[ \t]*>[ \t]*$/
 const CM_HTML_BLOCK_PREFIX_RE = /^ {0,3}(?:<!--|<\?|<!\[CDATA\[|<![A-Za-z])/
+const STRICT_FENCE_OPEN_RE = /^ {0,3}(`{3,}|~{3,})(.*)$/
+const STRICT_FENCE_CLOSE_RE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/
+
+/**
+ * CommonMark Section 4.5 strict fenced code opener (max 3 leading spaces;
+ * backtick fences forbid backticks inside the info string).
+ */
+export function parseStrictFenceOpen(line) {
+  const m = String(line ?? '').match(STRICT_FENCE_OPEN_RE)
+  if (!m) return null
+  const tok = m[1]
+  const info = m[2]
+  if (tok[0] === '`' && info.includes('`')) return null
+  return { token: tok, char: tok[0], len: tok.length, info }
+}
+
+export function isStrictFenceClose(line, fenceChar, fenceLen) {
+  const m = String(line ?? '').match(STRICT_FENCE_CLOSE_RE)
+  if (!m) return false
+  const tok = m[1]
+  return tok[0] === fenceChar && tok.length >= fenceLen
+}
 
 const DANGEROUS_HTML_TAG_RE =
-  /<\s*\/?\s*(?:script|style|iframe|object|embed|svg|form|meta|base)\b/i
+  /<\s*\/?\s*(?:script|style|iframe|object|embed|svg|form|meta)\b|<\s*base\s+/i
 const DANGEROUS_PROTO_NORM_RE = /(?:javascript|vbscript):|data:text\/html/i
 const EVENT_ATTR_NAME_RE = /^on[a-z]+$/i
 const VUE_ATTR_NAME_RE = /^(?:v-[a-z][a-z0-9-]*|[:@#].+)$/i
@@ -248,8 +271,8 @@ export function findUnsafeMarkupInText(strippedText, { allowDeviceHeaderBlock = 
     const violation = auditHtmlOpenTag(tagText)
     if (violation) return violation
   }
-  if (/\bon[a-z]+\s*=/i.test(text)) return 'forbidden_event_handler'
-  if (/\bv-[a-z][a-z0-9-]*\b/i.test(text) || /(?:^|[\s"'/])@[a-zA-Z0-9_.$[\]-]+\s*=/.test(text)) {
+  if (/(?:^|[\s<"'/])on[a-z]+\s*=/i.test(text)) return 'forbidden_event_handler'
+  if (/(?:^|[\s<"'/])v-[a-z][a-z0-9-]*\b/i.test(text) || /(?:^|[\s"'/])@[a-zA-Z0-9_.$[\]-]+\s*=/.test(text)) {
     return 'forbidden_vue_directive'
   }
   if (hasDangerousProto(text)) return 'forbidden_javascript_url'

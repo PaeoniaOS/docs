@@ -14,12 +14,21 @@ import path from 'node:path'
 import {
   findUnsafeMarkupInText,
   isHtmlBlockParagraph,
+  isStrictFenceClose,
   matchCommonMarkInlineAtomEnd,
-  matchHtmlTagEnd
+  matchHtmlTagEnd,
+  parseStrictFenceOpen
 } from './html_markup_guard.mjs'
 import { MIDDLE_DOT_RE, isForbiddenPrivateRepoSegment, validateRawBase } from './ssot_validators.mjs'
 
-export { findUnsafeMarkupInText, isHtmlBlockParagraph, matchCommonMarkInlineAtomEnd, matchHtmlTagEnd }
+export {
+  findUnsafeMarkupInText,
+  isHtmlBlockParagraph,
+  isStrictFenceClose,
+  matchCommonMarkInlineAtomEnd,
+  matchHtmlTagEnd,
+  parseStrictFenceOpen
+}
 
 export const TRUSTED_GITHUB_API_HOSTS = new Set(['api.github.com'])
 export const TRUSTED_GITHUB_RAW_HOSTS = new Set(['raw.githubusercontent.com'])

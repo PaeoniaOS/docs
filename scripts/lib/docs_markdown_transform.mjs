@@ -22,13 +22,14 @@ import {
 } from './device_yaml_header.mjs'
 import {
   escapeHtmlAttr,
+  isStrictFenceClose,
+  parseStrictFenceOpen,
   splitInlineCodeSpans,
   transformOutsideInlineCode
 } from './markdown_security.mjs'
 
 export { parseSimpleDeviceYaml, renderDeviceHeaderTag, renderDeviceYamlSummary }
 
-const FENCE_RE = /^\s*(`{3,}|~{3,})(.*)$/
 const LANG_SWITCH_RE =
   /^\s*(?:\*\*English\*\*\s*\|\s*\[简体中文\]\([^)]+\)|\[English\]\([^)]+\)\s*\|\s*\*\*简体中文\*\*)\s*$/
 const IMAGE_EXT_RE = /\.(?:svg|png|jpe?g|webp|gif|ico)$/i
@@ -56,21 +57,20 @@ function splitFencedSegments(markdown) {
   let fenceLen = 0
 
   for (const line of lines) {
-    const m = line.match(FENCE_RE)
-    if (!m) {
+    if (!inCode) {
+      const open = parseStrictFenceOpen(line)
+      if (open) {
+        if (buf.length > 0) segments.push({ code: false, text: buf.join('\n') })
+        buf = [line]
+        inCode = true
+        fenceChar = open.char
+        fenceLen = open.len
+        continue
+      }
       buf.push(line)
       continue
     }
-    const tok = m[1]
-    if (!inCode) {
-      if (buf.length > 0) segments.push({ code: false, text: buf.join('\n') })
-      buf = [line]
-      inCode = true
-      fenceChar = tok[0]
-      fenceLen = tok.length
-      continue
-    }
-    if (tok[0] === fenceChar && tok.length >= fenceLen && m[2].trim() === '') {
+    if (isStrictFenceClose(line, fenceChar, fenceLen)) {
       buf.push(line)
       segments.push({ code: true, text: buf.join('\n') })
       buf = []
@@ -180,18 +180,39 @@ function stripReadmeTopChrome(text, transforms) {
   return out
 }
 
+function escapeVueChunk(chunk) {
+  let res = chunk.replace(/\{\{([\s\S]*?)\}\}/g, '&#123;&#123;$1&#125;&#125;')
+  res = res.replace(
+    /<(\/?)([A-Za-z\u4e00-\u9fff][A-Za-z0-9\u4e00-\u9fff._-]*)([^>]*)>/g,
+    (m, slash, tag, rest) => {
+      if (ALLOWED_HTML_TAGS.has(tag) || (!slash && /^https?:\/\/[^\s"'<>]+$/i.test(tag + rest))) return m
+      return `&lt;${slash}${tag}${rest}&gt;`
+    }
+  )
+  return res
+}
+
 function escapeVueInSegment(text) {
-  return transformOutsideInlineCode(text, (chunk) => {
-    let res = chunk.replace(/\{\{([\s\S]*?)\}\}/g, '&#123;&#123;$1&#125;&#125;')
-    res = res.replace(
-      /<(\/?)([A-Za-z\u4e00-\u9fff][A-Za-z0-9\u4e00-\u9fff._-]*)([^>]*)>/g,
-      (m, slash, tag, rest) => {
-        if (ALLOWED_HTML_TAGS.has(tag) || (!slash && /^https?:\/\/[^\s"'<>]+$/i.test(tag + rest))) return m
-        return `&lt;${slash}${tag}${rest}&gt;`
+  return String(text ?? '')
+    .split('\n')
+    .map((line) => {
+      if (line.trim().startsWith('|') && line.includes('|')) {
+        return line
+          .split(/(?<!\\)\|/)
+          .map((cell) => transformOutsideInlineCode(cell, escapeVueChunk))
+          .join('|')
       }
-    )
-    return res
-  })
+      return line
+    })
+    .join('\n')
+    .split(/(\n[ \t]*\n)/)
+    .map((part, idx) => {
+      if (idx % 2 === 1) return part
+      const lines = part.split('\n')
+      if (lines.every((l) => l.trim().startsWith('|') && l.includes('|'))) return part
+      return transformOutsideInlineCode(part, escapeVueChunk)
+    })
+    .join('')
 }
 
 const LINE_LINK_TOKEN_RE =
