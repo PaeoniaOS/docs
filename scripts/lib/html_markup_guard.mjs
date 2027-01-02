@@ -1,0 +1,223 @@
+// SPDX-License-Identifier: Apache-2.0
+/**
+ * Quote-aware HTML5 tag lexer and paragraph-level markup security guard.
+ *
+ * Defeats CommonMark/HTML5/Vue-3 parser differentials:
+ *   - Type 6 HTML blocks disable inline backtick stripping
+ *   - Inline HTML tags with backticks inside quoted attributes cannot open fake code spans
+ *   - Multiline opening tags, '>' inside quoted attributes, zero-whitespace adjacent
+ *     attributes, 'attr\n=' line breaks, and 'java\nscript:' / HTML-entity protocols
+ *     are all parsed at full paragraph scope via an explicit attribute state machine.
+ */
+
+const BLOCK_HTML_TAG_NAMES = new Set([
+  'address', 'article', 'aside', 'base', 'basefont', 'blockquote', 'body', 'caption',
+  'center', 'col', 'colgroup', 'dd', 'details', 'dialog', 'dir', 'div', 'dl', 'dt',
+  'fieldset', 'figcaption', 'figure', 'footer', 'form', 'frame', 'frameset',
+  'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'head', 'header', 'hr', 'html', 'iframe',
+  'legend', 'li', 'link', 'main', 'menu', 'menuitem', 'nav', 'noframes', 'ol',
+  'optgroup', 'option', 'p', 'param', 'pre', 'script', 'search', 'section',
+  'style', 'summary', 'table', 'tbody', 'td', 'tfoot', 'th', 'thead', 'title',
+  'tr', 'track', 'ul'
+])
+
+const DANGEROUS_HTML_TAG_RE =
+  /<\s*\/?\s*(?:script|style|iframe|object|embed|svg|form|meta|base)\b/i
+const DANGEROUS_PROTO_NORM_RE = /(?:javascript|vbscript):|data:text\/html/i
+const EVENT_ATTR_NAME_RE = /^on[a-z]+$/i
+const VUE_ATTR_NAME_RE = /^(?:v-[a-z][a-z0-9-]*|[:@#].+)$/i
+const STATIC_HEADER_ATTR_RE = /^  (?:model|codename|vendor|soc|form-factor|arch|stage|stage-text|summary)="[^"\r\n<>]*"$/
+const HEADER_BIND_OPEN_RE = /^  :(?:specs|links)="\[$/
+const HEADER_BIND_EMPTY_RE = /^  :(?:specs|links)="\[\]"$/
+const HEADER_ARRAY_ITEM_RE =
+  /^    \{ label: '(?:[^'\\<>]|\\.)*', (?:value|href): '(?:[^'\\<>]|\\.)*' \},?$/
+
+function isTagNameChar(ch) {
+  return /[A-Za-z0-9-]/.test(ch)
+}
+
+/**
+ * Quote-aware HTML tag end scanner starting at str[startIdx] === '<'.
+ * Returns index of closing '>' or -1 if not a valid tag start or unclosed.
+ */
+export function matchHtmlTagEnd(str, startIdx) {
+  if (str[startIdx] !== '<') return -1
+  let i = startIdx + 1
+  if (str[i] === '/') i += 1
+  if (i >= str.length || !/[A-Za-z]/.test(str[i])) return -1
+  while (i < str.length && isTagNameChar(str[i])) i += 1
+  if (i >= str.length) return -1
+  const sep = str[i]
+  if (sep !== '>' && sep !== '/' && !/\s/.test(sep)) return -1
+
+  let quote = ''
+  while (i < str.length) {
+    const ch = str[i]
+    if (quote) {
+      if (ch === quote) quote = ''
+    } else if (ch === '"' || ch === "'") {
+      quote = ch
+    } else if (ch === '>') {
+      return i
+    }
+    i += 1
+  }
+  return -1
+}
+
+export function isHtmlBlockParagraph(paraText) {
+  for (const line of String(paraText ?? '').split('\n')) {
+    const m = line.match(/^ {0,3}<\/?([A-Za-z][A-Za-z0-9-]*)(?=[\s/>]|$)/)
+    if (m && BLOCK_HTML_TAG_NAMES.has(m[1].toLowerCase())) return true
+    if (/^ {0,3}<!--/.test(line)) return true
+  }
+  return false
+}
+
+export function decodeHtmlEntitiesForProto(str) {
+  return String(str ?? '')
+    .replace(/&#x([0-9a-fA-F]+);?/gi, (_, hex) => {
+      const code = Number.parseInt(hex, 16)
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : ''
+    })
+    .replace(/&#(\d+);?/g, (_, dec) => {
+      const code = Number.parseInt(dec, 10)
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : ''
+    })
+    .replace(/&colon;/gi, ':')
+    .replace(/&(?:tab|newline|nbsp);/gi, '')
+}
+
+function hasDangerousProto(rawStr) {
+  const norm = decodeHtmlEntitiesForProto(rawStr).replace(/[\s\x00-\x1f\x7f]+/g, '')
+  return DANGEROUS_PROTO_NORM_RE.test(norm)
+}
+
+function readAttrValue(str, startIdx) {
+  let i = startIdx
+  while (i < str.length && /\s/.test(str[i])) i += 1
+  if (i >= str.length) return { value: '', next: i }
+  const q = str[i]
+  if (q === '"' || q === "'") {
+    const end = str.indexOf(q, i + 1)
+    if (end < 0) return { value: str.slice(i + 1), next: str.length }
+    return { value: str.slice(i + 1, end), next: end + 1 }
+  }
+  const begin = i
+  while (i < str.length && !/[\s>]/.test(str[i])) i += 1
+  return { value: str.slice(begin, i), next: i }
+}
+
+/**
+ * HTML5-like attribute lexer for an opening tag body (between '<tagName' and '>').
+ * Handles multiline whitespace before '=', quoted values containing '>', and
+ * zero-whitespace attributes immediately following a closing quote.
+ */
+export function parseHtmlTagAttributes(tagText) {
+  const s = String(tagText ?? '')
+  const m = s.match(/^<\s*([A-Za-z][A-Za-z0-9-]*)/)
+  if (!m) return []
+  let i = m[0].length
+  const end = s.endsWith('>') ? s.length - 1 : s.length
+  const attrs = []
+
+  while (i < end) {
+    while (i < end && /[\s/]/.test(s[i])) i += 1
+    if (i >= end) break
+    const nameStart = i
+    while (i < end && !/[\s=/>"']/.test(s[i])) i += 1
+    const name = s.slice(nameStart, i)
+    if (!name) {
+      i += 1
+      continue
+    }
+    while (i < end && /\s/.test(s[i])) i += 1
+    let value = ''
+    if (i < end && s[i] === '=') {
+      const parsed = readAttrValue(s.slice(0, end), i + 1)
+      value = parsed.value
+      i = parsed.next
+    }
+    attrs.push({ name, value })
+  }
+  return attrs
+}
+
+export function auditHtmlOpenTag(tagText) {
+  if (DANGEROUS_HTML_TAG_RE.test(tagText)) return 'forbidden_html_tag'
+  for (const { name, value } of parseHtmlTagAttributes(tagText)) {
+    if (EVENT_ATTR_NAME_RE.test(name)) return 'forbidden_event_handler'
+    if (VUE_ATTR_NAME_RE.test(name)) return 'forbidden_vue_directive'
+    if (value && hasDangerousProto(value)) return 'forbidden_javascript_url'
+  }
+  return null
+}
+
+function isSafeGeneratedDeviceHeader(paraText) {
+  const lines = String(paraText ?? '').split('\n')
+  if (lines.length < 3 || lines[0] !== '<DeviceHeader' || lines[lines.length - 1] !== '/>') return false
+  let inArray = false
+  for (let i = 1; i < lines.length - 1; i += 1) {
+    const ln = lines[i]
+    if (hasDangerousProto(ln)) return false
+    if (!inArray) {
+      if (STATIC_HEADER_ATTR_RE.test(ln) || HEADER_BIND_EMPTY_RE.test(ln)) continue
+      if (HEADER_BIND_OPEN_RE.test(ln)) {
+        inArray = true
+        continue
+      }
+      return false
+    }
+    if (ln === '  ]"') {
+      inArray = false
+      continue
+    }
+    if (!HEADER_ARRAY_ITEM_RE.test(ln)) return false
+  }
+  return !inArray
+}
+
+function extractOpenTagSpans(text) {
+  const spans = []
+  let i = 0
+  while (i < text.length) {
+    if (text[i] !== '<') {
+      i += 1
+      continue
+    }
+    const next = text[i + 1]
+    if (!next || !/[A-Za-z]/.test(next)) {
+      i += 1
+      continue
+    }
+    const endIdx = matchHtmlTagEnd(text, i)
+    if (endIdx >= 0) {
+      spans.push(text.slice(i, endIdx + 1))
+      i = endIdx + 1
+      continue
+    }
+    // Unclosed opening tag: audit remainder of paragraph fail-closed
+    if (/^<[A-Za-z][A-Za-z0-9-]*(?:\s|$)/.test(text.slice(i))) {
+      spans.push(text.slice(i))
+      break
+    }
+    i += 1
+  }
+  return spans
+}
+
+export function findUnsafeMarkupInText(strippedText, { allowDeviceHeaderBlock = false } = {}) {
+  const text = String(strippedText ?? '')
+  if (allowDeviceHeaderBlock && isSafeGeneratedDeviceHeader(text)) return null
+  if (DANGEROUS_HTML_TAG_RE.test(text)) return 'forbidden_html_tag'
+  for (const tagText of extractOpenTagSpans(text)) {
+    const violation = auditHtmlOpenTag(tagText)
+    if (violation) return violation
+  }
+  if (/\bon[a-z]+\s*=/i.test(text)) return 'forbidden_event_handler'
+  if (/\bv-[a-z][a-z0-9-]*\b/i.test(text) || /(?:^|[\s"'/])@[a-zA-Z0-9_.$[\]-]+\s*=/.test(text)) {
+    return 'forbidden_vue_directive'
+  }
+  if (hasDangerousProto(text)) return 'forbidden_javascript_url'
+  return null
+}

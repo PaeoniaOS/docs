@@ -680,3 +680,53 @@ test('security P1-3A/B: blocks multiline CommonMark backtick bypass, full Vue di
     'https://github.com/PaeoniaOS/core/releases/tag/v1.0%28beta%29'
   )
 })
+
+test('security R3: blocks CommonMark Type-6 HTML block & attr-backtick bypasses and multiline/quoted-gt/zero-ws HTML5+Vue vectors', () => {
+  const entry = {
+    lang: 'en',
+    source: { org: 'PaeoniaOS', repo: 'core', ref: 'main', path: 'README.md' },
+    frontmatter: { title: 'Core', description: 'Core docs' },
+    transforms: {}
+  }
+
+  // P1-3A PoC-1: CommonMark Type 6 HTML block with backticks around script/onerror
+  for (const raw of [
+    '<div>`<script>alert(1)</script>`</div>',
+    '<div>`<img src="x" onerror="alert(1)">`</div>'
+  ]) {
+    assert.throws(() => validateUpstreamMarkdown(`# T\n\n${raw}\n`, 'html-block.md'), /forbidden_/)
+    const transformed = transformUpstreamMarkdown(`# T\n\n${raw}\n`, entry)
+    assert.doesNotMatch(transformed, /<script>/i)
+    if (raw.includes('onerror')) {
+      assert.throws(() => validateUpstreamMarkdown(transformed, 'html-block-xf.md'), /forbidden_event_handler/)
+    }
+  }
+
+  // P1-3A PoC-2: Inline HTML attribute containing a backtick paired with trailing backtick
+  const attrBacktick = '<a title="`"><script>alert(1)</script></a>`'
+  assert.throws(() => validateUpstreamMarkdown(`# T\n\n${attrBacktick}\n`, 'attr-bt.md'), /forbidden_html_tag/)
+  const xfAttrBt = transformUpstreamMarkdown(`# T\n\n${attrBacktick}\n`, entry)
+  assert.match(xfAttrBt, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/)
+
+  // P1-3B PoC-1..4: Multiline open tag, quoted '>' in attr, 'attr\n=', 'java\nscript:', zero-ws adjacent attrs
+  const vectors = [
+    { md: '<a :href="alert(1)"\n>click</a>', expect: /forbidden_vue_directive/ },
+    { md: '<a\n  id="x" :href="alert(1)"\n>click</a>', expect: /forbidden_vue_directive/ },
+    { md: '<a title="a>b" :href="alert(1)">click</a>', expect: /forbidden_vue_directive/ },
+    { md: '<img src="x" onerror\n="alert(1)">', expect: /forbidden_event_handler/ },
+    { md: '<div @click\n="alert(1)">x</div>', expect: /forbidden_vue_directive/ },
+    { md: '<a href="java\nscript:alert(1)">click</a>', expect: /forbidden_javascript_url/ },
+    { md: '<div id="x"@click="alert(1)">x</div>', expect: /forbidden_vue_directive/ },
+    { md: '<div id="x":title="alert(1)">x</div>', expect: /forbidden_vue_directive/ },
+    { md: '<div id="x"onclick="alert(1)">x</div>', expect: /forbidden_event_handler/ }
+  ]
+  for (const { md, expect } of vectors) {
+    assert.throws(() => validateUpstreamMarkdown(`# T\n\n${md}\n`, 'r3-vec.md'), expect, `raw failed: ${md}`)
+    const xf = transformUpstreamMarkdown(`# T\n\n${md}\n`, entry)
+    assert.throws(() => validateUpstreamMarkdown(xf, 'r3-xf.md'), expect, `transformed failed: ${md}`)
+  }
+
+  // Legitimate HTML with '#' or ':' inside quoted attribute values must NOT false-positive
+  const safeHtml = '# T\n\n<a href="https://paeoniaos.com/guide/#sec=1" title="note: ok">link</a>\n'
+  assert.equal(validateUpstreamMarkdown(safeHtml, 'safe-html.md').ok, true)
+})

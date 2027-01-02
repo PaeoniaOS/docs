@@ -15,7 +15,9 @@ import {
   LEGACY_DOCS_URL_RE,
   MACOS_USER_HOME_RE,
   findPrivateRepoUrlViolation,
+  findUnsafeMarkupInText,
   findUnsafeMarkupViolation,
+  isHtmlBlockParagraph,
   splitInlineCodeSpans,
   stripInlineCodeSpans,
   stripInlineCodeSpansPreserveLines,
@@ -345,24 +347,27 @@ function inspectTableBlock(tblLines, startLine, label, strictP2) {
 
 function scanParagraphMarkup(paraLines, startLine, label, errs, allowGeneratedDeviceHeader, headerState) {
   if (paraLines.length === 0) return
-  const multiStripped = stripInlineCodeSpansPreserveLines(paraLines.join('\n')).split('\n')
+  const paraText = paraLines.join('\n')
+  if (allowGeneratedDeviceHeader && !headerState.used && paraLines[0] === '<DeviceHeader') {
+    headerState.used = true
+    const headerViolation = findUnsafeMarkupInText(paraText, { allowDeviceHeaderBlock: true })
+    if (headerViolation) errs.push(`${headerViolation}:${label}:L${startLine}`)
+    return
+  }
+
+  const htmlBlock = isHtmlBlockParagraph(paraText)
+  const strippedPara = stripInlineCodeSpansPreserveLines(paraText, { htmlBlock })
+  const paraViolation = findUnsafeMarkupInText(strippedPara)
+  if (paraViolation) {
+    errs.push(`${paraViolation}:${label}:L${startLine}`)
+    return
+  }
+
+  // Fail-closed single-line view union to also catch isolated single-line payloads
   for (let idx = 0; idx < paraLines.length; idx += 1) {
-    const rawLine = paraLines[idx]
-    if (allowGeneratedDeviceHeader && !headerState.used && !headerState.inHeader && rawLine === '<DeviceHeader') {
-      headerState.inHeader = true
-      headerState.used = true
-      continue
-    }
-    const allowBind = headerState.inHeader
-    if (headerState.inHeader && rawLine === '/>') {
-      headerState.inHeader = false
-      continue
-    }
-    const singleStripped = stripInlineCodeSpans(rawLine)
-    const vMulti = findUnsafeMarkupViolation(multiStripped[idx] ?? '', { allowDeviceHeaderBind: allowBind })
-    const vSingle = findUnsafeMarkupViolation(singleStripped, { allowDeviceHeaderBind: allowBind })
-    const violation = vMulti || vSingle
-    if (violation) errs.push(`${violation}:${label}:L${startLine + idx}`)
+    const singleStripped = stripInlineCodeSpans(paraLines[idx], { htmlBlock })
+    const vSingle = findUnsafeMarkupInText(singleStripped)
+    if (vSingle) errs.push(`${vSingle}:${label}:L${startLine + idx}`)
   }
 }
 
