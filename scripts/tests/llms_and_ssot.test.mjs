@@ -265,10 +265,11 @@ test('local multi-repo sync populates diagrams, schema, catalog and detects drif
   }
 })
 
-test('real sibling multi-repo workspace syncs all 22 diagrams, tv/external_upstream schema, and devices.json', async () => {
+test('real sibling multi-repo workspace syncs all 22 diagrams, tv/external_upstream schema, and devices.json', async (t) => {
   const workspaceRoot = path.resolve(REPO_ROOT, '..', '..')
   const manifestPath = path.join(workspaceRoot, 'PaeoniaOS', '.github', 'brand', 'manifest.json')
   if (!fs.existsSync(manifestPath)) {
+    t.skip('sibling PaeoniaOS/.github repo not present in single-repo checkout')
     return
   }
   const tmp = makeTempDir('paeonia-ssot-live-')
@@ -480,6 +481,20 @@ test('negative: rejects path traversal and symlink sources or targets', async ()
   }
 })
 
+function findTmpFiles(dir) {
+  const found = []
+  if (!fs.existsSync(dir)) return found
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      found.push(...findTmpFiles(full))
+    } else if (entry.name.endsWith('.tmp')) {
+      found.push(full)
+    }
+  }
+  return found
+}
+
 test('negative: injected mid-commit failure rolls back modified and newly created targets atomically', async () => {
   const tmp = makeTempDir('paeonia-ssot-rollback-')
   try {
@@ -489,20 +504,156 @@ test('negative: injected mid-commit failure rolls back modified and newly create
     const newDiag = path.join(repo, 'docs', 'public', 'diagrams', 'recovery-architecture.svg')
     writeFileEnsure(existingDiag, '<svg>ORIGINAL_SENTINEL</svg>\n')
 
+    let sawNewDiagCreated = false
     await assert.rejects(
       syncSsot({
         repoRoot: repo,
         localOrgRoot: orgRoot,
         onBeforeWrite: (_snap, idx) => {
-          if (idx === 1) throw new Error('EIO_INJECTED_MID_COMMIT')
+          if (idx === 2) {
+            assert.equal(fs.existsSync(newDiag), true, 'newDiag must already be materialized before fault injection')
+            assert.notEqual(fs.readFileSync(existingDiag, 'utf8'), '<svg>ORIGINAL_SENTINEL</svg>\n')
+            sawNewDiagCreated = true
+            throw new Error('EIO_INJECTED_MID_COMMIT')
+          }
         }
       }),
       /EIO_INJECTED_MID_COMMIT/
     )
 
+    assert.equal(sawNewDiagCreated, true)
     assert.equal(fs.readFileSync(existingDiag, 'utf8'), '<svg>ORIGINAL_SENTINEL</svg>\n')
     assert.equal(fs.existsSync(newDiag), false)
     assert.equal(fs.existsSync(path.join(repo, 'docs/.vitepress/generated/devices.json')), false)
+    assert.deepEqual(findTmpFiles(repo), [])
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true })
+  }
+})
+
+test('negative: validates soc/device external_upstream, .git/slash private bypasses, and rawBase/ref', async () => {
+  const tmp = makeTempDir('paeonia-ssot-ext-')
+  try {
+    const badUpstreams = [
+      null,
+      'https://github.com/ext/repo',
+      { org: 'ext', repo: 'r', url: 'http://github.com/ext/r' },
+      { org: 'ext', repo: 'r', url: 'https://localhost/ext/r' },
+      { org: 'ext', repo: 'r', url: 'https://user:pass@github.com/ext/r' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ext/r?token=1' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ext/r#frag' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ext/../secret' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ExampleOrg/demo-firmware.git/' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ExampleOrg/demo-overlay.git' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ExampleOrg/demo-private/' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ExampleOrg/demo-dev.git/' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ExampleOrg/qualcomm-common.git/' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ExampleOrg/demo%2dfirmware/' },
+      { org: 'ext', repo: 'demo-firmware', url: 'https://github.com/ext/public-repo' },
+      { org: 'ext\nbad', repo: 'r', url: 'https://github.com/ext/r' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ext/r', ref: 'main..dev' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ext/r', notes: 'bad\x07ctrl' },
+      { org: 'ext', repo: 'r', url: 'https://github.com/ext/r', notes: 'bad\u00b7dot' }
+    ]
+
+    for (let i = 0; i < badUpstreams.length; i += 1) {
+      const ws = buildMockUpstreamWorkspace(path.join(tmp, `soc-${i}`))
+      ws.devicesCatalog.socs[0].external_upstream = badUpstreams[i]
+      fs.writeFileSync(
+        path.join(ws.orgRoot, 'PaeoniaOS', 'devices', 'catalog', 'devices.json'),
+        JSON.stringify(ws.devicesCatalog),
+        'utf8'
+      )
+      await assert.rejects(
+        syncSsot({ repoRoot: path.join(tmp, `out-soc-${i}`), localOrgRoot: ws.orgRoot }),
+        /invalid_external_upstream|invalid_git_ref|devices_catalog_middle_dot|devices_catalog_private_url/
+      )
+    }
+
+    const wsDev = buildMockUpstreamWorkspace(path.join(tmp, 'dev-fw-bypass'))
+    wsDev.devicesCatalog.devices[1].external_upstream = {
+      org: 'ExampleOrg',
+      repo: 'demo-ohos',
+      url: 'https://github.com/ExampleOrg/demo-board-firmware.git/'
+    }
+    fs.writeFileSync(
+      path.join(wsDev.orgRoot, 'PaeoniaOS', 'devices', 'catalog', 'devices.json'),
+      JSON.stringify(wsDev.devicesCatalog),
+      'utf8'
+    )
+    await assert.rejects(
+      syncSsot({ repoRoot: path.join(tmp, 'out-dev-fw'), localOrgRoot: wsDev.orgRoot }),
+      /invalid_external_upstream_private_url/
+    )
+
+    const wsGood = buildMockUpstreamWorkspace(path.join(tmp, 'good-base'))
+    for (const badRef of ['../main', 'main..dev', 'main?x=1', 'main#frag', 'main\\bad', 'main branch', '-flag']) {
+      await assert.rejects(
+        syncSsot({ repoRoot: path.join(tmp, 'out-ref'), localOrgRoot: wsGood.orgRoot, ref: badRef }),
+        /invalid_git_ref/
+      )
+    }
+    for (const badBase of [
+      'http://raw.githubusercontent.com',
+      'https://user:pass@raw.githubusercontent.com',
+      'https://raw.githubusercontent.com?q=1',
+      'https://raw.githubusercontent.com#frag',
+      'https://localhost'
+    ]) {
+      await assert.rejects(
+        syncSsot({ repoRoot: path.join(tmp, 'out-base'), localOrgRoot: wsGood.orgRoot, rawBase: badBase }),
+        /invalid_raw_base/
+      )
+    }
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true })
+  }
+})
+
+test('negative: verifyLlmsArtifacts rejects path traversal and symlink cited .md routes', async () => {
+  const tmp = makeTempDir('paeonia-llms-cited-sec-')
+  try {
+    const { orgRoot } = buildMockUpstreamWorkspace(tmp)
+    const repo = path.join(tmp, 'docs-site')
+    const outDir = path.join(tmp, 'dist')
+    const outsideMd = path.join(tmp, 'outside.md')
+    fs.writeFileSync(outsideMd, '# Outside Secret\n', 'utf8')
+    buildMinimalDocsTree(repo)
+
+    await syncSsot({ repoRoot: repo, localOrgRoot: orgRoot, cacheDir: path.join(tmp, 'cache') })
+    await generateLlmsArtifacts({ docsDir: path.join(repo, 'docs'), outDir, siteOrigin: SITE_ORIGIN })
+
+    // 1. Path traversal cited in llms.txt must fail even though outside.md exists
+    const llmsPath = path.join(outDir, 'llms.txt')
+    const origLlms = fs.readFileSync(llmsPath, 'utf8')
+    fs.writeFileSync(llmsPath, `${origLlms}\n- [Escape](${SITE_ORIGIN}/../outside.md)\n`, 'utf8')
+    const resTraversal = verifyLlmsArtifacts({
+      docsDir: path.join(repo, 'docs'),
+      outDir,
+      requireHtml: false,
+      minFullBytes: 100
+    })
+    assert.equal(resTraversal.ok, false)
+    assert.ok(
+      resTraversal.failures.some((f) => f.includes('unsafe_or_missing_cited_md_route:') && f.includes('path_traversal')),
+      `unexpected failures: ${resTraversal.failures.join(', ')}`
+    )
+
+    // 2. Symlink cited in llms.txt pointing to outside.md must fail
+    const symMd = path.join(outDir, 'symlink-escape.md')
+    fs.symlinkSync(outsideMd, symMd)
+    fs.writeFileSync(llmsPath, `${origLlms}\n- [Sym](${SITE_ORIGIN}/symlink-escape.md)\n`, 'utf8')
+    const resSymlink = verifyLlmsArtifacts({
+      docsDir: path.join(repo, 'docs'),
+      outDir,
+      requireHtml: false,
+      minFullBytes: 100
+    })
+    assert.equal(resSymlink.ok, false)
+    assert.ok(
+      resSymlink.failures.some((f) => f.includes('unsafe_or_missing_cited_md_route:') && f.includes('symlink_rejected')),
+      `unexpected failures: ${resSymlink.failures.join(', ')}`
+    )
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true })
   }
