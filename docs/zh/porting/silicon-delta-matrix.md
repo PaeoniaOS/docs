@@ -9,7 +9,7 @@ description: 跨章节速查附录：对照小米 XRING O1、高通 Snapdragon�
 
 ::: info 附录适用范围与合规提示
 - **适用对象**：开展路线选型（[Ch.00][ch00]）或准备合入芯片仓（[Ch.09][ch09]）的设备移植开发者。
-- **覆盖芯片族群**：小米 XRING O1、高通 Snapdragon（`SM8250`/`SM8550`/`SM8750`/`SM8850`）、联发科 Dimensity/TV（`MT6891`/`MT5895`）与华为海思 Charlotte（`Kirin 9000S/9000C`）。
+- **覆盖芯片族群**：小米 XRING O1、高通 Snapdragon（`SM8250`/`SM8475`/`SM8550`/`SM8750`/`SM8850`）、联发科 Dimensity/TV（`MT6891`/`MT5895`）与华为海思 Charlotte（`Kirin 9000S/9000C`）。
 - **私有仓引用红线（`NR-04`）**：共享私有仓 `PaeoniaOS-Devices/qualcomm-common` 仅允许以行内代码标示，严禁出现可点击超链接。
 :::
 
@@ -55,7 +55,7 @@ description: 跨章节速查附录：对照小米 XRING O1、高通 Snapdragon�
 | 联发科 Dimensity/TV | `DJSC` + `nvdata` 只读 | 原厂 TEE 不可达 `Fail-Closed` | `mediatek-<soc>-{bsp,kernel}` |
 | 华为海思 Charlotte | 原生 HAL（零 Sidecar） | 复用原生安全域 | [`hisilicon-charlotte-bsp`][hisi-bsp] |
 
-- **高通共享私有仓约束（`NR-04`）**：高通系机型（`SM8250`/`SM8550`/`SM8750`/`SM8850`）除各自公开 `<vendor>-<soc>-{bsp,kernel}` 外，共享私有仓 `PaeoniaOS-Devices/qualcomm-common`，全部公开文档仅允许以行内代码引用该仓库名。
+- **高通共享私有仓约束（`NR-04`）**：高通系机型（`SM8250`/`SM8475`/`SM8550`/`SM8750`/`SM8850`）除各自公开 `<vendor>-<soc>-{bsp,kernel}` 外，共享私有仓 `PaeoniaOS-Devices/qualcomm-common`，全部公开文档仅允许以行内代码引用该仓库名。
 - **安全同权基线（[Ch.05][ch05]、[Ch.07][ch07]）**：所有类型 1 跨内核平台均须将基带与射频校准分区锁死 `ro,norecovery`，将闭源非 GPU HAL 隔离进 `DJSC` Sidecar，实现 Day-0 `Enforcing=1` 零 `neverallow`，并在硬件 TEE 不可达时双端严格 `Fail-Closed`。
 
 ## 5. 100% 跨芯片共享不变层清单

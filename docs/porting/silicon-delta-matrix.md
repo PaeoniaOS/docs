@@ -9,7 +9,7 @@ This appendix provides a cross-silicon lookup matrix for porters bringing up new
 
 ::: info Appendix Scope & Compliance
 - **Audience**: Device porters selecting routes ([Ch.00][ch00]) or graduating silicon repositories ([Ch.09][ch09]).
-- **Covered Silicon Families**: Xiaomi XRING O1, Qualcomm Snapdragon (`SM8250`/`SM8550`/`SM8750`/`SM8850`), MediaTek Dimensity/TV (`MT6891`/`MT5895`), and HiSilicon Charlotte (`Kirin 9000S/9000C`).
+- **Covered Silicon Families**: Xiaomi XRING O1, Qualcomm Snapdragon (`SM8250`/`SM8475`/`SM8550`/`SM8750`/`SM8850`), MediaTek Dimensity/TV (`MT6891`/`MT5895`), and HiSilicon Charlotte (`Kirin 9000S/9000C`).
 - **Private Repository Rule (`NR-04`)**: Shared private repositories such as `PaeoniaOS-Devices/qualcomm-common` are cited strictly as inline code slugs with zero clickable links.
 :::
 
@@ -55,7 +55,7 @@ Across all four silicon families, porting effort splits into three strict bands:
 | MediaTek Dimensity/TV | `DJSC` + `nvdata` `ro` | Absent TEE -> `Fail-Closed` | `mediatek-<soc>-{bsp,kernel}` |
 | HiSilicon Charlotte | Native HALs (no Sidecar) | Native security domain | [`hisilicon-charlotte-bsp`][hisi-bsp] |
 
-- **Qualcomm shared private code (`NR-04`)**: Qualcomm targets (`SM8250`/`SM8550`/`SM8750`/`SM8850`) share common private bring-up assets in `PaeoniaOS-Devices/qualcomm-common` alongside their public `<vendor>-<soc>-{bsp,kernel}` pair. Public docs MUST reference `PaeoniaOS-Devices/qualcomm-common` strictly as inline code.
+- **Qualcomm shared private code (`NR-04`)**: Qualcomm targets (`SM8250`/`SM8475`/`SM8550`/`SM8750`/`SM8850`) share common private bring-up assets in `PaeoniaOS-Devices/qualcomm-common` alongside their public `<vendor>-<soc>-{bsp,kernel}` pair. Public docs MUST reference `PaeoniaOS-Devices/qualcomm-common` strictly as inline code.
 - **Security parity ([Ch.05][ch05], [Ch.07][ch07])**: All Type 1 boards lock baseband and RF calibration partitions `ro,norecovery`, isolate closed non-GPU HALs behind `DJSC`, enforce Day-0 SELinux `Enforcing=1` with zero `neverallow`, and return explicit `Fail-Closed` errors when vendor hardware TEE is unreachable.
 
 ## 5. 100% Cross-Silicon Shared Invariant Layer
