@@ -24,7 +24,7 @@ description: PaeoniaOS/core 五大跨芯片用户态子系统的目录映射、�
 ```bash
 git clone https://github.com/PaeoniaOS/core.git
 cd core
-python3 scripts/check_hygiene.py
+../.github/scripts/hygiene_gate.py --root . --profile core
 make -C device-parts/bootanimation/native-player test-cpu
 ```
 

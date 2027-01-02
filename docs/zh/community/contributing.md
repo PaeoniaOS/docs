@@ -21,7 +21,7 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 
 | 仓库分组 | 本地验证命令 |
 | :--- | :--- |
-| 含 `check_hygiene.py` 仓（13 座） | `python3 scripts/check_hygiene.py` + `make` / `unittest` |
+| 全部公开仓（16 座） | `./paeonia hygiene`（`hygiene_gate.py`）+ `make` / `unittest` |
 | 主仓、复用池与 Charlotte（6 座） | `ci.yml` + `reusable-hygiene-gate.yml`（或 `make verify`） |
 | 组织治理 `.github` 仓（2 座） | `hygiene-selfcheck.yml`（YAML 与 `CODEOWNERS`） |
 | 无线伴生仓（`mt6639`） | 脚本 `sh -n` + `unittest discover -s tests` |

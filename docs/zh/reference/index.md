@@ -45,8 +45,8 @@ description: 三张紧凑反查表打通改动目标、归口仓库与源码路�
 | GKI 内核与 `.ko` | `gki-abi-gate` 与 `gki-kcfi-ko-gate` | 退出码 `0`，零漂移 |
 | 恢复环境（C11） | `make CC=clang verify` | 三模式清理器 PASS |
 | 可选扩展插件 | `make hygiene && make all && make test` | 卫生与单测 PASS |
-| 官网文档与死链 | `npm run docs:build` + `check_hygiene.py` | 零死链，PASS |
-| 任意公开仓 PR | `python3 scripts/check_hygiene.py` | `HYGIENE_GATE=PASS` |
+| 官网文档与死链 | `npm run docs:build` + `hygiene_gate.py` | 零死链，PASS |
+| 任意公开仓 PR | `./paeonia hygiene --target .` | `HYGIENE_GATE=PASS` |
 
 [r-ctr]: /zh/reference/contracts
 [r-neg]: /zh/reference/negative-results

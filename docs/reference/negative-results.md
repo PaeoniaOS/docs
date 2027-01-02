@@ -63,7 +63,7 @@ This ledger records publicly verifiable engineering paths that have been tested 
 ### `NR-07`: UTF-8 Text or `chcp 65001` Inside Standalone Windows `.bat` Scripts
 
 - **Falsified path**: Embedding non-ASCII strings, UTF-8 BOM, or `chcp 65001` in standalone `.bat` flashing helpers.
-- **Verified root cause**: `cmd.exe` miscalculates batch file byte offsets under `chcp 65001`, causing label jumps and quoted prompts to fail mid-script; `check_hygiene.py` rejects non-ASCII or LF-only `.bat` files.
+- **Verified root cause**: `cmd.exe` miscalculates batch file byte offsets under `chcp 65001`, causing label jumps and quoted prompts to fail mid-script; the unified `PaeoniaOS/.github` `hygiene_gate.py` rejects non-ASCII or LF-only `.bat` files.
 - **Required alternative**: Keep standalone `.bat` files 100% 7-bit ASCII with `CRLF` endings and no BOM; place localized instructions in Markdown or UTF-8-BOM PowerShell scripts.
 
 ### `NR-08`: Assuming RFC Scaffolds or Dry-Run Planners Produce Flashable Images

@@ -28,7 +28,7 @@ Map each hardware subsystem to its reusable cross-silicon base, SoC-level bindin
 
 ## Checklist Before Opening a Ready PR
 
-1. Keep PR as `Draft` until local verification passes (`check_hygiene.py`, host sanitizers, or `gki-sdk` gates).
+1. Keep PR as `Draft` until local verification passes (`./paeonia hygiene` / `PaeoniaOS/.github` `hygiene_gate.py`, host sanitizers, or `gki-sdk` gates).
 2. Keep `Apache-2.0` userland physically isolated from `GPL-2.0-only` kernel trees across Linux UAPI.
 3. Follow the 6-point cross-repo sync checklist in [Contributing & Sync Policy](/community/contributing) when device stage or public repos change.
 
