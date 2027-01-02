@@ -11,8 +11,9 @@
 - `docs/.vitepress/config.mts` & `docs/.vitepress/sidebar.mts`: Site config, bilingual sidebars, `transformHead` (`<link rel="alternate" type="text/markdown">`), and `buildEnd` hook.
 - `docs/.vitepress/theme/`: Data-driven Vue components (`HomeShowcase.vue`, `RepoGrid.vue`, `DeviceCatalog.vue`, `DeviceHeader.vue`, `ArchitectureDiagram.vue`, `StageBadge.vue`).
 - `docs/public/`: Tracked static assets (`CNAME`, `robots.txt`, `icons/*.svg`, core brand SVGs). Build-time synced `docs/public/diagrams/*.svg`, `docs/public/schemas/device.schema.json`, and `docs/.vitepress/generated/devices.json` are gitignored and populated by `scripts/sync_ssot.mjs`. Do NOT re-add manual `docs/public/llms.txt`.
-- `scripts/lib/`: Decoupled shared ESM modules (`fs_safe.mjs`, `ssot_sync_core.mjs`, `markdown_cleaner.mjs`, `device_catalog_md.mjs`, `llms_renderer.mjs`).
-- `scripts/sync_ssot.mjs`: Build-time SSOT sync CLI (`--local-org-root`, `--cache-dir`, `--offline`, `--check`) consuming `PaeoniaOS/.github/brand/manifest.json`, `PaeoniaOS/devices/catalog/devices.json`, and `PaeoniaOS/builder/schemas/device.schema.json`.
+- `docs-sources.json`: Explicit SSOT manifest declaring the 20 build-time aggregated bilingual pages (`tools/*`, `devices/{xiaomi-dijun,huawei-qingyun-l420x}`, `legal/compliance`, `porting/stages`, and GitHub Releases `community/changelog`).
+- `scripts/lib/`: Decoupled shared ESM modules (`fs_safe.mjs`, `ssot_validators.mjs`, `ssot_sync_core.mjs`, `upstream_validator.mjs`, `device_yaml_header.mjs`, `docs_markdown_transform.mjs`, `releases_changelog.mjs`, `docs_aggregator.mjs`, `markdown_cleaner.mjs`, `device_catalog_md.mjs`, `llms_renderer.mjs`).
+- `scripts/sync_ssot.mjs`: Build-time SSOT sync & multi-repo docs aggregation CLI (`--local-org-root`, `--cache-dir`, `--releases-file`, `--offline`, `--check`, `--skip-docs`, `--strict-upstream`).
 - `scripts/gen_llms_artifacts.mjs`: Zero-dep ESM generator emitting `dist/llms.txt`, `dist/zh/llms.txt`, `dist/llms-full.txt`, `dist/zh/llms-full.txt`, and 1:1 `dist/<route>.md` mirrors.
 - `scripts/verify_llms_artifacts.mjs`, `scripts/tests/*.test.mjs`, `scripts/check_markdown_tables.py`, `.paeonia-hygiene.json`: Automated verification gates (`profile: docs` enforced by `PaeoniaOS/.github/scripts/hygiene_gate.py`).
 

@@ -5,4 +5,25 @@ docs/.vitepress/generated/
 docs/public/diagrams/
 docs/public/schemas/
 .cache/ssot/
+# Build-time aggregated SSOT pages (generated from docs-sources.json via sync_ssot.mjs)
+docs/tools/builder.md
+docs/zh/tools/builder.md
+docs/tools/core.md
+docs/zh/tools/core.md
+docs/tools/gki-sdk.md
+docs/zh/tools/gki-sdk.md
+docs/tools/plugins.md
+docs/zh/tools/plugins.md
+docs/tools/recovery.md
+docs/zh/tools/recovery.md
+docs/devices/xiaomi-dijun.md
+docs/zh/devices/xiaomi-dijun.md
+docs/devices/huawei-qingyun-l420x.md
+docs/zh/devices/huawei-qingyun-l420x.md
+docs/legal/compliance.md
+docs/zh/legal/compliance.md
+docs/porting/stages.md
+docs/zh/porting/stages.md
+docs/community/changelog.md
+docs/zh/community/changelog.md
 .DS_Store
