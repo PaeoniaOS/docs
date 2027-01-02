@@ -12,42 +12,72 @@
 
 import path from 'node:path'
 import { readBufferSafe, readCacheBuffer } from './fs_safe.mjs'
-import { MIDDLE_DOT_RE, PRIVATE_URL_RE, parseJsonBuffer } from './ssot_validators.mjs'
-import { validateApiBase, validateRepoIdentity } from './upstream_validator.mjs'
+import {
+  FORBIDDEN_CONTENT_RE,
+  HOST_USER_HOME_RE,
+  LEGACY_DOCS_ANY_RE,
+  MACOS_USER_HOME_RE,
+  TRUSTED_GITHUB_API_HOSTS,
+  isPrivateRepoUrl,
+  isTrustedGithubTokenHost,
+  redactPrivateRepoUrls,
+  safeDecodeIterative,
+  stripNestedHtmlTags,
+  validateApiBase
+} from './markdown_security.mjs'
+import { MIDDLE_DOT_RE, parseJsonBuffer } from './ssot_validators.mjs'
+import { validateRepoIdentity } from './upstream_validator.mjs'
 
 export const DEFAULT_GITHUB_API_BASE = 'https://api.github.com'
 export const RELEASES_CACHE_KEY = 'releases.json'
 
 const CTRL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g
-const LEGACY_DOCS_ANY_RE = new RegExp('https?://(?:paeoniaos|uniohos)\\.github' + '\\.io/docs/?', 'gi')
-const HOST_HOME_RE = new RegExp(
-  '(?<![A-Za-z0-9_./-])/' +
-    'home' +
-    '/(?!runner\\b|ubuntu\\b|user\\b|debian\\b|paeonia\\b|paeoniaos\\b|uniohos\\b|builder\\b|dev\\b|yourname\\b)[a-zA-Z0-9._-]+/',
-  'g'
-)
-const MACOS_HOME_RE =
-  /(?<![A-Za-z0-9_./-])\/Users\/(?!runner\b|user\b|yourname\b|currentUser\b)[a-zA-Z0-9._-]+\//g
-const FORBIDDEN_TOKEN_RE = new RegExp(
-  'dl\\.ever' +
-    'beam\\.cn|8620' +
-    '21495|付费' +
-    '买包|付费' +
-    '下载|付费' +
-    '获取|paeonia' +
-    '-store|paeonia' +
-    '-installer|github\\.com/PaeoniaOS/' +
-    'uniodeck|/tools/' +
-    'uniodeck|\\b(?:paid\\s+rom|paid\\s+download|paid\\s+firmware)\\b',
-  'gi'
-)
-const PRIVATE_URL_GLOBAL_RE = new RegExp(PRIVATE_URL_RE.source, 'gi')
+const HOST_HOME_RE = new RegExp(HOST_USER_HOME_RE.source, 'g')
+const MACOS_HOME_RE = new RegExp(MACOS_USER_HOME_RE.source, 'g')
+const FORBIDDEN_TOKEN_RE = new RegExp(FORBIDDEN_CONTENT_RE.source, 'gi')
 const TABLE_SEP_RE = /^\s*\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$/
+const UNSAFE_HTML_URL_CHARS_RE = /[\s\x00-\x1f\x7f()<>\\]|[\u00b7\u30fb]/
 
 function yamlQuote(str) {
   const clean = String(str ?? '').replace(/\r?\n/g, ' ').trim()
   if (/[:#"'[\]{},&*?|>!%@`]|^\s|\s$/.test(clean)) return JSON.stringify(clean)
   return clean
+}
+
+function validateSafeReleaseHtmlUrl(rawUrl, org, repo, fallbackUrl) {
+  const candidate = String(rawUrl || '').trim()
+  if (!candidate || UNSAFE_HTML_URL_CHARS_RE.test(candidate)) return fallbackUrl
+  let parsed
+  try {
+    parsed = new URL(candidate)
+  } catch {
+    return fallbackUrl
+  }
+  if (
+    parsed.protocol !== 'https:' ||
+    parsed.hostname.toLowerCase() !== 'github.com' ||
+    parsed.port ||
+    parsed.username ||
+    parsed.password
+  ) {
+    return fallbackUrl
+  }
+  const afterScheme = candidate.slice(candidate.indexOf('://') + 3)
+  const slashIdx = afterScheme.indexOf('/')
+  const rawPath = slashIdx >= 0 ? afterScheme.slice(slashIdx).split(/[?#]/)[0] : ''
+  const decodedPath = safeDecodeIterative(parsed.pathname)
+  const requiredPrefix = `/${org}/${repo}/releases/`
+  if (
+    rawPath.split('/').includes('..') ||
+    decodedPath.split('/').includes('..') ||
+    /[\x00-\x1f\x7f]/.test(decodedPath) ||
+    !parsed.pathname.startsWith(requiredPrefix) ||
+    !decodedPath.startsWith(requiredPrefix) ||
+    isPrivateRepoUrl(candidate)
+  ) {
+    return fallbackUrl
+  }
+  return candidate
 }
 
 function normalizeReleaseItem(raw, org, repo) {
@@ -57,12 +87,8 @@ function normalizeReleaseItem(raw, org, repo) {
   if (!tagName) return null
   const name = String(raw.name || tagName).trim()
   const publishedAt = String(raw.published_at || raw.created_at || '').trim()
-  const rawUrl = String(raw.html_url || '').trim()
-  const expectedPrefix = `https://github.com/${org}/${repo}/`
-  const safeUrl =
-    rawUrl.startsWith(expectedPrefix) && !PRIVATE_URL_RE.test(rawUrl)
-      ? rawUrl
-      : `https://github.com/${org}/${repo}/releases/tag/${encodeURIComponent(tagName)}`
+  const fallbackUrl = `https://github.com/${org}/${repo}/releases/tag/${encodeURIComponent(tagName)}`
+  const safeUrl = validateSafeReleaseHtmlUrl(raw.html_url, org, repo, fallbackUrl)
   return {
     org,
     repo,
@@ -108,32 +134,60 @@ export function validateReleasesSnapshot(rawData, expectedRepos) {
 }
 
 export function sanitizeReleaseTextLine(rawLine) {
-  let out = String(rawLine ?? '').replace(CTRL_RE, '').trim()
+  let out = String(rawLine ?? '')
+    .replace(/[\r\n\u2028\u2029]+/g, ' ')
+    .replace(CTRL_RE, '')
+    .trim()
   if (!out) return ''
-  out = out.replace(/<\s*(script|style)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
-  out = out.replace(/<\/?[A-Za-z][^>]*>/g, '')
+  out = stripNestedHtmlTags(out)
   out = out.replace(new RegExp(MIDDLE_DOT_RE.source, 'g'), ' / ')
   out = out.replace(LEGACY_DOCS_ANY_RE, 'https://paeoniaos.com/')
   out = out.replace(HOST_HOME_RE, '/home/user/')
   out = out.replace(MACOS_HOME_RE, '/Users/user/')
-  out = out.replace(/!?\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, label, url) => {
-    if (PRIVATE_URL_RE.test(url)) return `\`${label}\``
-    return m
+  out = out.replace(/(!?)\[([^\]]*)\]\(([^)]*)\)/g, (_m, bang, label, rawTarget) => {
+    const href = String(rawTarget || '').trim().split(/\s+/)[0].replace(/^<|>$/g, '')
+    const cleanLabel = String(label || '').replace(/`/g, '').trim()
+    if (!/^https?:\/\//i.test(href) || /[\s\x00-\x1f\x7f<>\\]/.test(href)) {
+      return cleanLabel
+    }
+    if (isPrivateRepoUrl(href)) return cleanLabel ? `\`${cleanLabel}\`` : '`[private-repo]`'
+    return `${bang}[${label}](${href})`
   })
-  out = out.replace(PRIVATE_URL_GLOBAL_RE, (url) => {
-    const seg = url.replace(/\/+$/, '').split('/').pop() || 'private-repo'
-    return `\`${seg}\``
-  })
+  out = redactPrivateRepoUrls(out)
+  out = out.replace(/\bjavascript\s*:/gi, '[blocked]:')
   out = out.replace(FORBIDDEN_TOKEN_RE, '[redacted]')
-  out = out.replace(/\{\{([\s\S]*?)\}\}/g, '&#123;&#123;$1&#125;&#125;')
-  out = out.replace(/<([A-Za-z\u4e00-\u9fff][^>]*)>/g, '&lt;$1&gt;')
+  out = out.replace(/\b(on[a-z]+)\s*=/gi, '`$1=`')
+  out = out.replace(/\b(v-(?:html|on|bind))\b/gi, '`$1`')
+  out = out.replace(/(^|\s)(@[a-zA-Z0-9_.-]+)\s*=/g, '$1`$2=`')
+  out = out.replace(/\{\{/g, '&#123;&#123;').replace(/\}\}/g, '&#125;&#125;')
+  out = out.replace(/</g, '&lt;').replace(/>/g, '&gt;')
   return out.replace(/\s{2,}/g, ' ').trim()
+}
+
+function sanitizeReleaseTableCode(raw) {
+  const clean = sanitizeReleaseTextLine(raw)
+    .replace(/[`[\]\r\n]/g, '')
+    .replace(/\\*\|/g, '\\|')
+    .trim()
+  return clean || 'release'
+}
+
+function sanitizeReleaseTableCell(raw) {
+  return sanitizeReleaseTextLine(raw)
+    .replace(/[`\r\n]/g, '')
+    .replace(/\\*\|/g, '\\|')
+    .trim()
+}
+
+function sanitizeReleaseHeadingTag(raw) {
+  const clean = sanitizeReleaseTextLine(raw).replace(/[`[\]\r\n]/g, '').trim()
+  return clean || 'release'
 }
 
 export function extractSanitizedHighlights(body, maxBullets = 5) {
   const cleanBody = String(body ?? '')
     .replace(/\r\n/g, '\n')
-    .replace(/<\s*(script|style)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
+    .replace(/<\s*(script|style|iframe|object|embed|svg|form|meta|base)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
   const lines = cleanBody.split('\n')
 
   let inHighlights = false
@@ -183,13 +237,14 @@ export function extractSanitizedHighlights(body, maxBullets = 5) {
 }
 
 async function fetchLiveReleases(repos, perPage, apiBase, githubToken, fetchImpl) {
-  const cleanBase = validateApiBase(apiBase)
+  const cleanBase = validateApiBase(apiBase, { allowLoopback: fetchImpl !== globalThis.fetch })
   const headers = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'PaeoniaOS-Docs-SSOT-Sync'
   }
-  if (githubToken && String(githubToken).trim()) {
-    headers.Authorization = `Bearer ${String(githubToken).trim()}`
+  const cleanToken = String(githubToken || '').trim()
+  if (cleanToken && isTrustedGithubTokenHost(cleanBase, TRUSTED_GITHUB_API_HOSTS)) {
+    headers.Authorization = `Bearer ${cleanToken}`
   }
 
   const repoMap = {}
@@ -339,15 +394,11 @@ export function renderReleasesChangelog(snapshot, entry) {
     }
     const tagRef = `tag-${i + 1}`
     refDefs.push(`[${tagRef}]: ${latest.html_url}`)
-    const tagLabel = sanitizeReleaseTextLine(latest.tag_name)
-    const dateStr = formatIsoDate(latest.published_at)
-    const channel = latest.prerelease
-      ? isZh
-        ? '预发布'
-        : 'Prerelease'
-      : isZh
-        ? '正式版'
-        : 'Release'
+    const tagLabel = sanitizeReleaseTableCode(latest.tag_name)
+    const dateStr = sanitizeReleaseTableCode(formatIsoDate(latest.published_at))
+    const channel = sanitizeReleaseTableCell(
+      latest.prerelease ? (isZh ? '预发布' : 'Prerelease') : isZh ? '正式版' : 'Release'
+    )
     parts.push(`| [\`${slug}\`][${repoRef}] | [\`${tagLabel}\`][${tagRef}] | \`${dateStr}\` | ${channel} |`)
   }
 
@@ -367,7 +418,7 @@ export function renderReleasesChangelog(snapshot, entry) {
     )
   } else {
     for (const rel of allReleases) {
-      const safeTag = sanitizeReleaseTextLine(rel.tag_name)
+      const safeTag = sanitizeReleaseHeadingTag(rel.tag_name)
       const dateStr = formatIsoDate(rel.published_at)
       const kindLabel = rel.prerelease ? (isZh ? '预发布' : 'Prerelease') : isZh ? '正式版' : 'Release'
       parts.push('', `### \`${rel.slug}\` \`${safeTag}\` (${dateStr})`)

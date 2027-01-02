@@ -10,42 +10,36 @@
 
 import { normalizeRelPath } from './fs_safe.mjs'
 import {
+  FORBIDDEN_CONTENT_RE,
+  HOST_USER_HOME_RE,
+  LEGACY_DOCS_URL_RE,
+  MACOS_USER_HOME_RE,
+  findPrivateRepoUrlViolation,
+  findUnsafeMarkupViolation,
+  splitInlineCodeSpans,
+  stripInlineCodeSpans,
+  validateApiBase,
+  validateSafeHttpsUrl
+} from './markdown_security.mjs'
+import {
   MIDDLE_DOT_RE,
-  PRIVATE_URL_RE,
   decodeStrictUtf8,
   isForbiddenPrivateRepoSegment,
-  validateGitRef,
-  validateRawBase
+  validateGitRef
 } from './ssot_validators.mjs'
+
+export { validateApiBase }
 
 export const ALLOWED_ORGS = new Set(['PaeoniaOS', 'PaeoniaOS-Devices'])
 export const ALLOWED_KINDS = new Set(['upstream_markdown', 'github_releases'])
 export const ALLOWED_LANGS = new Set(['en', 'zh'])
 
+const ALLOWED_ON_UPSTREAM_ERROR = new Set(['fallback', 'strict'])
+const ALLOWED_BANNER_TYPES = new Set(['note', 'tip', 'important', 'warning', 'caution'])
+const HEADER_CARD_CORE_KEYS = ['model', 'codename', 'vendor', 'soc', 'form_factor', 'arch', 'stage']
+const HEADER_CARD_OPTIONAL_TEXT_KEYS = ['stage_text', 'summary']
 const REPO_NAME_RE = /^(?:\.github|[A-Za-z0-9][A-Za-z0-9._-]{0,99})$/
 const CTRL_RE = /[\x00-\x1f\x7f]/
-const LEGACY_DOCS_URL_RE = new RegExp('paeoniaos\\.github' + '\\.io/docs(?![A-Za-z0-9_-])', 'i')
-const HOST_USER_HOME_RE = new RegExp(
-  '(?<![A-Za-z0-9_./-])/' +
-    'home' +
-    '/(?!runner\\b|ubuntu\\b|user\\b|debian\\b|paeonia\\b|paeoniaos\\b|uniohos\\b|builder\\b|dev\\b|yourname\\b)[a-zA-Z0-9._-]+/'
-)
-const MACOS_USER_HOME_RE =
-  /(?<![A-Za-z0-9_./-])\/Users\/(?!runner\b|user\b|yourname\b|currentUser\b)[a-zA-Z0-9._-]+\//
-const FORBIDDEN_CONTENT_RE = new RegExp(
-  'dl\\.ever' +
-    'beam\\.cn|8620' +
-    '21495|付费' +
-    '买包|付费' +
-    '下载|付费' +
-    '获取|paeonia' +
-    '-store|paeonia' +
-    '-installer|github\\.com/PaeoniaOS/' +
-    'uniodeck|/tools/' +
-    'uniodeck|\\b(?:paid\\s+rom|paid\\s+download|paid\\s+firmware)\\b',
-  'i'
-)
-const BARE_SCRIPT_STYLE_RE = /<\s*\/?\s*(?:script|style)\b/i
 const TABLE_SEP_RE = /^\s*\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$/
 const FENCE_RE = /^\s*(`{3,}|~{3,})(.*)$/
 
@@ -55,10 +49,6 @@ const PROTECTED_TARGET_RES = [
   /^docs\/(?:zh\/)?community\/faq\.md$/,
   /^docs\/(?:zh\/)?guide\/porting-guide\.md$/
 ]
-
-export function validateApiBase(apiBase) {
-  return validateRawBase(apiBase)
-}
 
 export function validateRepoIdentity(org, repo, label) {
   if (typeof org !== 'string' || !ALLOWED_ORGS.has(org)) {
@@ -102,12 +92,12 @@ function validateSafeTextField(val, label) {
   }
 }
 
-function validateSourceFileRef(src, ext, label) {
+function validateSourceFileRef(src, ext, label, defaultRef = 'main') {
   if (!src || typeof src !== 'object' || Array.isArray(src)) {
     throw new Error(`invalid_source_object:${label}`)
   }
   validateRepoIdentity(src.org, src.repo, label)
-  const ref = validateGitRef(src.ref ?? 'main', `${label}:ref`)
+  const ref = validateGitRef(src.ref ?? defaultRef, `${label}:ref`)
   if (typeof src.path !== 'string' || src.path.includes('\\')) {
     throw new Error(`invalid_source_path:${label}:${String(src.path)}`)
   }
@@ -147,21 +137,64 @@ function validateHeaderCard(card, label) {
   if (!card || typeof card !== 'object' || Array.isArray(card)) {
     throw new Error(`invalid_header_card:${label}`)
   }
-  if (!card.from_device_yaml) {
-    for (const key of ['model', 'codename', 'vendor', 'soc', 'form_factor', 'arch', 'stage']) {
+  if (card.from_device_yaml !== undefined && typeof card.from_device_yaml !== 'boolean') {
+    throw new Error(`invalid_header_card_from_device_yaml:${label}`)
+  }
+  for (const key of HEADER_CARD_CORE_KEYS) {
+    if (!card.from_device_yaml || card[key] !== undefined) {
       validateSafeTextField(card[key], `${label}:header_card.${key}`)
+    }
+  }
+  for (const key of HEADER_CARD_OPTIONAL_TEXT_KEYS) {
+    if (card[key] !== undefined) validateSafeTextField(card[key], `${label}:header_card.${key}`)
+  }
+  if (card.specs !== undefined) {
+    if (!Array.isArray(card.specs)) throw new Error(`invalid_header_card_specs:${label}`)
+    for (const spec of card.specs) {
+      if (!spec || typeof spec !== 'object' || Array.isArray(spec)) {
+        throw new Error(`invalid_header_card_spec:${label}`)
+      }
+      validateSafeTextField(spec.label, `${label}:header_card.spec.label`)
+      validateSafeTextField(spec.value, `${label}:header_card.spec.value`)
     }
   }
   if (card.links !== undefined) {
     if (!Array.isArray(card.links)) throw new Error(`invalid_header_card_links:${label}`)
     for (const lnk of card.links) {
-      if (!lnk || typeof lnk !== 'object') throw new Error(`invalid_header_card_link:${label}`)
-      validateSafeTextField(lnk.label, `${label}:header_card.link.label`)
-      validateSafeTextField(lnk.href, `${label}:header_card.link.href`)
-      if (PRIVATE_URL_RE.test(lnk.href)) {
-        throw new Error(`private_url_in_header_card:${label}:${lnk.href}`)
+      if (!lnk || typeof lnk !== 'object' || Array.isArray(lnk)) {
+        throw new Error(`invalid_header_card_link:${label}`)
       }
+      validateSafeTextField(lnk.label, `${label}:header_card.link.label`)
+      validateSafeHttpsUrl(lnk.href, `${label}:header_card.link.href`)
     }
+  }
+}
+
+function validateManifestDefaults(defaults) {
+  if (defaults === undefined) return { ref: 'main', on_upstream_error: 'fallback' }
+  if (!defaults || typeof defaults !== 'object' || Array.isArray(defaults)) {
+    throw new Error('docs_sources_invalid_defaults')
+  }
+  const ref = defaults.ref !== undefined ? validateGitRef(defaults.ref, 'defaults.ref') : 'main'
+  const onErr = defaults.on_upstream_error !== undefined ? defaults.on_upstream_error : 'fallback'
+  if (typeof onErr !== 'string' || !ALLOWED_ON_UPSTREAM_ERROR.has(onErr)) {
+    throw new Error(`docs_sources_invalid_on_upstream_error:${String(onErr)}`)
+  }
+  return { ref, on_upstream_error: onErr }
+}
+
+function validateHonestyBanner(banner, label) {
+  if (!banner || typeof banner !== 'object' || Array.isArray(banner)) {
+    throw new Error(`invalid_honesty_banner:${label}`)
+  }
+  validateSafeTextField(banner.text, `${label}:honesty_banner.text`)
+  if (banner.type !== undefined) {
+    if (typeof banner.type !== 'string' || !ALLOWED_BANNER_TYPES.has(banner.type.trim().toLowerCase())) {
+      throw new Error(`invalid_honesty_banner_type:${label}:${String(banner.type)}`)
+    }
+  }
+  if (banner.title !== undefined) {
+    validateSafeTextField(banner.title, `${label}:honesty_banner.title`)
   }
 }
 
@@ -172,6 +205,7 @@ export function validateDocsSourcesManifest(manifest) {
   if (manifest.schema_version !== 1 || !Array.isArray(manifest.entries) || manifest.entries.length === 0) {
     throw new Error('docs_sources_bad_schema')
   }
+  const defaults = validateManifestDefaults(manifest.defaults)
 
   const normalized = []
   const seenTargets = new Set()
@@ -194,12 +228,14 @@ export function validateDocsSourcesManifest(manifest) {
 
     const source =
       raw.kind === 'upstream_markdown'
-        ? validateSourceFileRef(raw.source, '.md', target)
+        ? validateSourceFileRef(raw.source, '.md', target, defaults.ref)
         : validateReleasesSource(raw.source, target)
     const deviceYaml =
-      raw.device_yaml !== undefined ? validateSourceFileRef(raw.device_yaml, '.yaml', `${target}:device_yaml`) : null
+      raw.device_yaml !== undefined
+        ? validateSourceFileRef(raw.device_yaml, '.yaml', `${target}:device_yaml`, defaults.ref)
+        : null
     if (raw.header_card !== undefined) validateHeaderCard(raw.header_card, target)
-    if (raw.honesty_banner !== undefined) validateSafeTextField(raw.honesty_banner.text, `${target}:honesty_banner.text`)
+    if (raw.honesty_banner !== undefined) validateHonestyBanner(raw.honesty_banner, target)
 
     const entry = {
       target,
@@ -262,9 +298,11 @@ function inspectTableCell(rawCell, metrics) {
   const cell = rawCell.trim()
   const cv = visLen(cell)
   if (cv > metrics.maxVisCell) metrics.maxVisCell = cv
-  for (const m of cell.matchAll(/`([^`]+)`/g)) {
-    if (m[1].length > metrics.maxInlineCode) metrics.maxInlineCode = m[1].length
-    if (m[1].includes('|') && !m[1].includes('\\|')) metrics.badPipeInCode = true
+  for (const seg of splitInlineCodeSpans(cell)) {
+    if (!seg.code) continue
+    const inner = seg.text.replace(/^`+/, '').replace(/`+$/, '')
+    if (inner.length > metrics.maxInlineCode) metrics.maxInlineCode = inner.length
+    if (inner.includes('|') && !inner.includes('\\|')) metrics.badPipeInCode = true
   }
   for (const m of cell.matchAll(/https?:\/\/\S+/g)) {
     if (m[0].length > metrics.maxUrlLen) metrics.maxUrlLen = m[0].length
@@ -332,9 +370,10 @@ export function scanMarkdownStructure(text, label, { strictP2 = true } = {}) {
       continue
     }
 
-    const strippedInline = line.replace(/`[^`]*`/g, '')
-    if (BARE_SCRIPT_STYLE_RE.test(strippedInline)) {
-      errs.push(`forbidden_html_tag:${label}:L${i + 1}`)
+    const strippedInline = stripInlineCodeSpans(line)
+    const markupViolation = findUnsafeMarkupViolation(strippedInline)
+    if (markupViolation) {
+      errs.push(`${markupViolation}:${label}:L${i + 1}`)
     }
 
     if (i + 1 < lines.length && line.includes('|') && TABLE_SEP_RE.test(lines[i + 1])) {
@@ -345,6 +384,8 @@ export function scanMarkdownStructure(text, label, { strictP2 = true } = {}) {
       const tbl = [lines[i], lines[i + 1]]
       let j = i + 2
       while (j < lines.length && lines[j].includes('|') && lines[j].trim() !== '' && !FENCE_RE.test(lines[j])) {
+        const rowViolation = findUnsafeMarkupViolation(stripInlineCodeSpans(lines[j]))
+        if (rowViolation) errs.push(`${rowViolation}:${label}:L${j + 1}`)
         tbl.push(lines[j])
         j += 1
       }
@@ -370,7 +411,7 @@ export function validateUpstreamMarkdown(contentOrBuf, label, { strictP2 = true 
 
   const errs = []
   if (MIDDLE_DOT_RE.test(text)) errs.push(`middle_dot_char:${label}`)
-  if (PRIVATE_URL_RE.test(text)) errs.push(`private_repo_url:${label}`)
+  if (findPrivateRepoUrlViolation(text)) errs.push(`private_repo_url:${label}`)
   if (LEGACY_DOCS_URL_RE.test(text)) errs.push(`legacy_docs_url:${label}`)
   if (HOST_USER_HOME_RE.test(text) || MACOS_USER_HOME_RE.test(text)) errs.push(`host_user_home:${label}`)
   if (FORBIDDEN_CONTENT_RE.test(text)) errs.push(`forbidden_word_or_domain:${label}`)

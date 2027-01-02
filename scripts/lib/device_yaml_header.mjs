@@ -4,6 +4,10 @@
  * renderer for <DeviceHeader /> + protected-partition Markdown summaries.
  */
 
+import { escapeHtmlAttr, escapeJsInDoubleQuotedAttr } from './markdown_security.mjs'
+
+const PARTITION_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,63}$/
+
 export function parseSimpleDeviceYaml(yamlText) {
   const data = {}
   let section = null
@@ -47,8 +51,12 @@ export function parseSimpleDeviceYaml(yamlText) {
   return data
 }
 
-function escapeSingleQuotedJs(str) {
-  return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+function validatePartitionName(raw) {
+  const name = String(raw ?? '').trim()
+  if (!name || !PARTITION_NAME_RE.test(name)) {
+    throw new Error(`invalid_device_yaml_partition:${JSON.stringify(String(raw ?? '')).slice(0, 64)}`)
+  }
+  return name
 }
 
 function buildSpecsFromDeviceYaml(yamlData, isZh) {
@@ -95,22 +103,24 @@ export function renderDeviceHeaderTag(headerCard, yamlData, lang) {
   const links = headerCard.links || []
 
   const attrs = [
-    `  model="${model}"`,
-    `  codename="${codename}"`,
-    `  vendor="${vendor}"`,
-    `  soc="${soc}"`,
-    `  form-factor="${formFactor}"`,
-    `  arch="${arch}"`,
-    `  stage="${stage}"`
+    `  model="${escapeHtmlAttr(model)}"`,
+    `  codename="${escapeHtmlAttr(codename)}"`,
+    `  vendor="${escapeHtmlAttr(vendor)}"`,
+    `  soc="${escapeHtmlAttr(soc)}"`,
+    `  form-factor="${escapeHtmlAttr(formFactor)}"`,
+    `  arch="${escapeHtmlAttr(arch)}"`,
+    `  stage="${escapeHtmlAttr(stage)}"`
   ]
-  if (headerCard.stage_text) attrs.push(`  stage-text="${headerCard.stage_text}"`)
-  if (headerCard.summary) attrs.push(`  summary="${headerCard.summary}"`)
+  if (headerCard.stage_text) attrs.push(`  stage-text="${escapeHtmlAttr(headerCard.stage_text)}"`)
+  if (headerCard.summary) attrs.push(`  summary="${escapeHtmlAttr(headerCard.summary)}"`)
 
   const specLines = specs.map(
-    (s) => `    { label: '${escapeSingleQuotedJs(s.label)}', value: '${escapeSingleQuotedJs(s.value)}' }`
+    (s) =>
+      `    { label: '${escapeJsInDoubleQuotedAttr(s.label)}', value: '${escapeJsInDoubleQuotedAttr(s.value)}' }`
   )
   const linkLines = links.map(
-    (l) => `    { label: '${escapeSingleQuotedJs(l.label)}', href: '${escapeSingleQuotedJs(l.href)}' }`
+    (l) =>
+      `    { label: '${escapeJsInDoubleQuotedAttr(l.label)}', href: '${escapeJsInDoubleQuotedAttr(l.href)}' }`
   )
   attrs.push(`  :specs="[\n${specLines.join(',\n')}\n  ]"`)
   attrs.push(`  :links="[\n${linkLines.join(',\n')}\n  ]"`)
@@ -122,9 +132,15 @@ export function renderDeviceYamlSummary(yamlData, isZh) {
   const safety = yamlData.safety || {}
   const byof = yamlData.byof_inputs || {}
   const lines = []
-  const roParts = Array.isArray(safety.ufs_readonly_partitions) ? safety.ufs_readonly_partitions : []
-  const bootParts = Array.isArray(safety.untouched_bootchain_partitions) ? safety.untouched_bootchain_partitions : []
-  const localParts = Array.isArray(byof.local_partitions) ? byof.local_partitions : []
+  const roParts = Array.isArray(safety.ufs_readonly_partitions)
+    ? safety.ufs_readonly_partitions.map(validatePartitionName)
+    : []
+  const bootParts = Array.isArray(safety.untouched_bootchain_partitions)
+    ? safety.untouched_bootchain_partitions.map(validatePartitionName)
+    : []
+  const localParts = Array.isArray(byof.local_partitions)
+    ? byof.local_partitions.map(validatePartitionName)
+    : []
   if (roParts.length === 0 && bootParts.length === 0 && localParts.length === 0) return ''
 
   lines.push(

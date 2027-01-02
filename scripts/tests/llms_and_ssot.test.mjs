@@ -266,9 +266,10 @@ test('local multi-repo sync populates diagrams, schema, catalog and detects drif
 })
 
 test('real sibling multi-repo workspace syncs all 22 diagrams, tv/external_upstream schema, and devices.json', async (t) => {
-  const workspaceRoot = path.resolve(REPO_ROOT, '..', '..')
+  const envRoot = (process.env.PAEONIA_SSOT_LOCAL_ROOT || '').trim()
+  const workspaceRoot = envRoot ? path.resolve(envRoot) : path.resolve(REPO_ROOT, '..', '..')
   const manifestPath = path.join(workspaceRoot, 'PaeoniaOS', '.github', 'brand', 'manifest.json')
-  if (!fs.existsSync(manifestPath)) {
+  if (!envRoot && !fs.existsSync(manifestPath)) {
     t.skip('sibling PaeoniaOS/.github repo not present in single-repo checkout')
     return
   }
