@@ -730,3 +730,61 @@ test('security R3: blocks CommonMark Type-6 HTML block & attr-backtick bypasses 
   const safeHtml = '# T\n\n<a href="https://paeoniaos.com/guide/#sec=1" title="note: ok">link</a>\n'
   assert.equal(validateUpstreamMarkdown(safeHtml, 'safe-html.md').ok, true)
 })
+
+test('security R4: blocks CommonMark 6.5/6.6 inline-atom differentials, HTML block types 1-7, and unclosed-quote tag masking', () => {
+  const entry = {
+    lang: 'en',
+    source: { org: 'PaeoniaOS', repo: 'core', ref: 'main', path: 'README.md' },
+    frontmatter: { title: 'Core', description: 'Core docs' },
+    transforms: {}
+  }
+
+  // P1-4A: Over-broad fake tags must NOT eat backticks; comments/PI/decl/CDATA/autolinks MUST consume backticks
+  const p14aVectors = [
+    { md: '</a `> ` <script>alert(1)</script> `', expect: /forbidden_html_tag/, hasScript: true },
+    { md: '<a `> ` <img src="x" onerror="alert(1)"> `', expect: /forbidden_event_handler/, hasScript: false },
+    { md: 'x <!-- ` --> <script>alert(1)</script> `', expect: /forbidden_html_tag/, hasScript: true },
+    { md: 'x <? ` ?> <script>alert(1)</script> `', expect: /forbidden_html_tag/, hasScript: true },
+    { md: 'x <!A ` > <script>alert(1)</script> `', expect: /forbidden_html_tag/, hasScript: true },
+    { md: 'x <![CDATA[ ` ]]> <script>alert(1)</script> `', expect: /forbidden_html_tag/, hasScript: true },
+    { md: '<https://example.com/`> <img src="x" onerror="alert(1)"> `', expect: /forbidden_event_handler/, hasScript: false }
+  ]
+  for (const { md, expect, hasScript } of p14aVectors) {
+    assert.throws(() => validateUpstreamMarkdown(`# T\n\n${md}\n`, 'r4a.md'), expect, `raw failed: ${md}`)
+    const xf = transformUpstreamMarkdown(`# T\n\n${md}\n`, entry)
+    if (hasScript) {
+      assert.doesNotMatch(xf, /<script>/i, `script survived transform: ${md}`)
+    } else {
+      assert.throws(() => validateUpstreamMarkdown(xf, 'r4a-xf.md'), expect, `xf failed: ${md}`)
+    }
+  }
+
+  // P1-4B: CommonMark HTML Block Type 1 (textarea), Type 3-5, and Type 7 (single-line inline open tag)
+  const p14bVectors = [
+    { md: '<span>\n`<script>alert(1)</script>`\n</span>', expect: /forbidden_html_tag/, mode: 'escaped_script' },
+    { md: '<span>\n`<img src="x" onerror="alert(1)">`\n</span>', expect: /forbidden_event_handler/, mode: 'reject_xf' },
+    { md: '<textarea>\n`</textarea><img src="x" onerror="alert(1)">`', expect: /forbidden_event_handler/, mode: 'escaped_textarea' },
+    { md: '<?xml version="1.0"?>\n`<img src="x" onerror="alert(1)">`', expect: /forbidden_event_handler/, mode: 'reject_xf' }
+  ]
+  for (const { md, expect, mode } of p14bVectors) {
+    assert.throws(() => validateUpstreamMarkdown(`# T\n\n${md}\n`, 'r4b.md'), expect, `raw failed: ${md}`)
+    const xf = transformUpstreamMarkdown(`# T\n\n${md}\n`, entry)
+    if (mode === 'escaped_script') {
+      assert.doesNotMatch(xf, /<script>/i, `script survived transform: ${md}`)
+    } else if (mode === 'escaped_textarea') {
+      assert.doesNotMatch(xf, /<\/?textarea\b/i, `textarea survived transform: ${md}`)
+    } else {
+      assert.throws(() => validateUpstreamMarkdown(xf, 'r4b-xf.md'), expect, `xf failed: ${md}`)
+    }
+  }
+
+  // P1-4C: Malformed unclosed-quote tag before multiline Vue shorthand must NOT mask inner tag
+  for (const md of [
+    '<a title="x\n<a\n:href="alert(1)"\n>click</a>',
+    '<a title="x\n<a\n:href="alert(1)"\n>click</a>">'
+  ]) {
+    assert.throws(() => validateUpstreamMarkdown(`# T\n\n${md}\n`, 'r4c.md'), /forbidden_vue_directive/, `raw failed: ${md}`)
+    const xf = transformUpstreamMarkdown(`# T\n\n${md}\n`, entry)
+    assert.throws(() => validateUpstreamMarkdown(xf, 'r4c-xf.md'), /forbidden_vue_directive/, `xf failed: ${md}`)
+  }
+})

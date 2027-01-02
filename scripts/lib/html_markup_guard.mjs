@@ -17,9 +17,25 @@ const BLOCK_HTML_TAG_NAMES = new Set([
   'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'head', 'header', 'hr', 'html', 'iframe',
   'legend', 'li', 'link', 'main', 'menu', 'menuitem', 'nav', 'noframes', 'ol',
   'optgroup', 'option', 'p', 'param', 'pre', 'script', 'search', 'section',
-  'style', 'summary', 'table', 'tbody', 'td', 'tfoot', 'th', 'thead', 'title',
+  'style', 'summary', 'table', 'tbody', 'td', 'textarea', 'tfoot', 'th', 'thead', 'title',
   'tr', 'track', 'ul'
 ])
+
+// Strict CommonMark 0.30 Section 6.5 (Autolinks) & Section 6.6 (Raw HTML) inline atoms
+const CM_OPEN_TAG_RE =
+  /^<[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][A-Za-z0-9_.:-]*(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?)*\s*\/?>/
+const CM_CLOSE_TAG_RE = /^<\/[A-Za-z][A-Za-z0-9-]*\s*>/
+const CM_COMMENT_RE = /^<!--(?:>|->|[\s\S]*?-->)/
+const CM_PI_RE = /^<\?[\s\S]*?\?>/
+const CM_DECL_RE = /^<![A-Za-z]+[\s\S]*?>/
+const CM_CDATA_RE = /^<!\[CDATA\[[\s\S]*?\]\]>/
+const CM_URI_AUTOLINK_RE = /^<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*>/
+const CM_EMAIL_AUTOLINK_RE =
+  /^<[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*>/
+const CM_SINGLE_LINE_OPEN_TAG_RE =
+  /^ {0,3}<[A-Za-z][A-Za-z0-9-]*(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*(?:[ \t]*=[ \t]*(?:[^\s"'=<>`]+|'[^'\n]*'|"[^"\n]*"))?)*[ \t]*\/?>[ \t]*$/
+const CM_SINGLE_LINE_CLOSE_TAG_RE = /^ {0,3}<\/[A-Za-z][A-Za-z0-9-]*[ \t]*>[ \t]*$/
+const CM_HTML_BLOCK_PREFIX_RE = /^ {0,3}(?:<!--|<\?|<!\[CDATA\[|<![A-Za-z])/
 
 const DANGEROUS_HTML_TAG_RE =
   /<\s*\/?\s*(?:script|style|iframe|object|embed|svg|form|meta|base)\b/i
@@ -65,11 +81,39 @@ export function matchHtmlTagEnd(str, startIdx) {
   return -1
 }
 
+/**
+ * Strict CommonMark 0.30 Section 6.5 / 6.6 inline atom scanner for backtick precedence.
+ * Matches only valid CommonMark open/close tags, comments, PIs, declarations, CDATA, and autolinks.
+ */
+export function matchCommonMarkInlineAtomEnd(str, startIdx) {
+  if (str[startIdx] !== '<') return -1
+  const slice = str.slice(startIdx)
+  const patterns = [
+    CM_COMMENT_RE,
+    CM_CDATA_RE,
+    CM_PI_RE,
+    CM_DECL_RE,
+    CM_CLOSE_TAG_RE,
+    CM_OPEN_TAG_RE,
+    CM_URI_AUTOLINK_RE,
+    CM_EMAIL_AUTOLINK_RE
+  ]
+  for (const rx of patterns) {
+    const m = slice.match(rx)
+    if (m) return startIdx + m[0].length - 1
+  }
+  return -1
+}
+
 export function isHtmlBlockParagraph(paraText) {
-  for (const line of String(paraText ?? '').split('\n')) {
+  const lines = String(paraText ?? '').split('\n')
+  if (lines.length > 0 && (CM_SINGLE_LINE_OPEN_TAG_RE.test(lines[0]) || CM_SINGLE_LINE_CLOSE_TAG_RE.test(lines[0]))) {
+    return true
+  }
+  for (const line of lines) {
     const m = line.match(/^ {0,3}<\/?([A-Za-z][A-Za-z0-9-]*)(?=[\s/>]|$)/)
     if (m && BLOCK_HTML_TAG_NAMES.has(m[1].toLowerCase())) return true
-    if (/^ {0,3}<!--/.test(line)) return true
+    if (CM_HTML_BLOCK_PREFIX_RE.test(line)) return true
   }
   return false
 }
@@ -179,29 +223,19 @@ function isSafeGeneratedDeviceHeader(paraText) {
 
 function extractOpenTagSpans(text) {
   const spans = []
-  let i = 0
-  while (i < text.length) {
-    if (text[i] !== '<') {
-      i += 1
-      continue
-    }
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] !== '<') continue
     const next = text[i + 1]
-    if (!next || !/[A-Za-z]/.test(next)) {
-      i += 1
-      continue
-    }
+    if (!next || !/[A-Za-z]/.test(next)) continue
     const endIdx = matchHtmlTagEnd(text, i)
     if (endIdx >= 0) {
       spans.push(text.slice(i, endIdx + 1))
-      i = endIdx + 1
       continue
     }
-    // Unclosed opening tag: audit remainder of paragraph fail-closed
+    // Unclosed opening tag: audit remainder fail-closed, still continue scanning later '<' starts
     if (/^<[A-Za-z][A-Za-z0-9-]*(?:\s|$)/.test(text.slice(i))) {
       spans.push(text.slice(i))
-      break
     }
-    i += 1
   }
   return spans
 }
