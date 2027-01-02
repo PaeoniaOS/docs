@@ -1,4 +1,8 @@
 node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/.vitepress/generated/
+docs/public/diagrams/
+docs/public/schemas/
+.cache/ssot/
 .DS_Store

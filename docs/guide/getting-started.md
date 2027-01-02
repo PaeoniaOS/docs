@@ -52,7 +52,7 @@ git config --global user.email "<ID>+YourGitHubHandle@users.noreply.github.com"
 
 ## 3. Repository Routing Map
 
-Public repositories separate **16 dual-org public repos** (`PaeoniaOS`: 11, `PaeoniaOS-Devices`: 5, tracking **11 SoCs / 15 devices**) from **6 personal companion repos** (`Hi-Jiajun/*`). Note that `ohos-kernel-drivers` and `mesa-ohos` are currently **RFC / directory scaffolds (no source code yet)**.
+Public repositories separate **16 dual-org public repos** (`PaeoniaOS`: 11, `PaeoniaOS-Devices`: 5; see [Devices](/devices/) and [`PaeoniaOS/devices`][devs] for the live SoC and device catalog) from **6 personal companion repos** (`Hi-Jiajun/*`). Note that `ohos-kernel-drivers` and `mesa-ohos` are currently **RFC / directory scaffolds (no source code yet)**.
 
 ### Dual-Org Public Repositories (16)
 

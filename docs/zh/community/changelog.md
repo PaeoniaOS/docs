@@ -1,22 +1,22 @@
 ---
 title: 版本演进与更新日志
-description: 双组织 16 座公开仓、6 座个人伴生仓与 11 芯片 / 15 机型实机里程碑发布基线。
+description: 双组织公开仓、个人伴生仓与多芯片实机里程碑发布基线。
 ---
 
 # 版本演进与更新日志（`v0.1.0 -> v0.2.0` 及 `2026-12`）
 
-当前公开体系包含 **双组织 16 座公开仓**（`PaeoniaOS` 11 座、`PaeoniaOS-Devices` 5 座）与 **6 座个人伴生仓**（`Hi-Jiajun/*`），共跟踪 **11 个芯片平台与 15 台确认机型**。
+当前公开体系包含 **双组织 16 座公开仓**（`PaeoniaOS` 11 座、`PaeoniaOS-Devices` 5 座）与 **6 座个人伴生仓**（`Hi-Jiajun/*`）；实时芯片与机型统计统一见 [设备支持](/zh/devices/) 与 [`PaeoniaOS/devices`][devs]。
 
 ## 公开仓库发布基线
 
 | 仓库 | 版本 | 许可证 | 基线摘要 |
 | :--- | :---: | :--- | :--- |
-| [`PaeoniaOS/PaeoniaOS`][hub] | `main` | `Apache-2.0` | 仅公开 `./paeonia`、`check-deps`、11 芯 15 机清单 |
+| [`PaeoniaOS/PaeoniaOS`][hub] | `main` | `Apache-2.0` | 仅公开 `./paeonia`、`check-deps`、SSOT 清单 |
 | [`PaeoniaOS/docs`][docs] | `v0.2.0`+ | `CC-BY-4.0` | `paeoniaos.com`、4 轨导航、52 条上游参考 |
 | [`PaeoniaOS/core`][core] | `v0.2.0`+ | `Apache-2.0` | 5 大跨芯片子系统 + `paeonia-bootanim` |
 | [`PaeoniaOS/builder`][builder] | `v0.2.0`+ | `Apache-2.0` | `paeonia-builder`、16 核 EROFS、`hotbind` |
 | [`PaeoniaOS/gki-sdk`][gki] | `v0.2.0`+ | `MIT` | 9 个纯 Python GKI 6.x ABI/DTBO 工具 |
-| [`PaeoniaOS/devices`][devs] | `v0.2.0`+ | `Apache-2.0` | 机型登记（`dijun`）+ 15 机矩阵 |
+| [`PaeoniaOS/devices`][devs] | `v0.2.0`+ | `Apache-2.0` | `catalog/devices.json` 单源台账与矩阵 |
 | [`PaeoniaOS/recovery`][rec] | `v0.2.0`+ | `Apache-2.0` | 20 个 C11 模块、LVGL v9.2、34 屏界面 |
 | [`ohos-kernel-drivers`][kdrv] | `main` | `GPL-2.0-only` | `RFC 骨架`（源码待合入） |
 | [`mesa-ohos`][mesa] | `main` | `MIT` | `RFC 骨架`（源码待合入） |
@@ -31,7 +31,7 @@ description: 双组织 16 座公开仓、6 座个人伴生仓与 11 芯片 / 15 
 
 - **实机进展**：
   - `xiaomi/dijun`（Stage 3）：在 Linux `6.18.67-4k` LTS 真机验证冷启 Day-0 `SELinux Enforcing=1`（`neverallow == 0`）。
-  - `xiaomi/chopin`（`MT6891`）：完成红米 Note 10 Pro 5G 联发科天玑 1100 `2+2` 私有工作区建制，当前矩阵覆盖 **11 芯片 / 15 机型**。
+  - `xiaomi/chopin`（`MT6891`）：完成红米 Note 10 Pro 5G 联发科天玑 1100 `2+2` 私有工作区建制。
   - `xiaomi/dada`（`SM8750`）：完成高通骁龙 8 至尊版 `2+2` 私有工作区与 `qualcomm-common` 接入（`qualcomm-sm8750-*`、`xiaomi-dada-*`）。
   - `xiaomi/tschick`（`MT5895`）：登记 TV 形态 Stage 0 孵化目标（`mediatek-mt5895-*`、`xiaomi-tschick-*`）。
   - `xiaomi/jinghu`：Slot-A 真机已验离电启动、`3200x2136@120Hz` SceneBoard 桌面、`120Hz` THP 触控与 `hdcd`。

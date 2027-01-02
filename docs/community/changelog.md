@@ -1,22 +1,22 @@
 ---
 title: Changelog (v0.2.0 & 2026-12)
-description: Release baseline across 16 dual-org public repositories, 6 personal companion repositories, and 11-SoC / 15-device milestones.
+description: Release baseline across dual-org public repositories, personal companion repositories, and real-hardware bring-up milestones.
 ---
 
 # Changelog (`v0.1.0 -> v0.2.0` & `2026-12`)
 
-Current public footprint: **16 dual-org public repositories** (`PaeoniaOS`: 11, `PaeoniaOS-Devices`: 5) plus **6 personal companion repositories** (`Hi-Jiajun/*`), tracking **11 SoCs and 15 confirmed devices**.
+Current public footprint: **16 dual-org public repositories** (`PaeoniaOS`: 11, `PaeoniaOS-Devices`: 5) plus **6 personal companion repositories** (`Hi-Jiajun/*`); live SoC and device counts are tracked in [Devices](/devices/) and [`PaeoniaOS/devices`][devs].
 
 ## Public Repository Baseline
 
 | Repository | Release | License | Highlight |
 | :--- | :---: | :--- | :--- |
-| [`PaeoniaOS/PaeoniaOS`][hub] | `main` | `Apache-2.0` | Public-only `./paeonia`, `check-deps`, 11-SoC/15-dev TOML |
+| [`PaeoniaOS/PaeoniaOS`][hub] | `main` | `Apache-2.0` | Public-only `./paeonia`, `check-deps`, SSOT TOML |
 | [`PaeoniaOS/docs`][docs] | `v0.2.0`+ | `CC-BY-4.0` | `paeoniaos.com`, 4-tab IA, 52 upstream links |
 | [`PaeoniaOS/core`][core] | `v0.2.0`+ | `Apache-2.0` | 5 runtime subsystems + `paeonia-bootanim` |
 | [`PaeoniaOS/builder`][builder] | `v0.2.0`+ | `Apache-2.0` | `paeonia-builder` CLI, 16-worker EROFS, `hotbind` |
 | [`PaeoniaOS/gki-sdk`][gki] | `v0.2.0`+ | `MIT` | 9 pure-Python GKI 6.x ABI/DTBO tools |
-| [`PaeoniaOS/devices`][devs] | `v0.2.0`+ | `Apache-2.0` | Registry (`dijun`) + 15-dev matrix |
+| [`PaeoniaOS/devices`][devs] | `v0.2.0`+ | `Apache-2.0` | `catalog/devices.json` SSOT + matrix |
 | [`PaeoniaOS/recovery`][rec] | `v0.2.0`+ | `Apache-2.0` | 20 C11 modules, LVGL v9.2, 34 WCAG AA screens |
 | [`ohos-kernel-drivers`][kdrv] | `main` | `GPL-2.0-only` | `RFC scaffold` (no source code yet) |
 | [`mesa-ohos`][mesa] | `main` | `MIT` | `RFC scaffold` (no source code yet) |
@@ -31,7 +31,7 @@ Current public footprint: **16 dual-org public repositories** (`PaeoniaOS`: 11, 
 
 - **Hardware milestones**:
   - `xiaomi/dijun` (Stage 3): Verified cold-boot Day-0 `SELinux Enforcing=1` (`neverallow == 0`) on Linux `6.18.67-4k` LTS.
-  - `xiaomi/chopin` (`MT6891`): Provisioned MediaTek Dimensity 1100 `2+2` private workspace for Redmi Note 10 Pro 5G, expanding coverage to **11 SoCs / 15 devices**.
+  - `xiaomi/chopin` (`MT6891`): Provisioned MediaTek Dimensity 1100 `2+2` private workspace for Redmi Note 10 Pro 5G.
   - `xiaomi/dada` (`SM8750`): Provisioned Snapdragon 8 Elite `2+2` private workspace and `qualcomm-common` access (`qualcomm-sm8750-*`, `xiaomi-dada-*`).
   - `xiaomi/tschick` (`MT5895`): Registered TV form-factor Stage 0 target (`mediatek-mt5895-*`, `xiaomi-tschick-*`).
   - `xiaomi/jinghu`: Verified Slot-A standalone boot, `3200x2136@120Hz` SceneBoard desktop, `120Hz` THP touch, and `hdcd`.

@@ -23,5 +23,5 @@ Follow the four stages in this section to prepare a Linux host, understand build
 ## Next Steps
 
 - Porting a new board or chipset? Go to [Port a Device](/porting/).
-- Checking hardware support across 11 SoCs and 15 devices? Go to [Devices](/devices/).
+- Checking hardware support across tracked SoCs and devices? Go to [Devices](/devices/).
 - Looking up source files or verification commands by task? Go to [Technical Reference](/reference/).
