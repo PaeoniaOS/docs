@@ -30,8 +30,8 @@ description: 跨机型可复用移植手册总览，涵盖从零移植 HarmonyOS
 | **Ch.00** | 路线选型、设备摸底与防砖基线 | `Stage 0` [recon-and-baseline][ch00] | `已上线` |
 | **Ch.01** | 内核移植、GKI/KMI 与 OHOS 子系统 | `Stage 1A` [kernel-and-abi][ch01] | `已上线` |
 | **Ch.02** | 无串口观测与 Stage-1 早期引导 | `Stage 1B` [early-bringup-stage1][ch02] | `已上线` |
-| **Ch.03** | 存储、`super` 打包与首启桌面 | `Stage 2A` `/zh/porting/storage-and-first-boot` | `规划中` |
-| **Ch.04** | 显示 VDI 与 Mesa/ANGLE/Hybris | `Stage 2B` `/zh/porting/display-and-graphics` | `规划中` |
+| **Ch.03** | 存储、`super` 打包与首启桌面 | `Stage 2A` [storage-and-first-boot][ch03] | `已上线` |
+| **Ch.04** | 显示 VDI 与 Mesa/ANGLE/Hybris | `Stage 2B` [display-and-graphics][ch04] | `已上线` |
 | **Ch.05** | Bionic Sidecar 与外设 HAL 适配 | `Stage 3` `/zh/porting/sidecar-and-hals` | `规划中` |
 | **Ch.06** | 用户态 `.para` 与供体配置适配 | `Stage 3B` [userspace-params][para] | `已上线` |
 | **Ch.07** | SELinux 首启 Enforcing 与安全闭环 | `Stage 4A` `/zh/porting/selinux-and-security` | `规划中` |
@@ -78,5 +78,7 @@ cd PaeoniaOS
 [ch00]: /zh/porting/recon-and-baseline
 [ch01]: /zh/porting/kernel-and-abi
 [ch02]: /zh/porting/early-bringup-stage1
+[ch03]: /zh/porting/storage-and-first-boot
+[ch04]: /zh/porting/display-and-graphics
 [para]: /zh/porting/userspace-params
 [docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md

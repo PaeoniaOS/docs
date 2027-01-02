@@ -175,7 +175,7 @@ Stage 1B 通过必须同时满足四项客观判据：
 
 - **公开仓零闭源红线（`NR-09`）**：解包后的原厂 `vendor_boot` 目录、闭源 `.ko` 与采集日志必须严格保留在仓外 `$PAEONIA_WORK_DIR`，严禁提交至 Git。
 - **许可证物理隔离（`NR-02`）**：`stage1-hook`（`Apache-2.0`）归口 `<vendor>-<soc>-bsp`，DTBO `.dtsi` 覆盖文件（`GPL-2.0-only`）归口 `<vendor>-<soc>-kernel`。
-- **下一章**：继续推进 Stage 2A（`Ch.03` 规划路由 `/zh/porting/storage-and-first-boot`，将于手册下一站上线；期间可先参阅 [存储布局与 super 分区](/zh/guide/storage-and-partitions) 与 [MS_BIND 热挂载调试](/zh/guide/hotbind-iteration)）。
+- **下一章**：继续进入 [Ch.03：存储、`super` 打包、供体装配与首启桌面](/zh/porting/storage-and-first-boot)，完成 `xattr` `X1..X4` 闭环打包、拉起 `SceneBoard` 桌面并切入 `MS_BIND` 热挂载内环。
 
 [core-repo]: https://github.com/PaeoniaOS/core
 [tpl-bsp]: https://github.com/PaeoniaOS-Devices/template-bsp

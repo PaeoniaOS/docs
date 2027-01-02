@@ -175,7 +175,7 @@ Acceptance requires all four objective signals:
 
 - **Zero proprietary binaries (`NR-09`)**: Unpacked stock `vendor_boot` trees, vendor `.ko` modules, and captured logs MUST remain inside host-local `$PAEONIA_WORK_DIR` outside Git.
 - **License isolation (`NR-02`)**: Keep `stage1-hook` (`Apache-2.0`) in `<vendor>-<soc>-bsp` and DTBO `.dtsi` overlays (`GPL-2.0-only`) in `<vendor>-<soc>-kernel`.
-- **Next Chapter**: Continue to Stage 2A (`Ch.03`: `/porting/storage-and-first-boot`, scheduled next in the handbook roadmap; see [Storage & super Partition Orchestration](/guide/storage-and-partitions) and [MS_BIND Hot-Mount Debugging](/guide/hotbind-iteration) in the meantime).
+- **Next Chapter**: Continue to [Ch.03: Storage, `super` Packing, Donor Assembly & First Desktop](/porting/storage-and-first-boot) to pack `super.img` with `xattr` `X1..X4` closure, bring up `SceneBoard`, and transition to `MS_BIND` hot-mount iteration.
 
 [core-repo]: https://github.com/PaeoniaOS/core
 [tpl-bsp]: https://github.com/PaeoniaOS-Devices/template-bsp

@@ -39,6 +39,8 @@ export const SECTION_ORDER = [
       'porting/recon-and-baseline.md',
       'porting/kernel-and-abi.md',
       'porting/early-bringup-stage1.md',
+      'porting/storage-and-first-boot.md',
+      'porting/display-and-graphics.md',
       'porting/userspace-params.md'
     ]
   },

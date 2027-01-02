@@ -62,6 +62,8 @@ export const enPortingSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Ch.00: Route Selection & Anti-Brick', link: '/porting/recon-and-baseline' },
       { text: 'Ch.01: Kernel, GKI/KMI & OHOS Drivers', link: '/porting/kernel-and-abi' },
       { text: 'Ch.02: UART-Less Logs & Stage-1 Bring-Up', link: '/porting/early-bringup-stage1' },
+      { text: 'Ch.03: Storage, super & First Desktop', link: '/porting/storage-and-first-boot' },
+      { text: 'Ch.04: Display VDI & Graphics Stack', link: '/porting/display-and-graphics' },
       { text: 'Ch.06: Userspace .para & Donor Config', link: '/porting/userspace-params' }
     ]
   }
@@ -204,6 +206,8 @@ export const zhPortingSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Ch.00 路线选型与防砖基线', link: '/zh/porting/recon-and-baseline' },
       { text: 'Ch.01 内核移植、GKI/KMI 与 OHOS 子系统', link: '/zh/porting/kernel-and-abi' },
       { text: 'Ch.02 无串口观测与 Stage-1 早期引导', link: '/zh/porting/early-bringup-stage1' },
+      { text: 'Ch.03 存储、super 打包与首启桌面', link: '/zh/porting/storage-and-first-boot' },
+      { text: 'Ch.04 显示 VDI 与图形栈', link: '/zh/porting/display-and-graphics' },
       { text: 'Ch.06 用户态 .para 与供体配置', link: '/zh/porting/userspace-params' }
     ]
   }
