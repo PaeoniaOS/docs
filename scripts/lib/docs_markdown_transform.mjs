@@ -21,9 +21,10 @@ import {
   renderDeviceYamlSummary
 } from './device_yaml_header.mjs'
 import {
+  ASCII_BLANK_LINE_RE,
   escapeHtmlAttr,
-  isHtmlBlockParagraph,
   isStrictFenceClose,
+  isType67HtmlBlockOpen,
   matchPersistentHtmlBlockOpen,
   parseStrictFenceOpen,
   splitInlineCodeSpans,
@@ -51,23 +52,21 @@ function yamlQuote(str) {
 }
 
 function splitFencedSegments(markdown) {
-  const lines = markdown.replace(/\r\n/g, '\n').split('\n')
+  const lines = markdown.replace(/\r\n?/g, '\n').split('\n')
   const segments = []
   let buf = []
-  let paraLines = []
   let inCode = false
   let fenceChar = ''
   let fenceLen = 0
   let htmlBlockCloseRe = null
+  let inType67Html = false
 
   for (const line of lines) {
     if (!inCode) {
-      const inType67 = paraLines.length > 0 && isHtmlBlockParagraph(paraLines.join('\n'))
-      const open = !htmlBlockCloseRe && !inType67 ? parseStrictFenceOpen(line) : null
+      const open = !htmlBlockCloseRe && !inType67Html ? parseStrictFenceOpen(line) : null
       if (open) {
         if (buf.length > 0) segments.push({ code: false, text: buf.join('\n') })
         buf = [line]
-        paraLines = []
         inCode = true
         fenceChar = open.char
         fenceLen = open.len
@@ -79,7 +78,8 @@ function splitFencedSegments(markdown) {
       } else if (htmlBlockCloseRe.test(line)) {
         htmlBlockCloseRe = null
       }
-      paraLines = line.trim() === '' ? [] : [...paraLines, line]
+      if (ASCII_BLANK_LINE_RE.test(line)) inType67Html = false
+      else if (isType67HtmlBlockOpen(line)) inType67Html = true
       buf.push(line)
       continue
     }

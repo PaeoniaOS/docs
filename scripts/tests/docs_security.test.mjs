@@ -920,3 +920,33 @@ test('security R6: blocks HTML-block swallowed fences, list fence polarity inver
   )
   assert.equal(validateUpstreamMarkdown('# T\n\nFallback `origin/<base>..HEAD`.\n', 'p16d-ok.md').ok, true)
 })
+
+test('security R7: blocks indented closing fence fail-open, Type 6/7 table/heading/NBSP escapes, bare CR fence split, and dynamic v-on args', () => {
+  // P1-7A: 1-3 space indented closing fence closes top-level fence in CommonMark; subsequent payload must NOT be skipped
+  const indentedClose = '# T\n\n```\nsafe\n   ```\n<script>alert(1)</script>\n<img src="x" onerror="alert(1)">\n```\n'
+  assert.throws(() => validateUpstreamMarkdown(indentedClose, 'p17a.md'), /forbidden_html_tag/)
+
+  // P1-7B(a): Type 6 HTML block containing table before fence must NOT reset HTML block state
+  const type6TableFence = '# T\n\n<div>\n| a | b |\n| --- | --- |\n```\n<script>alert(1)</script>\n```\n</div>\n'
+  assert.throws(() => validateUpstreamMarkdown(type6TableFence, 'p17b-a.md'), /forbidden_html_tag/)
+
+  // P1-7B(b): Type 7 HTML block directly after ATX heading without blank line
+  const headingType7 = '# T\n<span id="x">\n```\n<script>alert(1)</script>\n```\n</span>\n'
+  assert.throws(() => validateUpstreamMarkdown(headingType7, 'p17b-b.md'), /forbidden_html_tag/)
+
+  // P1-7B(c): NBSP pseudo-blank line and NBSP trailing whitespace on Type 7 tag
+  const nbspBlank = '# T\n\n<div>\n\u00a0\n```\n<script>alert(1)</script>\n```\n</div>\n'
+  assert.throws(() => validateUpstreamMarkdown(nbspBlank, 'p17b-c1.md'), /forbidden_html_tag/)
+  const nbspType7 = '# T\n\n<span>\u00a0\n```\n<script>alert(1)</script>\n```\n</span>\n'
+  assert.throws(() => validateUpstreamMarkdown(nbspType7, 'p17b-c2.md'), /forbidden_html_tag/)
+
+  // P1-7C: Bare CR line ending splitting closing fence from payload
+  const bareCr = '# T\n\n```\nsafe\n```\r<script>alert(1)</script>\n```\n'
+  assert.throws(() => validateUpstreamMarkdown(bareCr, 'p17c.md'), /forbidden_control_char/)
+
+  // Nit: Dynamic Vue directive arguments (v-on:[a+b])
+  assert.throws(
+    () => validateUpstreamMarkdown('# T\n\n<div><button v-on:[a+b]="alert(1)">go</button></div>\n', 'p17-nit.md'),
+    /forbidden_vue_directive/
+  )
+})

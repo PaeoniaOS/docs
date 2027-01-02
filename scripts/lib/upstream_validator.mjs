@@ -10,14 +10,15 @@
 
 import { normalizeRelPath } from './fs_safe.mjs'
 import {
+  ASCII_BLANK_LINE_RE,
   FORBIDDEN_CONTENT_RE,
   HOST_USER_HOME_RE,
   LEGACY_DOCS_URL_RE,
   MACOS_USER_HOME_RE,
   findPrivateRepoUrlViolation,
   findUnsafeMarkupInText,
-  isHtmlBlockParagraph,
   isStrictFenceClose,
+  isType67HtmlBlockOpen,
   matchPersistentHtmlBlockOpen,
   parseStrictFenceOpen,
   splitInlineCodeSpans,
@@ -372,12 +373,13 @@ function scanTableRowMarkup(row, lineNo, label, errs) {
 }
 
 export function scanMarkdownStructure(text, label, { strictP2 = true, allowGeneratedDeviceHeader = false } = {}) {
-  const lines = text.replace(/\r\n/g, '\n').split('\n')
+  const lines = text.replace(/\r\n?/g, '\n').split('\n')
   const errs = []
   let inCode = false
   let fenceChar = ''
   let fenceLen = 0
   let htmlBlockCloseRe = null
+  let inType67Html = false
   let i = 0
   let paraStart = 1
   let paraLines = []
@@ -391,7 +393,6 @@ export function scanMarkdownStructure(text, label, { strictP2 = true, allowGener
   while (i < lines.length) {
     const line = lines[i]
     if (!inCode) {
-      const inType67Html = paraLines.length > 0 && isHtmlBlockParagraph(paraLines.join('\n'))
       const open = !htmlBlockCloseRe && !inType67Html ? parseStrictFenceOpen(line) : null
       if (open) {
         flushParagraph()
@@ -415,13 +416,16 @@ export function scanMarkdownStructure(text, label, { strictP2 = true, allowGener
       continue
     }
 
-    if (line.trim() === '') {
+    if (ASCII_BLANK_LINE_RE.test(line)) {
       flushParagraph()
+      inType67Html = false
       i += 1
       continue
     }
 
-    if (!htmlBlockCloseRe && i + 1 < lines.length && line.includes('|') && TABLE_SEP_RE.test(lines[i + 1])) {
+    if (isType67HtmlBlockOpen(line)) inType67Html = true
+
+    if (!htmlBlockCloseRe && !inType67Html && i + 1 < lines.length && line.includes('|') && TABLE_SEP_RE.test(lines[i + 1])) {
       flushParagraph()
       const prev = i > 0 ? lines[i - 1].trim() : ''
       if (prev && !/^[#>\-<]/.test(prev) && !prev.includes('|')) {
@@ -430,7 +434,7 @@ export function scanMarkdownStructure(text, label, { strictP2 = true, allowGener
       const tbl = [lines[i], lines[i + 1]]
       scanTableRowMarkup(lines[i], i + 1, label, errs)
       let j = i + 2
-      while (j < lines.length && lines[j].includes('|') && lines[j].trim() !== '' && !parseStrictFenceOpen(lines[j])) {
+      while (j < lines.length && lines[j].includes('|') && !ASCII_BLANK_LINE_RE.test(lines[j]) && !parseStrictFenceOpen(lines[j])) {
         scanTableRowMarkup(lines[j], j + 1, label, errs)
         tbl.push(lines[j])
         j += 1
@@ -459,7 +463,7 @@ export function validateUpstreamMarkdown(
   if (text.includes('\0')) {
     throw new Error(`upstream_validation_failed:${label}:binary_nul_byte`)
   }
-  if (DISALLOWED_CTRL_RE.test(text)) {
+  if (DISALLOWED_CTRL_RE.test(text) || text.replace(/\r\n/g, '\n').includes('\r')) {
     throw new Error(`upstream_validation_failed:${label}:forbidden_control_char`)
   }
   if (!text.trim()) {

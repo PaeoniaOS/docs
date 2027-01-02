@@ -35,11 +35,12 @@ const CM_URI_AUTOLINK_RE = /^<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^<>\x00-\x20]*>/
 const CM_EMAIL_AUTOLINK_RE =
   /^<[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*>/
 const CM_SINGLE_LINE_OPEN_TAG_RE =
-  /^ {0,3}<[A-Za-z][A-Za-z0-9-]*(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*(?:[ \t]*=[ \t]*(?:[^"'=<>`\x00-\x20]+|'[^'\n]*'|"[^"\n]*"))?)*[ \t]*\/?>[ \t]*$/
-const CM_SINGLE_LINE_CLOSE_TAG_RE = /^ {0,3}<\/[A-Za-z][A-Za-z0-9-]*[ \t]*>[ \t]*$/
+  /^ {0,3}<[A-Za-z][A-Za-z0-9-]*(?:[^\S\r\n]+[A-Za-z_:][A-Za-z0-9_.:-]*(?:[^\S\r\n]*=[^\S\r\n]*(?:[^"'=<>`\x00-\x20]+|'[^'\n]*'|"[^"\n]*"))?)*[^\S\r\n]*\/?>[^\S\r\n]*$/
+const CM_SINGLE_LINE_CLOSE_TAG_RE = /^ {0,3}<\/[A-Za-z][A-Za-z0-9-]*[^\S\r\n]*>[^\S\r\n]*$/
 const CM_HTML_BLOCK_PREFIX_RE = /^ {0,3}(?:<!--|<\?|<!\[CDATA\[|<![A-Za-z])/
+export const ASCII_BLANK_LINE_RE = /^[ \t]*$/
 const STRICT_FENCE_OPEN_RE = /^(`{3,}|~{3,})(.*)$/
-const STRICT_FENCE_CLOSE_RE = /^(`{3,}|~{3,})[ \t]*$/
+const STRICT_FENCE_CLOSE_RE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/
 
 const HTML_BLOCK_PERSISTENT_OPENERS = [
   { open: /^ {0,3}<(?:pre|script|style|textarea)(?=[\s>]|$)/i, close: /<\/(?:pre|script|style|textarea)>/i },
@@ -86,7 +87,7 @@ const DANGEROUS_HTML_TAG_RE =
   /<\s*\/?\s*(?:script|style|iframe|object|embed|svg|form|meta)\b|<\s*base(?=[\s/])(?!\s*\/?>)/i
 const DANGEROUS_PROTO_NORM_RE = /(?:javascript|vbscript):|data:text\/html/i
 const EVENT_ATTR_NAME_RE = /^on[a-z]+$/i
-const VUE_ATTR_NAME_RE = /^(?:v-[a-z][a-z0-9-.:_[\]]*|[:@#].+)$/i
+const VUE_ATTR_NAME_RE = /^(?:v-[a-z][a-z0-9-]*(?:[:.].*)?|[:@#].+)$/i
 const STATIC_HEADER_ATTR_RE = /^  (?:model|codename|vendor|soc|form-factor|arch|stage|stage-text|summary)="[^"\r\n<>]*"$/
 const HEADER_BIND_OPEN_RE = /^  :(?:specs|links)="\[$/
 const HEADER_BIND_EMPTY_RE = /^  :(?:specs|links)="\[\]"$/
@@ -150,17 +151,17 @@ export function matchCommonMarkInlineAtomEnd(str, startIdx) {
   return -1
 }
 
+export function isType67HtmlBlockOpen(line) {
+  const s = String(line ?? '')
+  if (CM_SINGLE_LINE_OPEN_TAG_RE.test(s) || CM_SINGLE_LINE_CLOSE_TAG_RE.test(s)) return true
+  const m = s.match(/^ {0,3}<\/?([A-Za-z][A-Za-z0-9-]*)(?=[\s/>]|$)/)
+  if (m && BLOCK_HTML_TAG_NAMES.has(m[1].toLowerCase())) return true
+  return CM_HTML_BLOCK_PREFIX_RE.test(s)
+}
+
 export function isHtmlBlockParagraph(paraText) {
-  const lines = String(paraText ?? '').split('\n')
-  if (lines.length > 0 && (CM_SINGLE_LINE_OPEN_TAG_RE.test(lines[0]) || CM_SINGLE_LINE_CLOSE_TAG_RE.test(lines[0]))) {
-    return true
-  }
-  for (const line of lines) {
-    const m = line.match(/^ {0,3}<\/?([A-Za-z][A-Za-z0-9-]*)(?=[\s/>]|$)/)
-    if (m && BLOCK_HTML_TAG_NAMES.has(m[1].toLowerCase())) return true
-    if (CM_HTML_BLOCK_PREFIX_RE.test(line)) return true
-  }
-  return false
+  const lines = String(paraText ?? '').replace(/\r\n?/g, '\n').split('\n')
+  return lines.some((line) => isType67HtmlBlockOpen(line))
 }
 
 export function decodeHtmlEntitiesForProto(str) {
