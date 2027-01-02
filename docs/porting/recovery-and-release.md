@@ -159,7 +159,7 @@ Stage 4B acceptance requires all four verifiable outcomes:
 ### Compliance & Next Step
 
 - **License & release hygiene (`NR-02`, `NR-07`, `NR-09`)**: [`PaeoniaOS/recovery`][rec-repo] stays `Apache-2.0` (`MIT` LVGL), `f2fs-tools` stays outside Git, zero vendor firmware enters release source trees, and standalone Windows scripts obey `NR-07` ASCII `CRLF`.
-- **Next Chapter**: Continue to Graduation (`Ch.09`: `/porting/testing-and-graduation`, scheduled next in the handbook roadmap) to decouple code into the `2+2` architecture, complete automated verification gates, and submit to `PaeoniaOS-Devices` and `PaeoniaOS/devices`.
+- **Next Chapter**: Continue to [Ch.09: Engineering Decoupling, Automated Verification & Org Graduation](/porting/testing-and-graduation) to decouple code into the `2+2` architecture, complete automated verification gates, and submit to `PaeoniaOS-Devices` and `PaeoniaOS/devices`.
 
 [rec-repo]: https://github.com/PaeoniaOS/recovery
 [rec-bcb]: https://github.com/PaeoniaOS/recovery/blob/main/core/include/rec_boot_ctrl.h

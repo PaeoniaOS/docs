@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 740" width="1140" height="740" role="img" aria-label="从私有研发、确定性脱敏与许可隔离、机器先行本地门禁到 PaeoniaOS-Devices PR、PaeoniaOS/devices 准入与官网 SSOT 自动同步全流水线图">
+  <defs>
+    <linearGradient id="c9pZLBg" x1="0" y1="0" x2="1140" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="c9pZLGlow" cx="570" cy="40" r="547" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D62846" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#D62846" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="1138" height="738" rx="18" fill="url(#c9pZLBg)" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1" y="1" width="1138" height="738" rx="18" fill="url(#c9pZLGlow)"/>
+  <rect x="24" y="20" width="44" height="44" rx="11" fill="#FFFFFF" stroke="#E2B4BE" stroke-width="1.3"/>
+  <g transform="translate(26,22) scale(0.0390625)">
+    <path d="M 184.32 485.14 C 175.78 495.9 166.33 506.2 161.75 519.72 C 148.66 558.4 169.67 595.28 198.2 620.42 C 226.55 645.4 262.85 661.65 299.11 671.29 C 332.67 680.2 367.19 684.19 399.79 696.7 C 425.48 706.56 448.08 721.61 472.22 734.07 C 462.02 712.42 450.21 691.68 441.45 669.23 C 422.45 620.48 412.68 564.16 423.21 512.35 C 432.54 466.47 465.02 425.47 515.26 425.38 C 523.93 425.37 532.59 426.56 540.87 429.14 C 560.91 435.41 574.1 448.48 588.62 462.42 C 587.44 448.9 584.57 436.53 578.81 424.1 C 573.99 413.72 567.68 404.43 559.69 396.23 C 511.13 346.4 430.17 356.77 384 403.87 C 341.87 446.84 329.67 514.08 339.61 571.78 C 343.37 593.68 351.99 613.55 358.15 634.51 C 341.75 620.2 328.45 602.14 316.96 583.62 C 288.38 537.56 271.9 484.94 268.43 430.87 C 266.88 406.75 269.19 383.11 270.69 359.13 C 225.35 353.36 176.67 380.72 171.57 429.42 C 169.48 449.3 176.1 467.43 184.32 485.14 Z" fill="#D62846"/>
+    <path d="M 464.12 230.37 C 448.46 224.48 433.56 218.07 416.39 217.64 C 373.34 216.57 340.73 248.35 322.18 284.32 C 288.43 349.77 285.2 437.47 309.7 506.4 C 315.05 487.73 317.43 467.81 324.55 449.25 C 340.51 407.65 370.66 370.79 411.36 351.4 C 423.98 345.39 437.43 340.91 451.21 338.54 C 458.66 337.27 467.92 338.2 474.91 335.48 C 480.17 333.43 485.04 328.48 489.83 325.46 C 499.45 319.4 509.69 314.54 520.42 310.79 C 555.07 298.69 594.17 299.58 627.68 314.94 C 641 321.05 652.51 330.08 664.45 338.2 C 663.33 325.66 660.58 313.46 656.75 301.35 C 639 245.22 594.57 180.12 527.06 191.08 C 517.19 192.68 507.58 195.87 498.76 200.59 C 484.96 207.99 474.42 218.81 464.12 230.37 Z" fill="#D62846"/>
+    <path d="M 465.72 652.7 C 468.52 670.64 478.32 688.86 487.15 705.16 C 513.04 752.92 553.8 799.49 604.27 821.81 C 642.48 838.72 691.65 838.15 719.33 802.6 C 727.8 791.72 732.26 779.74 736.19 766.69 C 754.74 764.06 772.77 762.53 789.47 752.56 C 796.33 748.46 802.51 743.21 807.86 737.28 C 840.11 701.45 830.35 652.52 806.88 615.13 C 795.52 620.94 785.03 629.52 773.93 636.61 C 758.2 646.67 741.74 655.53 724.57 662.9 C 664.24 688.78 593.14 699.25 529.03 681.68 C 505.95 675.35 486.11 664.88 465.72 652.7 Z" fill="#D62846"/>
+    <path d="M 683.8 291.26 C 685.64 309.82 691.72 328.63 693.49 347.74 C 694.23 355.72 694.63 363.71 694.61 371.71 C 694.6 375.97 693.41 381.58 694.6 385.69 C 696.62 392.67 704.33 399.06 708.37 405.12 C 715.35 415.6 721 427.23 725.56 438.95 C 746.93 493.91 739 558.61 705.08 606.88 C 691.81 625.77 675.22 640.53 657.44 654.99 C 677.67 653.84 698.78 645.41 717.52 636.95 C 767.55 614.39 816.18 578.68 845.41 531.49 C 867.23 496.26 875.69 449.8 845.66 416.45 C 836.93 406.76 826.29 400.65 814.96 394.51 C 816.73 377.21 819.55 360.47 814.54 343.21 C 812.32 335.55 808.98 328.14 804.63 321.44 C 778.12 280.58 725.96 279.06 683.8 291.26 Z" fill="#D62846"/>
+    <path d="M 697 444.33 C 691.08 465.71 685.79 486.5 674.34 505.92 C 650.19 546.89 608.37 578.81 562.76 591.92 C 537.91 599.06 510.49 600.56 486.11 590.92 C 470.58 584.79 459.31 574.75 447.12 563.81 C 448.35 573.87 450.83 582.84 455.07 592.24 C 480.11 647.64 543.73 669.56 600.17 652.81 C 683.13 628.19 738.66 524.46 697 444.33 Z" fill="#D62846"/>
+    <path d="M 520.27 342.07 C 531.63 346.27 542.77 350.2 553.05 356.75 C 595.35 383.67 620.18 429.84 616.53 480.28 C 614.79 504.18 605.54 524.85 596.78 546.53 C 645 518.53 680.65 458.19 667.33 401.48 C 655.68 351.94 607.72 325.8 559.01 330.17 C 548.24 331.14 531.14 332.46 522.29 339.38 C 521.41 340.07 521.19 341.44 520.27 342.07 Z" fill="#F38FA3"/>
+    <path d="M 210.22 713.06 C 223.05 724.57 236.39 735.63 249.07 747.4 C 270.15 766.95 290.71 786.77 315.33 801.93 C 360.74 829.88 414.97 838.8 467.25 829.12 C 485.96 825.66 505.27 820.54 521.66 811.23 C 460.52 744.1 372.39 701.68 280.98 703.14 C 257.28 703.52 232.71 705.85 210.22 713.06 Z" fill="#23644C"/>
+  </g>
+  <text x="82.0" y="39.0" fill="#0F172A" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18.0" font-weight="700">从私有研发到官网自动上线的脱敏毕业流水线</text>
+  <text x="82.0" y="60.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.8">私仓研发 → 确定性脱敏与 SPDX/溯源清单 → 机器先行门禁与真机探针 → 芯片仓与 devices PR → docs SSOT 自动发布</text>
+  <rect x="944" y="24" width="172" height="32" rx="9" fill="#FDECEF" stroke="#E5A0AE" stroke-width="1.1"/>
+  <text x="1030.0" y="44.0" fill="#9E1B32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Graduation / CI</text>
+  <rect x="24.0" y="84.0" width="1092.0" height="206.0" rx="14.0" fill="#F4F6FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42.0" y="108.0" fill="#0F172A" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.0" font-weight="700">五阶毕业准入流水线（每一阶均设机器硬门禁，未全绿不得流转至下一阶）</text>
+  <rect x="40.0" y="122.0" width="194.0" height="152.0" rx="10.0" fill="#FFFFFF" stroke="#E5A0AE" stroke-width="1.3"/>
+  <rect x="52.0" y="123.0" width="170.0" height="3.5" rx="1.75" fill="#B8203B"/>
+  <text x="50.0" y="146.0" fill="#B8203B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.2" font-weight="700">1. 私有研发隔离</text>
+  <rect x="50.0" y="158.0" width="174.0" height="24.0" rx="6.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+  <text x="59.0" y="173.8" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" font-weight="700" style="font-variant-ligatures:none">*-overlay / *-firmware</text>
+  <text x="50.0" y="204.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.0">保留本地调试与 BYOF 映射</text>
+  <text x="50.0" y="224.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.9">不直接把私仓翻公开</text>
+  <text x="50.0" y="258.0" fill="#B8203B" font-family="'Noto Sans Mono CJK SC', 'Noto Sans CJK SC', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" style="font-variant-ligatures:none">阶段 1/5</text>
+  <line x1="235.0" y1="196.0" x2="247.5" y2="196.0" stroke="#64748B" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="255.0,196.0 247.5,191.8 247.5,200.2" fill="#64748B"/>
+  <rect x="256.0" y="122.0" width="194.0" height="152.0" rx="10.0" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.3"/>
+  <rect x="268.0" y="123.0" width="170.0" height="3.5" rx="1.75" fill="#9A4D09"/>
+  <text x="266.0" y="146.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.2" font-weight="700">2. 确定性脱敏导出</text>
+  <rect x="266.0" y="158.0" width="174.0" height="24.0" rx="6.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+  <text x="275.0" y="173.8" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" font-weight="700" style="font-variant-ligatures:none">SPDX + PROVENANCE</text>
+  <text x="266.0" y="204.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.0">零闭源二进制、零 PII 路径</text>
+  <text x="266.0" y="224.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.9">零内部版本号、零 NR-04 链</text>
+  <text x="266.0" y="258.0" fill="#9A4D09" font-family="'Noto Sans Mono CJK SC', 'Noto Sans CJK SC', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" style="font-variant-ligatures:none">阶段 2/5</text>
+  <line x1="451.0" y1="196.0" x2="463.5" y2="196.0" stroke="#64748B" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="471.0,196.0 463.5,191.8 463.5,200.2" fill="#64748B"/>
+  <rect x="472.0" y="122.0" width="194.0" height="152.0" rx="10.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.3"/>
+  <rect x="484.0" y="123.0" width="170.0" height="3.5" rx="1.75" fill="#5B21B6"/>
+  <text x="482.0" y="146.0" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.2" font-weight="700">3. 机器先行门禁</text>
+  <rect x="482.0" y="158.0" width="174.0" height="24.0" rx="6.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+  <text x="491.0" y="173.8" fill="#0F172A" font-family="'Noto Sans Mono CJK SC', 'Noto Sans CJK SC', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" font-weight="700" style="font-variant-ligatures:none">CI Scope + 真机实测</text>
+  <text x="482.0" y="204.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.0">编译 / 清理器 / gki-sdk</text>
+  <text x="482.0" y="224.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.9">hygiene_gate + DCO 1.1</text>
+  <text x="482.0" y="258.0" fill="#5B21B6" font-family="'Noto Sans Mono CJK SC', 'Noto Sans CJK SC', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" style="font-variant-ligatures:none">阶段 3/5</text>
+  <line x1="667.0" y1="196.0" x2="679.5" y2="196.0" stroke="#64748B" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="687.0,196.0 679.5,191.8 679.5,200.2" fill="#64748B"/>
+  <rect x="688.0" y="122.0" width="194.0" height="152.0" rx="10.0" fill="#FFFFFF" stroke="#96D6BC" stroke-width="1.3"/>
+  <rect x="700.0" y="123.0" width="170.0" height="3.5" rx="1.75" fill="#1E5B45"/>
+  <text x="698.0" y="146.0" fill="#1E5B45" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.2" font-weight="700">4. 芯片仓与台账 PR</text>
+  <rect x="698.0" y="158.0" width="174.0" height="24.0" rx="6.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+  <text x="707.0" y="173.8" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" font-weight="700" style="font-variant-ligatures:none">PaeoniaOS/devices</text>
+  <text x="698.0" y="204.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.0">提交 device.yaml + cap</text>
+  <text x="698.0" y="224.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.9">触发 validate_registry.py</text>
+  <text x="698.0" y="258.0" fill="#1E5B45" font-family="'Noto Sans Mono CJK SC', 'Noto Sans CJK SC', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" style="font-variant-ligatures:none">阶段 4/5</text>
+  <line x1="883.0" y1="196.0" x2="895.5" y2="196.0" stroke="#64748B" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="903.0,196.0 895.5,191.8 895.5,200.2" fill="#64748B"/>
+  <rect x="904.0" y="122.0" width="194.0" height="152.0" rx="10.0" fill="#FFFFFF" stroke="#96D6BC" stroke-width="1.3"/>
+  <rect x="916.0" y="123.0" width="170.0" height="3.5" rx="1.75" fill="#1E5B45"/>
+  <text x="914.0" y="146.0" fill="#1E5B45" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.2" font-weight="700">5. 官网 SSOT 同步</text>
+  <rect x="914.0" y="158.0" width="174.0" height="24.0" rx="6.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+  <text x="923.0" y="173.8" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" font-weight="700" style="font-variant-ligatures:none">sync_ssot.mjs</text>
+  <text x="914.0" y="204.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.0">构建期拉取 devices.json</text>
+  <text x="914.0" y="224.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.9">自动上线官网与 llms*.txt</text>
+  <text x="914.0" y="258.0" fill="#1E5B45" font-family="'Noto Sans Mono CJK SC', 'Noto Sans CJK SC', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" style="font-variant-ligatures:none">阶段 5/5</text>
+  <line x1="200.0" y1="290.0" x2="200.0" y2="306.5" stroke="#9A4D09" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="200.0,314.0 195.8,306.5 204.2,306.5" fill="#9A4D09"/>
+  <line x1="570.0" y1="290.0" x2="570.0" y2="306.5" stroke="#5B21B6" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="570.0,314.0 565.8,306.5 574.2,306.5" fill="#5B21B6"/>
+  <line x1="940.0" y1="290.0" x2="940.0" y2="306.5" stroke="#1E5B45" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="940.0,314.0 935.8,306.5 944.2,306.5" fill="#1E5B45"/>
+  <rect x="24.0" y="316.0" width="352.0" height="266.0" rx="14.0" fill="#FFFBF2" stroke="#F1C978" stroke-width="1.5"/>
+  <rect x="36.0" y="317.0" width="328.0" height="3.5" rx="1.75" fill="#9A4D09"/>
+  <text x="40.0" y="342.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.4" font-weight="700">脱敏与溯源清零清单</text>
+  <rect x="284.0" y="326.0" width="78.0" height="22.0" rx="11.0" fill="#FEF3C7"/>
+  <text x="323.0" y="340.2" fill="#92400E" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.3" font-weight="700" text-anchor="middle">0 误差</text>
+  <rect x="38.0" y="358.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.1"/>
+  <text x="48.0" y="376.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">闭源二进制清零</text>
+  <text x="48.0" y="394.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">零 .so/.ko/.img/.fw/.mbn 入公仓（NR-09）</text>
+  <rect x="38.0" y="411.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.1"/>
+  <text x="48.0" y="429.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">隐私与主机路径脱敏</text>
+  <text x="48.0" y="447.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">剔除 /home/&lt;user&gt;/、序列号与内部细版本</text>
+  <rect x="38.0" y="464.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.1"/>
+  <text x="48.0" y="482.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">私有仓引用合规</text>
+  <text x="48.0" y="500.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">NR-04 仅写行内代码，零可点击私有 URL</text>
+  <rect x="38.0" y="517.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.1"/>
+  <text x="48.0" y="535.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">SPDX 与文件级溯源</text>
+  <text x="48.0" y="553.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">100% SPDX 头 + MODULE-PROVENANCE.json SHA-256</text>
+  <rect x="394.0" y="316.0" width="352.0" height="266.0" rx="14.0" fill="#F8F6FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <rect x="406.0" y="317.0" width="328.0" height="3.5" rx="1.75" fill="#5B21B6"/>
+  <text x="410.0" y="342.0" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.4" font-weight="700">机器先行与反假绿测试</text>
+  <rect x="650.0" y="326.0" width="82.0" height="22.0" rx="11.0" fill="#EDE9FE"/>
+  <text x="691.0" y="340.2" fill="#5B21B6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">CI Scope</text>
+  <rect x="408.0" y="358.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.1"/>
+  <text x="418.0" y="376.0" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">全量确定性离线门禁</text>
+  <text x="418.0" y="394.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">编译、Clang 清理器、gki-sdk、validate-device</text>
+  <rect x="408.0" y="411.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.1"/>
+  <text x="418.0" y="429.0" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">DCO 1.1 与卫生全检</text>
+  <text x="418.0" y="447.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">hygiene_gate --all-commits 0 错 0 警 + -s 签名</text>
+  <rect x="408.0" y="464.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.1"/>
+  <text x="418.0" y="482.0" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">反假绿与 # CI Scope</text>
+  <text x="418.0" y="500.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">拒空断言/裸跳过/过度 Mock；顶部声明验证边界</text>
+  <rect x="408.0" y="517.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.1"/>
+  <text x="418.0" y="535.0" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">诚实实机探针现状</text>
+  <text x="418.0" y="553.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">由各仓门禁与实机 hidumper/hilog 构成（按 RFC 演进）</text>
+  <rect x="764.0" y="316.0" width="352.0" height="266.0" rx="14.0" fill="#F2FBF7" stroke="#8ED1B5" stroke-width="1.5"/>
+  <rect x="776.0" y="317.0" width="328.0" height="3.5" rx="1.75" fill="#1E5B45"/>
+  <text x="780.0" y="342.0" fill="#1E5B45" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.4" font-weight="700">台账准入与官网自动上线</text>
+  <rect x="1018.0" y="326.0" width="84.0" height="22.0" rx="11.0" fill="#E6F6EF"/>
+  <text x="1060.0" y="340.2" fill="#174A38" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">SSOT Auto</text>
+  <rect x="778.0" y="358.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#96D6BC" stroke-width="1.1"/>
+  <text x="788.0" y="376.0" fill="#1E5B45" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">芯片仓 PR 落地</text>
+  <text x="788.0" y="394.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">合入 PaeoniaOS-Devices/&lt;vendor&gt;-&lt;soc&gt;-{bsp,kernel}</text>
+  <rect x="778.0" y="411.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#96D6BC" stroke-width="1.1"/>
+  <text x="788.0" y="429.0" fill="#1E5B45" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">设备清单与能力矩阵</text>
+  <text x="788.0" y="447.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">PaeoniaOS/devices 提 PR（device.yaml + cap + 实证）</text>
+  <rect x="778.0" y="464.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#96D6BC" stroke-width="1.1"/>
+  <text x="788.0" y="482.0" fill="#1E5B45" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">Schema 严格核验</text>
+  <text x="788.0" y="500.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">validate_registry.py（zero_remote_blobs / neverallow）</text>
+  <rect x="778.0" y="517.0" width="324.0" height="45.0" rx="8.0" fill="#FFFFFF" stroke="#96D6BC" stroke-width="1.1"/>
+  <text x="788.0" y="535.0" fill="#1E5B45" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.6" font-weight="700">官网构建期零手工同步</text>
+  <text x="788.0" y="553.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">PaeoniaOS/docs sync_ssot.mjs 自动更新设备目录与 llms</text>
+  <rect x="24.0" y="594.0" width="1092.0" height="66.0" rx="12.0" fill="#FFF6F7" stroke="#E5A0AE" stroke-width="1.3"/>
+  <text x="42.0" y="617.0" fill="#B8203B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.8" font-weight="700">PR 评审前必附本地四件套证据：精确仓路径与 HEAD SHA | &lt;= 600 行核心 diff | 含退出码与时间戳的实跑日志 | &gt;= 1 条边界或负向单测</text>
+  <text x="42.0" y="641.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.3">严禁虚构尚未建仓的外部测试套件 URL；现阶段诚实以各权威仓离线门禁与设备端实测探针作为唯一毕业判据</text>
+  <rect x="24.0" y="672.0" width="1092.0" height="50.0" rx="11.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="42.0" y="694.0" fill="#1E293B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.7" font-weight="700">核心验收命令：paeonia-builder validate-device | hygiene_gate.py --profile default --all-commits | validate_registry.py</text>
+  <text x="42.0" y="713.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.0">完成本流水线即达成 PaeoniaOS 毕业准入，后续可查阅 App.A（跨芯片差异矩阵）与 App.B（故障诊断树）</text>
+</svg>

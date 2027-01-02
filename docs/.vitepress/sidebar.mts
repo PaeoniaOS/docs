@@ -67,7 +67,10 @@ export const enPortingSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Ch.05: Bionic Sidecar & Peripheral HALs', link: '/porting/sidecar-and-hals' },
       { text: 'Ch.06: Userspace .para & Donor Config', link: '/porting/userspace-params' },
       { text: 'Ch.07: Day-0 SELinux Enforcing & Security', link: '/porting/selinux-and-security' },
-      { text: 'Ch.08: Recovery, A/B Anti-Brick & Release', link: '/porting/recovery-and-release' }
+      { text: 'Ch.08: Recovery, A/B Anti-Brick & Release', link: '/porting/recovery-and-release' },
+      { text: 'Ch.09: Decoupling, Tests & Graduation', link: '/porting/testing-and-graduation' },
+      { text: 'App.A: Cross-Silicon Delta Matrix', link: '/porting/silicon-delta-matrix' },
+      { text: 'App.B: Boot & Runtime Diagnostic Tree', link: '/porting/troubleshooting-tree' }
     ]
   }
 ]
@@ -214,7 +217,10 @@ export const zhPortingSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Ch.05 Bionic Sidecar 与外设 HAL', link: '/zh/porting/sidecar-and-hals' },
       { text: 'Ch.06 用户态 .para 与供体配置', link: '/zh/porting/userspace-params' },
       { text: 'Ch.07 SELinux 首启 Enforcing 与安全', link: '/zh/porting/selinux-and-security' },
-      { text: 'Ch.08 图形 Recovery、双槽防砖与发布', link: '/zh/porting/recovery-and-release' }
+      { text: 'Ch.08 图形 Recovery、双槽防砖与发布', link: '/zh/porting/recovery-and-release' },
+      { text: 'Ch.09 工程解耦、自动化验收与毕业准入', link: '/zh/porting/testing-and-graduation' },
+      { text: 'App.A 跨芯片平台差异速查矩阵', link: '/zh/porting/silicon-delta-matrix' },
+      { text: 'App.B 启动与运行期故障诊断树', link: '/zh/porting/troubleshooting-tree' }
     ]
   }
 ]

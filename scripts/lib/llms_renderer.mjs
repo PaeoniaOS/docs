@@ -44,7 +44,10 @@ export const SECTION_ORDER = [
       'porting/sidecar-and-hals.md',
       'porting/userspace-params.md',
       'porting/selinux-and-security.md',
-      'porting/recovery-and-release.md'
+      'porting/recovery-and-release.md',
+      'porting/testing-and-graduation.md',
+      'porting/silicon-delta-matrix.md',
+      'porting/troubleshooting-tree.md'
     ]
   },
   {

@@ -36,12 +36,12 @@ The porting handbook follows the physical boot dependency chain from hardware re
 | **Ch.06** | Userspace `.para` & donor config | `Stage 3B` [userspace-params][para] | `Live` |
 | **Ch.07** | Day-0 SELinux Enforcing & security | `Stage 4A` [selinux-and-security][ch07] | `Live` |
 | **Ch.08** | Recovery, A/B anti-brick & release | `Stage 4B` [recovery-and-release][ch08] | `Live` |
-| **Ch.09** | Decoupling, tests & org graduation | `Graduation` `/porting/testing-and-graduation` | `Planned` |
-| **App.A** | Cross-silicon delta matrix | `Cross-Cut` `/porting/silicon-delta-matrix` | `Planned` |
-| **App.B** | Boot & runtime diagnostic tree | `Cross-Cut` `/porting/troubleshooting-tree` | `Planned` |
+| **Ch.09** | Decoupling, tests & org graduation | `Graduation` [testing-and-graduation][ch09] | `Live` |
+| **App.A** | Cross-silicon delta matrix | `Cross-Cut` [silicon-delta-matrix][appa] | `Live` |
+| **App.B** | Boot & runtime diagnostic tree | `Cross-Cut` [troubleshooting-tree][appb] | `Live` |
 
-- **Reserved routes**: Planned chapters list stable semantic target paths in inline code only until authored, maintaining zero dead links across VitePress builds and `llms.txt`.
-- **Companion references**: While planned chapters roll out, consult [Stage 0-4 Workflow][stages], [Device Manifest Schema][schema], [Subsystems][sub], and [Negative Results Ledger](/reference/negative-results).
+- **Complete 12/12 handbook**: All 10 chapters (`Ch.00` through `Ch.09`) and 2 cross-cut appendices (`App.A`, `App.B`) are live with bilingual 1:1 parity, dual-theme SVGs, and zero dead links across VitePress builds and `llms.txt`.
+- **Companion references**: Pair the handbook with [Stage 0-4 Workflow][stages], [Device Manifest Schema][schema], [Subsystems][sub], [Cross-Repo ABI Contracts](/reference/contracts), and [Negative Results Ledger](/reference/negative-results).
 
 ## `2+2` Repository Layout
 
@@ -84,4 +84,7 @@ cd PaeoniaOS
 [para]: /porting/userspace-params
 [ch07]: /porting/selinux-and-security
 [ch08]: /porting/recovery-and-release
+[ch09]: /porting/testing-and-graduation
+[appa]: /porting/silicon-delta-matrix
+[appb]: /porting/troubleshooting-tree
 [docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md

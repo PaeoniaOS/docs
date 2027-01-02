@@ -36,12 +36,12 @@ description: 跨机型可复用移植手册总览，涵盖从零移植 HarmonyOS
 | **Ch.06** | 用户态 `.para` 与供体配置适配 | `Stage 3B` [userspace-params][para] | `已上线` |
 | **Ch.07** | SELinux 首启 Enforcing 与安全闭环 | `Stage 4A` [selinux-and-security][ch07] | `已上线` |
 | **Ch.08** | 图形 Recovery、双槽防砖与发布 | `Stage 4B` [recovery-and-release][ch08] | `已上线` |
-| **Ch.09** | 工程解耦、自动化验收与准入 | `Graduation` `/zh/porting/testing-and-graduation` | `规划中` |
-| **App.A** | 跨芯片平台差异速查矩阵 | `Cross-Cut` `/zh/porting/silicon-delta-matrix` | `规划中` |
-| **App.B** | 启动与运行期故障诊断树 | `Cross-Cut` `/zh/porting/troubleshooting-tree` | `规划中` |
+| **Ch.09** | 工程解耦、自动化验收与准入 | `Graduation` [testing-and-graduation][ch09] | `已上线` |
+| **App.A** | 跨芯片平台差异速查矩阵 | `Cross-Cut` [silicon-delta-matrix][appa] | `已上线` |
+| **App.B** | 启动与运行期故障诊断树 | `Cross-Cut` [troubleshooting-tree][appb] | `已上线` |
 
-- **规划路径约束**：未上线章节仅以行内代码标明稳定语义路径而不生成站内超链接，确保 VitePress 构建与 `llms.txt` 保持零死链。
-- **现役配套参考**：在规划章节分批合入前，可结合 [Stage 0-4 移植流程][stages]、[设备清单规范][schema]、[子系统入口][sub] 与 [负结果台账](/zh/reference/negative-results) 推进移植。
+- **全书 12/12 完整上线**：全部 10 章（`Ch.00` 至 `Ch.09`）与 2 附录（`App.A`、`App.B`）均已完成中英 1:1 对等上线、双主题 SVG 审图与全站零死链验收，同步纳入 VitePress 与 `llms.txt`。
+- **配套参考索引**：结合 [Stage 0-4 移植流程][stages]、[设备清单规范][schema]、[子系统入口][sub]、[跨仓 ABI 契约](/zh/reference/contracts) 与 [负结果台账](/zh/reference/negative-results) 按阶段核验。
 
 ## `2+2` 仓库分层
 
@@ -84,4 +84,7 @@ cd PaeoniaOS
 [para]: /zh/porting/userspace-params
 [ch07]: /zh/porting/selinux-and-security
 [ch08]: /zh/porting/recovery-and-release
+[ch09]: /zh/porting/testing-and-graduation
+[appa]: /zh/porting/silicon-delta-matrix
+[appb]: /zh/porting/troubleshooting-tree
 [docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md

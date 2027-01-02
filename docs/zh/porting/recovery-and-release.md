@@ -159,7 +159,7 @@ Stage 4B 验收必须同时满足四项客观判据：
 ### 合规边界与下一章
 
 - **许可与发布卫生边界（`NR-02`、`NR-07`、`NR-09`）**：[`PaeoniaOS/recovery`][rec-repo] 严守 `Apache-2.0`（`MIT` LVGL），`f2fs-tools` 留置仓外，零闭源固件进入公开源码树，独立 Windows 刷机脚本严守 `NR-07` 纯 ASCII `CRLF`。
-- **下一章**：继续推进毕业准入阶段（`Ch.09` 规划路由 `/zh/porting/testing-and-graduation`，将于后续站点上线），完成四层真解耦、自动化验证与合入 `PaeoniaOS-Devices` 和 `PaeoniaOS/devices`。
+- **下一章**：继续推进 [Ch.09：工程解耦、自动化验收与合入 PaeoniaOS-Devices](/zh/porting/testing-and-graduation)，完成四层真解耦、自动化验证与合入 `PaeoniaOS-Devices` 和 `PaeoniaOS/devices`。
 
 [rec-repo]: https://github.com/PaeoniaOS/recovery
 [rec-bcb]: https://github.com/PaeoniaOS/recovery/blob/main/core/include/rec_boot_ctrl.h
