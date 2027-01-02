@@ -11,7 +11,14 @@
  */
 
 import path from 'node:path'
+import {
+  findUnsafeMarkupInText,
+  isHtmlBlockParagraph,
+  matchHtmlTagEnd
+} from './html_markup_guard.mjs'
 import { MIDDLE_DOT_RE, isForbiddenPrivateRepoSegment, validateRawBase } from './ssot_validators.mjs'
+
+export { findUnsafeMarkupInText, isHtmlBlockParagraph, matchHtmlTagEnd }
 
 export const TRUSTED_GITHUB_API_HOSTS = new Set(['api.github.com'])
 export const TRUSTED_GITHUB_RAW_HOSTS = new Set(['raw.githubusercontent.com'])
@@ -51,15 +58,6 @@ const CTRL_GLOBAL_RE = /[\x00-\x1f\x7f]/g
 const LINE_BREAK_OR_TAB_RE = /[\r\n\t\u2028\u2029]+/g
 const CANDIDATE_URL_RE =
   /(?:(?:https?|ssh|git):\/\/|(?<![A-Za-z0-9:/])\/\/(?=[A-Za-z0-9._-]+(?::\d+)?\/)|git@github\.com:)[^\s<>"')\]`]+/gi
-const DANGEROUS_HTML_TAG_RE =
-  /<\s*\/?\s*(?:script|style|iframe|object|embed|svg|form|meta|base)\b/i
-const INLINE_EVENT_ATTR_RE = /\bon[a-z]+\s*=/i
-const ALL_VUE_DIR_RE = /\bv-[a-z][a-z0-9-]*\b/i
-const VUE_EVENT_SHORTHAND_RE = /(?:^|\s)@[a-zA-Z0-9_.\[\]-]+\s*=/
-const HTML_TAG_TOKEN_RE = /<[A-Za-z][A-Za-z0-9-]*(?:\s+[^<>]*)?>/g
-const VUE_TAG_BIND_SLOT_RE = /\s(?::|#)[a-zA-Z0-9_.\[\]-]+\s*=/
-const DANGEROUS_PROTO_NORM_RE = /(?:javascript|vbscript):|data:text\/html/i
-const GENERATED_HEADER_BIND_RE = /^  :(?:specs|links)="\[$/
 
 function findMatchingBackticks(str, startIdx, openLen) {
   let j = startIdx
@@ -80,11 +78,14 @@ function findMatchingBackticks(str, startIdx, openLen) {
 
 /**
  * Split text into CommonMark inline code spans and non-code plain segments.
- * Backslash escapes outside code spans prevent escaped backticks from opening a span,
- * while backslashes inside code spans remain literal per CommonMark Section 6.1.
+ * - Inside Type 6 HTML blocks (htmlBlock=true), backticks never open code spans.
+ * - Outside HTML blocks, backslash escapes prevent escaped backticks from opening spans,
+ *   and inline HTML tags (CommonMark 6.6) are consumed atomically so backticks inside
+ *   quoted tag attributes cannot open fake code spans.
  */
-export function splitInlineCodeSpans(text) {
+export function splitInlineCodeSpans(text, { htmlBlock = false } = {}) {
   const str = String(text ?? '')
+  if (htmlBlock) return str ? [{ code: false, text: str }] : []
   const segments = []
   let plain = ''
   let i = 0
@@ -94,6 +95,14 @@ export function splitInlineCodeSpans(text) {
       plain += str.slice(i, i + 2)
       i += 2
       continue
+    }
+    if (str[i] === '<') {
+      const tagEnd = matchHtmlTagEnd(str, i)
+      if (tagEnd >= 0) {
+        plain += str.slice(i, tagEnd + 1)
+        i = tagEnd + 1
+        continue
+      }
     }
     if (str[i] !== '`') {
       plain += str[i]
@@ -122,21 +131,28 @@ export function splitInlineCodeSpans(text) {
   return segments
 }
 
-export function stripInlineCodeSpans(text) {
-  return splitInlineCodeSpans(text)
+export function stripInlineCodeSpans(text, opts = {}) {
+  return splitInlineCodeSpans(text, opts)
     .map((seg) => (seg.code ? ' ' : seg.text))
     .join('')
 }
 
-export function stripInlineCodeSpansPreserveLines(text) {
-  return splitInlineCodeSpans(text)
+export function stripInlineCodeSpansPreserveLines(text, opts = {}) {
+  return splitInlineCodeSpans(text, opts)
     .map((seg) => (seg.code ? seg.text.replace(/[^\n]/g, ' ') : seg.text))
     .join('')
 }
 
 export function transformOutsideInlineCode(text, fn) {
-  return splitInlineCodeSpans(text)
-    .map((seg) => (seg.code ? seg.text : fn(seg.text)))
+  return String(text ?? '')
+    .split(/(\n[ \t]*\n)/)
+    .map((part, idx) => {
+      if (idx % 2 === 1) return part
+      const htmlBlock = isHtmlBlockParagraph(part)
+      return splitInlineCodeSpans(part, { htmlBlock })
+        .map((seg) => (seg.code ? seg.text : fn(seg.text)))
+        .join('')
+    })
     .join('')
 }
 
@@ -257,41 +273,8 @@ export function redactPrivateRepoUrls(text) {
   })
 }
 
-function decodeHtmlEntitiesForProto(str) {
-  return String(str ?? '')
-    .replace(/&#x([0-9a-fA-F]+);?/gi, (_, hex) => {
-      const code = Number.parseInt(hex, 16)
-      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : ''
-    })
-    .replace(/&#(\d+);?/g, (_, dec) => {
-      const code = Number.parseInt(dec, 10)
-      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : ''
-    })
-    .replace(/&colon;/gi, ':')
-    .replace(/&(?:tab|newline|nbsp);/gi, '')
-}
-
-function hasVueShorthandInTags(line, allowDeviceHeaderBind) {
-  if (allowDeviceHeaderBind && GENERATED_HEADER_BIND_RE.test(line)) return false
-  if (/^\s*[:#][a-zA-Z0-9_.\[\]-]+\s*=/.test(line)) return true
-  HTML_TAG_TOKEN_RE.lastIndex = 0
-  let match
-  while ((match = HTML_TAG_TOKEN_RE.exec(line)) !== null) {
-    if (VUE_TAG_BIND_SLOT_RE.test(match[0])) return true
-  }
-  return false
-}
-
 export function findUnsafeMarkupViolation(strippedLine, { allowDeviceHeaderBind = false } = {}) {
-  const line = String(strippedLine ?? '')
-  if (DANGEROUS_HTML_TAG_RE.test(line)) return 'forbidden_html_tag'
-  if (INLINE_EVENT_ATTR_RE.test(line)) return 'forbidden_event_handler'
-  if (ALL_VUE_DIR_RE.test(line) || VUE_EVENT_SHORTHAND_RE.test(line) || hasVueShorthandInTags(line, allowDeviceHeaderBind)) {
-    return 'forbidden_vue_directive'
-  }
-  const protoNormalized = decodeHtmlEntitiesForProto(line).replace(/[\s\x00-\x1f\x7f]+/g, '')
-  if (DANGEROUS_PROTO_NORM_RE.test(protoNormalized)) return 'forbidden_javascript_url'
-  return null
+  return findUnsafeMarkupInText(strippedLine, { allowDeviceHeaderBlock: allowDeviceHeaderBind })
 }
 
 export function isTrustedGithubTokenHost(baseUrl, allowedHosts) {

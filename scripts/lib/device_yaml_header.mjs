@@ -122,8 +122,8 @@ export function renderDeviceHeaderTag(headerCard, yamlData, lang) {
     (l) =>
       `    { label: '${escapeJsInDoubleQuotedAttr(l.label)}', href: '${escapeJsInDoubleQuotedAttr(l.href)}' }`
   )
-  attrs.push(`  :specs="[\n${specLines.join(',\n')}\n  ]"`)
-  attrs.push(`  :links="[\n${linkLines.join(',\n')}\n  ]"`)
+  attrs.push(specLines.length > 0 ? `  :specs="[\n${specLines.join(',\n')}\n  ]"` : '  :specs="[]"')
+  attrs.push(linkLines.length > 0 ? `  :links="[\n${linkLines.join(',\n')}\n  ]"` : '  :links="[]"')
   return `<DeviceHeader\n${attrs.join('\n')}\n/>`
 }
 
