@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 720" width="1140" height="720" role="img" aria-label="A/B 双槽防砖状态机、NR-10 刷机顺序屏障、misc+0x1000 一次性 djbc_block_t 消费与自动回滚流程">
+  <defs>
+    <linearGradient id="c8aZLBg" x1="0" y1="0" x2="1140" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="c8aZLGlow" cx="570" cy="40" r="547" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D62846" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#D62846" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="1138" height="718" rx="18" fill="url(#c8aZLBg)" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="1" y="1" width="1138" height="718" rx="18" fill="url(#c8aZLGlow)"/>
+  <rect x="24" y="20" width="44" height="44" rx="11" fill="#FFFFFF" stroke="#E2B4BE" stroke-width="1.3"/>
+  <g transform="translate(26,22) scale(0.0390625)">
+    <path d="M 184.32 485.14 C 175.78 495.9 166.33 506.2 161.75 519.72 C 148.66 558.4 169.67 595.28 198.2 620.42 C 226.55 645.4 262.85 661.65 299.11 671.29 C 332.67 680.2 367.19 684.19 399.79 696.7 C 425.48 706.56 448.08 721.61 472.22 734.07 C 462.02 712.42 450.21 691.68 441.45 669.23 C 422.45 620.48 412.68 564.16 423.21 512.35 C 432.54 466.47 465.02 425.47 515.26 425.38 C 523.93 425.37 532.59 426.56 540.87 429.14 C 560.91 435.41 574.1 448.48 588.62 462.42 C 587.44 448.9 584.57 436.53 578.81 424.1 C 573.99 413.72 567.68 404.43 559.69 396.23 C 511.13 346.4 430.17 356.77 384 403.87 C 341.87 446.84 329.67 514.08 339.61 571.78 C 343.37 593.68 351.99 613.55 358.15 634.51 C 341.75 620.2 328.45 602.14 316.96 583.62 C 288.38 537.56 271.9 484.94 268.43 430.87 C 266.88 406.75 269.19 383.11 270.69 359.13 C 225.35 353.36 176.67 380.72 171.57 429.42 C 169.48 449.3 176.1 467.43 184.32 485.14 Z" fill="#D62846"/>
+    <path d="M 464.12 230.37 C 448.46 224.48 433.56 218.07 416.39 217.64 C 373.34 216.57 340.73 248.35 322.18 284.32 C 288.43 349.77 285.2 437.47 309.7 506.4 C 315.05 487.73 317.43 467.81 324.55 449.25 C 340.51 407.65 370.66 370.79 411.36 351.4 C 423.98 345.39 437.43 340.91 451.21 338.54 C 458.66 337.27 467.92 338.2 474.91 335.48 C 480.17 333.43 485.04 328.48 489.83 325.46 C 499.45 319.4 509.69 314.54 520.42 310.79 C 555.07 298.69 594.17 299.58 627.68 314.94 C 641 321.05 652.51 330.08 664.45 338.2 C 663.33 325.66 660.58 313.46 656.75 301.35 C 639 245.22 594.57 180.12 527.06 191.08 C 517.19 192.68 507.58 195.87 498.76 200.59 C 484.96 207.99 474.42 218.81 464.12 230.37 Z" fill="#D62846"/>
+    <path d="M 465.72 652.7 C 468.52 670.64 478.32 688.86 487.15 705.16 C 513.04 752.92 553.8 799.49 604.27 821.81 C 642.48 838.72 691.65 838.15 719.33 802.6 C 727.8 791.72 732.26 779.74 736.19 766.69 C 754.74 764.06 772.77 762.53 789.47 752.56 C 796.33 748.46 802.51 743.21 807.86 737.28 C 840.11 701.45 830.35 652.52 806.88 615.13 C 795.52 620.94 785.03 629.52 773.93 636.61 C 758.2 646.67 741.74 655.53 724.57 662.9 C 664.24 688.78 593.14 699.25 529.03 681.68 C 505.95 675.35 486.11 664.88 465.72 652.7 Z" fill="#D62846"/>
+    <path d="M 683.8 291.26 C 685.64 309.82 691.72 328.63 693.49 347.74 C 694.23 355.72 694.63 363.71 694.61 371.71 C 694.6 375.97 693.41 381.58 694.6 385.69 C 696.62 392.67 704.33 399.06 708.37 405.12 C 715.35 415.6 721 427.23 725.56 438.95 C 746.93 493.91 739 558.61 705.08 606.88 C 691.81 625.77 675.22 640.53 657.44 654.99 C 677.67 653.84 698.78 645.41 717.52 636.95 C 767.55 614.39 816.18 578.68 845.41 531.49 C 867.23 496.26 875.69 449.8 845.66 416.45 C 836.93 406.76 826.29 400.65 814.96 394.51 C 816.73 377.21 819.55 360.47 814.54 343.21 C 812.32 335.55 808.98 328.14 804.63 321.44 C 778.12 280.58 725.96 279.06 683.8 291.26 Z" fill="#D62846"/>
+    <path d="M 697 444.33 C 691.08 465.71 685.79 486.5 674.34 505.92 C 650.19 546.89 608.37 578.81 562.76 591.92 C 537.91 599.06 510.49 600.56 486.11 590.92 C 470.58 584.79 459.31 574.75 447.12 563.81 C 448.35 573.87 450.83 582.84 455.07 592.24 C 480.11 647.64 543.73 669.56 600.17 652.81 C 683.13 628.19 738.66 524.46 697 444.33 Z" fill="#D62846"/>
+    <path d="M 520.27 342.07 C 531.63 346.27 542.77 350.2 553.05 356.75 C 595.35 383.67 620.18 429.84 616.53 480.28 C 614.79 504.18 605.54 524.85 596.78 546.53 C 645 518.53 680.65 458.19 667.33 401.48 C 655.68 351.94 607.72 325.8 559.01 330.17 C 548.24 331.14 531.14 332.46 522.29 339.38 C 521.41 340.07 521.19 341.44 520.27 342.07 Z" fill="#F38FA3"/>
+    <path d="M 210.22 713.06 C 223.05 724.57 236.39 735.63 249.07 747.4 C 270.15 766.95 290.71 786.77 315.33 801.93 C 360.74 829.88 414.97 838.8 467.25 829.12 C 485.96 825.66 505.27 820.54 521.66 811.23 C 460.52 744.1 372.39 701.68 280.98 703.14 C 257.28 703.52 232.71 705.85 210.22 713.06 Z" fill="#23644C"/>
+  </g>
+  <text x="82.0" y="39.0" fill="#0F172A" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18.0" font-weight="700">A/B 双槽防砖状态机与 misc+0x1000 一次性 DJBC 交接</text>
+  <text x="82.0" y="60.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.8">NR-10 刷机屏障 → Stage-1 路由 → djbc_consume_oneshot() 防死循环 → retry 耗尽回滚 → ab_boot_mark 稳态</text>
+  <rect x="930" y="24" width="186" height="32" rx="9" fill="#FDECEF" stroke="#E5A0AE" stroke-width="1.1"/>
+  <text x="1023.0" y="44.0" fill="#9E1B32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Stage 4B / A/B &amp; DJBC</text>
+  <rect x="24.0" y="84.0" width="1092.0" height="104.0" rx="14.0" fill="#FFFBF2" stroke="#F1C978" stroke-width="1.5"/>
+  <text x="42.0" y="107.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.6" font-weight="700">前置屏障（NR-10）：刷机顺序与 UFS 刷新重启屏障（严禁先刷 super 或省略 reboot bootloader 直接切槽）</text>
+  <rect x="40.0" y="118.0" width="246.0" height="58.0" rx="8.0" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.2"/>
+  <text x="50.0" y="138.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.8" font-weight="700">1. 先刷非活动槽小分区</text>
+  <text x="50.0" y="160.0" fill="#334155" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" style="font-variant-ligatures:none">boot/init_boot/vendor_boot/dtbo/vbmeta</text>
+  <line x1="287.0" y1="147.0" x2="301.5" y2="147.0" stroke="#9A4D09" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="309.0,147.0 301.5,142.8 301.5,151.2" fill="#9A4D09"/>
+  <rect x="310.0" y="118.0" width="246.0" height="58.0" rx="8.0" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.2"/>
+  <text x="320.0" y="138.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.8" font-weight="700">2. 最后刷动态 super</text>
+  <text x="320.0" y="160.0" fill="#334155" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" style="font-variant-ligatures:none">fastboot flash super super.img</text>
+  <line x1="557.0" y1="147.0" x2="571.5" y2="147.0" stroke="#9A4D09" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="579.0,147.0 571.5,142.8 571.5,151.2" fill="#9A4D09"/>
+  <rect x="580.0" y="118.0" width="246.0" height="58.0" rx="8.0" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.2"/>
+  <text x="590.0" y="138.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.8" font-weight="700">3. 强制重启回 Bootloader</text>
+  <text x="590.0" y="160.0" fill="#334155" font-family="'Noto Sans Mono CJK SC', 'Noto Sans CJK SC', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" style="font-variant-ligatures:none">fastboot reboot bootloader（刷盘）</text>
+  <line x1="827.0" y1="147.0" x2="841.5" y2="147.0" stroke="#9A4D09" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="849.0,147.0 841.5,142.8 841.5,151.2" fill="#9A4D09"/>
+  <rect x="850.0" y="118.0" width="246.0" height="58.0" rx="8.0" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.2"/>
+  <text x="860.0" y="138.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.8" font-weight="700">4. 双次校验再切槽</text>
+  <text x="860.0" y="160.0" fill="#334155" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.3" style="font-variant-ligatures:none">2x getvar product -&gt; set_active</text>
+  <line x1="200.0" y1="188.0" x2="200.0" y2="198.5" stroke="#64748B" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="200.0,206.0 195.8,198.5 204.2,198.5" fill="#64748B"/>
+  <rect x="24.0" y="208.0" width="744.0" height="418.0" rx="14.0" fill="#F4F6FA" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42.0" y="233.0" fill="#0F172A" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.6" font-weight="700">冷启双槽防砖状态机（正常稳态、失败自动回滚、一次性 Recovery 分流）</text>
+  <rect x="42.0" y="248.0" width="314.0" height="72.0" rx="9.0" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.4"/>
+  <rect x="54.0" y="249.0" width="290.0" height="3.5" rx="1.75" fill="#5B21B6"/>
+  <text x="54.0" y="271.0" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.2" font-weight="700">S1. Bootloader 选槽与重试计数</text>
+  <text x="54.0" y="291.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.1">读取 active slot（_a/_b）与 slot-retry-count</text>
+  <text x="54.0" y="309.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">每次尝试递减计数；原厂健康槽保持完整未覆写</text>
+  <line x1="358.0" y1="284.0" x2="388.5" y2="284.0" stroke="#64748B" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="396.0,284.0 388.5,279.8 388.5,288.2" fill="#64748B"/>
+  <rect x="398.0" y="248.0" width="328.0" height="72.0" rx="9.0" fill="#FFFFFF" stroke="#EBB864" stroke-width="1.4"/>
+  <rect x="410.0" y="249.0" width="304.0" height="3.5" rx="1.75" fill="#9A4D09"/>
+  <text x="410.0" y="271.0" fill="#9A4D09" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.0" font-weight="700">S2. Stage-1 PID1 路由裁决</text>
+  <text x="410.0" y="291.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">stage1_decide_route() 核验 cmdline/DJBC</text>
+  <text x="410.0" y="309.0" fill="#B8203B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.7">若 _a/_b 冲突则停于 FAIL_CLOSED_HOLD</text>
+  <line x1="562.0" y1="320.0" x2="562.0" y2="342.5" stroke="#1E5B45" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="562.0,350.0 557.8,342.5 566.2,342.5" fill="#1E5B45"/>
+  <text x="572.0" y="340.0" fill="#1E5B45" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.4" font-weight="700">正常启动</text>
+  <polyline points="726.0,284.0 748.0,284.0 748.0,487.0 574.0,487.0 574.0,492.5" fill="none" stroke="#5B21B6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="574.0,500.0 569.8,492.5 578.2,492.5" fill="#5B21B6"/>
+  <text x="562.0" y="491.0" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.6" font-weight="700" text-anchor="end">DJBC / 音量上 → 恢复模式</text>
+  <rect x="398.0" y="352.0" width="328.0" height="120.0" rx="10.0" fill="#F2FBF7" stroke="#96D6BC" stroke-width="1.5"/>
+  <text x="410.0" y="375.0" fill="#1E5B45" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.2" font-weight="700">S3A. 正常冷启 → ab_boot_mark</text>
+  <rect x="410.0" y="386.0" width="304.0" height="24.0" rx="6.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+  <text x="419.0" y="401.8" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" style="font-variant-ligatures:none">ab_boot_mark -&gt; successful_boot=1</text>
+  <text x="410.0" y="430.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.0">系统完整到达就绪态后才标记该槽成功</text>
+  <text x="410.0" y="450.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.8">重置重试计数并锁定为可信启动槽位</text>
+  <rect x="42.0" y="352.0" width="314.0" height="120.0" rx="10.0" fill="#FFF6F7" stroke="#E5A0AE" stroke-width="1.5"/>
+  <text x="54.0" y="375.0" fill="#B8203B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.4" font-weight="700">S3B. 启动失败 → 自动回滚健康槽</text>
+  <rect x="54.0" y="386.0" width="290.0" height="24.0" rx="6.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+  <text x="63.0" y="401.8" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.7" font-weight="700" style="font-variant-ligatures:none">slot-retry-count == 0 -&gt; fallback _a</text>
+  <text x="54.0" y="430.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.1">崩溃/看门狗复位未达就绪，不写 successful_boot</text>
+  <text x="54.0" y="450.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.9">次数耗尽后 Bootloader 自动回切上一健康槽位</text>
+  <line x1="398.0" y1="412.0" x2="363.5" y2="412.0" stroke="#B8203B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <polygon points="356.0,412.0 363.5,407.8 363.5,416.2" fill="#B8203B"/>
+  <text x="377.0" y="403.0" fill="#B8203B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.2" font-weight="700" text-anchor="middle">失败</text>
+  <line x1="120.0" y1="352.0" x2="120.0" y2="329.5" stroke="#B8203B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <polygon points="120.0,322.0 115.8,329.5 124.2,329.5" fill="#B8203B"/>
+  <text x="48.0" y="342.0" fill="#B8203B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.4" font-weight="700">回切健康槽</text>
+  <rect x="42.0" y="502.0" width="708.0" height="110.0" rx="10.0" fill="#F8F6FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="56.0" y="524.0" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.5" font-weight="700">S3C. 恢复模式一次性消费铁律（防崩溃无限重进 Recovery 死循环）</text>
+  <rect x="612.0" y="508.0" width="124.0" height="22.0" rx="11.0" fill="#EDE9FE"/>
+  <text x="674.0" y="522.2" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.4" font-weight="700" text-anchor="middle">先清零后跳转</text>
+  <rect x="56.0" y="537.0" width="680.0" height="24.0" rx="6.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+  <text x="65.0" y="552.8" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.7" font-weight="700" style="font-variant-ligatures:none">djbc_consume_oneshot(): memset(misc+0x1000, 0, 64) &amp;&amp; fsync(fd) -&gt; exec recovery</text>
+  <text x="56.0" y="580.0" fill="#334155" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.2">1. 读出 DJBC 目标模式（Recovery/Fastbootd/Auto-OTA）后立刻清零 [0x1000..0x1040) 并 fsync() 落盘</text>
+  <text x="56.0" y="600.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.0">2. 即使 Recovery 内部意外异常，下次重启自动回到正常槽启动，绝不陷入无法脱出的恢复死循环</text>
+  <rect x="786.0" y="208.0" width="330.0" height="418.0" rx="14.0" fill="#F8F6FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <rect x="798.0" y="209.0" width="306.0" height="3.5" rx="1.75" fill="#5B21B6"/>
+  <text x="802.0" y="233.0" fill="#5B21B6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.6" font-weight="700">misc 物理隔离与 64B DJBC</text>
+  <rect x="802.0" y="248.0" width="298.0" height="44.0" rx="8.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="814.0" y="266.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.1" font-weight="700" style="font-variant-ligatures:none">0x0000..0x07FF | AOSP BCB</text>
+  <text x="814.0" y="283.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.6">标准 Bootloader 控制块（严格隔离不改）</text>
+  <rect x="802.0" y="300.0" width="298.0" height="44.0" rx="8.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="814.0" y="318.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.1" font-weight="700" style="font-variant-ligatures:none">0x0800..0x0FFF | BCAB (32B)</text>
+  <text x="814.0" y="335.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="8.6">厂商槽位控制块（魔数 0x42414342）</text>
+  <rect x="802.0" y="354.0" width="298.0" height="256.0" rx="9.0" fill="#FFFFFF" stroke="#B8203B" stroke-width="1.5"/>
+  <text x="814.0" y="376.0" fill="#B8203B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.1" font-weight="700" style="font-variant-ligatures:none">0x1000..0x103F | djbc_block_t (64B)</text>
+  <rect x="812.0" y="390.0" width="278.0" height="25.0" rx="5.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="820.0" y="406.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" style="font-variant-ligatures:none">0x00..0x03 | magic = 0x43424A44 &quot;DJBC&quot;</text>
+  <rect x="812.0" y="420.0" width="278.0" height="25.0" rx="5.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="820.0" y="436.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" style="font-variant-ligatures:none">0x04..0x07 | version==1 | ONESHOT/BRI25</text>
+  <rect x="812.0" y="450.0" width="278.0" height="25.0" rx="5.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="820.0" y="466.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" style="font-variant-ligatures:none">0x08..0x0B | target_mode (0 Norm..3 OTA)</text>
+  <rect x="812.0" y="480.0" width="278.0" height="25.0" rx="5.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="820.0" y="496.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" style="font-variant-ligatures:none">0x0C..0x0F | slot_hint (&quot;_a&quot; / &quot;_b&quot;)</text>
+  <rect x="812.0" y="510.0" width="278.0" height="25.0" rx="5.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="820.0" y="526.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" style="font-variant-ligatures:none">0x10..0x13 | nonce (monotonic boot id)</text>
+  <rect x="812.0" y="540.0" width="278.0" height="25.0" rx="5.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="820.0" y="556.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" style="font-variant-ligatures:none">0x14..0x3B | ota_pkg_path[40] (.sota)</text>
+  <rect x="812.0" y="570.0" width="278.0" height="25.0" rx="5.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="820.0" y="586.0" fill="#0F172A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" style="font-variant-ligatures:none">0x3C..0x3F | crc32 (IEEE over 0x00..3B)</text>
+  <rect x="24.0" y="642.0" width="1092.0" height="56.0" rx="12.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="42.0" y="665.0" fill="#1E293B" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.0" font-weight="700">防砖底线：保留原厂低层引导链与基带分区不动 | 刷机严守 NR-10 | 实机主动演练 slot_b 故障回滚至健康 slot_a</text>
+  <text x="42.0" y="686.0" fill="#475569" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="9.4">契约锚点：PaeoniaOS/core（dijun_boot_ctrl.h）与 PaeoniaOS/recovery（rec_boot_ctrl.h）镜像 64B djbc_block_t</text>
+</svg>

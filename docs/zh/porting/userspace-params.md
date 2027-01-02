@@ -346,6 +346,8 @@ dmesg | grep "PARAM error:107"
 ls -l /sys/fs/hmfs/userdata/main_blkaddr
 ```
 
+- **下一章**：继续阅读 [Ch.07：SELinux 首启 Enforcing 与安全合规闭环](/zh/porting/selinux-and-security)，为新增板级 `.para` 补齐 `parameter_contexts` 并锁定 Day-0 `Enforcing=1`。
+
 [dijun-para]: https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/common/peripherals/battery-hdi/configs/about_device_dijun.para
 [t-bld]: /zh/tools/builder
 [storage-2x]: https://github.com/PaeoniaOS/builder/blob/main/fs-tools/STORAGE-2X-DESIGN.zh-CN.md

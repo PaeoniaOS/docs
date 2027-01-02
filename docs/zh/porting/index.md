@@ -32,10 +32,10 @@ description: 跨机型可复用移植手册总览，涵盖从零移植 HarmonyOS
 | **Ch.02** | 无串口观测与 Stage-1 早期引导 | `Stage 1B` [early-bringup-stage1][ch02] | `已上线` |
 | **Ch.03** | 存储、`super` 打包与首启桌面 | `Stage 2A` [storage-and-first-boot][ch03] | `已上线` |
 | **Ch.04** | 显示 VDI 与 Mesa/ANGLE/Hybris | `Stage 2B` [display-and-graphics][ch04] | `已上线` |
-| **Ch.05** | Bionic Sidecar 与外设 HAL 适配 | `Stage 3` `/zh/porting/sidecar-and-hals` | `规划中` |
+| **Ch.05** | Bionic Sidecar 与外设 HAL 适配 | `Stage 3` [sidecar-and-hals][ch05] | `已上线` |
 | **Ch.06** | 用户态 `.para` 与供体配置适配 | `Stage 3B` [userspace-params][para] | `已上线` |
-| **Ch.07** | SELinux 首启 Enforcing 与安全闭环 | `Stage 4A` `/zh/porting/selinux-and-security` | `规划中` |
-| **Ch.08** | 图形 Recovery、双槽防砖与发布 | `Stage 4B` `/zh/porting/recovery-and-release` | `规划中` |
+| **Ch.07** | SELinux 首启 Enforcing 与安全闭环 | `Stage 4A` [selinux-and-security][ch07] | `已上线` |
+| **Ch.08** | 图形 Recovery、双槽防砖与发布 | `Stage 4B` [recovery-and-release][ch08] | `已上线` |
 | **Ch.09** | 工程解耦、自动化验收与准入 | `Graduation` `/zh/porting/testing-and-graduation` | `规划中` |
 | **App.A** | 跨芯片平台差异速查矩阵 | `Cross-Cut` `/zh/porting/silicon-delta-matrix` | `规划中` |
 | **App.B** | 启动与运行期故障诊断树 | `Cross-Cut` `/zh/porting/troubleshooting-tree` | `规划中` |
@@ -80,5 +80,8 @@ cd PaeoniaOS
 [ch02]: /zh/porting/early-bringup-stage1
 [ch03]: /zh/porting/storage-and-first-boot
 [ch04]: /zh/porting/display-and-graphics
+[ch05]: /zh/porting/sidecar-and-hals
 [para]: /zh/porting/userspace-params
+[ch07]: /zh/porting/selinux-and-security
+[ch08]: /zh/porting/recovery-and-release
 [docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md

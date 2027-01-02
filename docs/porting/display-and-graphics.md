@@ -159,7 +159,7 @@ Stage 2B acceptance requires all four objective signals:
 ### Compliance & Next Step
 
 - **Multi-license & zero-blob boundaries (`NR-02`, `NR-09`)**: [`PaeoniaOS/mesa-ohos`][mesa-ohos] holds pure-text UTF-8 recipes, patches, and ICD JSONs (`MIT` + `BSD-3-Clause` + `GPL-2.0 WITH Linux-syscall-note`); `<vendor>-<soc>-bsp` and [`PaeoniaOS/core`][core-repo] remain `Apache-2.0`; OpenCL compute stays isolated; zero vendor binaries enter public Git.
-- **Next Chapter**: Continue to Stage 3 (`Ch.05`: `/porting/sidecar-and-hals`, scheduled next in the handbook roadmap), or proceed directly to live [Ch.06: Userspace `.para` & Donor Config](/porting/userspace-params) and [Graphics Bridge & Bionic Sidecar](/reference/concepts/graphics-and-sidecar).
+- **Next Chapter**: Continue to [Ch.05: Bionic Sidecar & Hardware Subsystem HALs](/porting/sidecar-and-hals) to isolate non-GPU vendor HALs and bring up the `L1..L9` peripheral ladder, or consult [Graphics Bridge & Bionic Sidecar](/reference/concepts/graphics-and-sidecar).
 
 [mesa-ohos]: https://github.com/PaeoniaOS/mesa-ohos
 [wsi-contract]: https://github.com/PaeoniaOS/mesa-ohos/blob/main/wsi-ohos/CONTRACT.md

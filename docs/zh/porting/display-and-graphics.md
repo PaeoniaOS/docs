@@ -159,7 +159,7 @@ Stage 2B 通过必须同时满足四项客观判据：
 ### 合规边界与下一章
 
 - **多许可与零闭源边界（`NR-02`、`NR-09`）**：[`PaeoniaOS/mesa-ohos`][mesa-ohos] 仅托管纯文本 UTF-8 配方、补丁与 ICD JSON（`MIT` + `BSD-3-Clause` + `GPL-2.0 WITH Linux-syscall-note`）；`<vendor>-<soc>-bsp` 与 [`PaeoniaOS/core`][core-repo] 严守 `Apache-2.0`；OpenCL 计算保持独立隔离；公开仓库 0 字节闭源二进制。
-- **下一章**：继续推进 Stage 3（`Ch.05` 规划路由 `/zh/porting/sidecar-and-hals`，将于后续站点上线），或先行查阅已上线的 [Ch.06：用户态 `.para` 与供体配置适配](/zh/porting/userspace-params) 及 [图形桥接与 Bionic Sidecar](/zh/reference/concepts/graphics-and-sidecar)。
+- **下一章**：继续阅读 [Ch.05：Bionic Sidecar 与硬件子系统适配](/zh/porting/sidecar-and-hals)，完成非 GPU 厂商 HAL 隔离与 `L1..L9` 外设依赖阶梯适配，或查阅 [图形桥接与 Bionic Sidecar](/zh/reference/concepts/graphics-and-sidecar)。
 
 [mesa-ohos]: https://github.com/PaeoniaOS/mesa-ohos
 [wsi-contract]: https://github.com/PaeoniaOS/mesa-ohos/blob/main/wsi-ohos/CONTRACT.md

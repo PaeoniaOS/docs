@@ -64,7 +64,10 @@ export const enPortingSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Ch.02: UART-Less Logs & Stage-1 Bring-Up', link: '/porting/early-bringup-stage1' },
       { text: 'Ch.03: Storage, super & First Desktop', link: '/porting/storage-and-first-boot' },
       { text: 'Ch.04: Display VDI & Graphics Stack', link: '/porting/display-and-graphics' },
-      { text: 'Ch.06: Userspace .para & Donor Config', link: '/porting/userspace-params' }
+      { text: 'Ch.05: Bionic Sidecar & Peripheral HALs', link: '/porting/sidecar-and-hals' },
+      { text: 'Ch.06: Userspace .para & Donor Config', link: '/porting/userspace-params' },
+      { text: 'Ch.07: Day-0 SELinux Enforcing & Security', link: '/porting/selinux-and-security' },
+      { text: 'Ch.08: Recovery, A/B Anti-Brick & Release', link: '/porting/recovery-and-release' }
     ]
   }
 ]
@@ -208,7 +211,10 @@ export const zhPortingSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Ch.02 无串口观测与 Stage-1 早期引导', link: '/zh/porting/early-bringup-stage1' },
       { text: 'Ch.03 存储、super 打包与首启桌面', link: '/zh/porting/storage-and-first-boot' },
       { text: 'Ch.04 显示 VDI 与图形栈', link: '/zh/porting/display-and-graphics' },
-      { text: 'Ch.06 用户态 .para 与供体配置', link: '/zh/porting/userspace-params' }
+      { text: 'Ch.05 Bionic Sidecar 与外设 HAL', link: '/zh/porting/sidecar-and-hals' },
+      { text: 'Ch.06 用户态 .para 与供体配置', link: '/zh/porting/userspace-params' },
+      { text: 'Ch.07 SELinux 首启 Enforcing 与安全', link: '/zh/porting/selinux-and-security' },
+      { text: 'Ch.08 图形 Recovery、双槽防砖与发布', link: '/zh/porting/recovery-and-release' }
     ]
   }
 ]

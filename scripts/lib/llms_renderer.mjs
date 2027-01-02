@@ -41,7 +41,10 @@ export const SECTION_ORDER = [
       'porting/early-bringup-stage1.md',
       'porting/storage-and-first-boot.md',
       'porting/display-and-graphics.md',
-      'porting/userspace-params.md'
+      'porting/sidecar-and-hals.md',
+      'porting/userspace-params.md',
+      'porting/selinux-and-security.md',
+      'porting/recovery-and-release.md'
     ]
   },
   {

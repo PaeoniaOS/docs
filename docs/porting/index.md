@@ -32,10 +32,10 @@ The porting handbook follows the physical boot dependency chain from hardware re
 | **Ch.02** | UART-less logs & Stage-1 bring-up | `Stage 1B` [early-bringup-stage1][ch02] | `Live` |
 | **Ch.03** | Storage, `super` & first desktop | `Stage 2A` [storage-and-first-boot][ch03] | `Live` |
 | **Ch.04** | Display VDI & Mesa/ANGLE/Hybris | `Stage 2B` [display-and-graphics][ch04] | `Live` |
-| **Ch.05** | Bionic Sidecar & peripheral HALs | `Stage 3` `/porting/sidecar-and-hals` | `Planned` |
+| **Ch.05** | Bionic Sidecar & peripheral HALs | `Stage 3` [sidecar-and-hals][ch05] | `Live` |
 | **Ch.06** | Userspace `.para` & donor config | `Stage 3B` [userspace-params][para] | `Live` |
-| **Ch.07** | Day-0 SELinux Enforcing & security | `Stage 4A` `/porting/selinux-and-security` | `Planned` |
-| **Ch.08** | Recovery, A/B anti-brick & release | `Stage 4B` `/porting/recovery-and-release` | `Planned` |
+| **Ch.07** | Day-0 SELinux Enforcing & security | `Stage 4A` [selinux-and-security][ch07] | `Live` |
+| **Ch.08** | Recovery, A/B anti-brick & release | `Stage 4B` [recovery-and-release][ch08] | `Live` |
 | **Ch.09** | Decoupling, tests & org graduation | `Graduation` `/porting/testing-and-graduation` | `Planned` |
 | **App.A** | Cross-silicon delta matrix | `Cross-Cut` `/porting/silicon-delta-matrix` | `Planned` |
 | **App.B** | Boot & runtime diagnostic tree | `Cross-Cut` `/porting/troubleshooting-tree` | `Planned` |
@@ -80,5 +80,8 @@ cd PaeoniaOS
 [ch02]: /porting/early-bringup-stage1
 [ch03]: /porting/storage-and-first-boot
 [ch04]: /porting/display-and-graphics
+[ch05]: /porting/sidecar-and-hals
 [para]: /porting/userspace-params
+[ch07]: /porting/selinux-and-security
+[ch08]: /porting/recovery-and-release
 [docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md

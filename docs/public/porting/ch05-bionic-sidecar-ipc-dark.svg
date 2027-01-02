@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 720" width="1140" height="720" role="img" aria-label="Bionic Sidecar Dual Isolation Architecture and 24-Byte DJSC SOCK_SEQPACKET Wire Protocol">
+  <defs>
+    <linearGradient id="c5iEDBg" x1="0" y1="0" x2="1140" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1016"/>
+      <stop offset="100%" stop-color="#11151D"/>
+    </linearGradient>
+    <radialGradient id="c5iEDGlow" cx="570" cy="40" r="547" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D62846" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D62846" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="1138" height="718" rx="18" fill="url(#c5iEDBg)" stroke="#262D3B" stroke-width="1.6"/>
+  <rect x="1" y="1" width="1138" height="718" rx="18" fill="url(#c5iEDGlow)"/>
+  <rect x="24" y="20" width="44" height="44" rx="11" fill="#151923" stroke="#7A1F32" stroke-width="1.3"/>
+  <g transform="translate(26,22) scale(0.0390625)">
+    <path d="M 184.32 485.14 C 175.78 495.9 166.33 506.2 161.75 519.72 C 148.66 558.4 169.67 595.28 198.2 620.42 C 226.55 645.4 262.85 661.65 299.11 671.29 C 332.67 680.2 367.19 684.19 399.79 696.7 C 425.48 706.56 448.08 721.61 472.22 734.07 C 462.02 712.42 450.21 691.68 441.45 669.23 C 422.45 620.48 412.68 564.16 423.21 512.35 C 432.54 466.47 465.02 425.47 515.26 425.38 C 523.93 425.37 532.59 426.56 540.87 429.14 C 560.91 435.41 574.1 448.48 588.62 462.42 C 587.44 448.9 584.57 436.53 578.81 424.1 C 573.99 413.72 567.68 404.43 559.69 396.23 C 511.13 346.4 430.17 356.77 384 403.87 C 341.87 446.84 329.67 514.08 339.61 571.78 C 343.37 593.68 351.99 613.55 358.15 634.51 C 341.75 620.2 328.45 602.14 316.96 583.62 C 288.38 537.56 271.9 484.94 268.43 430.87 C 266.88 406.75 269.19 383.11 270.69 359.13 C 225.35 353.36 176.67 380.72 171.57 429.42 C 169.48 449.3 176.1 467.43 184.32 485.14 Z" fill="#D62846"/>
+    <path d="M 464.12 230.37 C 448.46 224.48 433.56 218.07 416.39 217.64 C 373.34 216.57 340.73 248.35 322.18 284.32 C 288.43 349.77 285.2 437.47 309.7 506.4 C 315.05 487.73 317.43 467.81 324.55 449.25 C 340.51 407.65 370.66 370.79 411.36 351.4 C 423.98 345.39 437.43 340.91 451.21 338.54 C 458.66 337.27 467.92 338.2 474.91 335.48 C 480.17 333.43 485.04 328.48 489.83 325.46 C 499.45 319.4 509.69 314.54 520.42 310.79 C 555.07 298.69 594.17 299.58 627.68 314.94 C 641 321.05 652.51 330.08 664.45 338.2 C 663.33 325.66 660.58 313.46 656.75 301.35 C 639 245.22 594.57 180.12 527.06 191.08 C 517.19 192.68 507.58 195.87 498.76 200.59 C 484.96 207.99 474.42 218.81 464.12 230.37 Z" fill="#D62846"/>
+    <path d="M 465.72 652.7 C 468.52 670.64 478.32 688.86 487.15 705.16 C 513.04 752.92 553.8 799.49 604.27 821.81 C 642.48 838.72 691.65 838.15 719.33 802.6 C 727.8 791.72 732.26 779.74 736.19 766.69 C 754.74 764.06 772.77 762.53 789.47 752.56 C 796.33 748.46 802.51 743.21 807.86 737.28 C 840.11 701.45 830.35 652.52 806.88 615.13 C 795.52 620.94 785.03 629.52 773.93 636.61 C 758.2 646.67 741.74 655.53 724.57 662.9 C 664.24 688.78 593.14 699.25 529.03 681.68 C 505.95 675.35 486.11 664.88 465.72 652.7 Z" fill="#D62846"/>
+    <path d="M 683.8 291.26 C 685.64 309.82 691.72 328.63 693.49 347.74 C 694.23 355.72 694.63 363.71 694.61 371.71 C 694.6 375.97 693.41 381.58 694.6 385.69 C 696.62 392.67 704.33 399.06 708.37 405.12 C 715.35 415.6 721 427.23 725.56 438.95 C 746.93 493.91 739 558.61 705.08 606.88 C 691.81 625.77 675.22 640.53 657.44 654.99 C 677.67 653.84 698.78 645.41 717.52 636.95 C 767.55 614.39 816.18 578.68 845.41 531.49 C 867.23 496.26 875.69 449.8 845.66 416.45 C 836.93 406.76 826.29 400.65 814.96 394.51 C 816.73 377.21 819.55 360.47 814.54 343.21 C 812.32 335.55 808.98 328.14 804.63 321.44 C 778.12 280.58 725.96 279.06 683.8 291.26 Z" fill="#D62846"/>
+    <path d="M 697 444.33 C 691.08 465.71 685.79 486.5 674.34 505.92 C 650.19 546.89 608.37 578.81 562.76 591.92 C 537.91 599.06 510.49 600.56 486.11 590.92 C 470.58 584.79 459.31 574.75 447.12 563.81 C 448.35 573.87 450.83 582.84 455.07 592.24 C 480.11 647.64 543.73 669.56 600.17 652.81 C 683.13 628.19 738.66 524.46 697 444.33 Z" fill="#D62846"/>
+    <path d="M 520.27 342.07 C 531.63 346.27 542.77 350.2 553.05 356.75 C 595.35 383.67 620.18 429.84 616.53 480.28 C 614.79 504.18 605.54 524.85 596.78 546.53 C 645 518.53 680.65 458.19 667.33 401.48 C 655.68 351.94 607.72 325.8 559.01 330.17 C 548.24 331.14 531.14 332.46 522.29 339.38 C 521.41 340.07 521.19 341.44 520.27 342.07 Z" fill="#F38FA3"/>
+    <path d="M 210.22 713.06 C 223.05 724.57 236.39 735.63 249.07 747.4 C 270.15 766.95 290.71 786.77 315.33 801.93 C 360.74 829.88 414.97 838.8 467.25 829.12 C 485.96 825.66 505.27 820.54 521.66 811.23 C 460.52 744.1 372.39 701.68 280.98 703.14 C 257.28 703.52 232.71 705.85 210.22 713.06 Z" fill="#23644C"/>
+  </g>
+  <text x="82.0" y="39.0" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="18.0" font-weight="700">Bionic Sidecar Isolation &amp; 24-Byte DJSC Wire Protocol</text>
+  <text x="82.0" y="60.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8">OHOS musl → SOCK_SEQPACKET + SO_PEERCRED + SCM_RIGHTS → MS_RDONLY Bionic ns &amp; ro,norecovery baseband</text>
+  <rect x="938" y="24" width="178" height="32" rx="9" fill="#471622" stroke="#7E2437" stroke-width="1.1"/>
+  <text x="1027.0" y="44.0" fill="#F7B8C5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Stage 3 / DJSC v1</text>
+  <rect x="24.0" y="84.0" width="396.0" height="268.0" rx="14.0" fill="#0F1B17" stroke="#256E53" stroke-width="1.5"/>
+  <rect x="36.0" y="85.0" width="372.0" height="3.5" rx="1.75" fill="#52D1A0"/>
+  <text x="40.0" y="111.0" fill="#52D1A0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12.0" font-weight="700">OpenHarmony Musl Domain</text>
+  <rect x="300.0" y="95.0" width="104.0" height="22.0" rx="11.0" fill="#153D2F"/>
+  <text x="352.0" y="109.2" fill="#6EE7B7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="8.6" font-weight="700" text-anchor="middle">Pure musl</text>
+  <rect x="40.0" y="126.0" width="364.0" height="78.0" rx="9.0" fill="#161B24" stroke="#23644C" stroke-width="1.2"/>
+  <text x="52.0" y="148.0" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.4" font-weight="700">Non-GPU Peripheral HDI Clients</text>
+  <text x="52.0" y="170.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.4">Camera ISP / VPU / Audio DSP / RIL / Sensor</text>
+  <text x="52.0" y="191.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.2">Keeps clean musl TLS &amp; standard OHOS linker ns</text>
+  <rect x="40.0" y="216.0" width="364.0" height="62.0" rx="9.0" fill="#171116" stroke="#7E2437" stroke-width="1.2"/>
+  <text x="52.0" y="238.0" fill="#F38FA3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.2" font-weight="700">Why Direct Bionic HAL Link Fails (NR-01)</text>
+  <text x="52.0" y="260.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.3">TPIDR_EL0 offset clash &amp; linker ns collision corrupt RAM</text>
+  <rect x="40.0" y="290.0" width="364.0" height="46.0" rx="6.0" fill="#121720" stroke="#2C3545" stroke-width="1.0"/>
+  <text x="49.0" y="320.4" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="700" style="font-variant-ligatures:none">/dev/unix/socket/dijun (0755, NR-05)</text>
+  <rect x="444.0" y="84.0" width="240.0" height="268.0" rx="14.0" fill="#171425" stroke="#5B3B99" stroke-width="1.5"/>
+  <rect x="456.0" y="85.0" width="216.0" height="3.5" rx="1.75" fill="#C4B5FD"/>
+  <text x="564.0" y="111.0" fill="#C4B5FD" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="11.6" font-weight="700" text-anchor="middle">Guarded IPC Channel</text>
+  <rect x="458.0" y="126.0" width="212.0" height="46.0" rx="8.0" fill="#161B24" stroke="#5D3CA3" stroke-width="1.1"/>
+  <text x="468.0" y="145.0" fill="#C4B5FD" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.8" font-weight="700">SOCK_SEQPACKET</text>
+  <text x="468.0" y="163.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.0">Ordered, message-framed</text>
+  <rect x="458.0" y="180.0" width="212.0" height="46.0" rx="8.0" fill="#161B24" stroke="#5D3CA3" stroke-width="1.1"/>
+  <text x="468.0" y="199.0" fill="#C4B5FD" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.8" font-weight="700">SO_PEERCRED Gate</text>
+  <text x="468.0" y="217.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.0">Kernel-checked UID/PID/GID</text>
+  <rect x="458.0" y="234.0" width="212.0" height="46.0" rx="8.0" fill="#161B24" stroke="#5D3CA3" stroke-width="1.1"/>
+  <text x="468.0" y="253.0" fill="#C4B5FD" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.8" font-weight="700">SCM_RIGHTS Zero-Copy</text>
+  <text x="468.0" y="271.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.0">&lt;= 16 DMA-BUF / sync_file FDs</text>
+  <rect x="458.0" y="288.0" width="212.0" height="46.0" rx="8.0" fill="#161B24" stroke="#5D3CA3" stroke-width="1.1"/>
+  <text x="468.0" y="307.0" fill="#C4B5FD" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.8" font-weight="700">Payload &amp; Status Cap</text>
+  <text x="468.0" y="325.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.0">payload &lt;= 65536B | -errno</text>
+  <line x1="420.0" y1="188.0" x2="436.5" y2="188.0" stroke="#C4B5FD" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="444.0,188.0 436.5,183.8 436.5,192.2" fill="#C4B5FD"/>
+  <line x1="444.0" y1="250.0" x2="427.5" y2="250.0" stroke="#52D1A0" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <polygon points="420.0,250.0 427.5,245.8 427.5,254.2" fill="#52D1A0"/>
+  <line x1="684.0" y1="188.0" x2="700.5" y2="188.0" stroke="#C4B5FD" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="708.0,188.0 700.5,183.8 700.5,192.2" fill="#C4B5FD"/>
+  <line x1="708.0" y1="250.0" x2="691.5" y2="250.0" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <polygon points="684.0,250.0 691.5,245.8 691.5,254.2" fill="#FBBF24"/>
+  <rect x="708.0" y="84.0" width="408.0" height="268.0" rx="14.0" fill="#1A160F" stroke="#8A5612" stroke-width="1.6"/>
+  <rect x="720.0" y="85.0" width="384.0" height="3.5" rx="1.75" fill="#FBBF24"/>
+  <text x="724.0" y="111.0" fill="#FBBF24" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12.0" font-weight="700">Isolated Bionic Sidecar</text>
+  <rect x="982.0" y="95.0" width="118.0" height="22.0" rx="11.0" fill="#45280B"/>
+  <text x="1041.0" y="109.2" fill="#FCD34D" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="8.4" font-weight="700" text-anchor="middle">Proc + Mount NS</text>
+  <rect x="724.0" y="126.0" width="376.0" height="86.0" rx="9.0" fill="#161B24" stroke="#8C5815" stroke-width="1.2"/>
+  <text x="736.0" y="148.0" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.0" font-weight="700">1. Read-Only Mount &amp; Linker NS (sidecar-runtime/)</text>
+  <text x="736.0" y="169.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.4">Bionic view, /vendor &amp; /odm mounted MS_RDONLY</text>
+  <text x="736.0" y="190.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.1">Isolated linker ns + BPF device allowlist (dijun_bpf_devcg.h)</text>
+  <rect x="724.0" y="224.0" width="376.0" height="112.0" rx="9.0" fill="#171116" stroke="#7E2437" stroke-width="1.4"/>
+  <text x="736.0" y="246.0" fill="#F38FA3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.2" font-weight="700">2. Baseband &amp; Calibration Write-Protect Lock</text>
+  <rect x="736.0" y="256.0" width="352.0" height="24.0" rx="6.0" fill="#121720" stroke="#2C3545" stroke-width="1.0"/>
+  <text x="745.0" y="271.8" fill="#F1F5F9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" font-weight="700" style="font-variant-ligatures:none">ro,norecovery | dijun_is_ufs_baseband_part()</text>
+  <text x="736.0" y="300.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.3">Locks persist / modem_* / nvram / nvdata / protect*</text>
+  <text x="736.0" y="321.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.2">Blocks irreversible RF calibration or factory writes</text>
+  <line x1="564.0" y1="352.0" x2="564.0" y2="366.5" stroke="#C4B5FD" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="564.0,374.0 559.8,366.5 568.2,366.5" fill="#C4B5FD"/>
+  <rect x="24.0" y="376.0" width="1092.0" height="250.0" rx="14.0" fill="#131822" stroke="#2D3648" stroke-width="1.5"/>
+  <text x="42.0" y="401.0" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="12.0" font-weight="700">24-Byte Packed Little-Endian Header (PaeoniaOS/core: sidecar-runtime/include/dijun_sidecar_protocol.h)</text>
+  <rect x="974.0" y="386.0" width="126.0" height="22.0" rx="11.0" fill="#2E1A5C"/>
+  <text x="1037.0" y="400.2" fill="#DDD6FE" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.8" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">sizeof == 24B</text>
+  <rect x="42.0" y="416.0" width="166.0" height="84.0" rx="9.0" fill="#161B24" stroke="#7E2437" stroke-width="1.3"/>
+  <rect x="54.0" y="417.0" width="142.0" height="3.5" rx="1.75" fill="#F38FA3"/>
+  <text x="52.0" y="440.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" font-weight="700" style="font-variant-ligatures:none">0x00..0x03</text>
+  <text x="52.0" y="463.0" fill="#F38FA3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" style="font-variant-ligatures:none">magic (u32)</text>
+  <text x="52.0" y="486.0" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" style="font-variant-ligatures:none">0x444A5343 &quot;DJSC&quot;</text>
+  <rect x="220.0" y="416.0" width="166.0" height="84.0" rx="9.0" fill="#161B24" stroke="#5D3CA3" stroke-width="1.3"/>
+  <rect x="232.0" y="417.0" width="142.0" height="3.5" rx="1.75" fill="#C4B5FD"/>
+  <text x="230.0" y="440.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" font-weight="700" style="font-variant-ligatures:none">0x04..0x05</text>
+  <text x="230.0" y="463.0" fill="#C4B5FD" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" style="font-variant-ligatures:none">version (u16)</text>
+  <text x="230.0" y="486.0" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" style="font-variant-ligatures:none">0x0001 (strict)</text>
+  <rect x="398.0" y="416.0" width="166.0" height="84.0" rx="9.0" fill="#161B24" stroke="#8C5815" stroke-width="1.3"/>
+  <rect x="410.0" y="417.0" width="142.0" height="3.5" rx="1.75" fill="#FBBF24"/>
+  <text x="408.0" y="440.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" font-weight="700" style="font-variant-ligatures:none">0x06..0x07</text>
+  <text x="408.0" y="463.0" fill="#FBBF24" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" style="font-variant-ligatures:none">subsys | type</text>
+  <text x="408.0" y="486.0" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" style="font-variant-ligatures:none">CORE=0..CAM=6</text>
+  <rect x="576.0" y="416.0" width="166.0" height="84.0" rx="9.0" fill="#161B24" stroke="#23644C" stroke-width="1.3"/>
+  <rect x="588.0" y="417.0" width="142.0" height="3.5" rx="1.75" fill="#52D1A0"/>
+  <text x="586.0" y="440.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" font-weight="700" style="font-variant-ligatures:none">0x08..0x0B</text>
+  <text x="586.0" y="463.0" fill="#52D1A0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" style="font-variant-ligatures:none">opcode | fds</text>
+  <text x="586.0" y="486.0" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" style="font-variant-ligatures:none">fd_count &lt;= 16</text>
+  <rect x="754.0" y="416.0" width="166.0" height="84.0" rx="9.0" fill="#161B24" stroke="#5D3CA3" stroke-width="1.3"/>
+  <rect x="766.0" y="417.0" width="142.0" height="3.5" rx="1.75" fill="#C4B5FD"/>
+  <text x="764.0" y="440.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" font-weight="700" style="font-variant-ligatures:none">0x0C..0x0F</text>
+  <text x="764.0" y="463.0" fill="#C4B5FD" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" style="font-variant-ligatures:none">req_id (u32)</text>
+  <text x="764.0" y="486.0" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" style="font-variant-ligatures:none">Monotonic (0=async)</text>
+  <rect x="932.0" y="416.0" width="166.0" height="84.0" rx="9.0" fill="#161B24" stroke="#7E2437" stroke-width="1.3"/>
+  <rect x="944.0" y="417.0" width="142.0" height="3.5" rx="1.75" fill="#F38FA3"/>
+  <text x="942.0" y="440.0" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" font-weight="700" style="font-variant-ligatures:none">0x10..0x17</text>
+  <text x="942.0" y="463.0" fill="#F38FA3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" style="font-variant-ligatures:none">len | status</text>
+  <text x="942.0" y="486.0" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.0" style="font-variant-ligatures:none">&lt;=65536 | -errno</text>
+  <rect x="42.0" y="514.0" width="518.0" height="96.0" rx="10.0" fill="#0F1B17" stroke="#23644C" stroke-width="1.3"/>
+  <text x="56.0" y="537.0" fill="#52D1A0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8" font-weight="700">Route A (Pure Open-Source OHOS) Boundary</text>
+  <rect x="420.0" y="521.0" width="128.0" height="22.0" rx="11.0" fill="#153D2F"/>
+  <text x="484.0" y="535.2" fill="#6EE7B7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">sidecar: false</text>
+  <text x="56.0" y="560.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.5">When top_layer is &quot;ohos-oss&quot;, validate_registry.py enforces</text>
+  <text x="56.0" y="581.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.3">sidecar.enabled: false and empty local donor partitions</text>
+  <text x="56.0" y="600.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.0">Contract Anchor: /reference/contracts Sections 1 &amp; 4</text>
+  <rect x="580.0" y="514.0" width="518.0" height="96.0" rx="10.0" fill="#1A160F" stroke="#8C5815" stroke-width="1.3"/>
+  <text x="594.0" y="537.0" fill="#FBBF24" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.8" font-weight="700">Wire Verification &amp; Non-Pollution Rules</text>
+  <rect x="958.0" y="521.0" width="128.0" height="22.0" rx="11.0" fill="#45280B"/>
+  <text x="1022.0" y="535.2" fill="#FCD34D" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" text-anchor="middle" style="font-variant-ligatures:none">Fail-Closed</text>
+  <text x="594.0" y="560.0" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.5">Reject magic/version/fd_count/payload_len violations with -EBADMSG</text>
+  <text x="594.0" y="581.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.3">Never copy Bionic .so into /system or build parallel state machines</text>
+  <text x="594.0" y="600.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.0">Host tests check layout; device verifies mount ns &amp; ro /proc/mounts</text>
+  <rect x="24.0" y="642.0" width="1092.0" height="56.0" rx="12.0" fill="#181E29" stroke="#475569" stroke-width="1.3"/>
+  <text x="42.0" y="665.0" fill="#E2E8F0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="10.0" font-weight="700">Acceptance: sidecar-runtime static_assert (24B / &lt;=16 FD / &lt;=65536B) | validate-device | live mount ns &amp; baseband ro</text>
+  <text x="42.0" y="686.0" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="9.4">Prohibition: Compile-only builds or mock loopbacks MUST NOT substitute for on-device peripheral verification</text>
+</svg>
