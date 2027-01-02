@@ -18,7 +18,7 @@ This ledger records publicly verifiable engineering paths that have been tested 
 | `NR-05` | Stock AOSP `CHECKCALL(mount)` in PID1 | `EBUSY` crash or `/dev` `0700` | `stage1_prepare_early_devfs` |
 | `NR-06` | Fatal `EEXIST` or ARM64 GOT in `.ko` | Watchdog reset / `-ENOEXEC` | Ignore `EEXIST`; `gki-kcfi-ko-gate` |
 | `NR-07` | UTF-8 or `chcp 65001` in `.bat` | `cmd.exe` offset corruption | Pure 7-bit ASCII `CRLF` `.bat` |
-| `NR-08` | Treating scaffolds/planners as builds | Missing source or no image output | Respect `[SCAFFOLD_ONLY]`/`[PLAN_ONLY]` |
+| `NR-08` | Treating planners or host pools as ROMs | Planner outputs plan; no board img | Respect `[PLAN_ONLY]` & CI scope |
 | `NR-09` | Proprietary blobs or legacy docs URLs | Hygiene CI fail & history taint | Host-local BYOF; `paeoniaos.com` |
 | `NR-10` | Flashing `super` before small slots | Wrong-slot boot / UFS cache drift | Small parts first + reboot barrier |
 
@@ -66,11 +66,11 @@ This ledger records publicly verifiable engineering paths that have been tested 
 - **Verified root cause**: `cmd.exe` miscalculates batch file byte offsets under `chcp 65001`, causing label jumps and quoted prompts to fail mid-script; the unified `PaeoniaOS/.github` `hygiene_gate.py` rejects non-ASCII or LF-only `.bat` files.
 - **Required alternative**: Keep standalone `.bat` files 100% 7-bit ASCII with `CRLF` endings and no BOM; place localized instructions in Markdown or UTF-8-BOM PowerShell scripts.
 
-### `NR-08`: Assuming RFC Scaffolds or Dry-Run Planners Produce Flashable Images
+### `NR-08`: Assuming Offline Planners or Host-Verified Pools Emit Flashable Images
 
-- **Falsified path**: Expecting `PaeoniaOS/mesa-ohos`, `PaeoniaOS/ohos-kernel-drivers`, or `paeonia-builder {ohos-plan,byof-plan}` to compile drivers or output flashable `.img` files today.
-- **Verified root cause**: Both shared-pool repos are `[SCAFFOLD_ONLY]` (RFC docs and directory layouts only, zero source code yet), and `ohos-plan` / `byof-plan` are `[PLAN_ONLY]` offline dry-run planners.
-- **Required alternative**: Check repository `AGENTS.md`, `/llms.txt`, and [CI Builds & Local Compilation](/guide/ci-and-building) for verified build scope before invoking commands.
+- **Falsified path**: Expecting `paeonia-builder {ohos-plan,byof-plan}` to unpack firmware or emit flashable `.img` files, or assuming CI in `PaeoniaOS/ohos-kernel-drivers` and `PaeoniaOS/mesa-ohos` compiles full target-board kernels or Mesa GPU binaries.
+- **Verified root cause**: `ohos-plan` and `byof-plan` remain `[PLAN_ONLY]` offline dry-run planners. Both shared pools now ship active source code and offline verification gates (`ohos-kernel-drivers`: 6 driver directories, 17 LTS `.config` fragments, and host C UAPI tests; `mesa-ohos`: `wsi-ohos/`, `panvk/`, `angle-on-panvk/`, `icd/`, and parameterized Meson recipes), whereas full target-board kernel or Mesa compilation still requires external upstream source trees and target toolchains.
+- **Required alternative**: Check repository `AGENTS.md`, workflow `# CI Scope` boundaries, `/llms.txt`, and [CI Builds & Local Compilation](/guide/ci-and-building) for verified build scope before invoking commands.
 
 ### `NR-09`: Committing Proprietary Blobs or Legacy GitHub Pages Subpath URLs
 

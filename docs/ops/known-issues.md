@@ -21,8 +21,8 @@ Public repositories strictly enforce zero proprietary binaries (`NR-09`). Contri
 
 | Component | Status Marker | Current Public Boundary |
 | :--- | :--- | :--- |
-| `PaeoniaOS/ohos-kernel-drivers` | `[SCAFFOLD_ONLY]` | RFC docs & layout; no kernel code yet |
-| `PaeoniaOS/mesa-ohos` | `[SCAFFOLD_ONLY]` | RFC docs & layout; no Mesa code yet |
+| `PaeoniaOS/ohos-kernel-drivers` | `Host-Verified` | 6 driver dirs & 17 configs; no board kernel CI |
+| `PaeoniaOS/mesa-ohos` | `Host-Verified` | WSI/PanVK/ANGLE/ICD recipes; no GPU CI |
 | `builder` `ohos-plan`/`byof-plan` | `[PLAN_ONLY]` | Offline planners; no image packing |
 | Public Git & GitHub Releases | `Zero-blob` | No vendor firmware or commercial ROMs |
 

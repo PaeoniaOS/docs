@@ -36,6 +36,9 @@ export const SECTION_ORDER = [
       'porting/stages.md',
       'porting/manifest-schema.md',
       'porting/subsystems.md',
+      'porting/recon-and-baseline.md',
+      'porting/kernel-and-abi.md',
+      'porting/early-bringup-stage1.md',
       'porting/userspace-params.md'
     ]
   },

@@ -21,8 +21,8 @@ description: 汇总 PaeoniaOS 公开工具链、复用池、主力机型与运�
 
 | 组件 | 状态标记 | 当前公开边界 |
 | :--- | :--- | :--- |
-| `PaeoniaOS/ohos-kernel-drivers` | `[SCAFFOLD_ONLY]` | 仅 RFC 文档与骨架，尚无内核源码 |
-| `PaeoniaOS/mesa-ohos` | `[SCAFFOLD_ONLY]` | 仅 RFC 文档与骨架，尚无 Mesa 源码 |
+| `PaeoniaOS/ohos-kernel-drivers` | `宿主验真源码池` | 含 6 驱动与 17 配置；CI 不编整板内核 |
+| `PaeoniaOS/mesa-ohos` | `宿主验真源码池` | 含 WSI/PanVK/ANGLE/ICD；CI 不编 Mesa |
 | `builder` `ohos-plan`/`byof-plan` | `[PLAN_ONLY]` | 仅离线校验规划，不拆包或打包镜像 |
 | 公开 Git 与 GitHub Releases | `零闭源` | 不托管原厂固件与商业系统镜像 |
 

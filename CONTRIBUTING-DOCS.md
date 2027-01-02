@@ -56,7 +56,7 @@ All technical documentation MUST use objective third-person normative prose anch
 ### Evidence & Honesty Constraints
 
 - Every technical claim MUST map to a real kernel subsystem, OpenHarmony service, ABI contract (`/reference/contracts`), or negative result (`/reference/negative-results`).
-- Contributors MUST distinguish live verified behavior from unverified hypotheses and preserve `[SCAFFOLD_ONLY]` (`ohos-kernel-drivers`, `mesa-ohos`) and `[PLAN_ONLY]` (`builder` `ohos-plan` / `byof-plan`) markers.
+- Contributors MUST distinguish live verified behavior from unverified hypotheses, state host-verified vs target-board build boundaries for active source pools (`ohos-kernel-drivers`, `mesa-ohos`), and preserve `[PLAN_ONLY]` markers on `PaeoniaOS/builder` dry-run planners (`ohos-plan` / `byof-plan`).
 - Informal analogies MAY appear only as brief secondary clarifications after the exact technical definition.
 
 ### Prohibited Colloquial & AI Filler Patterns

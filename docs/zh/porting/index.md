@@ -27,9 +27,9 @@ description: 跨机型可复用移植手册总览，涵盖从零移植 HarmonyOS
 
 | 章节 | 主题与范围 | 阶段与路径 | 状态 |
 | :--- | :--- | :--- | :--- |
-| **Ch.00** | 路线选型、设备摸底与防砖基线 | `Stage 0` `/zh/porting/recon-and-baseline` | `规划中` |
-| **Ch.01** | 内核移植、GKI/KMI 与 OHOS 子系统 | `Stage 1A` `/zh/porting/kernel-and-abi` | `规划中` |
-| **Ch.02** | 无串口观测与 Stage-1 早期引导 | `Stage 1B` `/zh/porting/early-bringup-stage1` | `规划中` |
+| **Ch.00** | 路线选型、设备摸底与防砖基线 | `Stage 0` [recon-and-baseline][ch00] | `已上线` |
+| **Ch.01** | 内核移植、GKI/KMI 与 OHOS 子系统 | `Stage 1A` [kernel-and-abi][ch01] | `已上线` |
+| **Ch.02** | 无串口观测与 Stage-1 早期引导 | `Stage 1B` [early-bringup-stage1][ch02] | `已上线` |
 | **Ch.03** | 存储、`super` 打包与首启桌面 | `Stage 2A` `/zh/porting/storage-and-first-boot` | `规划中` |
 | **Ch.04** | 显示 VDI 与 Mesa/ANGLE/Hybris | `Stage 2B` `/zh/porting/display-and-graphics` | `规划中` |
 | **Ch.05** | Bionic Sidecar 与外设 HAL 适配 | `Stage 3` `/zh/porting/sidecar-and-hals` | `规划中` |
@@ -75,5 +75,8 @@ cd PaeoniaOS
 [stages]: /zh/porting/stages
 [schema]: /zh/porting/manifest-schema
 [sub]: /zh/porting/subsystems
+[ch00]: /zh/porting/recon-and-baseline
+[ch01]: /zh/porting/kernel-and-abi
+[ch02]: /zh/porting/early-bringup-stage1
 [para]: /zh/porting/userspace-params
 [docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md

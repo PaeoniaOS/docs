@@ -18,7 +18,7 @@ description: 记录 PaeoniaOS 公开可核验的已证伪假设、失败路径�
 | `NR-05` | PID1 沿用 AOSP `CHECKCALL(mount)` | `EBUSY` 崩溃或 `/dev` 权限 `0700` | `stage1_prepare_early_devfs` |
 | `NR-06` | `.ko` 遇 `EEXIST` 终止或含 GOT | 看门狗重启或内核 `-ENOEXEC` | 放行 `EEXIST`；`gki-kcfi-ko-gate` |
 | `NR-07` | 独立 `.bat` 含 UTF-8 或 `chcp 65001` | `cmd.exe` 字节偏移错乱中断 | 纯 7-bit ASCII 与 `CRLF` 无 BOM |
-| `NR-08` | 误把骨架仓或规划器当可构建产物 | 仓内无源码或仅输出演练计划 | 遵守 `[SCAFFOLD_ONLY]`/`[PLAN_ONLY]` |
+| `NR-08` | 误把规划器或宿主池当整机镜像 | 仅输出演练计划或宿主验真 | 核对 `[PLAN_ONLY]` 与 CI 边界 |
 | `NR-09` | 公开仓提交闭源固件或旧 `github.io` 链 | CI 拦截且污染 Git 提交历史 | 仓外本地 BYOF；用 `paeoniaos.com` |
 | `NR-10` | 先刷 `super` 或跳过重启引导屏障 | 槽位元数据错位启动旧槽 | 先刷小分区再 `reboot bootloader` |
 
@@ -66,11 +66,11 @@ description: 记录 PaeoniaOS 公开可核验的已证伪假设、失败路径�
 - **失效根因**：`cmd.exe` 在 `chcp 65001` 下计算字节偏移出错，导致标签跳转或提示语句中途报语法错误；`PaeoniaOS/.github` 统一门禁 `hygiene_gate.py` 也会直接拦截非 ASCII 或 LF 换行 `.bat`。
 - **正确替代**：独立 `.bat` 严守纯 7-bit ASCII、无 BOM、`CRLF` 换行；中文指引写入 Markdown 或带 UTF-8 BOM 的 PowerShell 脚本。
 
-### `NR-08`：将 RFC 骨架仓或离线演练规划器误作实机镜像构建器
+### `NR-08`：将离线演练规划器或宿主验真源码池误作整机刷写构建器
 
-- **已排除路径**：尝试在当前 `PaeoniaOS/mesa-ohos`、`PaeoniaOS/ohos-kernel-drivers` 中编译驱动，或期待 `paeonia-builder {ohos-plan,byof-plan}` 直接输出可刷写镜像。
-- **失效根因**：两座共享复用池仓当前状态为 `[SCAFFOLD_ONLY]`（仅含 RFC 文档与目录骨架，尚无源码），`ohos-plan` 与 `byof-plan` 为 `[PLAN_ONLY]` 离线演练规划器。
-- **正确替代**：执行命令前先核对仓库 `AGENTS.md`、`/zh/llms.txt` 与 [CI 自编译与本地构建](/zh/guide/ci-and-building) 中的真实范围声明。
+- **已排除路径**：期待 `paeonia-builder {ohos-plan,byof-plan}` 直接拆包固件或输出可刷写 `.img`，或误以为 `PaeoniaOS/ohos-kernel-drivers` 与 `PaeoniaOS/mesa-ohos` 的 CI 已涵盖完整目标板内核与 Mesa 产物编译。
+- **失效根因**：`ohos-plan` 与 `byof-plan` 仍为 `[PLAN_ONLY]` 离线演练规划器。两座共享复用池现已合入真实源码与离线门禁（`ohos-kernel-drivers` 含 6 个驱动目录、17 份 LTS `.config` 片段与宿主 C UAPI 测试；`mesa-ohos` 含 `wsi-ohos/`、`panvk/`、`angle-on-panvk/`、`icd/` 与参数化 Meson 配方），但目标板整核或完整 Mesa 编译仍需外部上游源码树与目标工具链。
+- **正确替代**：执行命令前先核对仓库 `AGENTS.md`、工作流 `# CI Scope` 边界、`/zh/llms.txt` 与 [CI 自编译与本地构建](/zh/guide/ci-and-building) 中的真实范围声明。
 
 ### `NR-09`：向公开仓提交闭源二进制或旧 GitHub Pages 子路径链接
 

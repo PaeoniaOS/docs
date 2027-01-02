@@ -27,9 +27,9 @@ The porting handbook follows the physical boot dependency chain from hardware re
 
 | Chapter | Scope | Stage / Route | Status |
 | :--- | :--- | :--- | :--- |
-| **Ch.00** | Route selection, recon & anti-brick | `Stage 0` `/porting/recon-and-baseline` | `Planned` |
-| **Ch.01** | Kernel, GKI/KMI & OHOS subsystems | `Stage 1A` `/porting/kernel-and-abi` | `Planned` |
-| **Ch.02** | UART-less logs & Stage-1 bring-up | `Stage 1B` `/porting/early-bringup-stage1` | `Planned` |
+| **Ch.00** | Route selection, recon & anti-brick | `Stage 0` [recon-and-baseline][ch00] | `Live` |
+| **Ch.01** | Kernel, GKI/KMI & OHOS subsystems | `Stage 1A` [kernel-and-abi][ch01] | `Live` |
+| **Ch.02** | UART-less logs & Stage-1 bring-up | `Stage 1B` [early-bringup-stage1][ch02] | `Live` |
 | **Ch.03** | Storage, `super` & first desktop | `Stage 2A` `/porting/storage-and-first-boot` | `Planned` |
 | **Ch.04** | Display VDI & Mesa/ANGLE/Hybris | `Stage 2B` `/porting/display-and-graphics` | `Planned` |
 | **Ch.05** | Bionic Sidecar & peripheral HALs | `Stage 3` `/porting/sidecar-and-hals` | `Planned` |
@@ -75,5 +75,8 @@ cd PaeoniaOS
 [stages]: /porting/stages
 [schema]: /porting/manifest-schema
 [sub]: /porting/subsystems
+[ch00]: /porting/recon-and-baseline
+[ch01]: /porting/kernel-and-abi
+[ch02]: /porting/early-bringup-stage1
 [para]: /porting/userspace-params
 [docs-style]: https://github.com/PaeoniaOS/docs/blob/main/CONTRIBUTING-DOCS.md
