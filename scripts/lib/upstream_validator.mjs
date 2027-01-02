@@ -16,11 +16,9 @@ import {
   MACOS_USER_HOME_RE,
   findPrivateRepoUrlViolation,
   findUnsafeMarkupInText,
-  findUnsafeMarkupViolation,
-  isHtmlBlockParagraph,
+  isStrictFenceClose,
+  parseStrictFenceOpen,
   splitInlineCodeSpans,
-  stripInlineCodeSpans,
-  stripInlineCodeSpansPreserveLines,
   validateApiBase,
   validateSafeHttpsUrl
 } from './markdown_security.mjs'
@@ -44,7 +42,7 @@ const HEADER_CARD_OPTIONAL_TEXT_KEYS = ['stage_text', 'summary']
 const REPO_NAME_RE = /^(?:\.github|[A-Za-z0-9][A-Za-z0-9._-]{0,99})$/
 const CTRL_RE = /[\x00-\x1f\x7f]/
 const TABLE_SEP_RE = /^\s*\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$/
-const FENCE_RE = /^\s*(`{3,}|~{3,})(.*)$/
+const DISALLOWED_CTRL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/
 
 const PROTECTED_TARGET_RES = [
   /^docs\/(?:zh\/)?architecture\/.+\.md$/,
@@ -355,19 +353,19 @@ function scanParagraphMarkup(paraLines, startLine, label, errs, allowGeneratedDe
     return
   }
 
-  const htmlBlock = isHtmlBlockParagraph(paraText)
-  const strippedPara = stripInlineCodeSpansPreserveLines(paraText, { htmlBlock })
-  const paraViolation = findUnsafeMarkupInText(strippedPara)
-  if (paraViolation) {
-    errs.push(`${paraViolation}:${label}:L${startLine}`)
-    return
-  }
+  // Zero-differential fail-closed invariant: outside strict fenced code blocks,
+  // never trust inline backtick stripping as a security exemption.
+  const paraViolation = findUnsafeMarkupInText(paraText)
+  if (paraViolation) errs.push(`${paraViolation}:${label}:L${startLine}`)
+}
 
-  // Fail-closed single-line view union to also catch isolated single-line payloads
-  for (let idx = 0; idx < paraLines.length; idx += 1) {
-    const singleStripped = stripInlineCodeSpans(paraLines[idx], { htmlBlock })
-    const vSingle = findUnsafeMarkupInText(singleStripped)
-    if (vSingle) errs.push(`${vSingle}:${label}:L${startLine + idx}`)
+function scanTableRowMarkup(row, lineNo, label, errs) {
+  for (const cell of splitTableCells(row)) {
+    const cellViolation = findUnsafeMarkupInText(cell)
+    if (cellViolation) {
+      errs.push(`${cellViolation}:${label}:L${lineNo}`)
+      return
+    }
   }
 }
 
@@ -389,24 +387,24 @@ export function scanMarkdownStructure(text, label, { strictP2 = true, allowGener
 
   while (i < lines.length) {
     const line = lines[i]
-    const fm = line.match(FENCE_RE)
-    if (fm) {
-      flushParagraph()
-      const tok = fm[1]
-      if (!inCode) {
+    if (!inCode) {
+      const open = parseStrictFenceOpen(line)
+      if (open) {
+        flushParagraph()
         inCode = true
-        fenceChar = tok[0]
-        fenceLen = tok.length
-      } else if (tok[0] === fenceChar && tok.length >= fenceLen && fm[2].trim() === '') {
+        fenceChar = open.char
+        fenceLen = open.len
+        i += 1
+        continue
+      }
+    } else {
+      if (isStrictFenceClose(line, fenceChar, fenceLen)) {
         inCode = false
       }
       i += 1
       continue
     }
-    if (inCode) {
-      i += 1
-      continue
-    }
+
     if (line.trim() === '') {
       flushParagraph()
       i += 1
@@ -420,12 +418,10 @@ export function scanMarkdownStructure(text, label, { strictP2 = true, allowGener
         errs.push(`missing_blank_line_before_table:${label}:L${i + 1}`)
       }
       const tbl = [lines[i], lines[i + 1]]
-      const headV = findUnsafeMarkupViolation(stripInlineCodeSpans(lines[i]))
-      if (headV) errs.push(`${headV}:${label}:L${i + 1}`)
+      scanTableRowMarkup(lines[i], i + 1, label, errs)
       let j = i + 2
-      while (j < lines.length && lines[j].includes('|') && lines[j].trim() !== '' && !FENCE_RE.test(lines[j])) {
-        const rowViolation = findUnsafeMarkupViolation(stripInlineCodeSpans(lines[j]))
-        if (rowViolation) errs.push(`${rowViolation}:${label}:L${j + 1}`)
+      while (j < lines.length && lines[j].includes('|') && lines[j].trim() !== '' && !parseStrictFenceOpen(lines[j])) {
+        scanTableRowMarkup(lines[j], j + 1, label, errs)
         tbl.push(lines[j])
         j += 1
       }
@@ -452,6 +448,9 @@ export function validateUpstreamMarkdown(
   const text = Buffer.isBuffer(contentOrBuf) ? decodeStrictUtf8(contentOrBuf, label) : String(contentOrBuf ?? '')
   if (text.includes('\0')) {
     throw new Error(`upstream_validation_failed:${label}:binary_nul_byte`)
+  }
+  if (DISALLOWED_CTRL_RE.test(text)) {
+    throw new Error(`upstream_validation_failed:${label}:forbidden_control_char`)
   }
   if (!text.trim()) {
     throw new Error(`upstream_validation_failed:${label}:empty_markdown`)

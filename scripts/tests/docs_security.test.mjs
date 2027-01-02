@@ -179,8 +179,10 @@ test('security P1-3: CommonMark inline code scanner defeats backslash-backtick b
   assert.match(stripInlineCodeSpans(escapedAttack), /<script>alert\(1\)<\/script>/)
   assert.throws(() => validateUpstreamMarkdown(`# T\n\n${escapedAttack}\n`, 'bs-xss.md'), /forbidden_html_tag/)
 
-  // Equal-length double backticks preserve inner backtick while unclosed span leaks into plain text
-  assert.equal(validateUpstreamMarkdown('# T\n\n`` `<script>ok</script>` ``\n', 'double-bt.md').ok, true)
+  // Equal-length double backticks work for safe inline placeholders, while dangerous tags
+  // outside fenced code blocks are rejected fail-closed regardless of inline backticks
+  assert.equal(validateUpstreamMarkdown('# T\n\n`` `<vendor>/<codename>` ``\n', 'double-bt-safe.md').ok, true)
+  assert.throws(() => validateUpstreamMarkdown('# T\n\n`` `<script>ok</script>` ``\n', 'double-bt.md'), /forbidden_html_tag/)
   assert.throws(
     () => validateUpstreamMarkdown('# T\n\n`code \\` <script>alert(1)</script>`\n', 'inner-bs.md'),
     /forbidden_html_tag/
@@ -787,4 +789,74 @@ test('security R4: blocks CommonMark 6.5/6.6 inline-atom differentials, HTML blo
     const xf = transformUpstreamMarkdown(`# T\n\n${md}\n`, entry)
     assert.throws(() => validateUpstreamMarkdown(xf, 'r4c-xf.md'), /forbidden_vue_directive/, `xf failed: ${md}`)
   }
+})
+
+test('security R5: zero backtick-differential fail-closed guard defeats NBSP, control chars, Type 1-5 cross-blank/container HTML blocks, cross-cell tables, and fake fences', () => {
+  const entry = {
+    lang: 'en',
+    source: { org: 'PaeoniaOS', repo: 'core', ref: 'main', path: 'README.md' },
+    frontmatter: { title: 'Core', description: 'Core docs' },
+    transforms: {}
+  }
+
+  // P1-5A: NBSP in autolink/unquoted attr/Type-7 block and ASCII control char in autolink
+  const p15a = [
+    { md: '<https://example.com/\u00a0`> <script>alert(1)</script> `', expect: /forbidden_html_tag/ },
+    { md: '<a title=x\u00a01 href="`"> <script>alert(1)</script> `', expect: /forbidden_html_tag/ },
+    { md: '<span title=a\u00a01>\n`<img src="x" onerror="alert(1)">`\n</span>', expect: /forbidden_event_handler/ },
+    { md: '<https://example.com/\x07`> ` <script>alert(1)</script> `', expect: /forbidden_control_char/ }
+  ]
+  for (const { md, expect } of p15a) {
+    assert.throws(() => validateUpstreamMarkdown(`# T\n\n${md}\n`, 'r5a.md'), expect, `P1-5A failed: ${md}`)
+  }
+
+  // P1-5B: Type 1-5 HTML blocks crossing blank lines & container-prefixed HTML blocks (> and list items)
+  const p15b = [
+    { md: '<pre>\n\n`<img src="x" onerror="alert(1)">`', expect: /forbidden_event_handler/ },
+    { md: '<!--\n\n`--><img src="x" onerror="alert(1)">`', expect: /forbidden_event_handler/ },
+    { md: '<textarea>\n\n`</textarea><img src="x" onerror="alert(1)">`', expect: /forbidden_event_handler/ },
+    { md: '> <div>\n> `<img src="x" onerror="alert(1)">`\n> </div>', expect: /forbidden_event_handler/ },
+    { md: '- <span>\n  `<script>alert(1)</script>`\n  </span>', expect: /forbidden_html_tag/ }
+  ]
+  for (const { md, expect } of p15b) {
+    assert.throws(() => validateUpstreamMarkdown(`# T\n\n${md}\n`, 'r5b.md'), expect, `P1-5B failed: ${md}`)
+  }
+
+  // P1-5C: GFM table cross-cell backtick pairing bypasses
+  const p15c = [
+    {
+      md: '| A | B | C |\n| --- | --- | --- |\n| `x | <img src="x" onerror="alert(1)"> | y` |',
+      expect: /forbidden_event_handler/
+    },
+    {
+      md: '| A | B |\n| --- | --- |\n| ` | <script>alert(1)</script>` |',
+      expect: /forbidden_html_tag/
+    }
+  ]
+  for (const { md, expect } of p15c) {
+    assert.throws(() => validateUpstreamMarkdown(`# T\n\n${md}\n`, 'r5c.md'), expect, `P1-5C failed: ${md}`)
+    const xf = transformUpstreamMarkdown(`# T\n\n${md}\n`, entry)
+    if (md.includes('onerror')) {
+      assert.throws(() => validateUpstreamMarkdown(xf, 'r5c-xf.md'), expect)
+    } else {
+      assert.doesNotMatch(xf, /<script>/i)
+    }
+  }
+
+  // P1-5D: Fake fenced code blocks (backtick inside backtick info string, 4-space indented ~~~)
+  const p15d = [
+    '```a`\n<script>alert(1)</script>\n```',
+    'para\n    ~~~\n<script>alert(1)</script>\n~~~'
+  ]
+  for (const md of p15d) {
+    assert.throws(() => validateUpstreamMarkdown(`# T\n\n${md}\n`, 'r5d.md'), /forbidden_html_tag/, `P1-5D failed: ${md}`)
+    const xf = transformUpstreamMarkdown(`# T\n\n${md}\n`, entry)
+    assert.doesNotMatch(xf, /<script>/i)
+  }
+
+  // Valid strict top-level fenced code block still allowed
+  assert.equal(
+    validateUpstreamMarkdown('# T\n\n```html\n<script>ok()</script>\n<img src="x" onerror="ok()">\n```\n', 'ok-fence.md').ok,
+    true
+  )
 })
