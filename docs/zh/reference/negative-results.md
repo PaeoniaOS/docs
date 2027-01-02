@@ -63,7 +63,7 @@ description: 记录 PaeoniaOS 公开可核验的已证伪假设、失败路径�
 ### `NR-07`：在对外分发的独立 Windows `.bat` 中使用 UTF-8 或 `chcp 65001`
 
 - **已排除路径**：在独立 `.bat` 刷机脚本中混写中文、UTF-8 BOM 或 `chcp 65001`。
-- **失效根因**：`cmd.exe` 在 `chcp 65001` 下计算字节偏移出错，导致标签跳转或提示语句中途报语法错误；`check_hygiene.py` 也会直接拦截非 ASCII 或 LF 换行 `.bat`。
+- **失效根因**：`cmd.exe` 在 `chcp 65001` 下计算字节偏移出错，导致标签跳转或提示语句中途报语法错误；`PaeoniaOS/.github` 统一门禁 `hygiene_gate.py` 也会直接拦截非 ASCII 或 LF 换行 `.bat`。
 - **正确替代**：独立 `.bat` 严守纯 7-bit ASCII、无 BOM、`CRLF` 换行；中文指引写入 Markdown 或带 UTF-8 BOM 的 PowerShell 脚本。
 
 ### `NR-08`：将 RFC 骨架仓或离线演练规划器误作实机镜像构建器

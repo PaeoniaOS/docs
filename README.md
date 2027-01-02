@@ -49,7 +49,7 @@ npm run docs:dev                                    # Local bilingual preview se
 npm run docs:build                                  # Sync SSOT + build site + generate llms*.txt & .md
 node scripts/verify_llms_artifacts.mjs              # Verify llms*.txt, .md mirrors, zero Vue tags & zero 404s
 python3 scripts/check_markdown_tables.py --strict-p2 # Enforce <=4-col tables & bilingual symmetry
-python3 scripts/check_hygiene.py                    # Check zero secrets, zero forbidden blobs, DCO 1.1
+PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --root . --profile docs # Unified org hygiene & DCO 1.1 gate
 ```
 
 > **CI Scope**: Public GitHub Actions workflows verify DCO 1.1, hygiene, Markdown table symmetry (`--strict-p2`), unit tests (`npm test`), build-time SSOT sync, VitePress dead-link builds, `CNAME`/`robots.txt`, and generated `llms*.txt` / `.md` artifacts. CI does **not** verify external third-party URLs, browser rendering, or hardware builds.

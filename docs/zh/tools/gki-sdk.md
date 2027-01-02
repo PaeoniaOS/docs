@@ -63,7 +63,7 @@ gki-mkdtboimg --out "$OUT_DIR/dtbo.img" --entry "$OUT_DIR/board.dtbo:id=0x090f00
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 scripts/check_hygiene.py
+../.github/scripts/hygiene_gate.py --root . --profile default
 ```
 
 [gki]: https://github.com/PaeoniaOS/gki-sdk

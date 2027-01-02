@@ -49,7 +49,7 @@ Unified EROFS command lives in [Storage & super Partitions](/guide/storage-and-p
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 scripts/check_hygiene.py
+../.github/scripts/hygiene_gate.py --root . --profile default
 ```
 
 [builder]: https://github.com/PaeoniaOS/builder

@@ -45,8 +45,8 @@ Use the three tables below to find which repository and file to edit, which spec
 | GKI kernel & `.ko` | `gki-abi-gate` & `gki-kcfi-ko-gate` | Exit `0`, zero drift |
 | Recovery core (C11) | `make CC=clang verify` | 3-mode sanitizer PASS |
 | Optional plugins | `make hygiene && make all && make test` | `HYGIENE` + tests PASS |
-| Docs site & links | `npm run docs:build` + `check_hygiene.py` | Zero dead links, PASS |
-| Any public repo PR | `python3 scripts/check_hygiene.py` | `HYGIENE_GATE=PASS` |
+| Docs site & links | `npm run docs:build` + `hygiene_gate.py` | Zero dead links, PASS |
+| Any public repo PR | `./paeonia hygiene --target .` | `HYGIENE_GATE=PASS` |
 
 [r-ctr]: /reference/contracts
 [r-neg]: /reference/negative-results

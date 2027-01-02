@@ -49,7 +49,7 @@ npm run docs:dev                                    # 启动本地双语预览�
 npm run docs:build                                  # 同步 SSOT + 构建静态站点并生成 llms*.txt 与 .md
 node scripts/verify_llms_artifacts.mjs              # 校验 llms*.txt、.md 镜像、零残余 Vue 标签与零 404
 python3 scripts/check_markdown_tables.py --strict-p2 # 校验 <=4 列表格与中英页面对称
-python3 scripts/check_hygiene.py                    # 校验零私钥、零禁止二进制与 DCO 1.1
+PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --root . --profile docs # 组织统一卫生与 DCO 1.1 门禁
 ```
 
 > **CI 校验边界**：公开 GitHub Actions 仅校验 DCO 1.1、卫生门禁、Markdown 表格与双语对称（`--strict-p2`）、自动化单测（`npm test`）、构建期 SSOT 同步、VitePress 零死链构建、`CNAME`/`robots.txt` 以及生成的 `llms*.txt` / `.md` 产物；**不**校验外部第三方链接可达性、真实浏览器渲染效果或设备固件构建。

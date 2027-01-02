@@ -21,7 +21,7 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 
 | Repo Group | Local Verification Entry |
 | :--- | :--- |
-| Repos with `check_hygiene.py` (13) | `python3 scripts/check_hygiene.py` + `make` / `unittest` |
+| Public repos (16) | `./paeonia hygiene` (`hygiene_gate.py`) + `make` / `unittest` |
 | Hub, pools & Charlotte repos (6) | `ci.yml` + `reusable-hygiene-gate.yml` (or `make verify`) |
 | Org `.github` repos (2) | `hygiene-selfcheck.yml` (YAML, `CODEOWNERS`) |
 | Wireless companion (`mt6639`) | `sh -n` on scripts + `unittest discover -s tests` |

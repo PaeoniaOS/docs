@@ -28,7 +28,7 @@ description: 将第一阶段引导、GKI 内核、DRM/KMS 显示、GPU 桥接、
 
 ## 提交 Ready PR 前检查
 
-1. 本地自测（`check_hygiene.py`、宿主 Sanitizer 测试或 `gki-sdk` 门禁）未通过前保持 `Draft`。
+1. 本地自测（`./paeonia hygiene` / `PaeoniaOS/.github` `hygiene_gate.py`、宿主 Sanitizer 测试或 `gki-sdk` 门禁）未通过前保持 `Draft`。
 2. 保持 `Apache-2.0` 用户态与 `GPL-2.0-only` 内核树物理分仓，仅经 Linux UAPI 交互。
 3. 涉及设备阶段推进或公开仓发布时，按 [参与贡献与联动规范](/zh/community/contributing) 完成 6 项跨仓同步。
 

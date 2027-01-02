@@ -1,4 +1,4 @@
-# CI Scope — Verifies: reusable org hygiene & DCO 1.1 gate, local hygiene & Markdown table symmetry (--strict-p2), build-time SSOT sync (sync:ssot), unit tests (npm test), VitePress dead-link build, CNAME/robots.txt integrity, and generated llms*.txt / dist/<route>.md artifacts.
+# CI Scope — Verifies: reusable org hygiene & DCO 1.1 gate (profile=docs), Markdown table symmetry (--strict-p2), build-time SSOT sync (sync:ssot), unit tests (npm test), VitePress dead-link build, CNAME/robots.txt integrity, and generated llms*.txt / dist/<route>.md artifacts.
 # CI Scope — Does NOT verify: live GitHub Pages deployment, external third-party URL reachability, browser layout rendering, or device firmware/kernel compilation.
 name: Docs Pull Request Hygiene & Build Gate
 
@@ -12,6 +12,8 @@ permissions:
 jobs:
   hygiene:
     uses: PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main
+    with:
+      profile: docs
 
   build:
     name: Build VitePress Site
@@ -20,10 +22,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Run Local Hygiene & Table Check
-        run: |
-          python3 scripts/check_hygiene.py
-          python3 scripts/check_markdown_tables.py --strict-p2
+      - name: Run Markdown Table Symmetry Check
+        run: python3 scripts/check_markdown_tables.py --strict-p2
       - name: Setup Node.js 22
         uses: actions/setup-node@v7
         with:

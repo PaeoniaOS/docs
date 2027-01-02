@@ -14,7 +14,7 @@
 - `scripts/lib/`: Decoupled shared ESM modules (`fs_safe.mjs`, `ssot_sync_core.mjs`, `markdown_cleaner.mjs`, `device_catalog_md.mjs`, `llms_renderer.mjs`).
 - `scripts/sync_ssot.mjs`: Build-time SSOT sync CLI (`--local-org-root`, `--cache-dir`, `--offline`, `--check`) consuming `PaeoniaOS/.github/brand/manifest.json`, `PaeoniaOS/devices/catalog/devices.json`, and `PaeoniaOS/builder/schemas/device.schema.json`.
 - `scripts/gen_llms_artifacts.mjs`: Zero-dep ESM generator emitting `dist/llms.txt`, `dist/zh/llms.txt`, `dist/llms-full.txt`, `dist/zh/llms-full.txt`, and 1:1 `dist/<route>.md` mirrors.
-- `scripts/verify_llms_artifacts.mjs`, `scripts/tests/*.test.mjs`, `scripts/check_markdown_tables.py`, `scripts/check_hygiene.py`: Automated verification gates.
+- `scripts/verify_llms_artifacts.mjs`, `scripts/tests/*.test.mjs`, `scripts/check_markdown_tables.py`, `.paeonia-hygiene.json`: Automated verification gates (`profile: docs` enforced by `PaeoniaOS/.github/scripts/hygiene_gate.py`).
 
 ## 3. Clean-Container Verified Commands & CI Boundary
 - `npm test`: Runs `node --test scripts/tests/*.test.mjs` covering SSOT sync, offline cache fallback, atomic rollback, and `llms*.txt` / `.md` artifact verification.
@@ -22,7 +22,7 @@
 - `npm install && npm run docs:build`: Runs `sync:ssot`, builds static site, checks dead internal links, and generates `llms*.txt` + `dist/<route>.md`.
 - `node scripts/verify_llms_artifacts.mjs`: Verifies all 4 `llms*.txt` files, 100% cited `.md` routes, rendered device tables, zero residual Vue tags, zero private 404 URLs, and zero middle dots.
 - `python3 scripts/check_markdown_tables.py --strict-p2`: Enforces `<= 4` table columns, narrow cell/row widths, zero P0/P1/P2 defects, and EN/ZH symmetry.
-- `python3 scripts/check_hygiene.py`: Verifies `CNAME`, `robots.txt`, Vue SPDX headers, zero blobs, zero secrets, and DCO 1.1.
+- `PYTHONDONTWRITEBYTECODE=1 python3 -O -B ../.github/scripts/hygiene_gate.py --root . --profile docs`: Verifies `CNAME`, `robots.txt`, Vue SPDX headers, zero blobs, zero secrets, and DCO 1.1 (or `./paeonia hygiene --target . --profile docs`).
 - **CI verifies**: Hygiene, DCO 1.1, table symmetry (`--strict-p2`), unit tests (`npm test`), SSOT sync, VitePress dead-link build, `llms*.txt` / `.md` artifacts, and Pages deployment.
 - **CI does NOT verify**: External third-party URL reachability, visual browser rendering, or any firmware/kernel builds.
 
@@ -39,6 +39,6 @@
 - Never reference legacy GitHub Pages subpath URLs; canonical site origin is `https://paeoniaos.com/`.
 
 ## 6. PR Discipline
-- Keep PRs in `Draft` until `npm test`, `docs:build`, `verify_llms_artifacts.mjs`, `check_markdown_tables.py --strict-p2`, and `check_hygiene.py` all pass.
+- Keep PRs in `Draft` until `npm test`, `docs:build`, `verify_llms_artifacts.mjs`, `check_markdown_tables.py --strict-p2`, and the unified `PaeoniaOS/.github` hygiene gate all pass.
 - Never write bare GitHub user handles or org-team mentions in commits, PR bodies, or docs.
 - Preserve Scheme 1 single-maintainer `.github/CODEOWNERS`; never replace it with an org-team entry.

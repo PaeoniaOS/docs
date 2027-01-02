@@ -145,8 +145,8 @@ byof_inputs:
 
 ```bash
 paeonia-builder validate-device devices/xiaomi/dijun/device.yaml --json
-python3 scripts/validate_registry.py
-python3 scripts/check_hygiene.py
+python3 scripts/validate_registry.py --check-matrix
+../.github/scripts/hygiene_gate.py --root . --profile default
 ```
 
 - **Expected result**: `VALIDATE_DEVICE=PASS`, `PAEONIA_DEVICES_REGISTRY_PASS`, and `PAEONIA_HYGIENE_GATE=PASS`.
