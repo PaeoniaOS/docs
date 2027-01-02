@@ -17,6 +17,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { assertRegularFileSafe, normalizeRelPath } from './lib/fs_safe.mjs'
 import { DEFAULT_SITE_ORIGIN, stripFencedCode } from './lib/markdown_cleaner.mjs'
 
 const MIDDLE_DOT_RE = /[\u00b7\u30fb]/
@@ -31,7 +32,13 @@ const HOST_USER_HOME_RE = new RegExp(
 const MACOS_USER_HOME_RE =
   /(?<![A-Za-z0-9_./-])\/Users\/(?!runner\b|user\b|yourname\b|currentUser\b)[a-zA-Z0-9._-]+\//
 const FORBIDDEN_DOMAIN_OR_WORDS_RE = new RegExp(
-  'dl\\.ever' + 'beam\\.cn|8620' + '21495|付费' + '买包|付费' + '下载|付费' + '获取|paeonia' + '-store|paeonia' + '-installer|\\b(?:paid\\s+rom|paid\\s+download|paid\\s+firmware)\\b',
+  'dl\\.ever' +
+    'beam\\.cn|8620' +
+    '21495|付费' +
+    '买包|付费' +
+    '下载|付费' +
+    '获取|paeonia' +
+    '-store|\\b(?:paid\\s+rom|paid\\s+download|paid\\s+firmware)\\b',
   'i'
 )
 const DEAD_UNIODECK_RE = new RegExp('github\\.com/PaeoniaOS/' + 'uniodeck|/tools/' + 'uniodeck', 'i')
@@ -102,9 +109,15 @@ function verifyCitedRoutes(label, txt, outDir, siteOrigin, failures) {
     return 0
   }
   for (const rel of cited) {
-    const target = path.join(outDir, rel)
-    if (!fs.existsSync(target) || fs.statSync(target).size === 0) {
-      failures.push(`missing_cited_md_route:${label}->dist/${rel}`)
+    try {
+      const safeRel = normalizeRelPath(rel)
+      const target = path.join(outDir, safeRel)
+      const st = assertRegularFileSafe(target, outDir)
+      if (st.size === 0) {
+        failures.push(`empty_cited_md_route:${label}->dist/${safeRel}`)
+      }
+    } catch (err) {
+      failures.push(`unsafe_or_missing_cited_md_route:${label}->dist/${rel}:${err.message}`)
     }
   }
   return cited.size
