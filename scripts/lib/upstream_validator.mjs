@@ -16,7 +16,9 @@ import {
   MACOS_USER_HOME_RE,
   findPrivateRepoUrlViolation,
   findUnsafeMarkupInText,
+  isHtmlBlockParagraph,
   isStrictFenceClose,
+  matchPersistentHtmlBlockOpen,
   parseStrictFenceOpen,
   splitInlineCodeSpans,
   validateApiBase,
@@ -375,6 +377,7 @@ export function scanMarkdownStructure(text, label, { strictP2 = true, allowGener
   let inCode = false
   let fenceChar = ''
   let fenceLen = 0
+  let htmlBlockCloseRe = null
   let i = 0
   let paraStart = 1
   let paraLines = []
@@ -388,7 +391,8 @@ export function scanMarkdownStructure(text, label, { strictP2 = true, allowGener
   while (i < lines.length) {
     const line = lines[i]
     if (!inCode) {
-      const open = parseStrictFenceOpen(line)
+      const inType67Html = paraLines.length > 0 && isHtmlBlockParagraph(paraLines.join('\n'))
+      const open = !htmlBlockCloseRe && !inType67Html ? parseStrictFenceOpen(line) : null
       if (open) {
         flushParagraph()
         inCode = true
@@ -396,6 +400,12 @@ export function scanMarkdownStructure(text, label, { strictP2 = true, allowGener
         fenceLen = open.len
         i += 1
         continue
+      }
+      if (!htmlBlockCloseRe) {
+        const closeRe = matchPersistentHtmlBlockOpen(line)
+        if (closeRe && !closeRe.test(line)) htmlBlockCloseRe = closeRe
+      } else if (htmlBlockCloseRe.test(line)) {
+        htmlBlockCloseRe = null
       }
     } else {
       if (isStrictFenceClose(line, fenceChar, fenceLen)) {
@@ -411,7 +421,7 @@ export function scanMarkdownStructure(text, label, { strictP2 = true, allowGener
       continue
     }
 
-    if (i + 1 < lines.length && line.includes('|') && TABLE_SEP_RE.test(lines[i + 1])) {
+    if (!htmlBlockCloseRe && i + 1 < lines.length && line.includes('|') && TABLE_SEP_RE.test(lines[i + 1])) {
       flushParagraph()
       const prev = i > 0 ? lines[i - 1].trim() : ''
       if (prev && !/^[#>\-<]/.test(prev) && !prev.includes('|')) {

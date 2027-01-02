@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Quote-aware HTML5 tag lexer and paragraph-level markup security guard.
+ * Quote-aware HTML5 tag lexer, strict CommonMark 4.5/4.6 block guard, and
+ * paragraph-level markup security audit (zero inline-backtick exemption).
  *
  * Defeats CommonMark/HTML5/Vue-3 parser differentials:
- *   - Type 6 HTML blocks disable inline backtick stripping
- *   - Inline HTML tags with backticks inside quoted attributes cannot open fake code spans
- *   - Multiline opening tags, '>' inside quoted attributes, zero-whitespace adjacent
- *     attributes, 'attr\n=' line breaks, and 'java\nscript:' / HTML-entity protocols
- *     are all parsed at full paragraph scope via an explicit attribute state machine.
+ *   - Strict 0-indent top-level fenced code openers (immune to list fence inversion)
+ *   - Persistent Type 1-5 HTML block close tracking + Type 6-7 block guard (prevents
+ *     HTML blocks from swallowing fake fences)
+ *   - HTML5 / @vue/compiler-dom tag-name charset ([^\t\r\n\f />]) with full attribute
+ *     state machine covering multiline tags, '>' in quotes, zero-ws attrs, and protocols.
  */
 
 const BLOCK_HTML_TAG_NAMES = new Set([
@@ -37,12 +38,33 @@ const CM_SINGLE_LINE_OPEN_TAG_RE =
   /^ {0,3}<[A-Za-z][A-Za-z0-9-]*(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*(?:[ \t]*=[ \t]*(?:[^"'=<>`\x00-\x20]+|'[^'\n]*'|"[^"\n]*"))?)*[ \t]*\/?>[ \t]*$/
 const CM_SINGLE_LINE_CLOSE_TAG_RE = /^ {0,3}<\/[A-Za-z][A-Za-z0-9-]*[ \t]*>[ \t]*$/
 const CM_HTML_BLOCK_PREFIX_RE = /^ {0,3}(?:<!--|<\?|<!\[CDATA\[|<![A-Za-z])/
-const STRICT_FENCE_OPEN_RE = /^ {0,3}(`{3,}|~{3,})(.*)$/
-const STRICT_FENCE_CLOSE_RE = /^ {0,3}(`{3,}|~{3,})[ \t]*$/
+const STRICT_FENCE_OPEN_RE = /^(`{3,}|~{3,})(.*)$/
+const STRICT_FENCE_CLOSE_RE = /^(`{3,}|~{3,})[ \t]*$/
+
+const HTML_BLOCK_PERSISTENT_OPENERS = [
+  { open: /^ {0,3}<(?:pre|script|style|textarea)(?=[\s>]|$)/i, close: /<\/(?:pre|script|style|textarea)>/i },
+  { open: /^ {0,3}<!--/, close: /-->/ },
+  { open: /^ {0,3}<\?/, close: /\?>/ },
+  { open: /^ {0,3}<![A-Za-z]/, close: />/ },
+  { open: /^ {0,3}<!\[CDATA\[/, close: /\]\]>/ }
+]
 
 /**
- * CommonMark Section 4.5 strict fenced code opener (max 3 leading spaces;
- * backtick fences forbid backticks inside the info string).
+ * CommonMark Section 4.6 persistent HTML block (Types 1-5) opener matcher.
+ * Returns the closing RegExp (or null if line does not start a Type 1-5 block).
+ */
+export function matchPersistentHtmlBlockOpen(line) {
+  const s = String(line ?? '')
+  for (const rule of HTML_BLOCK_PERSISTENT_OPENERS) {
+    if (rule.open.test(s)) return rule.close
+  }
+  return null
+}
+
+/**
+ * CommonMark Section 4.5 strict 0-indent top-level fenced code opener.
+ * Restricting to 0 leading spaces guarantees it cannot act as a list/container
+ * closing fence; backtick fences forbid backticks inside the info string.
  */
 export function parseStrictFenceOpen(line) {
   const m = String(line ?? '').match(STRICT_FENCE_OPEN_RE)
@@ -61,22 +83,22 @@ export function isStrictFenceClose(line, fenceChar, fenceLen) {
 }
 
 const DANGEROUS_HTML_TAG_RE =
-  /<\s*\/?\s*(?:script|style|iframe|object|embed|svg|form|meta)\b|<\s*base\s+/i
+  /<\s*\/?\s*(?:script|style|iframe|object|embed|svg|form|meta)\b|<\s*base(?=[\s/])(?!\s*\/?>)/i
 const DANGEROUS_PROTO_NORM_RE = /(?:javascript|vbscript):|data:text\/html/i
 const EVENT_ATTR_NAME_RE = /^on[a-z]+$/i
-const VUE_ATTR_NAME_RE = /^(?:v-[a-z][a-z0-9-]*|[:@#].+)$/i
+const VUE_ATTR_NAME_RE = /^(?:v-[a-z][a-z0-9-.:_[\]]*|[:@#].+)$/i
 const STATIC_HEADER_ATTR_RE = /^  (?:model|codename|vendor|soc|form-factor|arch|stage|stage-text|summary)="[^"\r\n<>]*"$/
 const HEADER_BIND_OPEN_RE = /^  :(?:specs|links)="\[$/
 const HEADER_BIND_EMPTY_RE = /^  :(?:specs|links)="\[\]"$/
 const HEADER_ARRAY_ITEM_RE =
-  /^    \{ label: '(?:[^'\\<>]|\\.)*', (?:value|href): '(?:[^'\\<>]|\\.)*' \},?$/
+  /^    \{ label: '(?:[^'"\\<>]|\\.)*', (?:value|href): '(?:[^'"\\<>]|\\.)*' \},?$/
 
 function isTagNameChar(ch) {
-  return /[A-Za-z0-9-]/.test(ch)
+  return !/[\t\r\n\f />]/.test(ch)
 }
 
 /**
- * Quote-aware HTML tag end scanner starting at str[startIdx] === '<'.
+ * Quote-aware HTML5/Vue-3 tag end scanner starting at str[startIdx] === '<'.
  * Returns index of closing '>' or -1 if not a valid tag start or unclosed.
  */
 export function matchHtmlTagEnd(str, startIdx) {
@@ -182,7 +204,7 @@ function readAttrValue(str, startIdx) {
  */
 export function parseHtmlTagAttributes(tagText) {
   const s = String(tagText ?? '')
-  const m = s.match(/^<\s*([A-Za-z][A-Za-z0-9-]*)/)
+  const m = s.match(/^<\s*([A-Za-z][^\t\r\n\f />]*)/)
   if (!m) return []
   let i = m[0].length
   const end = s.endsWith('>') ? s.length - 1 : s.length
@@ -256,7 +278,7 @@ function extractOpenTagSpans(text) {
       continue
     }
     // Unclosed opening tag: audit remainder fail-closed, still continue scanning later '<' starts
-    if (/^<[A-Za-z][A-Za-z0-9-]*(?:\s|$)/.test(text.slice(i))) {
+    if (/^<[A-Za-z][^\t\r\n\f />]*(?:[\s/]|$)/.test(text.slice(i))) {
       spans.push(text.slice(i))
     }
   }

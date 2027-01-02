@@ -17,6 +17,7 @@ import {
   isStrictFenceClose,
   matchCommonMarkInlineAtomEnd,
   matchHtmlTagEnd,
+  matchPersistentHtmlBlockOpen,
   parseStrictFenceOpen
 } from './html_markup_guard.mjs'
 import { MIDDLE_DOT_RE, isForbiddenPrivateRepoSegment, validateRawBase } from './ssot_validators.mjs'
@@ -27,6 +28,7 @@ export {
   isStrictFenceClose,
   matchCommonMarkInlineAtomEnd,
   matchHtmlTagEnd,
+  matchPersistentHtmlBlockOpen,
   parseStrictFenceOpen
 }
 
