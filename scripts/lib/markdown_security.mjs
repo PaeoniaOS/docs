@@ -12,9 +12,11 @@
 
 import path from 'node:path'
 import {
+  ASCII_BLANK_LINE_RE,
   findUnsafeMarkupInText,
   isHtmlBlockParagraph,
   isStrictFenceClose,
+  isType67HtmlBlockOpen,
   matchCommonMarkInlineAtomEnd,
   matchHtmlTagEnd,
   matchPersistentHtmlBlockOpen,
@@ -23,9 +25,11 @@ import {
 import { MIDDLE_DOT_RE, isForbiddenPrivateRepoSegment, validateRawBase } from './ssot_validators.mjs'
 
 export {
+  ASCII_BLANK_LINE_RE,
   findUnsafeMarkupInText,
   isHtmlBlockParagraph,
   isStrictFenceClose,
+  isType67HtmlBlockOpen,
   matchCommonMarkInlineAtomEnd,
   matchHtmlTagEnd,
   matchPersistentHtmlBlockOpen,
