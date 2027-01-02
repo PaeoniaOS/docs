@@ -24,6 +24,8 @@ docs/legal/compliance.md
 docs/zh/legal/compliance.md
 docs/porting/stages.md
 docs/zh/porting/stages.md
+docs/porting/sync-guide.md
+docs/zh/porting/sync-guide.md
 docs/community/changelog.md
 docs/zh/community/changelog.md
 .DS_Store

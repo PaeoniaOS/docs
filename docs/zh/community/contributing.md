@@ -52,7 +52,7 @@ git commit -s -m "feat(vdi): add panel mode timing parser"
 
 ## 4. 新芯片入驻与品牌视觉
 
-- **新芯片准入**：按 [`TEAM-GOVERNANCE.zh-CN.md`][gov] 携带 Stage 0/1 实机日志在 [`PaeoniaOS/.github/issues`][issues] 提交 Intake Issue，由维护者建立 `2+2` 仓并开启 `reusable-hygiene-gate.yml` 与 `main` 保护。
+- **新芯片准入与 2+2 归仓**：先看 1 页纸 [2+2 代码同步落位一页纸指南](/zh/porting/sync-guide)，按 [`TEAM-GOVERNANCE.zh-CN.md`][gov] 携带 Stage 0/1 实机日志在 [`PaeoniaOS/.github/issues`][issues] 提交 Intake Issue，由维护者建立 `2+2` 仓并开启 `reusable-hygiene-gate.yml` 与 `main` 保护。
 - **CODEOWNERS**：`PaeoniaOS` 公开仓默认 `* @Hi-Jiajun`，核心维护者保留 `maintain` 权限，需要审阅时手动 `@`。
 - **品牌标志**：官方纯平 7 路径牡丹矢量（`#D62846`、`#F38FA3`、`#23644C`）见 [`brand/BRAND.zh-CN.md`][brand]，使用时保留 `>= 15%` 留白且不得暗示官方背书。
 

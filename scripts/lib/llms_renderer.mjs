@@ -33,6 +33,7 @@ export const SECTION_ORDER = [
     zhTitle: '2. 移植设备（`/zh/porting/`）',
     routes: [
       'porting/index.md',
+      'porting/sync-guide.md',
       'porting/stages.md',
       'porting/manifest-schema.md',
       'porting/subsystems.md',
