@@ -16,6 +16,7 @@ This section specifies how to port HarmonyOS or OpenHarmony to a new ARM64 or x8
 
 | Entry | Scope | Page |
 | :--- | :--- | :--- |
+| 2+2 code sync | 30-second placement & pre-PR checklist | [2+2 Sync Guide][sync-guide] |
 | Stage 0-4 checklist | Hardware safety, boot, display, Enforcing | [Stage 0-4 Workflow][stages] |
 | Device manifest | `device.yaml` & `capabilities.json` schema | [Device Manifest][schema] |
 | Subsystem map | Core, kernel, Sidecar & recovery bindings | [Subsystems][sub] |
@@ -54,7 +55,7 @@ Every active target uses four repositories under `PaeoniaOS-Devices` (live catal
 | Board Overlay | `<brand>-<codename>-overlay` | `Apache-2.0` | Private -> clean export |
 | Firmware Notes | `<brand>-<codename>-firmware` | Private | Permanent private |
 
-Sibling devices sharing the same SoC share `<vendor>-<soc>-{bsp,kernel}` and differentiate via `profiles/<vendor>/<codename>/` on `main` (never fork per-device branches). Qualcomm targets additionally share private `PaeoniaOS-Devices/qualcomm-common`.
+Sibling devices sharing the same SoC share `<vendor>-<soc>-{bsp,kernel}` and differentiate via `profiles/<vendor>/<codename>/` on `main` (never fork per-device branches). Qualcomm targets additionally share private `PaeoniaOS-Devices/qualcomm-common`. For the 30-second decision flow and pre-PR self-check, see [2+2 Code Sync & Placement Guide][sync-guide].
 
 ## Bootstrap a Porting Workspace
 
@@ -72,6 +73,7 @@ cd PaeoniaOS
 - **Next step**: Follow [Stage 0 to Stage 4 Workflow][stages], or submit Stage 0/1 logs via [New Device / Silicon Intake][intake] to request a new `2+2` quartet.
 
 [intake]: https://github.com/PaeoniaOS/.github/issues
+[sync-guide]: /porting/sync-guide
 [stages]: /porting/stages
 [schema]: /porting/manifest-schema
 [sub]: /porting/subsystems

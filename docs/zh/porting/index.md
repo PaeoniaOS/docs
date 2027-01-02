@@ -16,6 +16,7 @@ description: 跨机型可复用移植手册总览，涵盖从零移植 HarmonyOS
 
 | 入口 | 覆盖范围 | 页面链接 |
 | :--- | :--- | :--- |
+| 2+2 代码同步 | 30 秒仓位决策与提 PR 自查清单 | [2+2 代码同步指南][sync-guide] |
 | Stage 0-4 清单 | 防砖基线、引导、送显与 Enforcing | [Stage 0-4 流程][stages] |
 | 设备清单规范 | `device.yaml` 与 `capabilities.json` | [设备清单规范][schema] |
 | 子系统映射 | 核心运行时、内核、Sidecar 与恢复层 | [子系统入口][sub] |
@@ -54,7 +55,7 @@ description: 跨机型可复用移植手册总览，涵盖从零移植 HarmonyOS
 | 板级覆盖层 | `<brand>-<codename>-overlay` | `Apache-2.0` | 私有 -> 干净导出 |
 | 固件清单 | `<brand>-<codename>-firmware` | 私有 | 永久私有 |
 
-同芯片兄弟机型共享 `<vendor>-<soc>-{bsp,kernel}`，通过 `main` 分支的 `profiles/<厂商>/<代号>/` 区分板级差异（不按机型拉分叉分支）。高通系机型另共享私有 `PaeoniaOS-Devices/qualcomm-common`。
+同芯片兄弟机型共享 `<vendor>-<soc>-{bsp,kernel}`，通过 `main` 分支的 `profiles/<厂商>/<代号>/` 区分板级差异（不按机型拉分叉分支）。高通系机型另共享私有 `PaeoniaOS-Devices/qualcomm-common`。30 秒仓位决策图、三步同步流程与提 PR 前自查清单详见 [2+2 代码同步落位一页纸指南][sync-guide]。
 
 ## 初始化移植工作区
 
@@ -72,6 +73,7 @@ cd PaeoniaOS
 - **下一步**：进入 [Stage 0 至 Stage 4 移植流程][stages]，或携带 Stage 0/1 实机日志在 [New Device / Silicon Intake][intake] 申请建立新芯片 `2+2` 仓库组。
 
 [intake]: https://github.com/PaeoniaOS/.github/issues
+[sync-guide]: /zh/porting/sync-guide
 [stages]: /zh/porting/stages
 [schema]: /zh/porting/manifest-schema
 [sub]: /zh/porting/subsystems

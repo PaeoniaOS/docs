@@ -44,6 +44,7 @@ export const enPortingSidebar: DefaultTheme.SidebarItem[] = [
     collapsed: false,
     items: [
       { text: 'Port a Device (Overview & Roadmap)', link: '/porting/' },
+      { text: '2+2 Code Sync & Placement Guide', link: '/porting/sync-guide' },
       { text: 'Stage 0 to Stage 4 Workflow', link: '/porting/stages' }
     ]
   },
@@ -194,6 +195,7 @@ export const zhPortingSidebar: DefaultTheme.SidebarItem[] = [
     collapsed: false,
     items: [
       { text: '移植新设备（总览与路线）', link: '/zh/porting/' },
+      { text: '2+2 代码同步落位一页纸指南', link: '/zh/porting/sync-guide' },
       { text: 'Stage 0 至 Stage 4 移植流程', link: '/zh/porting/stages' }
     ]
   },

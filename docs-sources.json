@@ -509,6 +509,52 @@
       }
     },
     {
+      "target": "docs/porting/sync-guide.md",
+      "lang": "en",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS-Devices",
+        "repo": ".github",
+        "ref": "main",
+        "path": "SYNC-GUIDE.md"
+      },
+      "frontmatter": {
+        "title": "2+2 Code Sync & Placement Guide",
+        "description": "One-page 30-second decision flow, 2+2 repository layout matrix, three-step SSOT sync workflow, and pre-PR self-check for PaeoniaOS-Devices."
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": false,
+        "convert_github_diagrams": false,
+        "convert_details": false,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/zh/porting/sync-guide.md",
+      "lang": "zh",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS-Devices",
+        "repo": ".github",
+        "ref": "main",
+        "path": "SYNC-GUIDE.zh-CN.md"
+      },
+      "frontmatter": {
+        "title": "2+2 代码同步落位一页纸指南",
+        "description": "面向 PaeoniaOS-Devices 维护者的 30 秒仓位决策图、2+2 四仓速查表、三步 SSOT 同步流程与提 PR 前 1 分钟自查清单。"
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": false,
+        "convert_github_diagrams": false,
+        "convert_details": false,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
       "target": "docs/community/changelog.md",
       "lang": "en",
       "kind": "github_releases",

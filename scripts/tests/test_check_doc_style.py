@@ -56,6 +56,7 @@ class TestCheckDocStyle(unittest.TestCase):
         self.assertTrue(report["ok"], f"Real repo failures: {report['failures']}")
         self.assertGreaterEqual(report["paired_porting_pages"], 4)
         self.assertIn("stages.md", report["declared_generated_exempt"])
+        self.assertIn("sync-guide.md", report["declared_generated_exempt"])
 
     def test_clean_synthetic_repo_and_cli_json(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

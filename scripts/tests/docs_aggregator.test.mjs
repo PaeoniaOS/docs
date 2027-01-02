@@ -301,6 +301,44 @@ function buildStandaloneFullManifestFixture(baseDir, manifest) {
           ''
         ].join('\n')
       )
+    } else if (entry.target === 'docs/porting/sync-guide.md') {
+      writeFileEnsure(
+        dst,
+        [
+          '**English** | [简体中文](SYNC-GUIDE.zh-CN.md)',
+          '',
+          '# PaeoniaOS-Devices `2+2` Code Sync & Placement Guide',
+          '',
+          '```mermaid',
+          'flowchart TD',
+          '    A["Code"] --> B["vendor-soc-bsp"]',
+          '```',
+          '',
+          '| Repository | License |',
+          '| :--- | :--- |',
+          '| `<vendor>-<soc>-bsp` | `Apache-2.0` |',
+          ''
+        ].join('\n')
+      )
+    } else if (entry.target === 'docs/zh/porting/sync-guide.md') {
+      writeFileEnsure(
+        dst,
+        [
+          '[English](SYNC-GUIDE.md) | **简体中文**',
+          '',
+          '# PaeoniaOS-Devices `2+2` 代码同步落位一页纸指南',
+          '',
+          '```mermaid',
+          'flowchart TD',
+          '    A["代码"] --> B["芯片-bsp"]',
+          '```',
+          '',
+          '| 仓库命名 | 许可 |',
+          '| :--- | :--- |',
+          '| `<厂商>-<芯片>-bsp` | `Apache-2.0` |',
+          ''
+        ].join('\n')
+      )
     } else {
       const heading = entry.lang === 'zh' ? `# ${entry.frontmatter.title}` : `# ${entry.frontmatter.title}`
       const bodyLine = entry.lang === 'zh' ? '离线自包含契约测试正文。' : 'Standalone contract fixture body.'
@@ -316,7 +354,7 @@ function buildStandaloneFullManifestFixture(baseDir, manifest) {
   return orgRoot
 }
 
-test('normal: standalone self-contained fixture aggregates all 20 docs-sources.json entries and verifies llms artifacts', async () => {
+test('normal: standalone self-contained fixture aggregates all 22 docs-sources.json entries and verifies llms artifacts', async () => {
   const tmp = makeTempDir('paeonia-b3-standalone-')
   try {
     const manifestPath = path.join(DOCS_REPO_ROOT, 'docs-sources.json')
@@ -365,8 +403,8 @@ test('normal: standalone self-contained fixture aggregates all 20 docs-sources.j
     })
 
     assert.equal(res.ok, true)
-    assert.equal(res.pagesCount, 20)
-    assert.equal(res.filesWritten, 20)
+    assert.equal(res.pagesCount, 22)
+    assert.equal(res.filesWritten, 22)
     assert.equal(res.warnings.length, 0)
 
     const builderMd = fs.readFileSync(path.join(targetRepo, 'docs', 'tools', 'builder.md'), 'utf8')
@@ -392,6 +430,15 @@ test('normal: standalone self-contained fixture aggregates all 20 docs-sources.j
       l420xMd,
       /\[l420x-dir\]: https:\/\/github\.com\/PaeoniaOS-Devices\/hisilicon-charlotte-bsp\/tree\/main\/profiles\/huawei\/qingyun-l420x/
     )
+
+    const syncGuideEn = fs.readFileSync(path.join(targetRepo, 'docs', 'porting', 'sync-guide.md'), 'utf8')
+    const syncGuideZh = fs.readFileSync(path.join(targetRepo, 'docs', 'zh', 'porting', 'sync-guide.md'), 'utf8')
+    assert.match(syncGuideEn, /PaeoniaOS-Devices\/\.github\/SYNC-GUIDE\.md/)
+    assert.doesNotMatch(syncGuideEn, /\*\*English\*\*\s*\|/)
+    assert.match(syncGuideEn, /```mermaid/)
+    assert.match(syncGuideZh, /PaeoniaOS-Devices\/\.github\/SYNC-GUIDE\.zh-CN\.md/)
+    assert.doesNotMatch(syncGuideZh, /\|\s*\*\*简体中文\*\*/)
+    assert.match(syncGuideZh, /```mermaid/)
 
     const changelogEn = fs.readFileSync(path.join(targetRepo, 'docs', 'community', 'changelog.md'), 'utf8')
     const changelogZh = fs.readFileSync(path.join(targetRepo, 'docs', 'zh', 'community', 'changelog.md'), 'utf8')
@@ -432,8 +479,8 @@ test('normal: standalone self-contained fixture aggregates all 20 docs-sources.j
     })
     const outDir = path.join(targetRepo, 'docs', '.vitepress', 'dist')
     const llmsStats = await generateLlmsArtifacts({ docsDir: path.join(targetRepo, 'docs'), outDir })
-    assert.equal(llmsStats.enPages, 13)
-    assert.equal(llmsStats.zhPages, 13)
+    assert.equal(llmsStats.enPages, 14)
+    assert.equal(llmsStats.zhPages, 14)
 
     const verifyRes = verifyLlmsArtifacts({
       docsDir: path.join(targetRepo, 'docs'),
@@ -450,7 +497,7 @@ test('normal: standalone self-contained fixture aggregates all 20 docs-sources.j
   }
 })
 
-test('normal: real sibling multi-repo checkout aggregates all 20 pages when sibling repos are present', async (t) => {
+test('normal: real sibling multi-repo checkout aggregates all 22 pages when sibling repos are present', async (t) => {
   const envRoot = (process.env.PAEONIA_SSOT_LOCAL_ROOT || '').trim()
   const siblingRoot = envRoot ? path.resolve(envRoot) : REAL_WORKSPACE_ROOT
   const probe = path.join(siblingRoot, 'PaeoniaOS', 'builder', 'README.md')
@@ -478,8 +525,8 @@ test('normal: real sibling multi-repo checkout aggregates all 20 pages when sibl
       strictUpstream: true
     })
     assert.equal(res.ok, true)
-    assert.equal(res.pagesCount, 20)
-    assert.equal(res.filesWritten, 20)
+    assert.equal(res.pagesCount, 22)
+    assert.equal(res.filesWritten, 22)
     assert.equal(res.warnings.length, 0)
 
     const outDir = path.join(targetRepo, 'docs', '.vitepress', 'dist')

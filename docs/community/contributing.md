@@ -52,7 +52,7 @@ No feature, CLI, stage, or device milestone is complete until linked documentati
 
 ## 4. Silicon Team Onboarding & Brand Assets
 
-- **New silicon intake**: Follow [`TEAM-GOVERNANCE.md`][gov] and submit a Stage 0/1 Intake Issue under [`PaeoniaOS/.github/issues`][issues]; maintainers provision the `2+2` repo quartet with `reusable-hygiene-gate.yml` and `main` protection.
+- **New silicon intake & 2+2 placement**: Start with the 1-page [2+2 Code Sync & Placement Guide](/porting/sync-guide), follow [`TEAM-GOVERNANCE.md`][gov], and submit a Stage 0/1 Intake Issue under [`PaeoniaOS/.github/issues`][issues]; maintainers provision the `2+2` repo quartet with `reusable-hygiene-gate.yml` and `main` protection.
 - **CODEOWNERS**: Public `PaeoniaOS` repos default to `* @Hi-Jiajun`; core maintainers retain `maintain` access and can be mentioned manually when review is needed.
 - **Brand kit**: Official flat 7-path vector peony logo (`#D62846`, `#F38FA3`, `#23644C`) lives in [`brand/BRAND.md`][brand]; keep `>= 15%` clear space and never imply OEM endorsement.
 
