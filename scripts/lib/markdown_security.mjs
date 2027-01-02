@@ -14,11 +14,12 @@ import path from 'node:path'
 import {
   findUnsafeMarkupInText,
   isHtmlBlockParagraph,
+  matchCommonMarkInlineAtomEnd,
   matchHtmlTagEnd
 } from './html_markup_guard.mjs'
 import { MIDDLE_DOT_RE, isForbiddenPrivateRepoSegment, validateRawBase } from './ssot_validators.mjs'
 
-export { findUnsafeMarkupInText, isHtmlBlockParagraph, matchHtmlTagEnd }
+export { findUnsafeMarkupInText, isHtmlBlockParagraph, matchCommonMarkInlineAtomEnd, matchHtmlTagEnd }
 
 export const TRUSTED_GITHUB_API_HOSTS = new Set(['api.github.com'])
 export const TRUSTED_GITHUB_RAW_HOSTS = new Set(['raw.githubusercontent.com'])
@@ -97,10 +98,10 @@ export function splitInlineCodeSpans(text, { htmlBlock = false } = {}) {
       continue
     }
     if (str[i] === '<') {
-      const tagEnd = matchHtmlTagEnd(str, i)
-      if (tagEnd >= 0) {
-        plain += str.slice(i, tagEnd + 1)
-        i = tagEnd + 1
+      const atomEnd = matchCommonMarkInlineAtomEnd(str, i)
+      if (atomEnd >= 0) {
+        plain += str.slice(i, atomEnd + 1)
+        i = atomEnd + 1
         continue
       }
     }

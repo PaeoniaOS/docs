@@ -380,7 +380,7 @@ export function scanMarkdownStructure(text, label, { strictP2 = true, allowGener
   let i = 0
   let paraStart = 1
   let paraLines = []
-  const headerState = { inHeader: false, used: false }
+  const headerState = { used: false }
 
   const flushParagraph = () => {
     scanParagraphMarkup(paraLines, paraStart, label, errs, allowGeneratedDeviceHeader, headerState)
