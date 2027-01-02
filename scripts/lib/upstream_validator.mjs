@@ -18,6 +18,7 @@ import {
   findUnsafeMarkupViolation,
   splitInlineCodeSpans,
   stripInlineCodeSpans,
+  stripInlineCodeSpansPreserveLines,
   validateApiBase,
   validateSafeHttpsUrl
 } from './markdown_security.mjs'
@@ -342,18 +343,50 @@ function inspectTableBlock(tblLines, startLine, label, strictP2) {
   return errs
 }
 
-export function scanMarkdownStructure(text, label, { strictP2 = true } = {}) {
+function scanParagraphMarkup(paraLines, startLine, label, errs, allowGeneratedDeviceHeader, headerState) {
+  if (paraLines.length === 0) return
+  const multiStripped = stripInlineCodeSpansPreserveLines(paraLines.join('\n')).split('\n')
+  for (let idx = 0; idx < paraLines.length; idx += 1) {
+    const rawLine = paraLines[idx]
+    if (allowGeneratedDeviceHeader && !headerState.used && !headerState.inHeader && rawLine === '<DeviceHeader') {
+      headerState.inHeader = true
+      headerState.used = true
+      continue
+    }
+    const allowBind = headerState.inHeader
+    if (headerState.inHeader && rawLine === '/>') {
+      headerState.inHeader = false
+      continue
+    }
+    const singleStripped = stripInlineCodeSpans(rawLine)
+    const vMulti = findUnsafeMarkupViolation(multiStripped[idx] ?? '', { allowDeviceHeaderBind: allowBind })
+    const vSingle = findUnsafeMarkupViolation(singleStripped, { allowDeviceHeaderBind: allowBind })
+    const violation = vMulti || vSingle
+    if (violation) errs.push(`${violation}:${label}:L${startLine + idx}`)
+  }
+}
+
+export function scanMarkdownStructure(text, label, { strictP2 = true, allowGeneratedDeviceHeader = false } = {}) {
   const lines = text.replace(/\r\n/g, '\n').split('\n')
   const errs = []
   let inCode = false
   let fenceChar = ''
   let fenceLen = 0
   let i = 0
+  let paraStart = 1
+  let paraLines = []
+  const headerState = { inHeader: false, used: false }
+
+  const flushParagraph = () => {
+    scanParagraphMarkup(paraLines, paraStart, label, errs, allowGeneratedDeviceHeader, headerState)
+    paraLines = []
+  }
 
   while (i < lines.length) {
     const line = lines[i]
     const fm = line.match(FENCE_RE)
     if (fm) {
+      flushParagraph()
       const tok = fm[1]
       if (!inCode) {
         inCode = true
@@ -369,19 +402,21 @@ export function scanMarkdownStructure(text, label, { strictP2 = true } = {}) {
       i += 1
       continue
     }
-
-    const strippedInline = stripInlineCodeSpans(line)
-    const markupViolation = findUnsafeMarkupViolation(strippedInline)
-    if (markupViolation) {
-      errs.push(`${markupViolation}:${label}:L${i + 1}`)
+    if (line.trim() === '') {
+      flushParagraph()
+      i += 1
+      continue
     }
 
     if (i + 1 < lines.length && line.includes('|') && TABLE_SEP_RE.test(lines[i + 1])) {
+      flushParagraph()
       const prev = i > 0 ? lines[i - 1].trim() : ''
       if (prev && !/^[#>\-<]/.test(prev) && !prev.includes('|')) {
         errs.push(`missing_blank_line_before_table:${label}:L${i + 1}`)
       }
       const tbl = [lines[i], lines[i + 1]]
+      const headV = findUnsafeMarkupViolation(stripInlineCodeSpans(lines[i]))
+      if (headV) errs.push(`${headV}:${label}:L${i + 1}`)
       let j = i + 2
       while (j < lines.length && lines[j].includes('|') && lines[j].trim() !== '' && !FENCE_RE.test(lines[j])) {
         const rowViolation = findUnsafeMarkupViolation(stripInlineCodeSpans(lines[j]))
@@ -393,14 +428,22 @@ export function scanMarkdownStructure(text, label, { strictP2 = true } = {}) {
       i = j
       continue
     }
+
+    if (paraLines.length === 0) paraStart = i + 1
+    paraLines.push(line)
     i += 1
   }
 
+  flushParagraph()
   if (inCode) errs.push(`unclosed_code_fence:${label}`)
   return errs
 }
 
-export function validateUpstreamMarkdown(contentOrBuf, label, { strictP2 = true } = {}) {
+export function validateUpstreamMarkdown(
+  contentOrBuf,
+  label,
+  { strictP2 = true, allowGeneratedDeviceHeader = false } = {}
+) {
   const text = Buffer.isBuffer(contentOrBuf) ? decodeStrictUtf8(contentOrBuf, label) : String(contentOrBuf ?? '')
   if (text.includes('\0')) {
     throw new Error(`upstream_validation_failed:${label}:binary_nul_byte`)
@@ -415,7 +458,7 @@ export function validateUpstreamMarkdown(contentOrBuf, label, { strictP2 = true 
   if (LEGACY_DOCS_URL_RE.test(text)) errs.push(`legacy_docs_url:${label}`)
   if (HOST_USER_HOME_RE.test(text) || MACOS_USER_HOME_RE.test(text)) errs.push(`host_user_home:${label}`)
   if (FORBIDDEN_CONTENT_RE.test(text)) errs.push(`forbidden_word_or_domain:${label}`)
-  errs.push(...scanMarkdownStructure(text, label, { strictP2 }))
+  errs.push(...scanMarkdownStructure(text, label, { strictP2, allowGeneratedDeviceHeader }))
 
   if (errs.length > 0) {
     throw new Error(`upstream_validation_failed:${label}:${errs.slice(0, 8).join(';')}`)

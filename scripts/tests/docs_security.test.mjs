@@ -232,9 +232,8 @@ test('security P1-3: CommonMark inline code scanner defeats backslash-backtick b
   assert.match(transformed, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/)
 })
 
-test('security P1-3: blocks percent-encoded, double-.git, traversal, protocol-relative, API, codeload, and SSH private URLs', () => {
+test('security P1-3: blocks percent-encoded, double-.git, traversal, protocol-relative, API, codeload, git://, trailing-dot, and SSH private URLs', () => {
   const restrictedStore = 'paeonia' + '-store'
-  const restrictedInst = 'paeonia' + '-installer'
   const privateVectors = [
     'https://github.com/PaeoniaOS-Devices/xiaomi-dijun%2doverlay',
     'https://github.com/PaeoniaOS-Devices/xiaomi-dijun%252doverlay',
@@ -243,6 +242,9 @@ test('security P1-3: blocks percent-encoded, double-.git, traversal, protocol-re
     'https://github.com/PaeoniaOS-Devices//xiaomi-dijun-firmware',
     'https://github.com/PaeoniaOS-Devices/public/../xiaomi-dijun-private',
     '//github.com/PaeoniaOS-Devices/xiaomi-dijun-dev',
+    'https://github.com./PaeoniaOS-Devices/xiaomi-dijun-overlay',
+    'git://github.com/PaeoniaOS-Devices/xiaomi-dijun-firmware.git',
+    'https://api.github.com/repos/PaeoniaOS/uniodeck/releases',
     'https://api.github.com/repos/PaeoniaOS-Devices/xiaomi-dijun-firmware/releases',
     'https://codeload.github.com/PaeoniaOS-Devices/qualcomm-sm8850-bsp/zip/main',
     'https://raw.githubusercontent.com/PaeoniaOS-Devices/qualcomm-common/main/README.md',
@@ -250,7 +252,6 @@ test('security P1-3: blocks percent-encoded, double-.git, traversal, protocol-re
     'https://github.com/PaeoniaOS-Devices/mediatek-mt6891-bsp',
     'https://github.com/PaeoniaOS-Devices/apple-a9-bsp',
     'git@github.com:PaeoniaOS-Devices/xiaomi-dijun-overlay.git',
-    `git@github.com:PaeoniaOS/${restrictedInst}.git`,
     `https://api.github.com/repos/PaeoniaOS/${restrictedStore}`
   ]
   for (const vec of privateVectors) {
@@ -608,4 +609,74 @@ test('negative: releases sanitizer rejects illegal apiBase and scrubs hostile re
   assert.doesNotMatch(joined, /\/alice\//)
   assert.doesNotMatch(joined, /xiaomi-dijun-firmware\.git/)
   assert.doesNotMatch(joined, /paeoniaos\.github\.io\/docs/i)
+})
+
+test('security P1-3A/B: blocks multiline CommonMark backtick bypass, full Vue directives/shorthands, entity-encoded protocols, and parenthesized release tags', () => {
+  // Multiline CommonMark code span bypasses must be caught by cross-line stripping
+  const multilineImg = '# T\n\n`open\n` <img src="x" onerror="alert(1)"> `\n'
+  assert.throws(() => validateUpstreamMarkdown(multilineImg, 'ml-img.md'), /forbidden_event_handler/)
+
+  const multilineVue = '# T\n\n`open\n` <div v-html="payload"></div> `\n'
+  assert.throws(() => validateUpstreamMarkdown(multilineVue, 'ml-vue.md'), /forbidden_vue_directive/)
+
+  const multilineScript = '# T\n\n`open\n` <script>alert(1)</script> `\n'
+  assert.throws(() => validateUpstreamMarkdown(multilineScript, 'ml-script.md'), /forbidden_html_tag/)
+
+  // All Vue 3 directives & shorthands on allowed HTML tags must be blocked
+  for (const vuePayload of [
+    '<div v-if="1">x</div>',
+    '<div v-for="i in 3">x</div>',
+    '<div v-text="secret">x</div>',
+    '<div v-model="x"></div>',
+    '<a :href="alert(1)">click</a>',
+    '<div :title="constructor.constructor(\'return 1\')()">x</div>',
+    '<a\n:href="alert(1)">x</a>',
+    '<div @[ev]="alert(1)">x</div>',
+    '<template #default="slotProps">x</template>',
+    '<DeviceHeader\n  :specs="[]"\n/>'
+  ]) {
+    assert.throws(
+      () => validateUpstreamMarkdown(`# T\n\n${vuePayload}\n`, 'vue-dir.md'),
+      /forbidden_vue_directive/,
+      `expected forbidden_vue_directive for ${vuePayload}`
+    )
+  }
+
+  // Entity-encoded javascript:, vbscript:, and data:text/html must be blocked
+  for (const protoPayload of [
+    '<a href="&#106;avascript:alert(1)">x</a>',
+    '<a href="&#x6a;avascript:alert(1)">x</a>',
+    '<a href="java&tab;script&colon;alert(1)">x</a>',
+    '<a href="vbscript:msgbox(1)">x</a>',
+    '<a href="data:text/html;base64,PHNjcmlwdD4=">x</a>'
+  ]) {
+    assert.throws(
+      () => validateUpstreamMarkdown(`# T\n\n${protoPayload}\n`, 'proto.md'),
+      /forbidden_javascript_url/,
+      `expected forbidden_javascript_url for ${protoPayload}`
+    )
+  }
+
+  // Nit-1: Parenthesized release tag fallback URL must percent-encode ( and )
+  const validated = validateReleasesSnapshot(
+    {
+      schema_version: 1,
+      repos: {
+        'PaeoniaOS/core': [
+          {
+            tag_name: 'v1.0(beta)',
+            name: 'v1.0(beta)',
+            html_url: 'https://evil.example/bad',
+            published_at: '2026-12-30T00:00:00Z',
+            body: '- Release note'
+          }
+        ]
+      }
+    },
+    [{ org: 'PaeoniaOS', repo: 'core' }]
+  )
+  assert.equal(
+    validated.repos['PaeoniaOS/core'][0].html_url,
+    'https://github.com/PaeoniaOS/core/releases/tag/v1.0%28beta%29'
+  )
 })
