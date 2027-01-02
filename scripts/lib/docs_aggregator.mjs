@@ -91,11 +91,14 @@ async function fetchUpstreamFile(ctx, source) {
   )
 }
 
-function loadHealthyPageFallback(cacheDir, targetRel) {
+function loadHealthyPageFallback(cacheDir, targetRel, allowGeneratedDeviceHeader = false) {
   if (!cacheDir) throw new Error(`no_cache_dir_for_fallback:${targetRel}`)
   const validKey = `upstream-valid/${targetRel}`
   const cachedBuf = readCacheBuffer(cacheDir, validKey)
-  const { text } = validateUpstreamMarkdown(cachedBuf, `${targetRel}(cached-fallback)`, { strictP2: true })
+  const { text } = validateUpstreamMarkdown(cachedBuf, `${targetRel}(cached-fallback)`, {
+    strictP2: true,
+    allowGeneratedDeviceHeader
+  })
   return Buffer.from(text, 'utf8')
 }
 
@@ -119,14 +122,17 @@ async function buildMarkdownEntry(ctx, entry, sources, cacheUpdates, warnings) {
       ? { ...entry, source: { ...entry.source, ref: ctx.refOverride } }
       : entry
     const rendered = transformUpstreamMarkdown(rawMd, effectiveEntry, { deviceYamlText })
-    validateUpstreamMarkdown(rendered, entry.target, { strictP2: true })
+    validateUpstreamMarkdown(rendered, entry.target, {
+      strictP2: true,
+      allowGeneratedDeviceHeader: Boolean(entry.header_card)
+    })
     const outBuf = Buffer.from(rendered, 'utf8')
     cacheUpdates.push({ key: validKey, buf: outBuf })
     return outBuf
   } catch (err) {
     if (ctx.strictUpstream) throw err
     try {
-      const fallbackBuf = loadHealthyPageFallback(ctx.cacheDir, entry.target)
+      const fallbackBuf = loadHealthyPageFallback(ctx.cacheDir, entry.target, Boolean(entry.header_card))
       sources.add('cache-fallback')
       warnings.push(`fallback_used:${entry.target}:${err.message}`)
       return fallbackBuf

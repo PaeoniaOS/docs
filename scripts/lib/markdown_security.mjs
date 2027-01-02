@@ -32,8 +32,7 @@ export const FORBIDDEN_CONTENT_RE = new RegExp(
     '买包|付费' +
     '下载|付费' +
     '获取|paeonia' +
-    '-store|paeonia' +
-    '-installer|github\\.com/PaeoniaOS/' +
+    '-store|github\\.com/PaeoniaOS/' +
     'uniodeck|/tools/' +
     'uniodeck|\\b(?:paid\\s+rom|paid\\s+download|paid\\s+firmware)\\b',
   'i'
@@ -51,12 +50,16 @@ const CTRL_OR_WS_RE = /[\s\x00-\x1f\x7f]/
 const CTRL_GLOBAL_RE = /[\x00-\x1f\x7f]/g
 const LINE_BREAK_OR_TAB_RE = /[\r\n\t\u2028\u2029]+/g
 const CANDIDATE_URL_RE =
-  /(?:(?:https?|ssh):\/\/|(?<![A-Za-z0-9:/])\/\/(?=[A-Za-z0-9._-]+(?::\d+)?\/)|git@github\.com:)[^\s<>"')\]`]+/gi
+  /(?:(?:https?|ssh|git):\/\/|(?<![A-Za-z0-9:/])\/\/(?=[A-Za-z0-9._-]+(?::\d+)?\/)|git@github\.com:)[^\s<>"')\]`]+/gi
 const DANGEROUS_HTML_TAG_RE =
   /<\s*\/?\s*(?:script|style|iframe|object|embed|svg|form|meta|base)\b/i
 const INLINE_EVENT_ATTR_RE = /\bon[a-z]+\s*=/i
-const DANGEROUS_VUE_DIR_RE = /\bv-(?:html|on|bind)\b|(?:\s|^)@[a-zA-Z0-9_.-]+\s*=/i
-const JAVASCRIPT_PROTO_RE = /\bjavascript\s*:/i
+const ALL_VUE_DIR_RE = /\bv-[a-z][a-z0-9-]*\b/i
+const VUE_EVENT_SHORTHAND_RE = /(?:^|\s)@[a-zA-Z0-9_.\[\]-]+\s*=/
+const HTML_TAG_TOKEN_RE = /<[A-Za-z][A-Za-z0-9-]*(?:\s+[^<>]*)?>/g
+const VUE_TAG_BIND_SLOT_RE = /\s(?::|#)[a-zA-Z0-9_.\[\]-]+\s*=/
+const DANGEROUS_PROTO_NORM_RE = /(?:javascript|vbscript):|data:text\/html/i
+const GENERATED_HEADER_BIND_RE = /^  :(?:specs|links)="\[$/
 
 function findMatchingBackticks(str, startIdx, openLen) {
   let j = startIdx
@@ -122,6 +125,12 @@ export function splitInlineCodeSpans(text) {
 export function stripInlineCodeSpans(text) {
   return splitInlineCodeSpans(text)
     .map((seg) => (seg.code ? ' ' : seg.text))
+    .join('')
+}
+
+export function stripInlineCodeSpansPreserveLines(text) {
+  return splitInlineCodeSpans(text)
+    .map((seg) => (seg.code ? seg.text.replace(/[^\n]/g, ' ') : seg.text))
     .join('')
 }
 
@@ -196,13 +205,13 @@ function parseGithubHostAndPath(rawUrl) {
   }
 
   const withScheme = trimmed.startsWith('//') ? `https:${trimmed}` : trimmed
-  const m = withScheme.match(/^(?:https?|ssh):\/\/([^/?#]+)([^?#]*)/i)
+  const m = withScheme.match(/^(?:https?|ssh|git):\/\/([^/?#]+)([^?#]*)/i)
   if (!m) return null
   const authority = m[1]
   const atIdx = authority.lastIndexOf('@')
   const hostPort = atIdx >= 0 ? authority.slice(atIdx + 1) : authority
   const hostRaw = hostPort.replace(/:\d+$/, '')
-  const host = safeDecodeIterative(hostRaw).toLowerCase().replace(/^www\./, '')
+  const host = safeDecodeIterative(hostRaw).toLowerCase().replace(/\.+$/, '').replace(/^www\./, '')
   if (!GITHUB_REPO_HOSTS.has(host)) return null
   return { host, rawPath: m[2] || '/' }
 }
@@ -248,12 +257,40 @@ export function redactPrivateRepoUrls(text) {
   })
 }
 
-export function findUnsafeMarkupViolation(strippedLine) {
+function decodeHtmlEntitiesForProto(str) {
+  return String(str ?? '')
+    .replace(/&#x([0-9a-fA-F]+);?/gi, (_, hex) => {
+      const code = Number.parseInt(hex, 16)
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : ''
+    })
+    .replace(/&#(\d+);?/g, (_, dec) => {
+      const code = Number.parseInt(dec, 10)
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : ''
+    })
+    .replace(/&colon;/gi, ':')
+    .replace(/&(?:tab|newline|nbsp);/gi, '')
+}
+
+function hasVueShorthandInTags(line, allowDeviceHeaderBind) {
+  if (allowDeviceHeaderBind && GENERATED_HEADER_BIND_RE.test(line)) return false
+  if (/^\s*[:#][a-zA-Z0-9_.\[\]-]+\s*=/.test(line)) return true
+  HTML_TAG_TOKEN_RE.lastIndex = 0
+  let match
+  while ((match = HTML_TAG_TOKEN_RE.exec(line)) !== null) {
+    if (VUE_TAG_BIND_SLOT_RE.test(match[0])) return true
+  }
+  return false
+}
+
+export function findUnsafeMarkupViolation(strippedLine, { allowDeviceHeaderBind = false } = {}) {
   const line = String(strippedLine ?? '')
   if (DANGEROUS_HTML_TAG_RE.test(line)) return 'forbidden_html_tag'
   if (INLINE_EVENT_ATTR_RE.test(line)) return 'forbidden_event_handler'
-  if (DANGEROUS_VUE_DIR_RE.test(line)) return 'forbidden_vue_directive'
-  if (JAVASCRIPT_PROTO_RE.test(line)) return 'forbidden_javascript_url'
+  if (ALL_VUE_DIR_RE.test(line) || VUE_EVENT_SHORTHAND_RE.test(line) || hasVueShorthandInTags(line, allowDeviceHeaderBind)) {
+    return 'forbidden_vue_directive'
+  }
+  const protoNormalized = decodeHtmlEntitiesForProto(line).replace(/[\s\x00-\x1f\x7f]+/g, '')
+  if (DANGEROUS_PROTO_NORM_RE.test(protoNormalized)) return 'forbidden_javascript_url'
   return null
 }
 

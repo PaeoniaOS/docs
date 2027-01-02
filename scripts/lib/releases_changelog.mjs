@@ -87,7 +87,8 @@ function normalizeReleaseItem(raw, org, repo) {
   if (!tagName) return null
   const name = String(raw.name || tagName).trim()
   const publishedAt = String(raw.published_at || raw.created_at || '').trim()
-  const fallbackUrl = `https://github.com/${org}/${repo}/releases/tag/${encodeURIComponent(tagName)}`
+  const encodedTag = encodeURIComponent(tagName).replace(/[()]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)
+  const fallbackUrl = `https://github.com/${org}/${repo}/releases/tag/${encodedTag}`
   const safeUrl = validateSafeReleaseHtmlUrl(raw.html_url, org, repo, fallbackUrl)
   return {
     org,
