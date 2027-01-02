@@ -9,6 +9,7 @@
 
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { aggregateDocs } from './lib/docs_aggregator.mjs'
 import { syncSsot } from './lib/ssot_sync_core.mjs'
 
 export function parseSyncCliArgs(argv, env = process.env) {
@@ -18,8 +19,12 @@ export function parseSyncCliArgs(argv, env = process.env) {
     repoRoot: defaultRepoRoot,
     localOrgRoot: (env.PAEONIA_SSOT_LOCAL_ROOT || '').trim(),
     cacheDir: '',
+    releasesFile: (env.PAEONIA_RELEASES_FILE || '').trim(),
+    githubToken: (env.GITHUB_TOKEN || '').trim(),
     offline: false,
     checkOnly: false,
+    skipDocs: false,
+    strictUpstream: false,
     ref: (env.PAEONIA_SSOT_REF || 'main').trim() || 'main'
   }
 
@@ -33,10 +38,16 @@ export function parseSyncCliArgs(argv, env = process.env) {
       opts.repoRoot = argv[++i]
     } else if (arg === '--ref' && argv[i + 1]) {
       opts.ref = argv[++i]
+    } else if (arg === '--releases-file' && argv[i + 1]) {
+      opts.releasesFile = argv[++i]
     } else if (arg === '--offline') {
       opts.offline = true
     } else if (arg === '--check') {
       opts.checkOnly = true
+    } else if (arg === '--skip-docs') {
+      opts.skipDocs = true
+    } else if (arg === '--strict-upstream') {
+      opts.strictUpstream = true
     } else if (arg === '--help' || arg === '-h') {
       opts.help = true
     } else {
@@ -49,12 +60,15 @@ export function parseSyncCliArgs(argv, env = process.env) {
 function printHelp() {
   console.log(
     'Usage: node scripts/sync_ssot.mjs [options]\n' +
-      '  --local-org-root <dir>  Read SSOT assets directly from local multi-repo checkout\n' +
+      '  --local-org-root <dir>  Read SSOT assets & upstream docs from local multi-repo checkout\n' +
       '  --cache-dir <dir>       Offline fallback cache directory (default: .cache/ssot)\n' +
       '  --repo-root <dir>       Target PaeoniaOS/docs repository root\n' +
       '  --ref <branch>          Upstream Git ref for remote raw fetch (default: main)\n' +
+      '  --releases-file <path>  Local JSON snapshot for GitHub Releases aggregation\n' +
       '  --offline               Skip network fetch and read from cache directory\n' +
-      '  --check                 Verify synced files match upstream without modifying disk'
+      '  --check                 Verify synced files match upstream without modifying disk\n' +
+      '  --skip-docs             Sync Batch 1 assets only (skip multi-repo docs aggregation)\n' +
+      '  --strict-upstream       Fail closed on any upstream doc or release fetch/validation error'
   )
 }
 
@@ -64,24 +78,55 @@ export async function runCli(argv = process.argv.slice(2), env = process.env) {
     printHelp()
     return 0
   }
-  const result = await syncSsot(opts)
-  const srcLabel = result.sources.join('+') || 'none'
-  if (result.mode === 'check') {
-    if (!result.ok) {
-      for (const item of result.drifted) {
-        console.error(`  DRIFT: ${item}`)
-      }
+
+  const assetRes = await syncSsot({
+    repoRoot: opts.repoRoot,
+    localOrgRoot: opts.localOrgRoot,
+    cacheDir: opts.cacheDir,
+    offline: opts.offline,
+    checkOnly: opts.checkOnly,
+    ref: opts.ref
+  })
+
+  const docsRes = opts.skipDocs
+    ? null
+    : await aggregateDocs({
+        repoRoot: opts.repoRoot,
+        localOrgRoot: opts.localOrgRoot,
+        cacheDir: opts.cacheDir,
+        releasesFile: opts.releasesFile,
+        offline: opts.offline,
+        checkOnly: opts.checkOnly,
+        strictUpstream: opts.strictUpstream,
+        ref: opts.ref,
+        githubToken: opts.githubToken
+      })
+
+  const allSources = [...new Set([...assetRes.sources, ...(docsRes ? docsRes.sources : [])])]
+  const srcLabel = allSources.join('+') || 'none'
+  if (docsRes && docsRes.warnings.length > 0) {
+    for (const warn of docsRes.warnings) console.warn(`  WARN: ${warn}`)
+  }
+
+  if (opts.checkOnly) {
+    const drifted = [...(assetRes.drifted || []), ...(docsRes ? docsRes.drifted || [] : [])]
+    if (drifted.length > 0) {
+      for (const item of drifted) console.error(`  DRIFT: ${item}`)
       return 1
     }
+    const docsPart = docsRes ? ` docs_pages=${docsRes.pagesCount} releases=${docsRes.releasesCount}` : ''
     console.log(
-      `PAEONIA_SSOT_CHECK=PASS sources=${srcLabel} diagrams=${result.diagramsCount} ` +
-        `socs=${result.socsCount} devices=${result.devicesCount}`
+      `PAEONIA_SSOT_CHECK=PASS sources=${srcLabel} diagrams=${assetRes.diagramsCount} ` +
+        `socs=${assetRes.socsCount} devices=${assetRes.devicesCount}${docsPart}`
     )
     return 0
   }
+
+  const totalWritten = assetRes.filesWritten + (docsRes ? docsRes.filesWritten : 0)
+  const docsPart = docsRes ? ` docs_pages=${docsRes.pagesCount} releases=${docsRes.releasesCount}` : ''
   console.log(
-    `PAEONIA_SSOT_SYNC=PASS sources=${srcLabel} diagrams=${result.diagramsCount} ` +
-      `socs=${result.socsCount} devices=${result.devicesCount} files=${result.filesWritten}`
+    `PAEONIA_SSOT_SYNC=PASS sources=${srcLabel} diagrams=${assetRes.diagramsCount} ` +
+      `socs=${assetRes.socsCount} devices=${assetRes.devicesCount}${docsPart} files=${totalWritten}`
   )
   return 0
 }

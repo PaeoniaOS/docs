@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "ref": "main",
+    "on_upstream_error": "fallback"
+  },
+  "entries": [
+    {
+      "target": "docs/tools/builder.md",
+      "lang": "en",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "builder",
+        "ref": "main",
+        "path": "README.md"
+      },
+      "frontmatter": {
+        "title": "Builder CLI & fs-tools (PaeoniaOS/builder)",
+        "description": "Installation, CLI flag reference, fs-tools layout, and unit tests for paeonia-builder (uniohos-builder)."
+      },
+      "honesty_banner": {
+        "type": "note",
+        "title": "[PLAN_ONLY]",
+        "text": "`ohos-plan` and `byof-plan` are offline declarative validators and step planners only; they do not unpack firmware, compile, or pack system images."
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": true,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/zh/tools/builder.md",
+      "lang": "zh",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "builder",
+        "ref": "main",
+        "path": "README.zh-CN.md"
+      },
+      "frontmatter": {
+        "title": "Builder 工具链与 fs-tools",
+        "description": "paeonia-builder（兼容别名 uniohos-builder）安装步骤、CLI 参数表、fs-tools 目录映射与宿主机单测。"
+      },
+      "honesty_banner": {
+        "type": "note",
+        "title": "[PLAN_ONLY]",
+        "text": "`ohos-plan` 与 `byof-plan` 仅为离线声明校验与步骤规划器，不执行固件拆包、真实编译或系统镜像打包。"
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": true,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/tools/core.md",
+      "lang": "en",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "core",
+        "ref": "main",
+        "path": "README.md"
+      },
+      "frontmatter": {
+        "title": "Core Runtime (PaeoniaOS/core)",
+        "description": "Directory layout, host build verification, and porting notes for the five cross-silicon subsystems in PaeoniaOS/core."
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": true,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/zh/tools/core.md",
+      "lang": "zh",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "core",
+        "ref": "main",
+        "path": "README.zh-CN.md"
+      },
+      "frontmatter": {
+        "title": "核心运行时（PaeoniaOS/core）",
+        "description": "PaeoniaOS/core 五大跨芯片用户态子系统的目录映射、宿主机验证命令与新芯片适配说明。"
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": true,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/tools/gki-sdk.md",
+      "lang": "en",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "gki-sdk",
+        "ref": "main",
+        "path": "README.md"
+      },
+      "frontmatter": {
+        "title": "GKI 6.x Verification SDK (PaeoniaOS/gki-sdk)",
+        "description": "Pure-Python zero-dependency CLI tools for offline Linux GKI 6.x ABI, KMI, KCFI/GOT, BTF, module closure, and DTBO verification."
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": true,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/zh/tools/gki-sdk.md",
+      "lang": "zh",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "gki-sdk",
+        "ref": "main",
+        "path": "README.zh-CN.md"
+      },
+      "frontmatter": {
+        "title": "GKI 6.x 内核验证工具包",
+        "description": "零第三方依赖纯 Python 工具包，离线校验 Linux GKI 6.x ABI、KMI、KCFI/GOT、BTF、模块闭包与 DTBO 叠加层。"
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": true,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/tools/plugins.md",
+      "lang": "en",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "plugin",
+        "ref": "main",
+        "path": "README.md"
+      },
+      "frontmatter": {
+        "title": "Optional Plugins (PaeoniaOS/plugin)",
+        "description": "Build modes, host sanitizer verification, and contribution guide for per-directory isolated multi-license plugins such as cb1-hdr."
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": true,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/zh/tools/plugins.md",
+      "lang": "zh",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "plugin",
+        "ref": "main",
+        "path": "README.zh-CN.md"
+      },
+      "frontmatter": {
+        "title": "可选扩展插件（PaeoniaOS/plugin）",
+        "description": "PaeoniaOS/plugin 按目录隔离多协议插件（含 cb1-hdr）的构建模式、宿主清理器测试与提交流程。"
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": true,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/tools/recovery.md",
+      "lang": "en",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "recovery",
+        "ref": "main",
+        "path": "README.md"
+      },
+      "frontmatter": {
+        "title": "PaeoniaOS Recovery (PaeoniaOS/recovery)",
+        "description": "Host sanitizer verification, optional helper scripts, and SoC binding guide for the pure-C11 LVGL v9.2 PaeoniaOS Recovery."
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": true,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/zh/tools/recovery.md",
+      "lang": "zh",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "recovery",
+        "ref": "main",
+        "path": "README.zh-CN.md"
+      },
+      "frontmatter": {
+        "title": "图形恢复环境（PaeoniaOS/recovery）",
+        "description": "PaeoniaOS/recovery 纯 C11 LVGL v9.2 恢复环境的三模式宿主校验、可选脚本与新芯片适配入口。"
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": true,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/devices/xiaomi-dijun.md",
+      "lang": "en",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "devices",
+        "ref": "main",
+        "path": "devices/xiaomi/dijun/README.md"
+      },
+      "device_yaml": {
+        "org": "PaeoniaOS",
+        "repo": "devices",
+        "ref": "main",
+        "path": "devices/xiaomi/dijun/device.yaml"
+      },
+      "frontmatter": {
+        "title": "Xiaomi 15S Pro (dijun)",
+        "description": "Declarative manifest profile, protected partitions, BYOF inputs, and validation commands for Xiaomi 15S Pro (dijun / XRING O1)."
+      },
+      "header_card": {
+        "from_device_yaml": true,
+        "soc": "Xiaomi XRING O1 (2x Cortex-X925 + 6x A725 + 2x A520)",
+        "links": [
+          { "label": "device.yaml", "href": "https://github.com/PaeoniaOS/devices/blob/main/devices/xiaomi/dijun/device.yaml" },
+          { "label": "xiaomi-xring-o1-bsp", "href": "https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp" },
+          { "label": "xiaomi-xring-o1-kernel", "href": "https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel" },
+          { "label": "HARDWARE.md", "href": "https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md" }
+        ]
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": false,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/zh/devices/xiaomi-dijun.md",
+      "lang": "zh",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "devices",
+        "ref": "main",
+        "path": "devices/xiaomi/dijun/README.zh-CN.md"
+      },
+      "device_yaml": {
+        "org": "PaeoniaOS",
+        "repo": "devices",
+        "ref": "main",
+        "path": "devices/xiaomi/dijun/device.yaml"
+      },
+      "frontmatter": {
+        "title": "小米 15S Pro（dijun）",
+        "description": "小米 15S Pro（dijun / 玄戒 XRING O1）声明式机型档案、受保护分区、本地 BYOF 输入与自检命令。"
+      },
+      "header_card": {
+        "from_device_yaml": true,
+        "model": "小米 15S Pro",
+        "soc": "小米玄戒 XRING O1（2x Cortex-X925 + 6x A725 + 2x A520）",
+        "links": [
+          { "label": "device.yaml 清单", "href": "https://github.com/PaeoniaOS/devices/blob/main/devices/xiaomi/dijun/device.yaml" },
+          { "label": "xiaomi-xring-o1-bsp", "href": "https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp" },
+          { "label": "xiaomi-xring-o1-kernel", "href": "https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel" },
+          { "label": "HARDWARE.zh-CN.md", "href": "https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.zh-CN.md" }
+        ]
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": false,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/devices/huawei-qingyun-l420x.md",
+      "lang": "en",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS-Devices",
+        "repo": "hisilicon-charlotte-bsp",
+        "ref": "main",
+        "path": "README.md"
+      },
+      "frontmatter": {
+        "title": "Huawei Qingyun L420x (qingyun-l420x)",
+        "description": "Stage 1 status summary, BSP layout, and bring-up commands for Huawei Qingyun L420x (HiSilicon Kirin 9000C laptop)."
+      },
+      "header_card": {
+        "model": "Huawei Qingyun L420x",
+        "codename": "qingyun-l420x",
+        "vendor": "Huawei",
+        "soc": "HiSilicon Kirin 9000C",
+        "form_factor": "laptop",
+        "arch": "arm64",
+        "stage": "stage-1",
+        "stage_text": "Stage 1 (CPU/DRM Live Frames)",
+        "specs": [
+          { "label": "Kernel Baseline", "value": "Stock UOS 5.10.97 (unmodified + optional ion_compat.c)" },
+          { "label": "Debug Shell", "value": "Ethernet SSH/SCP primary (HDC auxiliary)" },
+          { "label": "Display", "value": "CPU/DRM live frames; native desktop blocked at SA10" },
+          { "label": "GPU / HVGR", "value": "Not started (CPU + DRM/KMS only)" },
+          { "label": "Storage", "value": "Internal SSD (/dev/sdd7 data; stock UOS/GPT/ESP intact)" },
+          { "label": "Registry", "value": "Stage 1 source published (manifest pending)" }
+        ],
+        "links": [
+          { "label": "hisilicon-charlotte-bsp", "href": "https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp" },
+          { "label": "hisilicon-charlotte-kernel", "href": "https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel" },
+          { "label": "HARDWARE.md", "href": "https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md" }
+        ]
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": false,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/zh/devices/huawei-qingyun-l420x.md",
+      "lang": "zh",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS-Devices",
+        "repo": "hisilicon-charlotte-bsp",
+        "ref": "main",
+        "path": "README.zh-CN.md"
+      },
+      "frontmatter": {
+        "title": "华为擎云 L420x（qingyun-l420x）",
+        "description": "华为擎云 L420x（海思麒麟 Kirin 9000C 笔记本）Stage 1 状态速览、BSP 目录结构与编译验证说明。"
+      },
+      "header_card": {
+        "model": "华为擎云 L420x",
+        "codename": "qingyun-l420x",
+        "vendor": "Huawei",
+        "soc": "海思麒麟 Kirin 9000C",
+        "form_factor": "laptop",
+        "arch": "arm64",
+        "stage": "stage-1",
+        "stage_text": "Stage 1（CPU/DRM 已出实时帧）",
+        "specs": [
+          { "label": "内核基线", "value": "原厂 UOS 5.10.97（未改内核 + 可选 ion_compat.c）" },
+          { "label": "调试通道", "value": "网口 SSH/SCP 为主（辅助 HDC）" },
+          { "label": "显示适配", "value": "CPU/DRM 实时帧；原生桌面受阻于 SA10" },
+          { "label": "GPU / HVGR", "value": "未开始（仅 CPU 渲染与 DRM/KMS）" },
+          { "label": "存储结构", "value": "内置 SSD（/dev/sdd7 数据盘；UOS/GPT/ESP 不动）" },
+          { "label": "注册状态", "value": "Stage 1 源码已发布（清单待登记）" }
+        ],
+        "links": [
+          { "label": "hisilicon-charlotte-bsp", "href": "https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp" },
+          { "label": "hisilicon-charlotte-kernel", "href": "https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel" },
+          { "label": "HARDWARE.zh-CN.md", "href": "https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.zh-CN.md" }
+        ]
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": false,
+        "convert_github_diagrams": true,
+        "convert_details": true,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/legal/compliance.md",
+      "lang": "en",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": ".github",
+        "ref": "main",
+        "path": "LEGAL.md"
+      },
+      "frontmatter": {
+        "title": "Compliance & BYOF Policy",
+        "description": "Single authoritative PaeoniaOS legal scope, zero-blob Git and Releases boundary, license isolation matrix, and DCO 1.1 policy."
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": false,
+        "convert_github_diagrams": false,
+        "convert_details": false,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/zh/legal/compliance.md",
+      "lang": "zh",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": ".github",
+        "ref": "main",
+        "path": "LEGAL.zh-CN.md"
+      },
+      "frontmatter": {
+        "title": "开源合规与 BYOF 政策",
+        "description": "PaeoniaOS 全站唯一的项目定性、零闭源 Git 与 Releases 边界、许可证隔离矩阵及 DCO 1.1 权威合规页。"
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": false,
+        "convert_github_diagrams": false,
+        "convert_details": false,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/porting/stages.md",
+      "lang": "en",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "PaeoniaOS",
+        "ref": "main",
+        "path": "Documentation/PORTING-CHECKLIST.md"
+      },
+      "frontmatter": {
+        "title": "Stage 0 to Stage 4 Porting Workflow",
+        "description": "Actionable Stage 0 through Stage 4 porting checklist covering hardware safety, early bring-up, GKI ABI checks, DRM/KMS display, and 2+2 graduation."
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": false,
+        "convert_github_diagrams": false,
+        "convert_details": false,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/zh/porting/stages.md",
+      "lang": "zh",
+      "kind": "upstream_markdown",
+      "source": {
+        "org": "PaeoniaOS",
+        "repo": "PaeoniaOS",
+        "ref": "main",
+        "path": "Documentation/PORTING-CHECKLIST.zh-CN.md"
+      },
+      "frontmatter": {
+        "title": "Stage 0 至 Stage 4 移植流程",
+        "description": "跨机型可复用的 Stage 0 至 Stage 4 实操检查清单，覆盖硬件防砖、早期点亮、GKI ABI 校验、DRM/KMS 送显与 2+2 公开毕业门禁。"
+      },
+      "transforms": {
+        "strip_lang_switch": true,
+        "strip_centered_header": false,
+        "convert_github_diagrams": false,
+        "convert_details": false,
+        "rewrite_relative_links": true,
+        "escape_vue_syntax": true
+      }
+    },
+    {
+      "target": "docs/community/changelog.md",
+      "lang": "en",
+      "kind": "github_releases",
+      "source": {
+        "per_page": 10,
+        "repos": [
+          { "org": "PaeoniaOS", "repo": "PaeoniaOS" },
+          { "org": "PaeoniaOS", "repo": ".github" },
+          { "org": "PaeoniaOS", "repo": "docs" },
+          { "org": "PaeoniaOS", "repo": "core" },
+          { "org": "PaeoniaOS", "repo": "builder" },
+          { "org": "PaeoniaOS", "repo": "gki-sdk" },
+          { "org": "PaeoniaOS", "repo": "recovery" },
+          { "org": "PaeoniaOS", "repo": "ohos-kernel-drivers" },
+          { "org": "PaeoniaOS", "repo": "mesa-ohos" },
+          { "org": "PaeoniaOS", "repo": "devices" },
+          { "org": "PaeoniaOS", "repo": "plugin" },
+          { "org": "PaeoniaOS-Devices", "repo": ".github" },
+          { "org": "PaeoniaOS-Devices", "repo": "xiaomi-xring-o1-bsp" },
+          { "org": "PaeoniaOS-Devices", "repo": "xiaomi-xring-o1-kernel" },
+          { "org": "PaeoniaOS-Devices", "repo": "hisilicon-charlotte-bsp" },
+          { "org": "PaeoniaOS-Devices", "repo": "hisilicon-charlotte-kernel" }
+        ]
+      },
+      "frontmatter": {
+        "title": "Changelog & Releases",
+        "description": "Aggregated GitHub Releases timeline and latest tag index across all 16 public PaeoniaOS and PaeoniaOS-Devices repositories."
+      }
+    },
+    {
+      "target": "docs/zh/community/changelog.md",
+      "lang": "zh",
+      "kind": "github_releases",
+      "source": {
+        "per_page": 10,
+        "repos": [
+          { "org": "PaeoniaOS", "repo": "PaeoniaOS" },
+          { "org": "PaeoniaOS", "repo": ".github" },
+          { "org": "PaeoniaOS", "repo": "docs" },
+          { "org": "PaeoniaOS", "repo": "core" },
+          { "org": "PaeoniaOS", "repo": "builder" },
+          { "org": "PaeoniaOS", "repo": "gki-sdk" },
+          { "org": "PaeoniaOS", "repo": "recovery" },
+          { "org": "PaeoniaOS", "repo": "ohos-kernel-drivers" },
+          { "org": "PaeoniaOS", "repo": "mesa-ohos" },
+          { "org": "PaeoniaOS", "repo": "devices" },
+          { "org": "PaeoniaOS", "repo": "plugin" },
+          { "org": "PaeoniaOS-Devices", "repo": ".github" },
+          { "org": "PaeoniaOS-Devices", "repo": "xiaomi-xring-o1-bsp" },
+          { "org": "PaeoniaOS-Devices", "repo": "xiaomi-xring-o1-kernel" },
+          { "org": "PaeoniaOS-Devices", "repo": "hisilicon-charlotte-bsp" },
+          { "org": "PaeoniaOS-Devices", "repo": "hisilicon-charlotte-kernel" }
+        ]
+      },
+      "frontmatter": {
+        "title": "版本演进与更新日志",
+        "description": "按时间聚合双组织 16 座公开仓库的 GitHub Releases 发布基线与版本日志。"
+      }
+    }
+  ]
+}

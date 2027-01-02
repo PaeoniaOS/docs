@@ -126,7 +126,7 @@ export const enReferenceSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Acknowledgements & Channels', link: '/community/acknowledgements' },
       { text: 'Contributing, DCO & Sync Policy', link: '/community/contributing' },
       { text: 'Engineering Roadmap', link: '/community/roadmap' },
-      { text: 'Changelog (v0.2.0 / 2026-12)', link: '/community/changelog' }
+      { text: 'Changelog & Releases', link: '/community/changelog' }
     ]
   },
   {

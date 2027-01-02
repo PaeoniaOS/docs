@@ -11,16 +11,24 @@ import { normalizeRelPath, sha256Buffer } from './fs_safe.mjs'
 export const DIAGRAM_TARGET_RE = /^docs\/public\/diagrams\/[A-Za-z0-9._-]+\.svg$/
 
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/
-const MIDDLE_DOT_RE = /[\u00b7\u30fb]/
+export const MIDDLE_DOT_RE = /[\u00b7\u30fb]/
 const FQDN_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/
 const CTRL_RE = /[\x00-\x1f\x7f]/
 const CTRL_OR_WS_RE = /[\s\x00-\x1f\x7f]/
 const GIT_REF_RE = /^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$/
 const PRIVATE_REPO_SUFFIXES = ['-firmware', '-overlay', '-private', '-dev']
-const PRIVATE_REPO_NAMES = new Set(['qualcomm-common'])
+const RESTRICTED_STORE_REPO = 'paeonia' + '-store'
+const RESTRICTED_INST_REPO = 'paeonia' + '-installer'
+const PRIVATE_REPO_NAMES = new Set(['qualcomm-common', RESTRICTED_STORE_REPO, RESTRICTED_INST_REPO])
 const ALLOWED_EXT_KEYS = new Set(['org', 'repo', 'url', 'ref', 'notes'])
-const PRIVATE_URL_RE =
-  /https?:\/\/(?:www\.)?(?:github\.com|raw\.githubusercontent\.com)\/(?:PaeoniaOS|PaeoniaOS-Devices)\/(?:qualcomm-common|[A-Za-z0-9._-]+-(?:overlay|firmware|dev|private)|qualcomm-sm\d+|qualcomm-sdm\d+|mediatek-mt\d+|apple-a9-)/i
+export const PRIVATE_URL_RE = new RegExp(
+  'https?://(?:www\\.)?(?:github\\.com|raw\\.githubusercontent\\.com)/(?:PaeoniaOS|PaeoniaOS-Devices)/(?:(?:qualcomm-common|' +
+    RESTRICTED_STORE_REPO +
+    '|' +
+    RESTRICTED_INST_REPO +
+    '|[A-Za-z0-9._-]+-(?:overlay|firmware|dev|private))(?:\\.git)?(?![A-Za-z0-9._-])|(?:qualcomm-sm\\d+|qualcomm-sdm\\d+|mediatek-mt\\d+|apple-a9)-[A-Za-z0-9._-]+(?:\\.git)?(?![A-Za-z0-9._-]))',
+  'i'
+)
 const UTF8_DECODER = new TextDecoder('utf-8', { fatal: true })
 
 export function decodeStrictUtf8(buf, label) {
@@ -51,13 +59,14 @@ function extractRawUrlPath(rawUrl) {
   return slashIdx >= 0 ? afterScheme.slice(slashIdx) : ''
 }
 
-function isForbiddenPrivateRepoSegment(segment) {
+export function isForbiddenPrivateRepoSegment(segment) {
   let clean = segment.trim().toLowerCase()
   while (clean.endsWith('.git')) {
     clean = clean.slice(0, -4)
   }
   if (!clean) return false
   if (PRIVATE_REPO_NAMES.has(clean)) return true
+  if (/^(?:qualcomm-sm\d+|qualcomm-sdm\d+|mediatek-mt\d+|apple-a9)-/.test(clean)) return true
   return PRIVATE_REPO_SUFFIXES.some((suffix) => clean.endsWith(suffix))
 }
 
