@@ -16,6 +16,7 @@ Map each hardware subsystem to its reusable cross-silicon base, SoC-level bindin
 | Display & GPU | `core/hybris-bridge` | `common/display-vdi/` | [Graphics][c-gfx] |
 | Non-GPU HALs | `core/sidecar-runtime` | `common/{vpu,npu,audio}*` | [Graphics][c-gfx] |
 | Security | `core` + `gki-sdk` | `common/{security,perf}*` | [Security][c-sec] |
+| Userspace `.para` | `hw_defaults` + XML | `common/` `.para` configs | [Userspace .para][p-para] |
 | Recovery UI | `recovery/core` | `common/recovery-platform/` | [Recovery][c-rec] |
 
 ## Cross-Silicon Reuse Pools
@@ -39,3 +40,4 @@ Map each hardware subsystem to its reusable cross-silicon base, SoC-level bindin
 [c-sec]: /reference/concepts/security-and-power
 [c-rec]: /reference/concepts/recovery-and-plugins
 [t-gki]: /tools/gki-sdk
+[p-para]: /porting/userspace-params

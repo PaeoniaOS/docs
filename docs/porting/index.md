@@ -19,7 +19,7 @@ Use this section to port HarmonyOS or OpenHarmony to a new ARM64 or x86_64 board
 | 1. Prepare & Intake | Bootstrap `./paeonia`, verify `2+2` split | This page |
 | 2. Stage 0 to Stage 4 | Early logs -> GKI boot -> display -> HALs -> Enforcing | [Stage 0-4 Workflow](/porting/stages) |
 | 3. Describe Hardware | Author and validate `device.yaml` & capabilities | [Device Manifest Schema](/porting/manifest-schema) |
-| 4. Adapt Subsystems | Wire DRM/KMS, Mesa/Hybris, Sidecar, and Recovery | [Subsystem Porting](/porting/subsystems) |
+| 4. Adapt Subsystems | DRM/KMS, GPU, Sidecar, Recovery & `.para` | [Subsystems][sub], [.para Config][para] |
 
 ## `2+2` Repository Layout
 
@@ -50,3 +50,5 @@ cd PaeoniaOS
 - **Next step**: Follow [Stage 0 to Stage 4 Workflow](/porting/stages), or submit Stage 0/1 logs via [New Device / Silicon Intake][intake] to request a new `2+2` quartet.
 
 [intake]: https://github.com/PaeoniaOS/.github/issues
+[sub]: /porting/subsystems
+[para]: /porting/userspace-params

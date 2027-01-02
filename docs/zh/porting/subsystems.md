@@ -16,6 +16,7 @@ description: 将第一阶段引导、GKI 内核、DRM/KMS 显示、GPU 桥接、
 | 显示与 GPU | `core/hybris-bridge` | `common/display-vdi/` | [图形桥接][c-gfx] |
 | 非 GPU HAL | `core/sidecar-runtime` | `common/{vpu,npu,audio}*` | [图形桥接][c-gfx] |
 | 安全与待机 | `core` + `gki-sdk` | `common/{security,perf}*` | [安全待机][c-sec] |
+| 用户态 `.para` | `hw_defaults` + XML | `common/` 参数与覆写 | [用户态 .para][p-para] |
 | 图形恢复 | `recovery/core` | `common/recovery-platform/` | [恢复插件][c-rec] |
 
 ## 跨芯片公共复用池
@@ -39,3 +40,4 @@ description: 将第一阶段引导、GKI 内核、DRM/KMS 显示、GPU 桥接、
 [c-sec]: /zh/reference/concepts/security-and-power
 [c-rec]: /zh/reference/concepts/recovery-and-plugins
 [t-gki]: /zh/tools/gki-sdk
+[p-para]: /zh/porting/userspace-params

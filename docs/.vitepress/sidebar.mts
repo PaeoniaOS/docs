@@ -57,7 +57,8 @@ export const enPortingSidebar: DefaultTheme.SidebarItem[] = [
     text: '3. Adapt Subsystems',
     collapsed: false,
     items: [
-      { text: 'Cross-Device Subsystem Porting', link: '/porting/subsystems' }
+      { text: 'Cross-Device Subsystem Porting', link: '/porting/subsystems' },
+      { text: 'Userspace .para & Donor Config', link: '/porting/userspace-params' }
     ]
   }
 ]
@@ -194,7 +195,8 @@ export const zhPortingSidebar: DefaultTheme.SidebarItem[] = [
     text: '3. 跨机型子系统适配',
     collapsed: false,
     items: [
-      { text: '子系统移植入口', link: '/zh/porting/subsystems' }
+      { text: '子系统移植入口', link: '/zh/porting/subsystems' },
+      { text: '用户态 .para 与供体配置适配', link: '/zh/porting/userspace-params' }
     ]
   }
 ]

@@ -19,7 +19,7 @@ description: 跨机型可复用移植总览，涵盖 2+2 仓库分层、四阶�
 | 1. 准备与准入 | 初始化 `./paeonia` 与 `2+2` 分层 | 当前页面 |
 | 2. Stage 0-4 推进 | 早期日志 -> 启动 -> 送显 -> HAL -> Enforcing | [Stage 0-4 移植流程](/zh/porting/stages) |
 | 3. 描述硬件清单 | 编写并离线校验 `device.yaml` 与能力开关 | [设备清单规范](/zh/porting/manifest-schema) |
-| 4. 子系统适配 | 对接 DRM/KMS、Mesa/Hybris、Sidecar 与恢复环境 | [子系统移植入口](/zh/porting/subsystems) |
+| 4. 子系统与用户态 | 对接 DRM/KMS、GPU、Sidecar 与 `.para` 参数 | [子系统入口][sub]、[.para 配置][para] |
 
 ## `2+2` 仓库分层
 
@@ -50,3 +50,5 @@ cd PaeoniaOS
 - **下一步**：进入 [Stage 0 至 Stage 4 移植流程](/zh/porting/stages)，或携带 Stage 0/1 实机日志在 [New Device / Silicon Intake][intake] 申请建立新芯片 `2+2` 仓库组。
 
 [intake]: https://github.com/PaeoniaOS/.github/issues
+[sub]: /zh/porting/subsystems
+[para]: /zh/porting/userspace-params
